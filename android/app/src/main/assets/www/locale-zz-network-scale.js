@@ -1,5 +1,5 @@
 // Widget editor label for the minimum network chart scale.
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": { "catalog": { "Minimum network chart scale (KB/s, 0 = automatic)": "Minimum network chart scale (KB/s, 0 = automatic)" } },
   "tr": { "catalog": { "Minimum network chart scale (KB/s, 0 = automatic)": "Ağ grafiğinin en düşük ölçeği (KB/sn, 0 = otomatik)" } },
   "de": { "catalog": { "Minimum network chart scale (KB/s, 0 = automatic)": "Mindestskala für Netzwerkdiagramme (KB/s, 0 = automatisch)" } },

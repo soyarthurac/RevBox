@@ -1,4 +1,4 @@
-// PhoneBox interface translations for this computer's screen in the Camera widget (#1131). See docs/DEVELOPMENT.md for
+// RevBox interface translations for this computer's screen in the Camera widget (#1131). See docs/DEVELOPMENT.md for
 // the locale checks. Merged deeply into the other packs: a plain top-level assign would replace whole language entries.
 function pbScreenCameraMerge(prev, extra) {
   const next = { ...prev };
@@ -13,7 +13,7 @@ function pbScreenCameraMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbScreenCameraMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbScreenCameraMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "strings": {
       "w.camera.screenOff": "Turn on “Show this computer’s screen” in Settings › General › Cameras",

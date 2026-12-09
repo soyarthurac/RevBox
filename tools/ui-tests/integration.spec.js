@@ -64,7 +64,7 @@ test('double-clicking a CPU widget opens live CPU hardware details', async ({ pa
   await expect(dialog).toContainText('4.89 GHz');
   await expect(dialog).not.toContainText('Unavailable');
 
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent('phonebox-state', { detail: { pc: { cpuName: 'Intel Core i9-10900K', cpuTemp: 72, cpuPower: 100 } } })));
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('revbox-state', { detail: { pc: { cpuName: 'Intel Core i9-10900K', cpuTemp: 72, cpuPower: 100 } } })));
   await expect(dialog).toContainText('72°C');
 });
 
@@ -337,7 +337,7 @@ for (const hour12 of [false, true]) {
 test('clock times follow display.hour12 ("auto") via Android.is24Hour bridge and react to system changes', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 }, timezoneId: 'UTC' });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__phone24h = false;
     window.Android = {
       battery: () => '{}',
@@ -375,7 +375,7 @@ test('clock times follow display.hour12 ("auto") via Android.is24Hour bridge and
   // Calls without a matching panel bridge key fail closed to 24-hour.
   await page.evaluate(() => {
     window.__phone24h = false;
-    window.__phoneboxKey = 'wrong-key';
+    window.__revboxKey = 'wrong-key';
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(page.locator('.clock .hh')).toHaveText('14');
@@ -757,7 +757,7 @@ test('a failed weather fetch and fallback leaves the widget unavailable, not loa
 test('the Computers widget lists paired computers and switches between them', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__route = 'wifi';
     window.__selected = [];
     window.Android = {
@@ -950,7 +950,7 @@ test('a photo frame on a hidden Smart Stack card fetches nothing', async ({ page
 test('the Trackpad widget sends a tap through the phone bridge when mouse control is on', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__tp = [];
     window.Android = {
       battery: () => '{}', version: () => 'test', haptic() {}, buzz() {}, setBrightness() {}, setVolumeKeys() {}, is24Hour: () => true,
@@ -975,7 +975,7 @@ test('the Trackpad widget sends a tap through the phone bridge when mouse contro
 test('the Trackpad widget sends multi-finger gestures: swipes, spread and pinch', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__tp = [];
     window.Android = {
       battery: () => '{}', version: () => 'test', haptic() {}, buzz() {}, setBrightness() {}, setVolumeKeys() {}, is24Hour: () => true,
@@ -1027,7 +1027,7 @@ test('the Trackpad widget sends multi-finger gestures: swipes, spread and pinch'
 test('a gesture is judged on all the fingers together, and the fingers left down do nothing after it fires', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__tp = [];
     window.Android = {
       battery: () => '{}', version: () => 'test', haptic() {}, buzz() {}, setBrightness() {}, setVolumeKeys() {}, is24Hour: () => true,
@@ -1171,7 +1171,7 @@ for (const { options, os = 'macos', extra, click, gesture, scroll } of [
   test(`the Trackpad widget vibrates for a click, a gesture and a scroll as set: ${JSON.stringify(options)} on ${os}${extra ? ' with vibration off' : ''}`, async ({ browser, baseURL }) => {
     const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
     await ctx.addInitScript((os) => {
-      window.__phoneboxKey = 'pb-key-test';
+      window.__revboxKey = 'pb-key-test';
       window.__demoOs = os;
       window.__feel = [];
       window.Android = {
@@ -1216,7 +1216,7 @@ for (const { options, os = 'macos', extra, click, gesture, scroll } of [
 test('the Trackpad widget supports double-tap and drag when doubleTapDrag is enabled', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__tp = [];
     window.__feel = [];
     window.Android = {
@@ -1308,7 +1308,7 @@ test('the Trackpad widget supports double-tap and drag when doubleTapDrag is ena
 test('the Trackpad widget does not drift the cursor during staggered 2-finger scrolling and coasts with inertia after a flick', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, viewport: { width: 780, height: 360 } });
   await ctx.addInitScript(() => {
-    window.__phoneboxKey = 'pb-key-test';
+    window.__revboxKey = 'pb-key-test';
     window.__tpEvents = [];
     window.Android = {
       battery: () => '{}', version: () => 'test', haptic() {}, buzz() {}, setBrightness() {}, setVolumeKeys() {}, is24Hour: () => true,

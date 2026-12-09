@@ -1,4 +1,4 @@
-// PhoneBox interface translations for WorkBuddy on the AI sessions widget: the verdict dot (main.js lightOf) and the
+// RevBox interface translations for WorkBuddy on the AI sessions widget: the verdict dot (main.js lightOf) and the
 // two lines a WorkBuddy row can carry — how far its task list has got, and what its last turn changed.
 // Also the settings page's Allow always switch and its list of remembered workspaces and tools (Forget, Forget all).
 // See docs/DEVELOPMENT.md for the locale checks. Loaded before locale-zz-night.js, which must stay last.
@@ -20,7 +20,7 @@ function pbWorkBuddyMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbWorkBuddyMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbWorkBuddyMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "strings": {
       "s.workbuddy.alwaysAllow": "Offer Always allow on the phone for requests that only read files on this computer (reading, listing and searching them). The workspace and tool are remembered on this computer, and later requests that match are allowed without a card.",

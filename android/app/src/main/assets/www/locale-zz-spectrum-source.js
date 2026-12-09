@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Spectrum bars Sound option. See docs/DEVELOPMENT.md for the locale checks.
+// RevBox interface translations for the Spectrum bars Sound option. See docs/DEVELOPMENT.md for the locale checks.
 // Merged deeply into the other packs: a plain top-level assign would replace whole language entries, and this file
 // loads last among the locale-*.js files.
 function pbSpectrumSourceMerge(prev, extra) {
@@ -14,7 +14,7 @@ function pbSpectrumSourceMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbSpectrumSourceMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbSpectrumSourceMerge(window.RevBoxLocaleData || {}, {
   "tr": {
     "catalog": {
       "Sound": "Ses",

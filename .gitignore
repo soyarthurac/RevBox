@@ -21,10 +21,10 @@ android/.kotlin/
 # Build output
 dist/
 
-# iOS / Xcode: the project is generated from ios/PhoneBox/project.yml by XcodeGen
-ios/PhoneBox/PhoneBox.xcodeproj/
-ios/PhoneBox/Support/Info.plist
-ios/PhoneBox/build/
+# iOS / Xcode: the project is generated from ios/RevBox/project.yml by XcodeGen
+ios/RevBox/RevBox.xcodeproj/
+ios/RevBox/Support/Info.plist
+ios/RevBox/build/
 DerivedData/
 
 # Local tooling / personal data

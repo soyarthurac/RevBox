@@ -1,6 +1,6 @@
-<p align="center"><img src="../agent/PhoneBox.Agent/phonebox.ico" width="72" alt="Icono de PhoneBox"></p>
+<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="Icono de RevBox"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">RevBox</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -31,26 +31,26 @@
 
 <p align="center"><b>Convierte un teléfono Android antiguo en un panel de escritorio para tu ordenador.</b><br>
 Estadísticas del PC, sesiones de programación con IA, música y controles táctiles por USB o Wi-Fi.<br>
-Windows, Linux y macOS. Sin root, sin cuenta de PhoneBox ni servicio en la nube.</p>
+Windows, Linux y macOS. Sin root, sin cuenta de RevBox ni servicio en la nube.</p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Probar demo en vivo</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Descargar</b></a> ·
+  <a href="https://soyarthurac.github.io/RevBox/"><b>Probar demo en vivo</b></a> ·
+  <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>Descargar</b></a> ·
   <a href="#inicio-rápido"><b>Inicio rápido</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Estado de compilación"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Última versión"></a>
+  <a href="https://github.com/soyarthurac/RevBox/actions/workflows/build.yml"><img src="https://github.com/soyarthurac/RevBox/actions/workflows/build.yml/badge.svg" alt="Estado de compilación"></a>
+  <a href="https://github.com/soyarthurac/RevBox/releases/latest"><img src="https://img.shields.io/github/v/release/soyarthurac/RevBox?label=release" alt="Última versión"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licencia MIT"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox en tres teléfonos"><br>
+<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox en tres teléfonos"><br>
 <sub>Diseños de ejemplo con datos de demostración.</sub></p>
 
-PhoneBox combina una **aplicación Android** a pantalla completa con un ligero **agente de escritorio**. Diseña tu panel en un editor visual web: **140+ widgets**, **31 plantillas**, varias páginas y vista previa en vivo.
+RevBox combina una **aplicación Android** a pantalla completa con un ligero **agente de escritorio**. Diseña tu panel en un editor visual web: **140+ widgets**, **31 plantillas**, varias páginas y vista previa en vivo.
 
 ## Qué puedes hacer
 
@@ -69,13 +69,13 @@ PhoneBox combina una **aplicación Android** a pantalla completa con un ligero *
 **Windows 10/11 x64** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 ```
 
 **Linux o macOS**:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
 La configuración se abre en <http://127.0.0.1:8765>. Consulta la [guía de instalación](SETUP.md).
@@ -84,7 +84,7 @@ La configuración se abre en <http://127.0.0.1:8765>. Consulta la [guía de inst
 
 | USB | Solo Wi-Fi |
 |---|---|
-| Activa **Opciones de desarrollador → Depuración USB** y conecta el cable. | Instala el APK de la [última versión](https://github.com/ersinkoc/phonebox/releases/latest), activa **Wi-Fi & Tailscale** y escanea el código QR. |
+| Activa **Opciones de desarrollador → Depuración USB** y conecta el cable. | Instala el APK de la [última versión](https://github.com/soyarthurac/RevBox/releases/latest), activa **Wi-Fi & Tailscale** y escanea el código QR. |
 
 ### 3. Personalizar
 

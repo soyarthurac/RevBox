@@ -1,7 +1,7 @@
 'use strict';
-// PhoneBox interface translations for the Pet widget: its catalog text and option labels.
+// RevBox interface translations for the Pet widget: its catalog text and option labels.
 // Loads after locale-zz-night.js and uses its deep merge. See docs/DEVELOPMENT.md for the locale checks.
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "tr": {
     "catalog": {
       "Pet": "Evcil hayvan",

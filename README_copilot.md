@@ -1,10 +1,10 @@
-# PhoneBox Remote Approval for GitHub Copilot CLI
+# RevBox Remote Approval for GitHub Copilot CLI
 
 ## 1. Overview
 
-This document describes the **proposed** design of **Remote Approval**, an extension of the existing PhoneBox integration for GitHub Copilot CLI. Parts of it, such as the persistence requirements in section 9, are not implemented yet.
+This document describes the **proposed** design of **Remote Approval**, an extension of the existing RevBox integration for GitHub Copilot CLI. Parts of it, such as the persistence requirements in section 9, are not implemented yet.
 
-The current integration allows users to monitor Copilot CLI activity through PhoneBox notifications and widgets, and to respond to Copilot CLI permission requests from the phone. Its approval store is in memory only: requests do not persist across an agent restart, and the bridge denies a request the agent no longer knows.
+The current integration allows users to monitor Copilot CLI activity through RevBox notifications and widgets, and to respond to Copilot CLI permission requests from the phone. Its approval store is in memory only: requests do not persist across an agent restart, and the bridge denies a request the agent no longer knows.
 
 Remote Approval, as designed here, lets users approve or reject Copilot CLI permission requests directly from their smartphone.
 
@@ -47,7 +47,7 @@ docs/
 `copilot-cli-bridge.py`:
 
 - Receives Copilot CLI lifecycle events.
-- Sends status updates to the PhoneBox webhook API.
+- Sends status updates to the RevBox webhook API.
 - Supports notifications.
 - Uses Python standard library only.
 - Supports Windows, Linux, macOS and WSL2.
@@ -58,7 +58,7 @@ Existing states:
 - Turn finished
 - Needs attention
 
-Existing PhoneBox integration:
+Existing RevBox integration:
 
 - Pushed value widget.
 - Notifications widget.
@@ -84,14 +84,14 @@ The current implementation is read-only and cannot respond to Copilot CLI permis
                   POST REQUEST
                          |
                          v
-                  PHONEBOX AGENT
+                  REVBOX AGENT
                          |
                  Store pending request
                          |
                  Send push notification
                          |
                          v
-                  PHONEBOX MOBILE
+                  REVBOX MOBILE
                          |
                   Open Approvals tab
                          |
@@ -104,7 +104,7 @@ The current implementation is read-only and cannot respond to Copilot CLI permis
                   +------+------+
                          |
                          v
-                  PHONEBOX AGENT
+                  REVBOX AGENT
                          |
                   Store decision
                          |
@@ -119,7 +119,7 @@ The current implementation is read-only and cannot respond to Copilot CLI permis
 
 The Python bridge must remain on the same machine where Copilot CLI executes.
 
-PhoneBox acts as the remote approval coordinator.
+RevBox acts as the remote approval coordinator.
 
 ## 4. GitHub Copilot CLI integration
 
@@ -144,7 +144,7 @@ Deny:
 ```json
 {
   "behavior": "deny",
-  "message": "Request rejected from PhoneBox",
+  "message": "Request rejected from RevBox",
   "interrupt": false
 }
 ```
@@ -158,7 +158,7 @@ Do not write debug messages to stdout. Use stderr for diagnostics.
 Extend the existing:
 
 ```text
-~/.copilot/hooks/phonebox.json
+~/.copilot/hooks/revbox.json
 ```
 
 Proposed configuration:
@@ -204,7 +204,7 @@ Windows must also have an equivalent `powershell` command.
 
 **Important timeout configuration:**
 
-- PhoneBox approval deadline: 120 seconds.
+- RevBox approval deadline: 120 seconds.
 - Internal bridge deadline: 120 seconds.
 - Copilot hook execution timeout: 135 seconds.
 
@@ -244,7 +244,7 @@ Responsibilities:
 4. Extract the Copilot session ID and tool name.
 5. Extract the relevant tool arguments.
 6. Build a sanitized approval request.
-7. Submit the request to PhoneBox.
+7. Submit the request to RevBox.
 8. Wait for the approval decision.
 9. Enforce the 120-second deadline.
 10. Return the final decision JSON to stdout.
@@ -277,7 +277,7 @@ Never send prompts, complete transcripts, environment variables, credentials or 
 
 ### 5.2 Decision polling
 
-The bridge waits for the PhoneBox decision.
+The bridge waits for the RevBox decision.
 
 Proposed polling interval:
 
@@ -304,18 +304,18 @@ At 120 seconds:
 ```json
 {
   "behavior": "deny",
-  "message": "Approval timed out. Automatically rejected by PhoneBox.",
+  "message": "Approval timed out. Automatically rejected by RevBox.",
   "interrupt": false
 }
 ```
 
 A timeout must never result in an automatic approval.
 
-## 6. PhoneBox Agent modifications
+## 6. RevBox Agent modifications
 
 Extend the existing webhook/API implementation.
 
-The following endpoints are proposed API contracts. Their final paths should follow the existing PhoneBox routing conventions.
+The following endpoints are proposed API contracts. Their final paths should follow the existing RevBox routing conventions.
 
 ### 6.1 Create approval request
 
@@ -384,7 +384,7 @@ Decline:
 
 The API must:
 
-- Authenticate the PhoneBox mobile user.
+- Authenticate the RevBox mobile user.
 - Validate the request.
 - Check expiration.
 - Reject duplicate decisions.
@@ -410,7 +410,7 @@ GET /api/approvals/history
 
 Returns completed, rejected and expired requests.
 
-## 7. PhoneBox Mobile modifications
+## 7. RevBox Mobile modifications
 
 This is a mandatory part of the implementation.
 
@@ -421,7 +421,7 @@ The smartphone must receive a notification and automatically navigate to the App
 Add a dedicated tab:
 
 ```text
-PhoneBox
+RevBox
 ├── Dashboard
 ├── Notifications
 ├── Approvals
@@ -469,7 +469,7 @@ The UI must clearly distinguish pending, approved, rejected and expired requests
 
 ### 7.3 Automatic notification
 
-When the PhoneBox Agent receives a new approval request, it must send a push notification.
+When the RevBox Agent receives a new approval request, it must send a push notification.
 
 Suggested notification:
 
@@ -488,7 +488,7 @@ Open Approvals
 The notification must include a deep-link destination:
 
 ```text
-phonebox://approvals/{request_id}
+revbox://approvals/{request_id}
 ```
 
 Use the application's existing notification and deep-link infrastructure if available.
@@ -499,7 +499,7 @@ Implement notification routing for all application lifecycle states.
 
 **Foreground**
 
-When PhoneBox is already open:
+When RevBox is already open:
 
 1. Receive the new approval event.
 2. Update the pending approvals list.
@@ -509,20 +509,20 @@ When PhoneBox is already open:
 
 **Background**
 
-When PhoneBox is running in the background:
+When RevBox is running in the background:
 
 1. Deliver the operating-system push notification.
-2. When the user taps the notification, open PhoneBox.
+2. When the user taps the notification, open RevBox.
 3. Navigate directly to Approvals.
 4. Open the corresponding request.
 
 **Terminated**
 
-When PhoneBox is completely closed:
+When RevBox is completely closed:
 
 1. Deliver the push notification through the configured push provider.
 2. The user taps the notification.
-3. PhoneBox launches.
+3. RevBox launches.
 4. The initial notification payload is processed.
 5. The app navigates to Approvals.
 6. The corresponding request is displayed.
@@ -571,7 +571,7 @@ All transitions must be atomic to prevent simultaneous approval, expiration and 
 
 ## 9. Database / persistence
 
-Add an approval request entity using the existing PhoneBox persistence layer.
+Add an approval request entity using the existing RevBox persistence layer.
 
 Proposed fields:
 
@@ -614,7 +614,7 @@ The implementation must enforce:
 11. Redaction of sensitive command arguments.
 12. No blanket or persistent approvals.
 
-The existing `PHONEBOX_WEBHOOK_KEY` must remain restricted to bridge webhook authentication.
+The existing `REVBOX_WEBHOOK_KEY` must remain restricted to bridge webhook authentication.
 
 Never expose this key to the mobile application.
 
@@ -651,7 +651,7 @@ Expiration event:
 }
 ```
 
-Use the existing PhoneBox event delivery and push notification infrastructure.
+Use the existing RevBox event delivery and push notification infrastructure.
 
 Push delivery is a notification mechanism, not the authoritative approval transport.
 
@@ -660,20 +660,20 @@ Push delivery is a notification mechanism, not the authoritative approval transp
 Recommended bridge settings:
 
 ```bash
-PHONEBOX_APPROVAL_MODE=all
-PHONEBOX_APPROVAL_TIMEOUT=120
-PHONEBOX_APPROVAL_POLL_INTERVAL=1
-PHONEBOX_APPROVAL_PUSH=true
+REVBOX_APPROVAL_MODE=all
+REVBOX_APPROVAL_TIMEOUT=120
+REVBOX_APPROVAL_POLL_INTERVAL=1
+REVBOX_APPROVAL_PUSH=true
 ```
 
 Existing configuration remains supported:
 
 ```bash
-PHONEBOX_URL
-PHONEBOX_WEBHOOK_KEY
-PHONEBOX_WEBHOOK_KEY_FILE
-PHONEBOX_CERT_SHA256
-PHONEBOX_PUSH_KEY
+REVBOX_URL
+REVBOX_WEBHOOK_KEY
+REVBOX_WEBHOOK_KEY_FILE
+REVBOX_CERT_SHA256
+REVBOX_PUSH_KEY
 ```
 
 Do not introduce a second authentication mechanism if the existing webhook authentication can safely support the new endpoints.
@@ -690,7 +690,7 @@ Do not introduce a second authentication mechanism if the existing webhook authe
 
 ### New logical components
 
-The following files represent proposed responsibilities. Their actual paths must follow the existing PhoneBox source structure.
+The following files represent proposed responsibilities. Their actual paths must follow the existing RevBox source structure.
 
 | Component | Responsibility |
 |---|---|
@@ -711,7 +711,7 @@ Do not create duplicate API routers, notification services or navigation systems
 - Valid approval response.
 - Valid rejection response.
 - 120-second timeout.
-- PhoneBox unavailable.
+- RevBox unavailable.
 - Invalid server response.
 - Invalid hook JSON.
 - Multiple concurrent requests.
@@ -745,7 +745,7 @@ Do not create duplicate API routers, notification services or navigation systems
 
 1. Start a Copilot CLI session.
 2. Trigger a permission request.
-3. Confirm PhoneBox receives it.
+3. Confirm RevBox receives it.
 4. Confirm the smartphone receives a push notification.
 5. Confirm the Approvals tab opens.
 6. Approve the request.
@@ -758,9 +758,9 @@ Repeat with Decline and timeout.
 The implementation is complete when:
 
 - [ ] Every eligible Copilot CLI permission request is intercepted.
-- [ ] Every request creates an independent PhoneBox approval.
+- [ ] Every request creates an independent RevBox approval.
 - [ ] The smartphone receives a push notification.
-- [ ] PhoneBox automatically switches to Approvals in foreground.
+- [ ] RevBox automatically switches to Approvals in foreground.
 - [ ] Notification tap opens Approvals in background.
 - [ ] Notification tap opens Approvals after application restart.
 - [ ] Approve allows only the corresponding request.
@@ -780,11 +780,11 @@ The implementation is complete when:
 
 Implement `permissionRequest`, request submission, polling and timeout.
 
-### Phase 2 – PhoneBox Backend
+### Phase 2 – RevBox Backend
 
 Implement the approval API, persistence, authentication and state machine.
 
-### Phase 3 – PhoneBox Mobile
+### Phase 3 – RevBox Mobile
 
 Implement the Approvals tab, push notification routing and automatic navigation.
 
@@ -800,10 +800,10 @@ Perform security, concurrency, timeout and end-to-end testing.
 
 ## Official references
 
-- [PhoneBox – Existing Copilot CLI integration](https://github.com/ersinkoc/phonebox/blob/main/docs/COPILOT-CLI.md)
-- [Existing Python bridge](https://github.com/ersinkoc/phonebox/blob/main/docs/copilot-cli-bridge.py)
-- [Existing PhoneBox page definition](https://github.com/ersinkoc/phonebox/blob/main/docs/copilot-cli-page.json)
+- [RevBox – Existing Copilot CLI integration](https://github.com/soyarthurac/RevBox/blob/main/docs/COPILOT-CLI.md)
+- [Existing Python bridge](https://github.com/soyarthurac/RevBox/blob/main/docs/copilot-cli-bridge.py)
+- [Existing RevBox page definition](https://github.com/soyarthurac/RevBox/blob/main/docs/copilot-cli-page.json)
 - [GitHub Copilot CLI – Hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)
 - [GitHub Copilot CLI – Using hooks](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-hooks)
 
-**Final objective:** Transform PhoneBox from a read-only Copilot CLI monitoring integration into a secure, bidirectional remote approval system, with native smartphone notifications and direct navigation to pending approvals.
+**Final objective:** Transform RevBox from a read-only Copilot CLI monitoring integration into a secure, bidirectional remote approval system, with native smartphone notifications and direct navigation to pending approvals.

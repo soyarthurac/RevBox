@@ -141,5 +141,5 @@
       element.style.padding = [padding('top'), padding('right'), padding('bottom', 17), padding('left')].join(' ');
     } else element.style.padding = '';
   }
-  globalThis.PhoneBoxAppearance = Object.freeze({ presets, fonts, resolve, widget, page });
+  globalThis.RevBoxAppearance = Object.freeze({ presets, fonts, resolve, widget, page });
 })();

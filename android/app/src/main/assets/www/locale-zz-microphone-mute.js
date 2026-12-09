@@ -1,5 +1,5 @@
 // Microphone widget catalog and mute status. Uses the deep merge from locale-zz-night.js.
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "catalog": {"Mute only":"Mute only","Microphone gain, mute and live activity, with a Mute only layout.":"Microphone gain, mute and live activity, with a Mute only layout."},
     "strings": {"w.microphoneMuted":"Muted","w.microphoneUnmuted":"Unmuted"}

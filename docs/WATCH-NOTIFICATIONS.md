@@ -8,7 +8,7 @@ the app's name, the title and one line of text. A tap shows the whole text; unto
 ## Set it up
 
 1. In the settings, open **Pages**, click **Import** and choose [watch-notification-page.json](watch-notification-page.json).
-   PhoneBox asks whether to keep the Custom HTML: choose OK. Save.
+   RevBox asks whether to keep the Custom HTML: choose OK. Save.
 2. Note the new page's id (or its number) in **Pages**; the examples below call it `watch`.
 
 ## Send a notification

@@ -1,7 +1,7 @@
 'use strict';
-// PhoneBox interface translations for the Klipper printer widget and its settings (docs/KLIPPER.md). See docs/DEVELOPMENT.md
+// RevBox interface translations for the Klipper printer widget and its settings (docs/KLIPPER.md). See docs/DEVELOPMENT.md
 // for the locale checks. Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "strings": {
       "s.klipper.title": "Klipper printers",

@@ -9,15 +9,15 @@ It is read-only. The agent only reads; it never creates, moves, archives or comm
 ## Set it up
 
 1. Open [trello.com/power-ups/admin](https://trello.com/power-ups/admin) and make a new Power-Up for one of your
-   Workspaces (any name, for example *PhoneBox*; no iframe connector URL is needed).
+   Workspaces (any name, for example *RevBox*; no iframe connector URL is needed).
 2. Select the Power-Up, then **Authorization › Trello auth**. Press **Generate a new API key** if there is none yet, and
    copy the **API key** (32 letters and digits), not the secret.
 3. Make a read-only token for your account. Open this address in your browser with your key in place of `YOUR_KEY`,
    then press **Allow** and copy the token Trello shows. This address asks for read access only; the **Token** link
-   next to the key makes a token that can also change your whole Trello account, which PhoneBox does not need:
+   next to the key makes a token that can also change your whole Trello account, which RevBox does not need:
 
    ```
-   https://trello.com/1/authorize?expiration=30days&scope=read&response_type=token&name=PhoneBox&key=YOUR_KEY
+   https://trello.com/1/authorize?expiration=30days&scope=read&response_type=token&name=RevBox&key=YOUR_KEY
    ```
 
    `scope=read` gives the token read access only. `expiration` can be `1day`, `30days` or `never`; a token that

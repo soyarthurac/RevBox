@@ -84,7 +84,7 @@ test('mute-only microphone keeps an unplugged selected input unavailable', async
 });
 
 test('a long microphone status stays visible in a compact tile', async ({ page }) => {
-  await page.addInitScript(() => { window.__phoneboxLanguages = ['nl']; });
+  await page.addInitScript(() => { window.__revboxLanguages = ['nl']; });
   await page.setViewportSize({ width: 568, height: 280 });
   await show(page, 'microphone', { layout: 'mute', device: 'unplugged-mic' }, { w: 2, h: 2 });
   const status = page.locator('.deck-mic-mute-status');
@@ -951,7 +951,7 @@ test('Control Deck settings update on input without blur and Smart Stack canvas 
     const stackEl = document.querySelector('#canvas .wb');
     const drop = (type) => {
       const dt = new DataTransfer();
-      dt.setData('application/phonebox-widget-type', type);
+      dt.setData('application/revbox-widget-type', type);
       stackEl.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
     };
     drop('pomodoro');

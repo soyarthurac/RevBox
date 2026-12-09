@@ -4,7 +4,7 @@ const path = require('path');
 const vm = require('vm');
 
 const shim = fs.readFileSync(
-  path.resolve(__dirname, '../../ios/PhoneBox/PhoneBox/Resources/PanelShim.js'),
+  path.resolve(__dirname, '../../ios/RevBox/RevBox/Resources/PanelShim.js'),
   'utf8'
 );
 
@@ -12,15 +12,15 @@ function panelBridge() {
   const requests = [];
   const replies = [];
   const window = {
-    __phoneboxIOS: true,
-    __phoneboxBridgeKey: 'test-key',
-    __phoneboxKey: 'test-key',
-    __phoneboxBridgeState: { pcs: [], version: 'test', is24Hour: true },
-    location: { href: 'phonebox://localhost/www/index.html', protocol: 'phonebox:', host: 'localhost' },
+    __revboxIOS: true,
+    __revboxBridgeKey: 'test-key',
+    __revboxKey: 'test-key',
+    __revboxBridgeState: { pcs: [], version: 'test', is24Hour: true },
+    location: { href: 'revbox://localhost/www/index.html', protocol: 'revbox:', host: 'localhost' },
     fetch: async () => ({ ok: true }),
     webkit: {
       messageHandlers: {
-        phoneboxProxy: {
+        revboxProxy: {
           postMessage(message) {
             requests.push(message);
             return new Promise((resolve) => replies.push(() => resolve({
@@ -28,7 +28,7 @@ function panelBridge() {
             })));
           },
         },
-        phoneboxNative: { postMessage: async () => ({ ok: true }) },
+        revboxNative: { postMessage: async () => ({ ok: true }) },
       },
     },
   };

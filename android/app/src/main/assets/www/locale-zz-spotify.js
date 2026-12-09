@@ -1,7 +1,7 @@
 'use strict';
-// PhoneBox interface translations for the Spotify library widget and its note in Settings › Control Deck (#1283).
+// RevBox interface translations for the Spotify library widget and its note in Settings › Control Deck (#1283).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "strings": {
       "w.spl.playlists": "Playlists",

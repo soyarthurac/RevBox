@@ -1,5 +1,5 @@
 // Settings labels for vibration when a session finishes.
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "strings": {
       "s.display.finishVibrationPattern": "Completion vibration pattern",

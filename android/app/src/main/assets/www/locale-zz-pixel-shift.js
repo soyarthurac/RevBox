@@ -1,5 +1,5 @@
 // OLED burn-in protection setting for the panel's pixel shift distance.
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": { "strings": { "s.oled.pixelShiftDistance": "Pixel shift distance" } },
   "tr": { "strings": { "s.oled.pixelShiftDistance": "Piksel kaydırma mesafesi" } },
   "de": { "strings": { "s.oled.pixelShiftDistance": "Pixelverschiebungsabstand" } },

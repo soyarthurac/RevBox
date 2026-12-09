@@ -1,6 +1,6 @@
-// PhoneBox interface translations for the night screen's flashlight (#369). See docs/DEVELOPMENT.md for the locale checks.
+// RevBox interface translations for the night screen's flashlight (#369). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge, for the same reason (check-release.py parses the literal below).
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": {
     "strings": {
       "s.night.torch": "Flashlight on the night screen",

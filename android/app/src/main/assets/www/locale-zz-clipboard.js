@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Clipboard history widget. See docs/DEVELOPMENT.md for the locale checks.
+// RevBox interface translations for the Clipboard history widget. See docs/DEVELOPMENT.md for the locale checks.
 // Merged deeply into the other packs: a plain top-level assign would replace whole language entries, and this file
 // loads last among the locale-*.js files.
 function pbClipboardMerge(prev, extra) {
@@ -14,7 +14,7 @@ function pbClipboardMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbClipboardMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbClipboardMerge(window.RevBoxLocaleData || {}, {
   "tr": {
     "catalog": {
       "Clipboard history": "Pano geçmişi",

@@ -9,7 +9,7 @@ const APPS = [
   { id: 'org.example.calendar', name: 'Calendar' },
 ];
 
-// app: true for the PhoneBox app, 'old' for an app from before this widget (a bridge without its calls), false for a
+// app: true for the RevBox app, 'old' for an app from before this widget (a bridge without its calls), false for a
 // browser. ready: false answers "null" (the phone is still reading the list) until window.__ready is set.
 async function openWidget(page, { app = true, apps = APPS, options = {}, display = {}, w = 6, h = 4, ready = true } = {}) {
   await page.clock.install({ time: NOW });
@@ -20,7 +20,7 @@ async function openWidget(page, { app = true, apps = APPS, options = {}, display
     const headers = await request.allHeaders();
     requests.push({ url: request.url(), headers });
     // Match the native handler's panel-only access rather than accepting plain image requests.
-    if (request.method() !== 'GET' || headers['x-phonebox-panel'] !== '1') {
+    if (request.method() !== 'GET' || headers['x-revbox-panel'] !== '1') {
       await route.fulfill({ status: 403, body: '' });
       return;
     }
@@ -62,7 +62,7 @@ async function openWidget(page, { app = true, apps = APPS, options = {}, display
 async function expectIcon(page, tile, path) {
   const url = new URL(path, page.url()).href;
   await expect.poll(() => ICON_REQUESTS.get(page).some((request) =>
-    request.url === url && request.headers['x-phonebox-panel'] === '1')).toBe(true);
+    request.url === url && request.headers['x-revbox-panel'] === '1')).toBe(true);
   const image = tile.locator('img');
   await expect(image).toHaveAttribute('src', /^blob:/);
   await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -83,8 +83,8 @@ async function refresh(page) {
 }
 
 for (const { app, text } of [
-  { app: false, text: "Open this page in the PhoneBox app to see the device's apps" },
-  { app: 'old', text: 'Update the PhoneBox app on this device to see its apps' },
+  { app: false, text: "Open this page in the RevBox app to see the device's apps" },
+  { app: 'old', text: 'Update the RevBox app on this device to see its apps' },
 ]) {
   test(`without the bridge calls (${app === false ? 'a browser' : 'an older app'}) it shows a message without throwing`, async ({ page }) => {
     const errors = [];
@@ -100,7 +100,7 @@ for (const { app, text } of [
 
 test('the message is in the panel language', async ({ page }) => {
   const widget = await openWidget(page, { app: 'old', display: { language: 'tr' } });
-  await expect(widget.locator('.empty')).toHaveText('Uygulamalarını görmek için bu cihazdaki PhoneBox uygulamasını güncelle');
+  await expect(widget.locator('.empty')).toHaveText('Uygulamalarını görmek için bu cihazdaki RevBox uygulamasını güncelle');
 });
 
 test('shows launchable apps with shared styling and same-origin icons; an app without an icon shows its initial', async ({ page }) => {
@@ -113,7 +113,7 @@ test('shows launchable apps with shared styling and same-origin icons; an app wi
   await expect(widget.locator('[title="Calendar"] .ap-letter')).toHaveText('C');
   expect(ICON_REQUESTS.get(page).some((request) => request.url.includes('org.example.calendar'))).toBe(false);
   expect(ICON_REQUESTS.get(page).every((request) =>
-    new URL(request.url).origin === new URL(page.url()).origin && request.headers['x-phonebox-panel'] === '1')).toBe(true);
+    new URL(request.url).origin === new URL(page.url()).origin && request.headers['x-revbox-panel'] === '1')).toBe(true);
   await saveScreenshot(page, 'phoneapps-list.png');
 });
 

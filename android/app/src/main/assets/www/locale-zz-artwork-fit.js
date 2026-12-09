@@ -1,5 +1,5 @@
 // Now playing widget editor labels.
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || {}, {
   "en": { "catalog": {"Artwork fit": "Artwork fit", "Fill (crop)": "Fill (crop)", "Fit (show whole image)": "Fit (show whole image)"} },
   "tr": { "catalog": {"Artwork fit": "Kapak görseli boyutlandırma", "Fill (crop)": "Doldur (kırp)", "Fit (show whole image)": "Sığdır (görselin tamamını göster)"} },
   "de": { "catalog": {"Artwork fit": "Darstellung des Covers", "Fill (crop)": "Ausfüllen (zuschneiden)", "Fit (show whole image)": "Einpassen (ganzes Bild anzeigen)"} },
