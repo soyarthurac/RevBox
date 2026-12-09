@@ -94,7 +94,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 ```
 
 Instalarea descarcă ultima versiune, îi verifică suma de control SHA-256, oferă dependențele lipsă și pornirea la autentificare,
-apoi deschide setările la <http://127.0.0.1:8765>. Poate instala și aplicația Android prin USB.
+apoi deschide setările la <http://127.0.0.1:27765>. Poate instala și aplicația Android prin USB.
 Rulează din nou instalarea pentru a actualiza sau repara instalarea; setările și asocierile se păstrează.
 
 > **Semnare pe Windows:** agenții publicați sunt încă nesemnați: SignPath Foundation a acceptat RevBox și semnarea de test funcționează, iar versiunile vor fi semnate după emiterea certificatului de lansare.
@@ -108,7 +108,7 @@ Citește scripturile înainte să le rulezi: [Windows](../setup.ps1) · [Linux/m
 
 | USB                                                                                                                                                                                                                                | Doar Wi-Fi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Activează **Opțiuni pentru dezvoltatori → Depanare prin USB** (Developer options → USB debugging), conectează un cablu de date și acceptă solicitarea de autorizare de pe telefon. Lasă instalarea să pună aplicația sau folosește **Install the phone app** din **Settings → General → Phone connection** (apare când telefonul nu are aplicația). | Instalează APK-ul din [ultima versiune](https://github.com/soyarthurac/RevBox/releases/latest). Wi-Fi este dezactivat implicit: deschide pagina de setări (pictograma din bara de sistem sau `http://127.0.0.1:8765`), activează **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, apasă **Save**, apoi **Restart to apply** din partea de sus. Alege **Pair a phone over Wi-Fi**, scanează codul QR de asociere și confirmă codul de verificare identic. |
+| Activează **Opțiuni pentru dezvoltatori → Depanare prin USB** (Developer options → USB debugging), conectează un cablu de date și acceptă solicitarea de autorizare de pe telefon. Lasă instalarea să pună aplicația sau folosește **Install the phone app** din **Settings → General → Phone connection** (apare când telefonul nu are aplicația). | Instalează APK-ul din [ultima versiune](https://github.com/soyarthurac/RevBox/releases/latest). Wi-Fi este dezactivat implicit: deschide pagina de setări (pictograma din bara de sistem sau `http://127.0.0.1:27765`), activează **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, apasă **Save**, apoi **Restart to apply** din partea de sus. Alege **Pair a phone over Wi-Fi**, scanează codul QR de asociere și confirmă codul de verificare identic. |
 | Trezește telefonul și deschide panoul la conectare; permite actualizarea aplicației prin adb.                                                                                                                                     | Nu necesită adb sau opțiuni pentru dezvoltatori; actualizările aplicației se instalează manual, dacă nu configurezi ulterior USB.                                                                                                                                                                                                                                                                                                                                                         |
 
 Aplicația pentru telefon nu se află în niciun magazin de aplicații; este disponibilă doar în versiunile publicate din acest depozit. Rulează pe
@@ -120,7 +120,7 @@ Pentru trecerea automată între USB și Wi-Fi, activează Wi-Fi și conectează
 
 ### 3. Personalizează-l
 
-Deschide <http://127.0.0.1:8765> (sau dă dublu clic pe pictograma din bara de sistem Windows). În **Pages**, alege un șablon, trage și
+Deschide <http://127.0.0.1:27765> (sau dă dublu clic pe pictograma din bara de sistem Windows). În **Pages**, alege un șablon, trage și
 redimensionează widgeturile, apoi apasă **Save**. Folosește **Live preview** ca să vezi modificările nesalvate cu date în timp real.
 Glisează, atinge punctele de pagină sau folosește tastele de volum ale telefonului ca să treci de la o pagină la alta.
 
@@ -207,9 +207,9 @@ drepturi pe computer și pot modifica setările RevBox prin `PUT /api/settings`,
 
 ## Securitate și confidențialitate
 
-Serverul de setări de pe desktop ascultă pe `127.0.0.1:8765`. Prin USB, telefonul ajunge la agent prin `adb reverse` pe un port
+Serverul de setări de pe desktop ascultă pe `127.0.0.1:27765`. Prin USB, telefonul ajunge la agent prin `adb reverse` pe un port
 loopback separat, peste TLS fixat (pinned) la fel ca la Wi-Fi, cu o cheie pe care o generează aplicația de pe telefon și pe care agentul o citește prin adb.
-Wi-Fi-ul opțional folosește HTTPS pe portul 8766, cu un certificat fixat și o cheie asociată. Punctele de acces (endpoints) de setări și de asociere
+Wi-Fi-ul opțional folosește HTTPS pe portul 27766, cu un certificat fixat și o cheie asociată. Punctele de acces (endpoints) de setări și de asociere
 rămân locale. Telefonul cere acțiunile configurate după ID; comenzile și credențialele integrărilor rămân pe computer.
 
 RevBox nu are telemetrie, analiză sau conturi proprii. Widgeturile și integrările opționale contactează servicii externe

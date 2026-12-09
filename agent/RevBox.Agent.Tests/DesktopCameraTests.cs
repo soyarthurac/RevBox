@@ -127,7 +127,7 @@ public sealed class DesktopCameraTests : IDisposable
     {
         var usb = new UsbLink(9100, "pin");
         usb.SetKey(serial, "key-of-this-phone");
-        var route = CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer key-of-this-phone"));
+        var route = CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer key-of-this-phone"));
         Assert.Equal(wifi ? CameraRoute.Wifi : CameraRoute.Usb, route);
         var (feeds, runs) = Make(Store(desktop: true));
         using (feeds)
@@ -149,13 +149,13 @@ public sealed class DesktopCameraTests : IDisposable
         var usb = new UsbLink(9100, "pin");
         usb.SetKey("192.168.1.20:41000", "wireless-key");
         usb.SetKey("R58M12345", "cable-key");
-        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer wireless-key")));
-        Assert.Equal(CameraRoute.Usb, CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer cable-key")));
+        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer wireless-key")));
+        Assert.Equal(CameraRoute.Usb, CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer cable-key")));
         // one phone on both a cable and Wireless debugging has one key under both serials: it can't be told apart
         usb.SetKey("adb-R58M12345-AbCdEf._adb-tls-connect._tcp", "cable-key");
-        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer cable-key")));
+        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer cable-key")));
         // a key no phone has, the Wi-Fi port, and this computer
-        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer nobody")));
+        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer nobody")));
     }
 
     [Fact]
@@ -170,17 +170,17 @@ public sealed class DesktopCameraTests : IDisposable
         usb.Attached([wireless, cable]);
         usb.Retain([cable]);
         usb.SetKey(cable, "phone-key");
-        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer phone-key")));
+        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer phone-key")));
         // once adb no longer lists the wireless serial, its rule is gone with it: the cable is USB
         usb.Attached([cable]);
-        Assert.Equal(CameraRoute.Usb, CameraFeeds.RouteOf(9100, 9100, 8765, usb.SerialsOf("Bearer phone-key")));
+        Assert.Equal(CameraRoute.Usb, CameraFeeds.RouteOf(9100, 9100, 27765, usb.SerialsOf("Bearer phone-key")));
     }
 
     [Fact]
     public void TheWifiPortAndThisComputerAreTheirOwnRoutes()
     {
-        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(8766, 9100, 8765, []));
-        Assert.Equal(CameraRoute.Local, CameraFeeds.RouteOf(8765, 9100, 8765, []));
+        Assert.Equal(CameraRoute.Wifi, CameraFeeds.RouteOf(27766, 9100, 27765, []));
+        Assert.Equal(CameraRoute.Local, CameraFeeds.RouteOf(27765, 9100, 27765, []));
     }
 
     [Theory]

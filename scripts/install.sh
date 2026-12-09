@@ -169,4 +169,4 @@ if [ "$apk" = 1 ]; then
   fi
 fi
 
-echo "RevBox is running. Settings: http://127.0.0.1:8765"
+echo "RevBox is running. Settings: http://127.0.0.1:27765"

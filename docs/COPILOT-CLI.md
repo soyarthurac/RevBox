@@ -71,9 +71,9 @@ When Copilot CLI runs on Windows, give each entry a `powershell` field next to `
 
 | Where Copilot CLI runs | `REVBOX_URL` | Webhook key |
 |---|---|---|
-| The computer with the RevBox agent (Windows, macOS, Linux) | `http://127.0.0.1:8765` (the default) | Not needed |
-| WSL2 with mirrored networking | `http://127.0.0.1:8765` (the default) | Not needed |
-| WSL2 with NAT networking (WSL's default) | `https://<windows-host>:8766` | Needed |
+| The computer with the RevBox agent (Windows, macOS, Linux) | `http://127.0.0.1:27765` (the default) | Not needed |
+| WSL2 with mirrored networking | `http://127.0.0.1:27765` (the default) | Not needed |
+| WSL2 with NAT networking (WSL's default) | `https://<windows-host>:27766` | Needed |
 
 In WSL2, `wslinfo --networking-mode` prints `mirrored` or `nat`. Mirrored networking (Windows 11 22H2 or later: set
 `networkingMode=mirrored` under `[wsl2]` in `%USERPROFILE%\.wslconfig`, then run `wsl --shutdown`) is the simplest:
@@ -91,12 +91,12 @@ over HTTPS and with the webhook key. That key opens only the webhook endpoints, 
    (umask 077; d="${XDG_CONFIG_HOME:-$HOME/.config}/revbox"; mkdir -p "$d"; touch "$d/webhook-key"; chmod 600 "$d/webhook-key"; cat > "$d/webhook-key")
    ```
 
-3. On Windows, open `http://127.0.0.1:8765/api/lan` and copy the `fingerprint` value. The agent's certificate is
+3. On Windows, open `http://127.0.0.1:27765/api/lan` and copy the `fingerprint` value. The agent's certificate is
    self-signed; the script sends the key only after checking the certificate against this fingerprint.
 4. Add to `~/.bashrc` (or the profile of the shell you start Copilot CLI from), then open a new terminal:
 
    ```sh
-   export REVBOX_URL="https://$(ip route show default | awk '{print $3; exit}'):8766"   # Windows as seen from WSL
+   export REVBOX_URL="https://$(ip route show default | awk '{print $3; exit}'):27766"   # Windows as seen from WSL
    export REVBOX_CERT_SHA256="<the fingerprint>"
    ```
 

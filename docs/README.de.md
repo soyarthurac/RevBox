@@ -80,7 +80,7 @@ irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
-Das Setup lädt das neueste Release herunter, prüft die SHA-256-Prüfsumme und öffnet die Einstellungen unter <http://127.0.0.1:8765>. Skripte vorab prüfen: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh) · [Installationsanleitung](SETUP.md).
+Das Setup lädt das neueste Release herunter, prüft die SHA-256-Prüfsumme und öffnet die Einstellungen unter <http://127.0.0.1:27765>. Skripte vorab prüfen: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh) · [Installationsanleitung](SETUP.md).
 
 ### 2. Telefon verbinden
 
@@ -90,7 +90,7 @@ Das Setup lädt das neueste Release herunter, prüft die SHA-256-Prüfsumme und 
 
 ### 3. Anpassen
 
-Öffne <http://127.0.0.1:8765>, wähle unter **Seiten** eine Vorlage, ordne Widgets im 12×6-Raster an und klicke auf **Speichern**.
+Öffne <http://127.0.0.1:27765>, wähle unter **Seiten** eine Vorlage, ordne Widgets im 12×6-Raster an und klicke auf **Speichern**.
 
 ## Dokumentation
 
@@ -106,7 +106,7 @@ Das Setup lädt das neueste Release herunter, prüft die SHA-256-Prüfsumme und 
 
 ## Sicherheit & Datenschutz
 
-Der Einstellungsserver läuft lokal auf `127.0.0.1:8765` (USB über `adb reverse`, WLAN über HTTPS Port 8766 mit gepinntem Zertifikat). RevBox hat keine eigene Telemetrie oder Konten. Siehe [Datenschutzrichtlinie](../PRIVACY.md) und [SECURITY.md](../SECURITY.md).
+Der Einstellungsserver läuft lokal auf `127.0.0.1:27765` (USB über `adb reverse`, WLAN über HTTPS Port 27766 mit gepinntem Zertifikat). RevBox hat keine eigene Telemetrie oder Konten. Siehe [Datenschutzrichtlinie](../PRIVACY.md) und [SECURITY.md](../SECURITY.md).
 
 ## Lizenz
 

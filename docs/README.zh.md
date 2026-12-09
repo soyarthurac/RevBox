@@ -78,7 +78,7 @@ irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
-安装完成后会自动打开设置页面 <http://127.0.0.1:8765>。详见[安装指南](SETUP.md)。
+安装完成后会自动打开设置页面 <http://127.0.0.1:27765>。详见[安装指南](SETUP.md)。
 
 ### 2. 连接手机
 
@@ -88,7 +88,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 
 ### 3. 自定义面板
 
-打开 <http://127.0.0.1:8765>，在**页面**中选择模板，在 12×6 网格上拖拽调整小组件，然后点击**保存**。
+打开 <http://127.0.0.1:27765>，在**页面**中选择模板，在 12×6 网格上拖拽调整小组件，然后点击**保存**。
 
 ## 文档
 

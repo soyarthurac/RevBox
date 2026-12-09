@@ -13,7 +13,7 @@ authenticated, pinned-TLS Wi-Fi connection. Custom HTML widgets are sandboxed; t
 not read them by accident. It does not protect against a program running on this computer, which can send the page's
 headers or save settings of its own.
 
-Do not put a proxy in front of the local port (`127.0.0.1:8765`) to reach it from another device. It has no password
+Do not put a proxy in front of the local port (`127.0.0.1:27765`) to reach it from another device. It has no password
 because only programs on this computer can reach it. A proxy that serves it on the network gives every device there the
 settings page, so anyone on that network can add a command widget that runs any command; a proxy that also marks itself
 as the phone (`X-RevBox-App`) lets them answer Claude Code permission prompts. It weakens the checks that keep web

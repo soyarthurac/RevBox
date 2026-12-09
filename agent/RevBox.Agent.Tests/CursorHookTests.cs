@@ -124,7 +124,7 @@ public sealed class CursorHookTests : IDisposable
 
     // the WSL command #470 wrote before its review added `|| true`: a hook from an earlier version
     private const string OldWslCommand =
-        "curl -s --noproxy 127.0.0.1 --max-time 3600 -X POST http://127.0.0.1:8765/api/hooks/cursor/permission -H \"Content-Type: application/json\" --data-binary \"@-\"";
+        "curl -s --noproxy 127.0.0.1 --max-time 3600 -X POST http://127.0.0.1:27765/api/hooks/cursor/permission -H \"Content-Type: application/json\" --data-binary \"@-\"";
 
     [Theory]
     [InlineData(OldWslCommand)]
@@ -455,7 +455,7 @@ public sealed class CursorHookTests : IDisposable
         Assert.EndsWith("catch { }; exit 0", windows);
         Assert.Contains("$ProgressPreference = 'SilentlyContinue'", windows);
         Assert.True(CursorHook.IsOurs(new System.Text.Json.Nodes.JsonObject { ["command"] = command }));
-        Assert.True(CursorHook.IsOurs(new System.Text.Json.Nodes.JsonObject { ["command"] = CursorHook.HookCommand(8765, windows: true) }));
+        Assert.True(CursorHook.IsOurs(new System.Text.Json.Nodes.JsonObject { ["command"] = CursorHook.HookCommand(27765, windows: true) }));
     }
 
     // runs the Windows hook command in a PowerShell; null when that PowerShell is not installed

@@ -72,7 +72,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 
 ### 2. 連接電話
 
-從 Windows 托盤打開設定頁面或訪問下方的地址。 <http://127.0.0.1:8765>
+從 Windows 托盤打開設定頁面或訪問下方的地址。 <http://127.0.0.1:27765>
 
 - USB 連線。開啟手機上的 USB 偵錯，接上可傳輸資料的連接線，並允許電腦連線。使用安裝程式或設定編輯器中的手機應用程式安裝按鈕。
 - Wi-Fi 連線。安裝最新發行版本的 APK。在電腦端代理程式的設定中開啟 Wi-Fi，儲存後重新啟動。選擇透過 Wi-Fi 配對手機，掃描 QR 碼，並確認兩台裝置上顯示的確認碼相同。

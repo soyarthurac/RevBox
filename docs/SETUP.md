@@ -43,7 +43,7 @@ Setup installs the [latest release](https://github.com/soyarthurac/RevBox/releas
    It adds a Start Menu shortcut on Windows, and asks whether to start RevBox at login: a Startup-folder shortcut
    on Windows, a systemd user service on Linux, a launchd agent on macOS.
 6. **Puts the app on the phone over USB**, if you want. It shows how to turn on USB debugging and waits for the phone.
-7. **Starts the agent** and opens its settings at <http://127.0.0.1:8765>.
+7. **Starts the agent** and opens its settings at <http://127.0.0.1:27765>.
 
 The agent installs for your user. System package managers may request administrator rights for missing dependencies;
 on Linux, setup asks before using `sudo`. Run it again
@@ -103,9 +103,9 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
   policy can block the agent too; its administrator can allow it.
 - **USB debugging gives a computer you allow control over the phone.** Allow only your own computers. You can
   withdraw them on the phone under *Developer options › Revoke USB debugging authorisations*.
-- **Wi-Fi is off until you turn it on.** Until then the agent listens only on this computer (`127.0.0.1:8765`).
+- **Wi-Fi is off until you turn it on.** Until then the agent listens only on this computer (`127.0.0.1:27765`).
   When you turn it on, Windows asks to let RevBox through the firewall: allow *Private* networks only. On Linux
-  with ufw or firewalld, open TCP port 8766 for your local network. Every connection RevBox makes is listed in
+  with ufw or firewalld, open TCP port 27766 for your local network. Every connection RevBox makes is listed in
   the [privacy policy](../PRIVACY.md).
 - **Linux USB permissions**: if `adb devices` shows `no permissions`, adb also needs udev rules. Install
   `android-sdk-platform-tools-common` on Debian/Ubuntu or `android-udev` on Arch. Some systems also need the
@@ -175,7 +175,7 @@ Update a portable copy manually. Wi-Fi pairing below works without Android USB d
   *Settings › General › Wi-Fi & Tailscale*, click **Pair a phone over Wi-Fi** and scan the QR code (see
   [Wi-Fi & Tailscale](#wi-fi--tailscale)).
 
-The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
+The settings are at <http://127.0.0.1:27765>, on Windows also from the tray icon.
 
 ### Other ways to install
 
@@ -183,7 +183,7 @@ The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
   APK and agents for Windows x64/ARM64, Linux x64/ARM64 and macOS Apple silicon/Intel, with SHA-256 checksums and build
   provenance. Unzip the agent and run it. It can update itself only from the install folder in the table above. On a Mac,
   the `.dmg` holds `RevBox.app`: drag it to Applications (or `~/Applications`) and open it. It has no window; the settings
-  are at http://127.0.0.1:8765. If you installed with `setup.sh`, that agent is already running and holds the port, so first quit it
+  are at http://127.0.0.1:27765. If you installed with `setup.sh`, that agent is already running and holds the port, so first quit it
   and run `launchctl unload ~/Library/LaunchAgents/com.revbox.agent.plist` (otherwise opening the app only reopens its settings,
   and the login job starts the old agent again). It is not notarized, so macOS blocks it the first time: open it once, then allow it in *System Settings › Privacy &
   Security › Open Anyway* (right-click › Open works only up to macOS 14). The Accessibility permission is recorded per
@@ -277,7 +277,7 @@ already off, turn *Stay awake* back on in the phone's Developer options, or run
 
 On Windows, Now playing shows the apps that appear in Windows' own media controls (the panel above the volume in Quick Settings): Spotify, browsers, Media Player and most streaming apps. A player that does not report itself there, such as VLC 3, stays blank on the phone. While no other app is in those controls, play / pause sends the keyboard's media key, which such a player may act on (VLC does when its media keys are global hotkeys or it is in front), but the phone cannot tell whether it plays.
 Some players report the track without a playback timeline, so the progress bar stays at zero. NetEase Cloud Music 3.1.41 reports the duration and position after you install the optional [InfLink-rs](https://github.com/apoint123/inflink-rs) plugin and restart the player.
-To check what your player reports, open `/api/media` at the settings page address (`http://127.0.0.1:8765/` by default) while a track is playing. Check `media.durMs` for the duration and refresh to see whether `media.posMs` advances.
+To check what your player reports, open `/api/media` at the settings page address (`http://127.0.0.1:27765/` by default) while a track is playing. Check `media.durMs` for the duration and refresh to see whether `media.posMs` advances.
 
 On macOS, `nowplaying-cli` supplies system media metadata and cover art. The agent labels matching Safari or Chrome tabs as YouTube or YouTube Music. The progress bar advances from the last position supplied by macOS; Safari may report an outdated starting position. Volume follows the selected system output. When macOS does not expose its volume, an optional `m1ddc` installation can read it from a compatible display; display volume is read only in RevBox. Unsupported outputs show `n/a`. Apple silicon GPU usage comes from IORegistry when macOS exposes it; temperature, power and VRAM figures may remain unavailable.
 
@@ -321,10 +321,10 @@ and may differ slightly in older ones.
 
 Wi-Fi is off by default. To turn it on:
 
-1. Open the settings page on the PC: click the tray icon, or go to `http://127.0.0.1:8765` in a browser.
+1. Open the settings page on the PC: click the tray icon, or go to `http://127.0.0.1:27765` in a browser.
 2. In **General**, scroll down to **Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
 3. Click **Save**, then **Restart to apply** at the top of the page. The line next to **Pair a phone over Wi-Fi**
-   says "Listening on port 8766" once it works.
+   says "Listening on port 27766" once it works.
 4. Allow RevBox through the firewall when Windows asks.
 
 Then pair the phone in one of two ways:
@@ -340,7 +340,7 @@ Then pair the phone in one of two ways:
 
 Either way the phone gets the PC's addresses, a secret key and the fingerprint of the agent's self-signed TLS
 certificate, and trusts only that certificate. With USB, when the cable is unplugged it switches to
-`https://<pc>:8766` automatically and back to USB when it is plugged in again; the status line shows which one it
+`https://<pc>:27766` automatically and back to USB when it is plugged in again; the status line shows which one it
 uses.
 
 - The phone and the PC need to be on the same network. If they are not (separate Wi-Fi networks, another

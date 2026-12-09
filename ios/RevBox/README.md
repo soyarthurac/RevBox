@@ -79,7 +79,7 @@ The simulator app is unsigned (`CODE_SIGNING_ALLOWED=NO`); it is a build check, 
 
 ## Pairing
 
-1. On the computer, open RevBox settings (tray icon, or <http://127.0.0.1:8765>) and turn on
+1. On the computer, open RevBox settings (tray icon, or <http://127.0.0.1:27765>) and turn on
    **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, then Save and restart the
    agent if asked.
 2. Choose **Pair a phone over Wi-Fi**. The settings page shows a QR code, the computer's name and a short
@@ -116,10 +116,10 @@ session runs over that pipe instead of Wi-Fi:
 3. Open the panel. The agent finds the phone through usbmuxd on its own and keeps a pool of authenticated
    pipes; there is no helper or `iproxy` to run. The options sheet shows **USB cable: Connected**.
 
-The app accepts a pipe on `127.0.0.1:8765` only after the agent answers a fresh nonce with
+The app accepts a pipe on `127.0.0.1:27765` only after the agent answers a fresh nonce with
 `HMAC-SHA256(token, nonce)`, so the token itself never crosses the cable and another app on the phone cannot
 join the pool. Each pipe carries one TLS session end to end to the agent's Wi-Fi HTTPS port, so the same
-certificate pin and Bearer token apply; the agent only moves ciphertext. `127.0.0.1:8767` (the address
+certificate pin and Bearer token apply; the agent only moves ciphertext. `127.0.0.1:27767` (the address
 `AgentClient` uses) listens only while a pipe is authenticated, so with no cable the app goes straight to
 Wi-Fi.
 
@@ -141,7 +141,7 @@ for each attached USB device when the pool has room, and favors the last working
 - Images (`/agent/api/art`, icons, covers, wallpaper) are loaded through the scheme handler; they cannot carry
   the panel header, so GET requests for the same read-only image endpoints the Android shell allows are
   accepted without it.
-- `AgentClient` tries the USB relay at `127.0.0.1:8767` first, then the paired Wi-Fi/Tailscale addresses,
+- `AgentClient` tries the USB relay at `127.0.0.1:27767` first, then the paired Wi-Fi/Tailscale addresses,
   and adds `Authorization: Bearer <token>`, `X-RevBox-App`, `X-RevBox-Device` and `X-RevBox-Model`,
   keeps query strings and methods, and returns the agent's status, content type and body unchanged. Only
   `GET` and `POST` are forwarded; redirects are treated as errors, like on Android.

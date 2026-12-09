@@ -36,8 +36,8 @@ services:
     # The Linux agent needs glibc: Debian, not Alpine
     image: debian:bookworm-slim
     container_name: revbox
-    # The Wi-Fi port 8766 is the NAS's own and the pairing QR code holds the NAS's LAN address.
-    # The settings page stays on the NAS's 127.0.0.1:8765; reach it with an SSH tunnel, never a proxy.
+    # The Wi-Fi port 27766 is the NAS's own and the pairing QR code holds the NAS's LAN address.
+    # The settings page stays on the NAS's 127.0.0.1:27765; reach it with an SSH tunnel, never a proxy.
     network_mode: host
     restart: unless-stopped
     volumes:
@@ -86,38 +86,38 @@ The settings page has no password because only programs on the same computer can
 through an SSH tunnel from your computer:
 
 ```sh
-ssh -L 8765:127.0.0.1:8765 <nas-user>@<nas-ip>
+ssh -L 27765:127.0.0.1:27765 <nas-user>@<nas-ip>
 ```
 
-Then open <http://127.0.0.1:8765> in a browser on your computer, and close the SSH session when you are done. Keep the
-local port 8765: the agent refuses changes from any other address, so with another port the page loads but cannot
+Then open <http://127.0.0.1:27765> in a browser on your computer, and close the SSH session when you are done. Keep the
+local port 27765: the agent refuses changes from any other address, so with another port the page loads but cannot
 save. If RevBox also runs on your computer it holds that port; quit it while the tunnel is open.
 
-Do not publish port 8765 or put a proxy in front of it (an nginx container, for example). That gives every device on
+Do not publish port 27765 or put a proxy in front of it (an nginx container, for example). That gives every device on
 the network the settings page, and with it a command widget that runs any command on the NAS
 ([SECURITY.md](../SECURITY.md)).
 
 ## 3. Pair the phone over Wi-Fi
 
-The phone talks to the agent's own Wi-Fi port, 8766: HTTPS with the agent's certificate and a key that only paired
+The phone talks to the agent's own Wi-Fi port, 27766: HTTPS with the agent's certificate and a key that only paired
 phones have ([Wi-Fi & Tailscale](SETUP.md#wi-fi--tailscale)).
 
 1. In the settings, open **General › Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
 2. Click **Save**, then **Restart to apply**, wait for the container to start again and reload the page. The line
-   next to **Pair a phone over Wi-Fi** says "Listening on port 8766".
+   next to **Pair a phone over Wi-Fi** says "Listening on port 27766".
 3. Click **Pair a phone over Wi-Fi**, scan the second QR code with the phone's camera, open the link, tap **Open in
    RevBox** and confirm the code the window also shows.
 
 ### QuFirewall
 
-If QuFirewall is on, allow TCP port 8766 from your local network:
+If QuFirewall is on, allow TCP port 27766 from your local network:
 
 1. **QuFirewall › Firewall Profiles**, **Edit** on the active profile.
 2. **Add Rule**: Permission `Allow`, Interface `All` (or your LAN adapter), Source your LAN subnet (for example
-   `192.168.1.0` / `255.255.255.0`), Protocol `TCP`, Service Port `Custom` › `8766`.
+   `192.168.1.0` / `255.255.255.0`), Protocol `TCP`, Service Port `Custom` › `27766`.
 3. Make sure the rule is on and above any `Deny` rule, then click **Apply**.
 
-For a phone outside your network use Tailscale rather than forwarding port 8766 on the router. Tailscale runs on the
+For a phone outside your network use Tailscale rather than forwarding port 27766 on the router. Tailscale runs on the
 NAS (QNAP's App Center has it), not in this container. The agent offers a Tailscale address in the pairing QR code
 only when the NAS has one on a network interface (in the `100.64.0.0/10` range, as `ip addr` over SSH shows); a
 Tailscale running in userspace networking mode adds none. With QuFirewall on, add a second rule like the one above
@@ -148,7 +148,7 @@ are listed in [PRIVACY.md](../PRIVACY.md).
   the Telnet / SSH page. Some QTS versions rewrite that configuration when SSH restarts, so open the tunnel again and
   check that the page loads before pairing. Without forwarding the settings page cannot be reached, and the agent cannot be paired, so
   this setup cannot be used on that NAS.
-- **The phone cannot reach port 8766:** check that **Wi-Fi & Tailscale** says "Listening on port 8766", that the phone
+- **The phone cannot reach port 27766:** check that **Wi-Fi & Tailscale** says "Listening on port 27766", that the phone
   is on the same network (or on Tailscale, see above), and that the QuFirewall rules are on and above any `Deny` rule.
 - **Reinstall the agent:** stop the container, delete `/share/Container/revbox/share/app` and start it again; setup
   then installs the latest release, or the one given with `--version` (remove that option from the compose file

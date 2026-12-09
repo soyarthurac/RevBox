@@ -9,57 +9,57 @@ final class PairLinkTests: XCTestCase {
     }
 
     func testParsesTheQrCodeFragmentLink() {
-        let raw = httpsLink(query: "v=1&pc=Desk%20PC&fp=\(fingerprint)&port=8766&h=192.168.1.20,100.101.102.103&c=abcdefghijklmnop")
+        let raw = httpsLink(query: "v=1&pc=Desk%20PC&fp=\(fingerprint)&port=27766&h=192.168.1.20,100.101.102.103&c=abcdefghijklmnop")
         let link = PairLink(urlString: raw)
 
         XCTAssertEqual(link?.computerName, "Desk PC")
         XCTAssertEqual(link?.fingerprint, fingerprint)
-        XCTAssertEqual(link?.port, 8766)
+        XCTAssertEqual(link?.port, 27766)
         XCTAssertEqual(link?.hosts, ["192.168.1.20", "100.101.102.103"])
         XCTAssertEqual(link?.code, "abcdefghijklmnop")
         XCTAssertEqual(link?.checkCode, "A1B2 C3D4")
     }
 
     func testParsesTheRevboxSchemeLink() {
-        let raw = "revbox://pair?v=1&pc=Workstation&fp=\(fingerprint.uppercased())&port=8766&h=10.0.0.5&c=ABCDEFGHIJKLMNOPQRST"
+        let raw = "revbox://pair?v=1&pc=Workstation&fp=\(fingerprint.uppercased())&port=27766&h=10.0.0.5&c=ABCDEFGHIJKLMNOPQRST"
         let link = PairLink(urlString: raw)
 
         XCTAssertEqual(link?.computerName, "Workstation")
         XCTAssertEqual(link?.fingerprint, fingerprint, "fingerprints are stored lower-case")
         XCTAssertEqual(link?.hosts, ["10.0.0.5"])
-        XCTAssertEqual(link?.port, 8766)
+        XCTAssertEqual(link?.port, 27766)
     }
 
     func testKeepsPlusAndAmpersandInTheComputerName() {
-        let raw = httpsLink(query: "v=1&pc=A%2BB%20%26%20C&fp=\(fingerprint)&port=8766&h=192.168.0.2&c=abcdefghijklmnop")
+        let raw = httpsLink(query: "v=1&pc=A%2BB%20%26%20C&fp=\(fingerprint)&port=27766&h=192.168.0.2&c=abcdefghijklmnop")
         XCTAssertEqual(PairLink(urlString: raw)?.computerName, "A+B & C")
     }
 
     func testKeepsBase64UrlCharactersInTheCode() {
-        let raw = httpsLink(query: "v=1&pc=PC&fp=\(fingerprint)&port=8766&h=10.1.2.3&c=ab_cd-ef_gh-ijkl")
+        let raw = httpsLink(query: "v=1&pc=PC&fp=\(fingerprint)&port=27766&h=10.1.2.3&c=ab_cd-ef_gh-ijkl")
         XCTAssertEqual(PairLink(urlString: raw)?.code, "ab_cd-ef_gh-ijkl")
     }
 
     func testDefaultsTheNameWhenTheLinkHasNone() {
-        let raw = httpsLink(query: "v=1&fp=\(fingerprint)&port=8766&h=10.1.2.3&c=abcdefghijklmnop")
+        let raw = httpsLink(query: "v=1&fp=\(fingerprint)&port=27766&h=10.1.2.3&c=abcdefghijklmnop")
         XCTAssertEqual(PairLink(urlString: raw)?.computerName, "your computer")
     }
 
     func testDropsUnusableHostsButKeepsTheRest() {
-        let raw = httpsLink(query: "v=1&fp=\(fingerprint)&port=8766&h=8.8.8.8,192.168.1.9,example.com&c=abcdefghijklmnop")
+        let raw = httpsLink(query: "v=1&fp=\(fingerprint)&port=27766&h=8.8.8.8,192.168.1.9,example.com&c=abcdefghijklmnop")
         XCTAssertEqual(PairLink(urlString: raw)?.hosts, ["192.168.1.9"])
     }
 
     func testRejectsMalformedLinks() {
         let bad = [
-            "https://example.com/revbox/pair/#v=1&fp=\(fingerprint)&port=8766&h=10.0.0.1&c=abcdefghijklmnop",
-            "https://soyarthurac.github.io/RevBox/pair/#v=2&fp=\(fingerprint)&port=8766&h=10.0.0.1&c=abcdefghijklmnop",
-            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(String(fingerprint.dropLast()))&port=8766&h=10.0.0.1&c=abcdefghijklmnop",
+            "https://example.com/revbox/pair/#v=1&fp=\(fingerprint)&port=27766&h=10.0.0.1&c=abcdefghijklmnop",
+            "https://soyarthurac.github.io/RevBox/pair/#v=2&fp=\(fingerprint)&port=27766&h=10.0.0.1&c=abcdefghijklmnop",
+            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(String(fingerprint.dropLast()))&port=27766&h=10.0.0.1&c=abcdefghijklmnop",
             "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=0&h=10.0.0.1&c=abcdefghijklmnop",
-            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=8766&h=8.8.8.8&c=abcdefghijklmnop",
-            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=8766&c=abcdefghijklmnop",
-            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=8766&h=10.0.0.1&c=short",
-            "revbox://somewhere?v=1&fp=\(fingerprint)&port=8766&h=10.0.0.1&c=abcdefghijklmnop",
+            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=27766&h=8.8.8.8&c=abcdefghijklmnop",
+            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=27766&c=abcdefghijklmnop",
+            "https://soyarthurac.github.io/RevBox/pair/#v=1&fp=\(fingerprint)&port=27766&h=10.0.0.1&c=short",
+            "revbox://somewhere?v=1&fp=\(fingerprint)&port=27766&h=10.0.0.1&c=abcdefghijklmnop",
             "not a link",
             "",
         ]

@@ -194,15 +194,15 @@ jobs:
         run: |
           chmod +x out/RevBoxAgent
           out/RevBoxAgent > agent.log 2>&1 &
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/api/state > state.json && break; sleep 1; done
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:27765/api/state > state.json && break; sleep 1; done
           sleep 4
-          curl -sf http://127.0.0.1:8765/api/state > state.json
-          curl -sf "http://127.0.0.1:8765/api/procs?top=3" > /dev/null; sleep 4
-          curl -sf "http://127.0.0.1:8765/api/procs?top=3" > procs.json
+          curl -sf http://127.0.0.1:27765/api/state > state.json
+          curl -sf "http://127.0.0.1:27765/api/procs?top=3" > /dev/null; sleep 4
+          curl -sf "http://127.0.0.1:27765/api/procs?top=3" > procs.json
           cat agent.log
           head -c 700 state.json; echo
           head -c 500 procs.json; echo
-          curl -sf http://127.0.0.1:8765/api/info; echo
+          curl -sf http://127.0.0.1:27765/api/info; echo
           # the phone's USB port (named in the ready line) answers nothing without the app's key
           usb_port=$(sed -n 's/.*phone USB port \([0-9][0-9]*\).*/\1/p' agent.log | head -n 1)
           test -n "$usb_port"

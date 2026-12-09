@@ -85,7 +85,7 @@ irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
-Kurulum en son sürümü indirir, SHA-256 sağlama toplamını doğrular, eksik bağımlılıkları ve oturum açılışında başlatmayı sunar ve <http://127.0.0.1:8765> adresinde ayarları açar. Android uygulamasını USB üzerinden de yükleyebilir. Ayarları ve eşleştirmeleri koruyarak güncellemek veya onarmak için kurulumu tekrar çalıştırabilirsiniz.
+Kurulum en son sürümü indirir, SHA-256 sağlama toplamını doğrular, eksik bağımlılıkları ve oturum açılışında başlatmayı sunar ve <http://127.0.0.1:27765> adresinde ayarları açar. Android uygulamasını USB üzerinden de yükleyebilir. Ayarları ve eşleştirmeleri koruyarak güncellemek veya onarmak için kurulumu tekrar çalıştırabilirsiniz.
 
 > **Windows imzalama:** sürüm ajanları henüz imzasızdır: SignPath Foundation RevBox'ı kabul etti ve test imzalama çalışıyor; sürümler, Foundation'ın sürüm sertifikası verilince imzalanacak. SmartScreen veya antivirüs yazılımları uyarı verebilir. Bkz. [kod imzalama politikası](#kod-imzalama-politikası) ve [kurulum uyarıları](SETUP.md#quick-start). USB hata ayıklamaya yalnızca güvendiğiniz bilgisayarlarda izin verin.
 
@@ -104,7 +104,7 @@ Otomatik USB/Wi-Fi geçişi için Wi-Fi'yi etkinleştirin ve telefonu bir kez US
 
 ### 3. Kendinize göre düzenleyin
 
-<http://127.0.0.1:8765> adresini açın (veya Windows sistem tepsisi simgesine çift tıklayın). **Sayfalar** altında bir şablon seçin, widget'ları sürükleyip boyutlandırın ve **Kaydet**'e basın. Kaydedilmemiş değişiklikleri canlı verilerle görmek için **Canlı önizleme**'yi kullanın.
+<http://127.0.0.1:27765> adresini açın (veya Windows sistem tepsisi simgesine çift tıklayın). **Sayfalar** altında bir şablon seçin, widget'ları sürükleyip boyutlandırın ve **Kaydet**'e basın. Kaydedilmemiş değişiklikleri canlı verilerle görmek için **Canlı önizleme**'yi kullanın.
 Sayfalar arasında gezinmek için kaydırın, sayfa noktalarına dokunun veya telefonun ses tuşlarını kullanın.
 
 ## Sayfalar ve şablonlar
@@ -146,7 +146,7 @@ Ekran görüntüleri demo verileri kullanır. [Şablon galerisi ve widget'lara g
 
 ## Güvenlik ve gizlilik
 
-Masaüstü ayar sunucusu `127.0.0.1:8765` adresini dinler; USB bağlantısı `adb reverse` üzerinden ulaşır. İsteğe bağlı Wi-Fi bağlantısı 8766 portunda sabitlenmiş sertifika ve eşleştirilmiş anahtarla HTTPS kullanır. Ayarlar ve eşleştirme uç noktaları yerel kalır. RevBox kendi telemetri, analiz veya hesap sistemine sahip değildir. Ayrıntılar için [gizlilik politikasına](../PRIVACY.md) ve [SECURITY.md](../SECURITY.md) dosyasına bakın.
+Masaüstü ayar sunucusu `127.0.0.1:27765` adresini dinler; USB bağlantısı `adb reverse` üzerinden ulaşır. İsteğe bağlı Wi-Fi bağlantısı 27766 portunda sabitlenmiş sertifika ve eşleştirilmiş anahtarla HTTPS kullanır. Ayarlar ve eşleştirme uç noktaları yerel kalır. RevBox kendi telemetri, analiz veya hesap sistemine sahip değildir. Ayrıntılar için [gizlilik politikasına](../PRIVACY.md) ve [SECURITY.md](../SECURITY.md) dosyasına bakın.
 
 ## Geliştirme
 

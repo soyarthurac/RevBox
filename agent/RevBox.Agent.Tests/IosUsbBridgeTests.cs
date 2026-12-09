@@ -12,7 +12,7 @@ public sealed class IosUsbBridgeTests
     [Fact]
     public void PortIsSwappedIntoNetworkOrder()
     {
-        Assert.Equal(8765, IosUsbBridge.PhonePort);
+        Assert.Equal(27765, IosUsbBridge.PhonePort);
         Assert.Equal((ushort)15650, IosUsbBridge.SwappedPhonePort); // 0x223D -> 0x3D22
     }
 
@@ -190,7 +190,7 @@ public sealed class IosUsbBridgeTests
             var path = Path.Combine(dir.FullName, "config.json");
             File.WriteAllText(path, JsonSerializer.Serialize(new
             {
-                lan = new { enabled = true, port = 8766, token = "revbox-test-token" },
+                lan = new { enabled = true, port = 27766, token = "revbox-test-token" },
             }));
             var connectAttempts = 0;
             using var bridge = new IosUsbBridge(
@@ -227,13 +227,13 @@ public sealed class IosUsbBridgeTests
             var path = Path.Combine(dir.FullName, "config.json");
             File.WriteAllText(path, JsonSerializer.Serialize(new
             {
-                lan = new { enabled = true, port = 8766, token = "revbox-test-token" },
+                lan = new { enabled = true, port = 27766, token = "revbox-test-token" },
             }));
             var connectAttempts = 0;
             var presenceChecks = 0;
             using var bridge = new IosUsbBridge(
                 new ConfigStore(path),
-                8766,
+                27766,
                 NullLogger<IosUsbBridge>.Instance,
                 _ =>
                 {
@@ -272,12 +272,12 @@ public sealed class IosUsbBridgeTests
             var path = Path.Combine(dir.FullName, "config.json");
             File.WriteAllText(path, JsonSerializer.Serialize(new
             {
-                lan = new { enabled = false, port = 8766, token = "revbox-test-token" },
+                lan = new { enabled = false, port = 27766, token = "revbox-test-token" },
             }));
             var connectAttempts = 0;
             using var bridge = new IosUsbBridge(
                 new ConfigStore(path),
-                8766,
+                27766,
                 NullLogger<IosUsbBridge>.Instance,
                 _ =>
                 {
@@ -307,7 +307,7 @@ public sealed class IosUsbBridgeTests
             var path = Path.Combine(dir.FullName, "config.json");
             File.WriteAllText(path, JsonSerializer.Serialize(new
             {
-                lan = new { enabled = true, port = 8766, token },
+                lan = new { enabled = true, port = 27766, token },
             }));
 
             using var activeTarget = new TcpListener(IPAddress.Loopback, 0);
@@ -431,7 +431,7 @@ public sealed class IosUsbBridgeTests
             var path = Path.Combine(dir.FullName, "config.json");
             File.WriteAllText(path, JsonSerializer.Serialize(new
             {
-                lan = new { enabled = true, port = 8766, token },
+                lan = new { enabled = true, port = 27766, token },
             }));
             var store = new ConfigStore(path);
 
@@ -509,7 +509,7 @@ public sealed class IosUsbBridgeTests
                         // Turn Wi-Fi off before the phone asks for the pipe with GO.
                         Assert.Null(store.Save(JsonSerializer.Serialize(new
                         {
-                            lan = new { enabled = false, port = 8766, token },
+                            lan = new { enabled = false, port = 27766, token },
                         })));
                         await stream.WriteAsync("GO\n"u8.ToArray(), ct);
 

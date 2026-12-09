@@ -300,7 +300,7 @@ b47da3d09583268d7bacef2d4375555313bf455af8a3ab16fd4d7ee95082826e  RevBoxAgent-0.
             devicesField.SetValue(adb, new[] { "SER1" });
             await svc.CheckAsync();
 
-            var gate = new RequestGate(8765, [], new UsbLink(8767, "unused"), null, cfg, _ => false, NullLogger.Instance);
+            var gate = new RequestGate(27765, [], new UsbLink(27767, "unused"), null, cfg, _ => false, NullLogger.Instance);
             var ios = new DefaultHttpContext();
             ios.Request.Host = new HostString("localhost");
             ios.Request.Headers["X-RevBox-App"] = "0.1.0";

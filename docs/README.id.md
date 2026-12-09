@@ -72,7 +72,7 @@ Skrip pemasangan memeriksa checksum rilis dan membuka halaman pengaturan. Skrip 
 
 ### 2. Sambungkan telepon
 
-Buka halaman pengaturan dari tray Windows atau kunjungi alamat di bawah ini. <http://127.0.0.1:8765>
+Buka halaman pengaturan dari tray Windows atau kunjungi alamat di bawah ini. <http://127.0.0.1:27765>
 
 - USB. Aktifkan proses debug USB di ponsel, sambungkan kabel data, lalu izinkan koneksi komputer. Pasang aplikasi melalui skrip pemasangan atau tombol pemasangan aplikasi ponsel di editor pengaturan.
 - Wi-Fi. Pasang APK dari rilis terbaru. Aktifkan Wi-Fi di pengaturan agen, simpan, lalu mulai ulang. Pilih opsi penyandingan ponsel melalui Wi-Fi, pindai kode QR, dan pastikan kode verifikasi pada kedua perangkat sama.

@@ -14,7 +14,7 @@ namespace RevBox.Agent;
 /// iOS has no "adb reverse": usbmuxd only lets the computer open connections into the phone. The direction is
 /// therefore inverted (the same shape metro-usb uses for Metro):
 ///
-/// 1. The iOS app listens on 127.0.0.1:8765. This service finds a USB iPhone through usbmuxd and opens a
+/// 1. The iOS app listens on 127.0.0.1:27765. This service finds a USB iPhone through usbmuxd and opens a
 ///    connection to that port.
 /// 2. The app sends a fresh nonce and the service answers HMAC-SHA256(token, nonce), using the Wi-Fi token
 ///    from the agent's config. The token itself never goes over the cable, and a process on the phone that
@@ -66,7 +66,7 @@ public sealed class IosUsbBridge : BackgroundService
     internal static bool UsbmuxdPresent() => OperatingSystem.IsWindows() || UsbmuxdSockets.Any(File.Exists);
 
     /// <summary>The loopback port of the iOS app's USB relay (USBLink.hostPort in ios/RevBox).</summary>
-    internal const int PhonePort = 8765;
+    internal const int PhonePort = 27765;
     /// <summary>Pipes kept ready: the app's URLSession opens only a handful of connections per host.</summary>
     internal const int PipeCount = 12;
     /// <summary>usbmuxd's PortNumber travels in network byte order (htons).</summary>

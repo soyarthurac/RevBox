@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 ```
 
 Setup downloads the latest release, checks its SHA-256 checksum, offers missing dependencies and start-at-login,
-and opens the settings at <http://127.0.0.1:8765>. It can also install the Android app over USB.
+and opens the settings at <http://127.0.0.1:27765>. It can also install the Android app over USB.
 Run setup again to update or repair the installation while keeping settings and pairings.
 
 > **Windows signing:** release agents are still unsigned: SignPath Foundation accepted RevBox and test signing works, and releases are signed once its release certificate is issued.
@@ -109,7 +109,7 @@ The [installation guide](docs/SETUP.md) covers options, dependencies, install pa
 
 | USB | Wi-Fi only |
 |---|---|
-| Enable **Developer options → USB debugging**, connect a data cable and accept the phone's authorization prompt. Let setup install the app, or use **Install the phone app** under **Settings → General → Phone connection** (shown when the phone doesn't have it). | Install the APK from the [latest release](https://github.com/soyarthurac/RevBox/releases/latest). Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:8765`), turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top. Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code. |
+| Enable **Developer options → USB debugging**, connect a data cable and accept the phone's authorization prompt. Let setup install the app, or use **Install the phone app** under **Settings → General → Phone connection** (shown when the phone doesn't have it). | Install the APK from the [latest release](https://github.com/soyarthurac/RevBox/releases/latest). Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:27765`), turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top. Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code. |
 | Wakes and opens the panel on connection; supports app updates over adb. | No adb or developer options needed; tap the update notice on the panel to update the app over Wi-Fi. |
 
 The phone app is not in any app store; it comes only from this repository's releases. It runs on Android 5.0 and
@@ -121,7 +121,7 @@ For automatic USB/Wi-Fi fallback, enable Wi-Fi and connect the phone over USB on
 
 ### 3. Make it yours
 
-Open <http://127.0.0.1:8765> (or double-click the Windows tray icon). Under **Pages**, choose a template, drag and
+Open <http://127.0.0.1:27765> (or double-click the Windows tray icon). Under **Pages**, choose a template, drag and
 resize widgets, then **Save**. Use **Live preview** to see unsaved edits with live data.
 Swipe, tap the page dots or use the phone's volume keys to move between pages.
 
@@ -218,9 +218,9 @@ your computer can imitate the settings page.
 
 ## Security & privacy
 
-The desktop settings server listens on `127.0.0.1:8765`. USB reaches the agent through `adb reverse` on a loopback
+The desktop settings server listens on `127.0.0.1:27765`. USB reaches the agent through `adb reverse` on a loopback
 port of its own, over TLS pinned like Wi-Fi, with a key the phone app makes and the agent reads over adb.
-Optional Wi-Fi uses HTTPS on port 8766 with a pinned certificate and a paired key. Settings and pairing endpoints
+Optional Wi-Fi uses HTTPS on port 27766 with a pinned certificate and a paired key. Settings and pairing endpoints
 stay local. The phone requests configured actions by ID; commands and integration credentials stay on the computer.
 
 RevBox has no telemetry, analytics or accounts of its own. Optional widgets and integrations contact external

@@ -78,7 +78,7 @@ irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
-Ustawienia otworzą się pod adresem <http://127.0.0.1:8765>. Zobacz [przewodnik instalacji](SETUP.md).
+Ustawienia otworzą się pod adresem <http://127.0.0.1:27765>. Zobacz [przewodnik instalacji](SETUP.md).
 
 ### 2. Połącz telefon
 
@@ -88,7 +88,7 @@ Ustawienia otworzą się pod adresem <http://127.0.0.1:8765>. Zobacz [przewodnik
 
 ### 3. Dostosuj
 
-Otwórz <http://127.0.0.1:8765>, wybierz szablon w sekcji **Strony**, ułóż widżety na siatce 12×6 i kliknij **Zapisz**.
+Otwórz <http://127.0.0.1:27765>, wybierz szablon w sekcji **Strony**, ułóż widżety na siatce 12×6 i kliknij **Zapisz**.
 
 ## Dokumentacja
 

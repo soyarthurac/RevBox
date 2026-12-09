@@ -50,7 +50,7 @@ param(
 
 $Repo = 'soyarthurac/RevBox'
 $Package = 'com.revbox.deskpanel'
-$SettingsUrl = 'http://127.0.0.1:8765'
+$SettingsUrl = 'http://127.0.0.1:27765'
 
 function Write-Step([string]$Text) { Write-Host ''; Write-Host "==> $Text" -ForegroundColor Cyan }
 function Write-Info([string]$Text) { Write-Host "    $Text" }
@@ -402,9 +402,9 @@ function Install-RevBox {
             }
         }
 
-        $owner = Get-PortOwner 8765
+        $owner = Get-PortOwner 27765
         if ($owner -and $owner -ne 'RevBoxAgent' -and $owner -ne 'DeskAgent') {
-            Write-Caution "Port 8765 is used by $owner. RevBox needs this port; close $owner or RevBox will not start."
+            Write-Caution "Port 27765 is used by $owner. RevBox needs this port; close $owner or RevBox will not start."
         }
 
         if ($DryRun) {

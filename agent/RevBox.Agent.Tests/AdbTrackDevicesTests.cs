@@ -114,7 +114,7 @@ public sealed class AdbTrackDevicesTests : IDisposable
         await SendHandshakeAsync(client, "");
 
         await SendFrameAsync(client, "FAKE1\tdevice\n");
-        await WaitUntilAsync(() => Calls().Contains("-s FAKE1 reverse tcp:8765 tcp:8765"));
+        await WaitUntilAsync(() => Calls().Contains("-s FAKE1 reverse tcp:27765 tcp:27765"));
         Assert.True(adb.Connected);
         Assert.DoesNotContain("devices", Calls());
 
@@ -220,7 +220,7 @@ public sealed class AdbTrackDevicesTests : IDisposable
                 await SendHandshakeAsync(recoveredTracker, "FAKE1\tdevice\n");
                 Assert.True(stalledCount >= 2);
                 await WaitUntilAsync(() => log.Lines.Contains("adb error: ADB track-devices handshake timed out")
-                    && Calls().Contains("-s FAKE1 reverse tcp:8765 tcp:8765")
+                    && Calls().Contains("-s FAKE1 reverse tcp:27765 tcp:27765")
                     && adb.Connected);
                 Assert.DoesNotContain("devices", Calls());
                 await StopAsync(adb, stopping);
