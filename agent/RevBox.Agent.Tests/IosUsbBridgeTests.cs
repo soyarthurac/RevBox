@@ -13,7 +13,7 @@ public sealed class IosUsbBridgeTests
     public void PortIsSwappedIntoNetworkOrder()
     {
         Assert.Equal(27765, IosUsbBridge.PhonePort);
-        Assert.Equal((ushort)15650, IosUsbBridge.SwappedPhonePort); // 0x223D -> 0x3D22
+        Assert.Equal((ushort)30060, IosUsbBridge.SwappedPhonePort); // 0x6C75 -> 0x756C
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public sealed class IosUsbBridgeTests
         var xml = IosUsbBridge.ConnectPlist(7);
         Assert.Contains("<key>MessageType</key><string>Connect</string>", xml);
         Assert.Contains("<key>DeviceID</key><integer>7</integer>", xml);
-        Assert.Contains("<key>PortNumber</key><integer>15650</integer>", xml);
+        Assert.Contains("<key>PortNumber</key><integer>30060</integer>", xml);
     }
 
     [Theory]
