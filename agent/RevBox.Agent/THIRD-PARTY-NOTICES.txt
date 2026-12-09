@@ -25,6 +25,15 @@ MIT License, Copyright (c) .NET Foundation and Contributors
 
 --------------------------------------------------------------------------------
 
+App logos for shortcuts (brand-icons.json)
+Simple Icons 16.40.0  https://github.com/simple-icons/simple-icons  CC0 1.0 Universal
+Devicon 2.18.0 (Visual Studio Code, Visual Studio, Slack)  https://github.com/devicons/devicon
+MIT License, Copyright (c) 2015 konpa (the same MIT terms as below)
+All logos are trademarks of their respective owners. RevBox shows them only to identify the app a shortcut opens; it is
+not affiliated with or endorsed by them.
+
+--------------------------------------------------------------------------------
+
 NAudio 3.3.0 (Windows build)
 https://github.com/naudio/NAudio
 MIT License

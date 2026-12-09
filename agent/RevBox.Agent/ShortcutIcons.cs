@@ -8,7 +8,8 @@ namespace RevBox.Agent;
 /// Real app icons for shortcuts whose command is an actual program on disk (an .exe, an .app bundle, a Linux binary).
 /// Shell addresses (shell:AppsFolder\…), protocol handlers (ms-settings:, ms-screenclip:), URLs, builtin: commands,
 /// and Windows' App Execution Alias stubs for packaged apps (wt.exe, ms-teams.exe: a reparse point with no icon of
-/// its own) have no real icon to read, so this returns null for them and the phone keeps showing the chosen emoji.
+/// its own) have no real icon to read; for those a known app's logo (<see cref="BrandIcons"/>) is used when the
+/// shortcut opens one, and otherwise the phone keeps showing the chosen emoji.
 /// </summary>
 internal static class ShortcutIcons
 {
@@ -36,7 +37,8 @@ internal static class ShortcutIcons
     /// <summary>A value that changes when the detected program's own icon could have changed (it was reinstalled).</summary>
     public static long? Revision(Shortcut sc)
     {
-        if (CachedResolvePath(sc.Cmd) is not { } path) return null;
+        if (CachedResolvePath(sc.Cmd) is not { } path)
+            return BrandIcons.For(sc) is { } brand ? BrandRevision(brand) : null;
         // A plain write time can repeat under heavy load (Windows file timestamps tick in ~15ms steps); folding in
         // the path and size as well means only an actual reinstall (new bytes, almost never the same size) changes
         // this, and a program that merely gets touched without changing does not spuriously change it. A macOS
@@ -56,8 +58,22 @@ internal static class ShortcutIcons
     /// <summary>The picture /api/shortcuts/icon serves: an upload first, else the program's own icon. With
     /// <paramref name="uploadOnly"/> (a Big button filling itself with the picture) only the upload, so an upload removed
     /// after the phone read its config is never replaced by a program icon stretched across the key.</summary>
-    public static (byte[] Bytes, string ContentType)? Picture(Shortcut sc, ShortcutIconUploads uploads, bool uploadOnly) =>
-        uploads.Read(sc.Id) ?? (!uploadOnly && Icon(sc) is { } png ? (png, "image/png") : null);
+    public static (byte[] Bytes, string ContentType)? Picture(Shortcut sc, ShortcutIconUploads uploads, bool uploadOnly)
+    {
+        if (uploads.Read(sc.Id) is { } upload) return upload;
+        if (uploadOnly) return null;
+        if (Icon(sc) is { } png) return (png, "image/png");
+        // No program icon to read (a URL, spotify:, shell:AppsFolder\…, or the app is not installed): a known app's logo.
+        return BrandIcons.For(sc) is { } brand ? (BrandIcons.Svg(brand), "image/svg+xml") : null;
+    }
+
+    /// <summary>Stable per brand (string.GetHashCode is randomized per process, so the phone would refetch on every restart).</summary>
+    internal static long BrandRevision(BrandIcons.Brand brand)
+    {
+        long h = 1469598103934665603;
+        foreach (var c in "brand:" + brand.Id + ":" + brand.Hex) h = (h ^ c) * 1099511628211;
+        return h & 0x1FFFFFFFFFFFFF; // fits a JavaScript number exactly
+    }
 
     public static byte[]? Icon(Shortcut sc)
     {
