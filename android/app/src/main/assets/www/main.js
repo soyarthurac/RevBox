@@ -1135,7 +1135,7 @@ export function keyButton(s, { cover = false, label = true } = {}) {
   // the icon theme has, none of them a picture the user chose for the button. The agent says which is which, since the
   // picture's size cannot tell (an SVG reports a default size, often 24 px from an icon set). The same goes for the
   // icon size: only an upload is sized by it, a program's own icon keeps its size.
-  if (s.iconRev != null) applyShortcutIcon(b, icon, s.id, s.iconRev, cover && s.iconUpload === true, s.iconUpload === true);
+  if (s.iconRev != null) applyShortcutIcon(b, icon, s.id, s.iconRev, cover && s.iconUpload === true, s.iconUpload === true || s.iconBrand === true);
   return b;
 }
 
@@ -1171,7 +1171,7 @@ export function setKeyFace(b, s, cover = false) {
   b.querySelector('.k-label').textContent = s.label;
   // a key that had no visible name is named by its id; the name follows the face
   if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', String(s.label || '').trim() || s.id);
-  if (s.iconRev != null) applyShortcutIcon(b, icon, s.id, s.iconRev, cover && s.iconUpload === true, s.iconUpload === true);
+  if (s.iconRev != null) applyShortcutIcon(b, icon, s.id, s.iconRev, cover && s.iconUpload === true, s.iconUpload === true || s.iconBrand === true);
 }
 
 /** `rev`: the agent's iconRev, which changes when the picture does. `cover`: ask for the upload only and fill the key
