@@ -9,7 +9,7 @@
 # the zip's and stays the same from release to release), scripts/build.sh signs ad hoc.
 #
 # The app has no Dock icon or window (LSUIElement): it lives in the menu bar (a phone icon with its menu) and the settings
-# are at http://127.0.0.1:8765. The agent's identifier and the bundle identifier are the same on purpose.
+# are at http://127.0.0.1:27765. The agent's identifier and the bundle identifier are the same on purpose.
 set -euo pipefail
 
 usage() { sed -n '2,13p' "$0" >&2; exit 2; }

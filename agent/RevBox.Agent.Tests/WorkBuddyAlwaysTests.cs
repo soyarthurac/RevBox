@@ -300,7 +300,7 @@ public sealed class WorkBuddyAlwaysTests : IDisposable
     public void TheListAndForgetAreSettingsPageOnly(string method)
     {
         Assert.False(Lan.AllowedOverLan("/api/workbuddy/always"));
-        var lan = new LanConfig { Enabled = true, Port = 8766, Token = "phone-tok", WebhookToken = "hook-tok" };
+        var lan = new LanConfig { Enabled = true, Port = 27766, Token = "phone-tok", WebhookToken = "hook-tok" };
         Assert.Equal(Lan.LanAccess.Denied, Lan.AuthorizeRequest(lan, method, "/api/workbuddy/always", "", "Bearer phone-tok", null));
         Assert.Equal(Lan.LanAccess.Denied, Lan.AuthorizeRequest(lan, method, "/api/workbuddy/always", "?key=x", "Bearer phone-tok", null));
         Assert.Equal(Lan.LanAccess.Denied, Lan.AuthorizeRequest(lan, method, "/api/workbuddy/always", "", "Bearer hook-tok", null));

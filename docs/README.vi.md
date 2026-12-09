@@ -85,7 +85,7 @@ irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
-Trình cài đặt sẽ tải bản phát hành mới nhất, kiểm tra mã băm SHA-256 của nó, đề xuất các thành phần phụ thuộc còn thiếu và tùy chọn khởi động cùng lúc đăng nhập, rồi mở trang cài đặt tại <http://127.0.0.1:8765>. Nó cũng có thể cài ứng dụng Android qua USB.
+Trình cài đặt sẽ tải bản phát hành mới nhất, kiểm tra mã băm SHA-256 của nó, đề xuất các thành phần phụ thuộc còn thiếu và tùy chọn khởi động cùng lúc đăng nhập, rồi mở trang cài đặt tại <http://127.0.0.1:27765>. Nó cũng có thể cài ứng dụng Android qua USB.
 Chạy lại trình cài đặt để cập nhật hoặc sửa chữa bản cài đặt mà vẫn giữ nguyên cài đặt và các ghép nối.
 
 > **Ký số trên Windows:** các agent bản phát hành vẫn chưa được ký số: SignPath Foundation đã chấp nhận RevBox và việc ký thử đã hoạt động; bản phát hành sẽ được ký khi chứng chỉ phát hành được cấp.
@@ -99,7 +99,7 @@ Hãy đọc các script trước khi chạy chúng: [Windows](../setup.ps1) · [
 
 | USB | Chỉ Wi-Fi |
 |---|---|
-| Bật **Tùy chọn nhà phát triển → Gỡ lỗi USB**, cắm cáp dữ liệu và chấp nhận lời nhắc cấp quyền trên điện thoại. Để trình cài đặt cài ứng dụng, hoặc dùng **Cài ứng dụng điện thoại** trong **Cài đặt → Chung → Kết nối điện thoại** (hiển thị khi điện thoại chưa có ứng dụng). | Cài APK từ [bản phát hành mới nhất](https://github.com/soyarthurac/RevBox/releases/latest). Wi-Fi mặc định đang tắt: mở trang cài đặt (biểu tượng khay hệ thống, hoặc `http://127.0.0.1:8765`), bật **Chung → Wi-Fi & Tailscale → Để điện thoại kết nối mà không cần cáp USB**, bấm **Lưu**, rồi bấm **Khởi động lại để áp dụng** ở phía trên. Chọn **Ghép nối điện thoại qua Wi-Fi**, quét mã QR ghép nối và xác nhận mã kiểm tra trùng khớp. |
+| Bật **Tùy chọn nhà phát triển → Gỡ lỗi USB**, cắm cáp dữ liệu và chấp nhận lời nhắc cấp quyền trên điện thoại. Để trình cài đặt cài ứng dụng, hoặc dùng **Cài ứng dụng điện thoại** trong **Cài đặt → Chung → Kết nối điện thoại** (hiển thị khi điện thoại chưa có ứng dụng). | Cài APK từ [bản phát hành mới nhất](https://github.com/soyarthurac/RevBox/releases/latest). Wi-Fi mặc định đang tắt: mở trang cài đặt (biểu tượng khay hệ thống, hoặc `http://127.0.0.1:27765`), bật **Chung → Wi-Fi & Tailscale → Để điện thoại kết nối mà không cần cáp USB**, bấm **Lưu**, rồi bấm **Khởi động lại để áp dụng** ở phía trên. Chọn **Ghép nối điện thoại qua Wi-Fi**, quét mã QR ghép nối và xác nhận mã kiểm tra trùng khớp. |
 | Đánh thức và mở bảng điều khiển khi kết nối; hỗ trợ cập nhật ứng dụng qua adb. | Không cần adb hay tùy chọn nhà phát triển; chạm vào thông báo cập nhật trên bảng điều khiển để cập nhật ứng dụng qua Wi-Fi. |
 
 Ứng dụng điện thoại không có trên bất kỳ cửa hàng ứng dụng nào; nó chỉ được cung cấp qua các bản phát hành của kho này. Nó chạy trên Android 5.0
@@ -111,7 +111,7 @@ trở lên. Một ứng dụng iOS đi kèm đang thử nghiệm (SwiftUI, dựn
 
 ### 3. Tùy biến theo ý bạn
 
-Mở <http://127.0.0.1:8765> (hoặc nhấp đúp vào biểu tượng RevBox trên khay hệ thống Windows). Trong mục **Trang (Pages)**, chọn một mẫu, kéo và thay đổi kích thước các widget, rồi bấm **Lưu (Save)**. Dùng **Xem trước trực tiếp (Live preview)** để xem các chỉnh sửa chưa lưu với dữ liệu thật.
+Mở <http://127.0.0.1:27765> (hoặc nhấp đúp vào biểu tượng RevBox trên khay hệ thống Windows). Trong mục **Trang (Pages)**, chọn một mẫu, kéo và thay đổi kích thước các widget, rồi bấm **Lưu (Save)**. Dùng **Xem trước trực tiếp (Live preview)** để xem các chỉnh sửa chưa lưu với dữ liệu thật.
 Vuốt, chạm vào các chấm chỉ trang hoặc dùng phím âm lượng của điện thoại để di chuyển giữa các trang.
 
 <details>
@@ -205,9 +205,9 @@ máy tính của bạn có thể giả dạng trang cài đặt.
 
 ## Bảo mật & quyền riêng tư
 
-Máy chủ cài đặt trên máy tính lắng nghe tại `127.0.0.1:8765`. USB truy cập tới agent qua `adb reverse` trên một cổng loopback
+Máy chủ cài đặt trên máy tính lắng nghe tại `127.0.0.1:27765`. USB truy cập tới agent qua `adb reverse` trên một cổng loopback
 riêng của nó, qua TLS được ghim giống như Wi-Fi, với một khóa do ứng dụng điện thoại tạo ra và agent đọc qua adb.
-Wi-Fi tùy chọn dùng HTTPS trên cổng 8766 với chứng chỉ được ghim cố định và khóa đã ghép nối. Các endpoint cài đặt và ghép nối
+Wi-Fi tùy chọn dùng HTTPS trên cổng 27766 với chứng chỉ được ghim cố định và khóa đã ghép nối. Các endpoint cài đặt và ghép nối
 luôn ở cục bộ. Điện thoại yêu cầu các hành động đã cấu hình theo ID; lệnh và thông tin đăng nhập của các tích hợp luôn nằm trên máy tính.
 
 RevBox không có hệ thống đo lường từ xa (telemetry), phân tích hay tài khoản riêng. Các widget và tích hợp tùy chọn sẽ liên hệ với

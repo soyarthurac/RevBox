@@ -148,23 +148,23 @@ public sealed class ListeningPortsTests
     public void TheOwnerOfAnEndpointListensOnItsAddressOrEveryInterface()
     {
         var v4 = Table(ListeningPorts.Ipv4RowSize,
-            Row4(state: 5, [127, 0, 0, 1], 8765, pid: 70),
-            Row4(state: 2, [192, 168, 1, 5], 8765, pid: 71),
-            Row4(state: 2, [127, 0, 0, 2], 8765, pid: 72),
+            Row4(state: 5, [127, 0, 0, 1], 27765, pid: 70),
+            Row4(state: 2, [192, 168, 1, 5], 27765, pid: 71),
+            Row4(state: 2, [127, 0, 0, 2], 27765, pid: 72),
             Row4(state: 2, [127, 0, 0, 1], 8764, pid: 73),
-            Row4(state: 2, [127, 0, 0, 1], 8765, pid: 23788),
+            Row4(state: 2, [127, 0, 0, 1], 27765, pid: 23788),
             Row4(state: 2, [0, 0, 0, 0], 9000, pid: 74));
-        Assert.Equal(23788, ListeningPorts.OwnerOf(v4, ipv6: false, IPAddress.Loopback, port: 8765));
+        Assert.Equal(23788, ListeningPorts.OwnerOf(v4, ipv6: false, IPAddress.Loopback, port: 27765));
         Assert.Equal(74, ListeningPorts.OwnerOf(v4, ipv6: false, IPAddress.Loopback, port: 9000));
         Assert.Null(ListeningPorts.OwnerOf(v4, ipv6: false, IPAddress.Loopback, port: 9001));
 
         // IPv6 rows answer for IPv6 addresses
         var v6 = Table(ListeningPorts.Ipv6RowSize,
-            Row6(IPAddress.IPv6Loopback, 8765, pid: 75),
-            Row6(IPAddress.IPv6Any, 8765, pid: 76));
+            Row6(IPAddress.IPv6Loopback, 27765, pid: 75),
+            Row6(IPAddress.IPv6Any, 27765, pid: 76));
         // the IPv6 table doesn't say whether [::] is dual-stack: it is not taken as the IPv4 port's holder
-        Assert.Null(ListeningPorts.OwnerOf(v6, ipv6: true, IPAddress.Loopback, port: 8765));
-        Assert.Equal(75, ListeningPorts.OwnerOf(v6, ipv6: true, IPAddress.IPv6Loopback, port: 8765)); // the first row that holds it
+        Assert.Null(ListeningPorts.OwnerOf(v6, ipv6: true, IPAddress.Loopback, port: 27765));
+        Assert.Equal(75, ListeningPorts.OwnerOf(v6, ipv6: true, IPAddress.IPv6Loopback, port: 27765)); // the first row that holds it
     }
 
     [Fact]

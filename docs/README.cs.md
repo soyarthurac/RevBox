@@ -72,7 +72,7 @@ Instalační skript ověří kontrolní součet vydání a otevře nastavení. U
 
 ### 2. Připojení telefonu
 
-Otevřete stránku nastavení z panelu Windows nebo navštivte níže uvedenou adresu. <http://127.0.0.1:8765>
+Otevřete stránku nastavení z panelu Windows nebo navštivte níže uvedenou adresu. <http://127.0.0.1:27765>
 
 - USB. V telefonu zapněte ladění USB, připojte datový kabel a povolte připojení počítače. Aplikaci nainstalujte skriptem nebo příslušným tlačítkem v nastavení.
 - Wi-Fi. Nainstalujte APK z nejnovějšího vydání. V nastavení agenta zapněte Wi-Fi, změnu uložte a agenta restartujte. Vyberte párování přes Wi-Fi, naskenujte QR kód a zkontrolujte, že obě zařízení zobrazují stejný potvrzovací kód.

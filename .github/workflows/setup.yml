@@ -50,7 +50,7 @@ jobs:
       - name: Check the running agent
         shell: powershell
         run: |
-          $info = Invoke-RestMethod http://127.0.0.1:8765/api/info
+          $info = Invoke-RestMethod http://127.0.0.1:27765/api/info
           "version $($info.version), adb $($info.adb)"
           if (-not $info.adb) { throw 'setup did not install adb' }
           if (-not (Test-Path "$env:LOCALAPPDATA\RevBox\app\RevBoxAgent.exe")) { throw 'agent not in the install folder' }
@@ -59,7 +59,7 @@ jobs:
         shell: powershell
         run: |
           & ([scriptblock]::Create((Get-Content -Raw .\setup.ps1))) -Yes -NoPhone -AllowAdministrator
-          Invoke-RestMethod http://127.0.0.1:8765/api/info | Select-Object version, os
+          Invoke-RestMethod http://127.0.0.1:27765/api/info | Select-Object version, os
       - name: Stop the agent
         if: always()
         shell: powershell
@@ -82,12 +82,12 @@ jobs:
         run: cat setup.sh | bash -s -- --yes --no-phone
       - name: Check the running agent
         run: |
-          curl -fsS http://127.0.0.1:8765/api/info | tee /tmp/info.json; echo
+          curl -fsS http://127.0.0.1:27765/api/info | tee /tmp/info.json; echo
           python3 -c 'import json; i = json.load(open("/tmp/info.json")); assert i["adb"], "setup did not install adb"'
       - name: Second run replaces a running agent
         run: |
           bash setup.sh --yes --no-phone --no-extras
-          curl -fsS http://127.0.0.1:8765/api/info >/dev/null
+          curl -fsS http://127.0.0.1:27765/api/info >/dev/null
       - name: Stop the agent
         if: always()
         run: |

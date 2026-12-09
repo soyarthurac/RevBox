@@ -135,7 +135,7 @@ Who can reach these actions:
 
 | From | How |
 |---|---|
-| Programs on this computer | `http://127.0.0.1:8765/api/discord/...` (the agent listens on the loopback address only) |
+| Programs on this computer | `http://127.0.0.1:27765/api/discord/...` (the agent listens on the loopback address only) |
 | The paired phone over USB | through the app's `adb reverse` tunnel, like the rest of the panel |
 | The paired phone over Wi-Fi | `/api/discord` is on the Wi-Fi allow-list (`Lan.cs`), over TLS pinned to the paired certificate, with the paired key |
 

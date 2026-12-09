@@ -72,7 +72,7 @@ O instalador verifica a soma de verificação da versão e abre a página de con
 
 ### 2. Conecte o telefone
 
-Abra a página de configurações na bandeja Windows ou visite o endereço abaixo. <http://127.0.0.1:8765>
+Abra a página de configurações na bandeja Windows ou visite o endereço abaixo. <http://127.0.0.1:27765>
 
 - USB. Ative a depuração USB no celular, conecte um cabo de dados e autorize o computador. Use o instalador ou o botão de instalação do aplicativo no editor de configurações.
 - Wi-Fi. Instale o APK da versão mais recente. Ative o Wi-Fi nas configurações do agente, salve e reinicie. Selecione o pareamento via Wi-Fi, leia o código QR e confirme que o mesmo código aparece nos dois dispositivos.

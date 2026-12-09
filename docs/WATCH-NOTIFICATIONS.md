@@ -17,10 +17,10 @@ Push the notification, then switch to the page. Add `/api/notify` with `wake` if
 vibrate too (`"seconds": 1` keeps its toast short, since the page already shows the text):
 
 ```sh
-curl -X POST http://127.0.0.1:8765/api/push/watch-notify -H "Content-Type: application/json" \
+curl -X POST http://127.0.0.1:27765/api/push/watch-notify -H "Content-Type: application/json" \
      -d '{"value":"Build finished","title":"CI","sub":"All tests passed on main","img":"https://example.org/ci.png"}'
-curl -X POST "http://127.0.0.1:8765/api/goto/watch?countdown=0"
-curl -X POST http://127.0.0.1:8765/api/notify -H "Content-Type: application/json" \
+curl -X POST "http://127.0.0.1:27765/api/goto/watch?countdown=0"
+curl -X POST http://127.0.0.1:27765/api/notify -H "Content-Type: application/json" \
      -d '{"title":"CI","text":"Build finished","wake":true,"seconds":1}'   # optional
 ```
 

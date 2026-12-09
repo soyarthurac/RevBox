@@ -18,7 +18,7 @@ flowchart LR
     Agent --- Set["Settings page &<br/>layout editor"]
   end
   Proxy -->|"USB: adb reverse → its own loopback port,<br/>pinned TLS + the app's USB key"| Agent
-  Proxy -.->|"Wi-Fi / Tailscale: HTTPS :8766,<br/>pinned certificate + key"| Agent
+  Proxy -.->|"Wi-Fi / Tailscale: HTTPS :27766,<br/>pinned certificate + key"| Agent
   Hooks["Scripts, CI,<br/>Home Assistant"] -->|webhooks| Agent
 ```
 
@@ -140,9 +140,9 @@ when possible, falling back to the top-left corner when no spot fits.
 
 To check a development agent beside an installed one, run it with an isolated settings file and port, for example
 `RevBoxAgent.exe --config "D:\test folder\config.json" --port 18765`. Settings and browser checks use
-`http://127.0.0.1:18765/`; restarts preserve these arguments. The ordinary port remains 8765. Set `deviceSerial`
+`http://127.0.0.1:18765/`; restarts preserve these arguments. The ordinary port remains 27765. Set `deviceSerial`
 explicitly in the test settings (an unmatched serial disables USB attachment) and turn off automatic updates.
-USB clients still use phone port 8765; do not assign the same phone to two agents at once.
+USB clients still use phone port 27765; do not assign the same phone to two agents at once.
 
 ### Release signing
 

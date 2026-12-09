@@ -69,7 +69,7 @@ final class AgentClient {
     /// `method` is GET or POST and `pathAndQuery` starts with "/" (checked by `request`).
     private func send(method upper: String, pathAndQuery: String, body: Data?, contentType: String?) async -> AgentReply? {
 
-        // The cable first, then the addresses from the pairing link. The relay at 127.0.0.1:8767 only
+        // The cable first, then the addresses from the pairing link. The relay at 127.0.0.1:27767 only
         // listens while an authenticated USB pipe exists; otherwise the connection is refused at once and
         // the Wi-Fi address is tried with no noticeable delay.
         for endpoint in endpoints {

@@ -200,12 +200,12 @@ public sealed class WorkBuddySessionsTests : IDisposable
         var path = Path.Combine(_home, "settings.json");
         File.WriteAllText(path, """{"hooks":{"SessionStart":[]},"other":"keep"}""");
 
-        Assert.Null(ClaudeHook.Configure(true, 8765, 90, path, WorkBuddyHook.Endpoint));
+        Assert.Null(ClaudeHook.Configure(true, 27765, 90, path, WorkBuddyHook.Endpoint));
         Assert.True(ClaudeHook.Installed(path, WorkBuddyHook.Endpoint));
         Assert.False(ClaudeHook.Installed(path));
         Assert.Contains("SessionStart", File.ReadAllText(path));
         Assert.Contains("other", File.ReadAllText(path));
-        Assert.Null(ClaudeHook.Configure(false, 8765, 90, path, WorkBuddyHook.Endpoint));
+        Assert.Null(ClaudeHook.Configure(false, 27765, 90, path, WorkBuddyHook.Endpoint));
         Assert.False(ClaudeHook.Installed(path, WorkBuddyHook.Endpoint));
     }
 
@@ -248,7 +248,7 @@ public sealed class WorkBuddySessionsTests : IDisposable
     [InlineData("DELETE")]
     public void ThePhonesKeyCannotReachTheHookPath(string method)
     {
-        var lan = new LanConfig { Enabled = true, Port = 8766, Token = "phone-tok", WebhookToken = "hook-tok" };
+        var lan = new LanConfig { Enabled = true, Port = 27766, Token = "phone-tok", WebhookToken = "hook-tok" };
         Assert.Equal(Lan.LanAccess.Phone, Lan.AuthorizeRequest(lan, "GET", "/api/work", "", "Bearer phone-tok", null));
         Assert.Equal(Lan.LanAccess.Denied, Lan.AuthorizeRequest(lan, method, "/api/workbuddy/hook", "", "Bearer phone-tok", null));
         Assert.Equal(Lan.LanAccess.Denied, Lan.AuthorizeRequest(lan, method, "/api/workbuddy/hook", "", "Bearer hook-tok", null));

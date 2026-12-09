@@ -219,9 +219,9 @@ class PairAnswer(private val status: Int, private val body: String) : java.net.H
 /** The USB pairing refresh: only a 200 answer changes the saved computers, and nothing is saved after close(). */
 fun checkPairRefresh() {
     val refresh = AgentLink::class.java.getDeclaredMethod("refreshPairing", java.net.HttpURLConnection::class.java).apply { isAccessible = true }
-    val office = JSONArray().put(JSONObject().put("id", "fp1").put("name", "Office").put("hosts", JSONArray(listOf("10.0.0.2"))).put("port", 8766).put("token", "t1")).toString()
+    val office = JSONArray().put(JSONObject().put("id", "fp1").put("name", "Office").put("hosts", JSONArray(listOf("10.0.0.2"))).put("port", 27766).put("token", "t1")).toString()
     val off = JSONObject().put("pc", "Office").put("enabled", false).toString()
-    val home = JSONObject().put("pc", "Home").put("enabled", true).put("fingerprint", "fp2").put("hosts", JSONArray(listOf("10.0.0.3"))).put("port", 8766).put("token", "t2").toString()
+    val home = JSONObject().put("pc", "Home").put("enabled", true).put("fingerprint", "fp2").put("hosts", JSONArray(listOf("10.0.0.3"))).put("port", 27766).put("token", "t2").toString()
     fun paired(): Pair<AgentLink, Context> {
         val ctx = Context()
         ctx.getSharedPreferences("pairing", 0).edit().putString("pcs", office).putString("active", "fp1").apply()
@@ -252,13 +252,13 @@ fun checkPairRefresh() {
  */
 fun checkAnEmptyMacReportKeepsTheStoredMacs() {
     val refresh = AgentLink::class.java.getDeclaredMethod("refreshPairing", java.net.HttpURLConnection::class.java).apply { isAccessible = true }
-    val stored = JSONArray().put(JSONObject().put("id", "fp1").put("name", "Office").put("hosts", JSONArray(listOf("192.168.1.2"))).put("port", 8766).put("token", "t1")
+    val stored = JSONArray().put(JSONObject().put("id", "fp1").put("name", "Office").put("hosts", JSONArray(listOf("192.168.1.2"))).put("port", 27766).put("token", "t1")
         .put("macs", JSONArray(listOf("AA:BB:CC:DD:EE:01")))).toString()
     fun answerWith(macs: String): String {
         val ctx = Context()
         ctx.getSharedPreferences("pairing", 0).edit().putString("pcs", stored).putString("active", "fp1").apply()
         val link = AgentLink(ctx)
-        val body = "{\\"pc\\":\\"Office\\",\\"enabled\\":true,\\"fingerprint\\":\\"fp1\\",\\"hosts\\":[\\"192.168.1.2\\"],\\"port\\":8766,\\"token\\":\\"t1\\",\\"macs\\":$macs}"
+        val body = "{\\"pc\\":\\"Office\\",\\"enabled\\":true,\\"fingerprint\\":\\"fp1\\",\\"hosts\\":[\\"192.168.1.2\\"],\\"port\\":27766,\\"token\\":\\"t1\\",\\"macs\\":$macs}"
         refresh.invoke(link, PairAnswer(200, body))
         link.close()
         return ctx.getSharedPreferences("pairing", 0).getString("pcs", null)!!

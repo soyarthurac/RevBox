@@ -10,23 +10,23 @@ import Security
 /// iOS has no `adb reverse`. usbmuxd can only open connections *from the computer into the phone*, so the
 /// direction is inverted (the same shape metro-usb uses for Metro):
 ///
-/// 1. This app listens on `127.0.0.1:8765` for connections from the computer. The desktop agent finds the
+/// 1. This app listens on `127.0.0.1:27765` for connections from the computer. The desktop agent finds the
 ///    iPhone through usbmuxd and connects to that device port.
 /// 2. Every connection from the computer must answer a fresh nonce with `HMAC-SHA256(token, nonce)`. Only
 ///    those pipes join the pool, so another app that finds the loopback port cannot make the relay hand a
 ///    panel request (and its Bearer token) to itself. The pairing token never crosses the cable.
-/// 3. `AgentClient` connects to `127.0.0.1:8767`, this app's proxy listener. Each such connection takes one
+/// 3. `AgentClient` connects to `127.0.0.1:27767`, this app's proxy listener. Each such connection takes one
 ///    authenticated pipe; while a pipe is idle the request waits for it. The agent connects the pipe to its
 ///    own Wi-Fi HTTPS port, so TLS still runs end to end between this app and the agent. The certificate pin
 ///    and the token are the same as over Wi-Fi, and the agent only moves ciphertext.
 ///
 /// The proxy listener exists only while at least one pipe is authenticated, so with no cable or no agent
-/// `127.0.0.1:8767` refuses the connection and `AgentClient` moves on to the Wi-Fi addresses at once.
+/// `127.0.0.1:27767` refuses the connection and `AgentClient` moves on to the Wi-Fi addresses at once.
 final class USBLink: ObservableObject {
     /// The device port the desktop agent reaches through usbmuxd.
-    static let hostPort: UInt16 = 8765
+    static let hostPort: UInt16 = 27765
     /// The loopback port `AgentClient` uses for the cable.
-    static let proxyPort: UInt16 = 8767
+    static let proxyPort: UInt16 = 27767
 
     /// True while at least one authenticated pipe (idle or in use) exists. Shown in the options sheet.
     @Published private(set) var isConnected = false

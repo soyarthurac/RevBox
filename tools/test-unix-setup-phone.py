@@ -46,7 +46,7 @@ printf '%s\n' "$REVBOX_TEST_AGENT"
 import os, pathlib, shutil, sys
 args = sys.argv[1:]
 url = args[-1]
-if url == 'http://127.0.0.1:8765/api/info':
+if url == 'http://127.0.0.1:27765/api/info':
     sys.exit(0)
 root = pathlib.Path(os.environ['REVBOX_TEST_ROOT'])
 source = root / url.rsplit('/', 1)[-1]

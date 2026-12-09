@@ -348,7 +348,7 @@ A seek bar, a volume slider or a page number needs a number, not just a tap. Giv
 ```
 
 From a script or another program on the computer, the same run is `POST /api/run/seek?value=37`
-(`curl -X POST "http://127.0.0.1:8765/api/run/seek?value=37"`). What happens with the number:
+(`curl -X POST "http://127.0.0.1:27765/api/run/seek?value=37"`). What happens with the number:
 
 - **Checked on the computer.** The agent takes only a plain number: digits with an optional `-` and decimal part (up
   to 12 decimals), no `+`, exponent, spaces or thousands separators. It must be from the lowest to the highest
@@ -462,7 +462,7 @@ moves the lines earlier (positive) or later when a song's timing is off.
 
 ## Layout editor & settings
 
-Double-click the tray icon on Windows (or open <http://127.0.0.1:8765>):
+Double-click the tray icon on Windows (or open <http://127.0.0.1:27765>):
 
 <p align="center"><img src="screenshots/settings-editor.png" width="900" alt="The layout editor"></p>
 
@@ -472,7 +472,7 @@ instead of one page of every card in the section. **Filter settings** matches ar
 so typing `off` keeps every entry that says Off. An entry with one value to report states it on the right while it is
 closed, so you can see what is on and what was never set without opening anything. **All sections** at the bottom of the
 list still opens Webhooks, the whole General section and Advanced; a link such as
-`http://127.0.0.1:8765/settings/#s/device/night` opens one setting directly, and `#general` keeps working as before.
+`http://127.0.0.1:27765/settings/#s/device/night` opens one setting directly, and `#general` keeps working as before.
 Select an area heading to collapse or expand its rows. The browser remembers which areas you close. Filtering shows
 matches inside those areas, and opening a setting by its link expands its area. Save still applies changes across every
 section.
@@ -524,7 +524,7 @@ section.
   manually). Lock sync needs the agent to run in the macOS GUI session; [battery care](#rules);
   [AI agent permission prompts](#ai-agent-permission-prompts);
   phones (several at once, each with its own pages and home page); Wi-Fi & Tailscale; updates.
-- **The panel on a monitor:** `http://127.0.0.1:8765/panel/?device=monitor` (any name of letters and digits, up to 32 of them) opens the
+- **The panel on a monitor:** `http://127.0.0.1:27765/panel/?device=monitor` (any name of letters and digits, up to 32 of them) opens the
   panel in a browser as a device of its own. It shows up under **Phones** once it has loaded, so it can get its own
   pages and home page there, like a phone; without `?device=` the browser shows every page and follows the global
   home page.
@@ -874,16 +874,16 @@ the answer is logged or kept.
 The agent accepts data as well as serving it, so anything that can make an HTTP request can put things on the panel:
 
 ```sh
-curl -X POST http://127.0.0.1:8765/api/push/temperature -d 21.5                     # shown by a "Pushed value" widget with key "temperature"
-curl -X POST http://127.0.0.1:8765/api/push/build -H "Content-Type: application/json" \
+curl -X POST http://127.0.0.1:27765/api/push/temperature -d 21.5                     # shown by a "Pushed value" widget with key "temperature"
+curl -X POST http://127.0.0.1:27765/api/push/build -H "Content-Type: application/json" \
      -d '{"value":"passed","sub":"main · 3m 12s"}'
-curl -X POST "http://127.0.0.1:8765/api/push/door?ttl=600" -d open                    # expires after 10 minutes
-curl -X POST http://127.0.0.1:8765/api/notify -H "Content-Type: application/json" \
+curl -X POST "http://127.0.0.1:27765/api/push/door?ttl=600" -d open                    # expires after 10 minutes
+curl -X POST http://127.0.0.1:27765/api/notify -H "Content-Type: application/json" \
      -d '{"title":"Deploy","text":"Production is live","level":"ok","page":"feeds"}' # toast + vibration (+ switch page)
-curl -X POST http://127.0.0.1:8765/api/goto/music                                     # switch the phone to a page (id or number)
-curl -X POST "http://127.0.0.1:8765/api/goto/music?countdown=0"                        # …without the on-screen countdown
-curl -X POST http://127.0.0.1:8765/api/goto/next                                       # one page forward (or /api/goto/prev back)
-curl -X POST http://127.0.0.1:8765/api/refresh                                        # refresh quotas/GitHub and the panel now (?reload=1 reloads it)
+curl -X POST http://127.0.0.1:27765/api/goto/music                                     # switch the phone to a page (id or number)
+curl -X POST "http://127.0.0.1:27765/api/goto/music?countdown=0"                        # …without the on-screen countdown
+curl -X POST http://127.0.0.1:27765/api/goto/next                                       # one page forward (or /api/goto/prev back)
+curl -X POST http://127.0.0.1:27765/api/refresh                                        # refresh quotas/GitHub and the panel now (?reload=1 reloads it)
 ```
 
 | Payload field | Meaning |
@@ -904,7 +904,7 @@ The tone is the one chosen next to that option.
 topic can fill a key as well: see [MQTT.md](MQTT.md#subscriptions).
 
 From this PC no key is needed. With Wi-Fi on, other machines on the network or Tailscale can use the same endpoints
-on `https://<pc>:8766` with the **webhook key** from the settings (`Authorization: Bearer <key>`, or `?token=<key>`
+on `https://<pc>:27766` with the **webhook key** from the settings (`Authorization: Bearer <key>`, or `?token=<key>`
 for senders that cannot set headers). That key opens only the webhook endpoints, never the phone API.
 
 To show whether a GitHub Copilot CLI session is working or waiting for you (also from WSL2), see the
@@ -989,7 +989,7 @@ disconnected and come back, or the receiver has been plugged in again.
 
 - The agent listens on `127.0.0.1` only. Requests with a foreign `Host` header (DNS rebinding) or a cross-site
   `Origin` (CSRF) are rejected; only the settings page itself is accepted from browsers.
-- The optional Wi-Fi port (8766) only serves the panel API, only over TLS pinned to the paired certificate, and only
+- The optional Wi-Fi port (27766) only serves the panel API, only over TLS pinned to the paired certificate, and only
   with the paired key. Settings, shortcut tests and pairing stay local. **New key** in the settings unpairs all phones.
 - The phone only ever sends a shortcut **id** (and, for a key that takes one, a number the agent checks and writes
   out itself); commands are defined on the PC. Command widgets work the same way:

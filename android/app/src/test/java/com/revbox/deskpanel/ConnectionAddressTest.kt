@@ -24,7 +24,7 @@ class ConnectionAddressTest {
     fun anythingThatIsNotAnAddressIsRefused() {
         assertNull(AgentLink.parseManualHosts("bad_host"))
         assertNull(AgentLink.parseManualHosts("https://192.168.1.20"))
-        assertNull(AgentLink.parseManualHosts("192.168.1.20:8766"))
+        assertNull(AgentLink.parseManualHosts("192.168.1.20:27766"))
         assertNull(AgentLink.parseManualHosts("-desk.lan"))
         assertNull(AgentLink.parseManualHosts((1..9).joinToString(",") { "10.0.0.$it" }))
     }

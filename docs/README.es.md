@@ -78,7 +78,7 @@ irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash
 ```
 
-La configuración se abre en <http://127.0.0.1:8765>. Consulta la [guía de instalación](SETUP.md).
+La configuración se abre en <http://127.0.0.1:27765>. Consulta la [guía de instalación](SETUP.md).
 
 ### 2. Conectar el teléfono
 
@@ -88,7 +88,7 @@ La configuración se abre en <http://127.0.0.1:8765>. Consulta la [guía de inst
 
 ### 3. Personalizar
 
-Abre <http://127.0.0.1:8765>, elige una plantilla en **Páginas**, organiza tus widgets en la cuadrícula 12×6 y pulsa **Guardar**.
+Abre <http://127.0.0.1:27765>, elige una plantilla en **Páginas**, organiza tus widgets en la cuadrícula 12×6 y pulsa **Guardar**.
 
 ## Documentación
 
