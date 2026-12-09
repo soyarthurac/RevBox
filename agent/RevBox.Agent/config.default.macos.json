@@ -109,6 +109,9 @@
   // docs/TRELLO.md). "key" and "token" are write-only and never reach the phone; the cards are read only while a Task board
   // widget or an enabled rule uses them, every 5 minutes, with GET requests to api.trello.com only.
   "trello": { "enabled": false },
+  // Microsoft To Do for the To Do widget (off by default): the Application (client) ID of your own app registration, then
+  // Sign in in Settings › General › Microsoft To Do (docs/MSTODO.md). The sign-in is kept in a file of its own, never here.
+  "msTodo": { "enabled": false, "clientId": null },
   // Computer time (Windows; off by default; Settings › General › Computer time): records how long each app is in front, for
   // the Computer time widget. The time stops after "idleMin" minutes without the keyboard or the mouse (1 to 60). "ignore":
   // apps never recorded, such as "chrome" or "Google Chrome". Kept on this computer for 30 days.

@@ -1974,6 +1974,35 @@ button.tb-row { cursor: pointer; }
 .tb-done .tb-name { text-decoration: line-through; color: var(--muted); }
 .w-trello.tb-alert .w-sub { color: var(--err); font-weight: 600; }
 @container (max-height: 110px) { .w-trello .tb-where { display: none; } .w-trello .tb-list { gap: 3px; } }
+/* To Do: Microsoft To Do lists (tabs, or one after another) and their open tasks, ticked with a tap */
+.w-mstodo { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; --c: #3b82f6; }
+.td-tabs { flex: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.td-tabs::-webkit-scrollbar { display: none; }
+.td-tabs[hidden] { display: none; }
+.td-tab { flex: none; display: flex; align-items: center; gap: 5px; max-width: 46%; font: inherit; font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, .05); border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.td-tab.on { color: #fff; background: var(--c); }
+.td-tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-tcount { font-size: 11px; opacity: .8; font-variant-numeric: tabular-nums; }
+.td-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.td-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; touch-action: pan-x pan-y; scrollbar-width: none; }
+.td-list::-webkit-scrollbar { display: none; }
+.td-section { display: flex; flex-direction: column; gap: 4px; }
+.td-heading { display: flex; align-items: baseline; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 2px 2px 0; }
+.td-hname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-count { font-variant-numeric: tabular-nums; }
+.td-row { flex: none; display: flex; align-items: center; gap: 9px; min-width: 0; font: inherit; font-size: 13px; color: inherit; text-align: start; padding: 6px 8px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, .035); cursor: pointer; }
+.td-box { width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; border: 1.5px solid var(--dim); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+.td-row.done .td-box { background: var(--c); border-color: var(--c); }
+.td-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-row.done .td-name { color: var(--muted); text-decoration: line-through; }
+.td-star { flex: none; color: #f59e0b; font-size: 12px; }
+.td-due { flex: none; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.td-overdue .td-due { color: var(--err); font-weight: 600; }
+.td-today .td-due { color: var(--accent); font-weight: 600; }
+.td-empty { font-size: 12px; color: var(--muted); padding: 4px 2px; }
+@container (max-height: 110px) { .w-mstodo .td-row { padding: 3px 6px; } .w-mstodo .td-list { gap: 4px; } }
+body[data-theme="white"] .td-tab.on { color: #fff; }
+body[data-theme="white"] .td-row, body[data-theme="white"] .td-tab { background: rgba(0, 0, 0, .05); }
 /* Website status: one row per site, a coloured dot, the name and the code or the response time */
 .w-websites { padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; }
 .ws-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }

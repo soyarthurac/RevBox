@@ -1081,6 +1081,17 @@
         card('d', 'Plan the garden', null, 'Home', 'Ideas'),
       ] } });
     }
+    // Microsoft To Do: made-up lists with open tasks; a tick only answers ok (the demo has no Microsoft account)
+    if (path === '/api/mstodo/toggle' && method === 'POST') return json({ ok: true });
+    if (path === '/api/mstodo') {
+      const day = 86_400_000, d = (n) => new Date(Date.now() + n * day).toISOString().slice(0, 10);
+      const task = (id, title, due = null, important = false) => ({ id: id.repeat(16), title, done: false, important, due });
+      return json({ enabled: true, signedIn: true, snapshot: { connected: true, error: null, updated: now() - 60000, lists: [
+        { id: 'l1'.repeat(8), name: 'Tasks', kind: 'defaultList', tasks: [task('a', 'Send the invoice', d(-1), true), task('b', 'Call the bank', d(0)), task('c', 'Buy a birthday present', d(4))] },
+        { id: 'l2'.repeat(8), name: 'Work', kind: 'none', tasks: [task('d', 'Review the release notes', d(1), true), task('e', 'Update the roadmap')] },
+        { id: 'l3'.repeat(8), name: 'Groceries', kind: 'none', tasks: [task('f', 'Milk'), task('g', 'Bread'), task('h', 'Coffee')] },
+      ] } });
+    }
     if (path === '/api/websites') {
       const c = (await config()).websites || { enabled: true, sites: [{ name: 'Home Assistant' }, { name: 'Jellyfin' }, { name: 'Blog' }] };
       const made = [{ state: 'up', code: 200, ms: 84, errorKind: null }, { state: 'up', code: 200, ms: 142, errorKind: null },
@@ -1489,6 +1500,9 @@
       }
       return json(await config(), 200, { 'X-Config-Version': String(cfgVersion()) });
     }
+    if (path === '/api/settings/mstodo') return json({ state: 'signedOut' });
+    if (path === '/api/settings/mstodo/signin' && method === 'POST') return json({ state: 'error', error: 'The demo cannot sign in to Microsoft.' });
+    if (path === '/api/settings/mstodo/signout' && method === 'POST') return json({ state: 'signedOut' });
     if (path === '/api/info') return json({ version: VERSION, os: window.__demoOs || 'windows', sensors: { lhm: 'connected' }, configPath: 'browser storage (demo)', logPath: '—', adb: 'demo', connected: true, devices: ['DEMO0001'], appMissing: [], usbProblem: null, webviewProblem: null });
     // Pairing over Wi-Fi: a placeholder pattern instead of real QR codes (the demo has no agent to pair with)
     if (path === '/api/pair/start' && method === 'POST') {

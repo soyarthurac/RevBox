@@ -164,6 +164,7 @@ AddMonitor<BambuMonitor>(builder.Services);
 AddMonitor<OctoPrintMonitor>(builder.Services);
 AddMonitor<WebsiteMonitor>(builder.Services);
 AddMonitor<TrelloMonitor>(builder.Services);
+AddMonitor<MsTodoService>(builder.Services);
 AddMonitor<ComputerTime>(builder.Services);
 builder.Services.AddSingleton<SteamLibrary>();
 // covers from the Steam store for the games found outside Steam: asked only while a widget's option is on (checked per request)
@@ -891,6 +892,27 @@ app.MapGet("/api/trello", (TrelloMonitor trello, ConfigStore cfg, HttpResponse r
 // Opens a card on this computer by its id, with the link the agent read for it (only with the asking widget's own option on).
 app.MapPost("/api/trello/open", (string? id, string? page, string? widget, TrelloMonitor trello) =>
     trello.Open(id, page, widget) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
+// To Do widget: the cached Microsoft To Do lists and their open tasks (a phone request never calls Microsoft to read).
+app.MapGet("/api/mstodo", (MsTodoService todo, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(todo.PhoneView());
+});
+// Marks a task from the list the phone was given completed (done=true) or not, in Microsoft To Do.
+app.MapPost("/api/mstodo/toggle", async (string? list, string? task, bool? done, MsTodoService todo, CancellationToken ct) =>
+    await todo.Toggle(list, task, done == true, ct) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
+// The Microsoft To Do sign-in (settings page only, like every /api/settings path): its state, a new device code, signing out.
+app.MapGet("/api/settings/mstodo", (MsTodoService todo, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(todo.SignInState());
+});
+app.MapPost("/api/settings/mstodo/signin", async (MsTodoService todo, CancellationToken ct) => Results.Json(await todo.StartSignIn(ct)));
+app.MapPost("/api/settings/mstodo/signout", (MsTodoService todo) =>
+{
+    todo.SignOut();
+    return Results.Json(todo.SignInState());
+});
 app.MapPost("/api/websites/test", async (WebsiteSite body, CancellationToken ct) =>
     Results.Json(await WebsiteMonitor.TestAsync(body, ct)));
 // Computer time: the totals and top apps one widget shows. The whole list of recorded apps and Clear are for Settings and stay local.

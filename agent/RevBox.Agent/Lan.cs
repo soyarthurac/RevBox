@@ -174,6 +174,9 @@ public static class Lan
         // the Task board widget: card titles, due dates, board, list and label names (read-only; never the key, the token or a
         // link), and opening a card on the PC by id, which the agent checks against the widget's own option and its own list
         || path == "/api/trello" || path == "/api/trello/open"
+        // the To Do widget: Microsoft To Do list names and open task titles, and ticking a task the phone was given (the
+        // sign-in, /api/settings/mstodo, stays local and never reaches the phone)
+        || path == "/api/mstodo" || path == "/api/mstodo/toggle"
         // the Computer time widget: the totals and the top apps' names that one widget shows (read-only; off unless switched
         // on in Settings). The list of all recorded apps and Clear, /api/computer-time/apps and /clear, stay local
         || path == "/api/computer-time"

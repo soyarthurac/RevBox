@@ -879,6 +879,15 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         </div>
       </div>
 
+      <div class="card" data-status="msTodo.enabled" data-area="connections">
+        <h3 data-i18n="s.mstodo.title">Microsoft To Do</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="msTodo.enabled" aria-labelledby="msTodoEnabledLabel"><span></span></label> <span id="msTodoEnabledLabel" data-i18n="s.mstodo.enable">Connect Microsoft To Do (for the To Do widget)</span></div>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.mstodo.hint">The agent reads your lists and their open tasks every 2 minutes, only while a To Do widget is on a page, and marks a task completed when you tap it on the phone. Register a free app of your own in Microsoft Entra, paste its Application (client) ID here, click Save, then Sign in. The sign-in stays on this computer: it never reaches the phone, this page or the log. Step by step: docs/MSTODO.md.</p>
+        <div class="field"><label for="msTodoClientId" data-i18n="s.mstodo.clientId">Application (client) ID</label><input id="msTodoClientId" type="text" data-bind="msTodo.clientId" placeholder="00000000-0000-0000-0000-000000000000" spellcheck="false" autocomplete="off"></div>
+        <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" type="button" id="msTodoSignIn" data-i18n="s.mstodo.signIn">Sign in</button><button class="btn" type="button" id="msTodoSignOut" data-i18n="s.mstodo.signOut" hidden>Sign out</button><span id="msTodoStatus" class="hint" aria-live="polite"></span></div>
+        <p id="msTodoCode" class="hint" style="margin:8px 0 0" hidden></p>
+      </div>
+
       <div class="card" data-status="klipper.enabled" data-area="connections" id="klipperCard">
         <h3 data-i18n="s.klipper.title">Klipper printers</h3>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="klipper.enabled" aria-labelledby="klipperEnabledLabel"><span></span></label> <span id="klipperEnabledLabel" data-i18n="s.klipper.enable">Read Klipper printers (for the Klipper printer widget)</span></div>
@@ -1446,6 +1455,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 <script src="../panel/locale-zz-octoprint.js"></script>
 <script src="../panel/locale-zz-websites.js"></script>
 <script src="../panel/locale-zz-trello.js"></script>
+<script src="../panel/locale-zz-mstodo.js"></script>
 <script src="../panel/locale-zz-computertime.js"></script>
 <script src="../panel/locale-zz-pagepicture.js"></script>
 <script src="../panel/locale-zz-changelog.js"></script>
@@ -3754,6 +3764,54 @@ for (const [field, flag, id] of [['key', 'keySet', 'trelloKey'], ['token', 'toke
     cfg.trello[field] = ''; $(id).value = ''; renderTrello(); changed();
   };
 }
+// Microsoft To Do: the sign-in is the device code flow. The agent asks Microsoft for a code, this page shows it, the user
+// enters it on Microsoft's own page, and the agent keeps the sign-in: this page only ever sees its state, never a token.
+let msTodoPoll = null;
+async function msTodoRequest(path = '', method = 'GET') {
+  const r = await fetch('/api/settings/mstodo' + path, { method, cache: 'no-store' });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || t('s.couldNotSave'));
+  return j;
+}
+function renderMsTodo(state) {
+  const s = state && typeof state.state === 'string' ? state : { state: 'signedOut' };
+  $('msTodoSignOut').hidden = s.state !== 'signedIn';
+  $('msTodoStatus').textContent = s.state === 'signedIn' ? t('s.mstodo.signedIn') : s.state === 'waiting' ? t('s.mstodo.waiting')
+    : s.state === 'error' ? (s.error || '') : t('s.mstodo.signedOut');
+  const code = $('msTodoCode');
+  code.hidden = !(s.state === 'waiting' && s.userCode);
+  if (code.hidden) { code.replaceChildren(); return; }
+  // the sentence is translated whole; the address and the code go where its {url} and {code} are
+  const url = /^https:\/\/([\w-]+\.)*microsoft(online)?\.com\//.test(s.verificationUri || '') ? s.verificationUri : 'https://microsoft.com/devicelogin';
+  const parts = t('s.mstodo.code', { url: '\u0001', code: '\u0002' }).split(/(\u0001|\u0002)/);
+  code.replaceChildren(...parts.map((p) => p === '\u0001' ? h('a', { href: url, target: '_blank', rel: 'noopener' }, url)
+    : p === '\u0002' ? h('b', { style: 'font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.08em;user-select:all' }, s.userCode) : p));
+}
+async function refreshMsTodo() {
+  clearTimeout(msTodoPoll);
+  let s;
+  try { s = await msTodoRequest(); } catch (_) { s = null; }
+  renderMsTodo(s);
+  // while a code is shown, look again every few seconds: the agent finishes the sign-in on its own
+  if (s?.state === 'waiting') msTodoPoll = setTimeout(refreshMsTodo, 3000);
+}
+$('msTodoSignIn').onclick = async (e) => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  try {
+    if (!await save()) return; // the agent signs in with the saved client ID
+    renderMsTodo(await msTodoRequest('/signin', 'POST'));
+    await refreshMsTodo();
+  } catch (error) { toast(error.message, true); }
+  finally { b.disabled = false; }
+};
+$('msTodoSignOut').onclick = async (e) => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  try { renderMsTodo(await msTodoRequest('/signout', 'POST')); }
+  catch (error) { toast(error.message, true); }
+  finally { b.disabled = false; }
+};
 // Remove was pressed for this section's saved secret: kept on the object but never saved (not enumerable), and gone with
 // it when the settings are loaded again. A redraw that shows Remove again (typing a new key, then something else
 // redrawing the form) must not turn an emptied field back into "keep the stored one".
@@ -5884,6 +5942,7 @@ function bindForm() {
   renderComputerTimeApps();
   renderSlack();
   renderTrello();
+  refreshMsTodo();
   renderOllamaKey();
   renderSlackScopes();
   renderClaudeDirs();
@@ -6055,6 +6114,7 @@ function fillDefaults() {
   cfg.steam ??= { enabled: false };
   cfg.slack ??= { enabled: false };
   cfg.trello ??= { enabled: false };
+  cfg.msTodo ??= { enabled: false, clientId: null };
   cfg.ollama ??= {};
   cfg.klipper ??= { enabled: false, printers: [] };
   cfg.bambu ??= { enabled: false, printers: [] };
