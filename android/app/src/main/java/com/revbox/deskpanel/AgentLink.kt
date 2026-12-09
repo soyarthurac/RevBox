@@ -900,7 +900,7 @@ class AgentLink(private val context: Context) {
             fun parse(uri: Uri?): PairLink? {
                 if (uri == null) return null
                 val raw = when {
-                    uri.scheme == "https" && uri.host == "soyarthurac.github.io" && uri.path?.startsWith("/revbox/pair") == true -> uri.encodedFragment
+                    uri.scheme == "https" && uri.host == "soyarthurac.github.io" && uri.path?.startsWith("/RevBox/pair") == true -> uri.encodedFragment
                     uri.scheme == "revbox" && uri.host == "pair" -> uri.encodedQuery
                     else -> null
                 } ?: return null

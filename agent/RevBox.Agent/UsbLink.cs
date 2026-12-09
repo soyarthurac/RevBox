@@ -116,7 +116,7 @@ public sealed partial class UsbLink(int port, string pin)
     /// </summary>
     internal static bool OwnsKeyProvider(string dumpsys) => OwnedProvider().IsMatch(dumpsys);
 
-    [GeneratedRegex(@"^\s*\[com\\.revbox\.deskpanel\.usb\]:\s*\r?\n\s*Provider\{[0-9a-f]+ com\\.revbox\.deskpanel/(?:\.|com\\.revbox\.deskpanel\.)UsbKeyProvider\}", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^\s*\[com\.revbox\.deskpanel\.usb\]:\s*\r?\n\s*Provider\{[0-9a-f]+ com\.revbox\.deskpanel/(?:\.|com\.revbox\.deskpanel\.)UsbKeyProvider\}", RegexOptions.Multiline)]
     private static partial Regex OwnedProvider();
 
     /// <summary>The app's versionName in "dumpsys package" output, or null.</summary>

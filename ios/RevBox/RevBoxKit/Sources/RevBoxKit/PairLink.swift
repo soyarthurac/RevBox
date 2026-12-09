@@ -42,7 +42,7 @@ public struct PairLink: Equatable, Identifiable, Sendable {
         let host = (components.host ?? "").lowercased()
 
         let raw: String
-        if scheme == "https" && host == "soyarthurac.github.io" && components.path.hasPrefix("/revbox/pair") {
+        if scheme == "https" && host == "soyarthurac.github.io" && components.path.hasPrefix("/RevBox/pair") {
             guard let fragment = components.percentEncodedFragment else { return nil }
             raw = fragment
         } else if scheme == "revbox" && host == "pair" {
