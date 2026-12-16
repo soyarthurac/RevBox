@@ -38,6 +38,14 @@ body[data-theme="midnight"] { --bg: #060a17; --card-rgb: 120, 150, 255; --card-a
 body[data-theme="warm"] { --bg: #0e0907; --card-rgb: 255, 196, 150; --card-alpha: .06; --card-hi: rgba(255, 196, 150, 0.1); --line: rgba(255, 196, 150, 0.1); --text: #f6ede5; --muted: #a8968a; --dim: #6f6259; }
 body[data-theme="graphite"] { --bg: #16181c; --card-alpha: .06; --card-hi: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.1); }
 body[data-theme="graphite"]::before { opacity: .45; }
+/* RevBox colour themes: RevBox blue (the logo), Nord, Forest, Ocean, Neon and Rose; each brings its own accent unless
+   one of your own is chosen (main.js THEME_ACCENTS) */
+body[data-theme="revbox"] { --bg: #050913; --card-rgb: 80, 140, 255; --card-alpha: .06; --card-hi: rgba(80, 140, 255, 0.1); --line: rgba(80, 140, 255, 0.12); --muted: #8e9bb8; }
+body[data-theme="nord"] { --bg: #1a1e26; --card-rgb: 216, 222, 233; --card-alpha: .05; --card-hi: rgba(216, 222, 233, 0.09); --line: rgba(216, 222, 233, 0.1); --text: #e5e9f0; --muted: #8f9bb0; --dim: #5f6a7d; }
+body[data-theme="forest"] { --bg: #050d08; --card-rgb: 134, 239, 172; --card-alpha: .05; --card-hi: rgba(134, 239, 172, 0.09); --line: rgba(134, 239, 172, 0.1); --text: #e8f5ec; --muted: #8aa596; --dim: #5a6e62; }
+body[data-theme="ocean"] { --bg: #03101a; --card-rgb: 103, 232, 249; --card-alpha: .055; --card-hi: rgba(103, 232, 249, 0.09); --line: rgba(103, 232, 249, 0.11); --text: #e9f7fb; --muted: #86a3b3; --dim: #587080; }
+body[data-theme="neon"] { --bg: #0c0616; --card-rgb: 232, 121, 249; --card-alpha: .06; --card-hi: rgba(232, 121, 249, 0.1); --line: rgba(232, 121, 249, 0.13); --text: #fbefff; --muted: #a996bd; --dim: #6e5d80; }
+body[data-theme="rose"] { --bg: #12070b; --card-rgb: 251, 113, 133; --card-alpha: .055; --card-hi: rgba(251, 113, 133, 0.09); --line: rgba(251, 113, 133, 0.11); --text: #fdf0f2; --muted: #b0939a; --dim: #765c62; }
 #dots i.on { background: color-mix(in srgb, var(--accent, #fff) 55%, white); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

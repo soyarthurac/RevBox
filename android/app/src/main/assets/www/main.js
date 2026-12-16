@@ -4781,13 +4781,21 @@ function systemThemeChanged() {
 window.onAndroidTheme = systemThemeChanged;
 if (lightQuery?.addEventListener) lightQuery.addEventListener('change', systemThemeChanged);
 
+/** Every theme but the default one (Settings › Display › Theme). */
+export const THEMES = ['amoled', 'midnight', 'warm', 'graphite', 'white', 'instrument', 'terminal', 'neumorphism', 'depth', 'revbox', 'nord', 'forest', 'ocean', 'neon', 'rose', 'win11', 'macos', 'liquidglass', 'oneui', 'harmonyos', 'hyperos'];
+/** The system-style themes (theme-os.css), marked with data-os on <html>. */
+const OS_THEMES = ['win11', 'macos', 'liquidglass', 'oneui', 'harmonyos', 'hyperos'];
+/** The accent a theme brings while the accent colour is the stock teal. */
+const THEME_ACCENTS = { instrument: '255, 106, 43', terminal: '51, 255, 102', revbox: '41, 121, 255', nord: '136, 192, 208', forest: '74, 222, 128', ocean: '34, 211, 238', neon: '232, 121, 249', rose: '251, 113, 133', win11: '96, 205, 255', macos: '10, 132, 255', liquidglass: '120, 200, 255', oneui: '62, 145, 255', harmonyos: '64, 128, 255', hyperos: '255, 105, 0' };
+
 function applyTheme() {
   const chosen = cfg.display?.theme;
   const theme = chosen === 'system' ? (systemIsLight() ? 'white' : 'default') : chosen;
-  const name = ['amoled', 'midnight', 'warm', 'graphite', 'white', 'instrument', 'terminal', 'neumorphism', 'depth'].includes(theme) ? theme : 'default';
+  const name = THEMES.includes(theme) ? theme : 'default';
   document.body.dataset.theme = name;
   // on <html> too: theme-instrument.css sets its colours there, for everything under it (#1260)
   document.documentElement.dataset.theme = name;
+  document.documentElement.toggleAttribute('data-os', OS_THEMES.includes(name));
   depthMotion(name === 'depth');
   return name;
 }
@@ -4803,10 +4811,10 @@ export function applyDisplay() {
   // user chose a colour of their own (#1260)
   // and the terminal theme its phosphor green
   const stock = !d.accent || d.accent.toLowerCase() === '#2dd4bf';
-  const accent = (theme === 'instrument' || theme === 'terminal') && stock ? null : hexToRgb(d.accent);
+  const accent = THEME_ACCENTS[theme] && stock ? null : hexToRgb(d.accent);
   const before = DEFAULT_AMBIENT;
   const beforeTint = artTint;
-  DEFAULT_AMBIENT = accent || (theme === 'instrument' ? '255, 106, 43' : theme === 'terminal' ? '51, 255, 102' : '45, 212, 191');
+  DEFAULT_AMBIENT = accent || THEME_ACCENTS[theme] || '45, 212, 191';
   document.documentElement.style.setProperty('--accent', `rgb(${DEFAULT_AMBIENT})`);
   artTint = d.artTint !== false;
   if (before !== DEFAULT_AMBIENT || beforeTint !== artTint || !artTint) setAmbient(artTint ? currentArtColor : null);
