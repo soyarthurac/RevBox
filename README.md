@@ -34,7 +34,7 @@
 PC stats, AI coding sessions, music and touch controls over USB or Wi-Fi.<br>
 Windows, Linux and macOS. No root, RevBox account or cloud service required.</p>
 
-<p align="center"><sub>RevBox is based on <a href="https://github.com/ersinkoc/phonebox">PhoneBox</a> by Ersin KOÇ, used under the MIT License (see <a href="LICENSE">LICENSE</a>).</sub></p>
+<p align="center"><sub>Based on <a href="https://github.com/ersinkoc/phonebox">PhoneBox</a> by <a href="https://github.com/ersinkoc">Ersin KOÇ</a> · RevBox by <a href="https://github.com/soyarthurac">Arthur (@soyarthurac)</a> · MIT License (see <a href="#credits">Credits</a>)</sub></p>
 
 <p align="center">
   <a href="https://soyarthurac.github.io/RevBox/"><b>Try the live demo</b></a> ·
@@ -101,10 +101,6 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 Setup downloads the latest release, checks its SHA-256 checksum, offers missing dependencies and start-at-login,
 and opens the settings at <http://127.0.0.1:27765>. It can also install the Android app over USB.
 Run setup again to update or repair the installation while keeping settings and pairings.
-
-> **Windows signing:** release agents are still unsigned: SignPath Foundation accepted RevBox and test signing works, and releases are signed once its release certificate is issued.
-> SmartScreen or antivirus software may warn or block them. See the [code signing policy](#code-signing-policy)
-> and [installation warnings](docs/SETUP.md#quick-start). USB debugging should be authorized only on computers you trust.
 
 Read the scripts before running them: [Windows](setup.ps1) · [Linux/macOS](setup.sh).
 The [installation guide](docs/SETUP.md) covers options, dependencies, install paths, troubleshooting and uninstalling.
@@ -256,42 +252,11 @@ Open <http://127.0.0.1:8790/panel/> or <http://127.0.0.1:8790/settings/>.
 See [development commands](docs/DEVELOPMENT.md#development) for running the agent, building the APK and testing changes.
 Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/).
-
-- **Windows agent:** SignPath Foundation accepted the project and a test-signed build passed; releases stay unsigned
-  until the Foundation's release certificate is issued.
-  The intended signing target is `RevBoxAgent.exe` in the `win-x64` and `win-arm64` release zips, built by the
-  [release workflow](.github/workflows/release.yml). Every signing request requires manual approval.
-  Bundled runtime and library notices are in [THIRD-PARTY-NOTICES.txt](agent/RevBox.Agent/THIRD-PARTY-NOTICES.txt).
-- **Android app:** release APKs use the project's own signing key, independently of SignPath.
-- **Team roles:** committer, reviewer and signing approver: [soyarthurac](https://github.com/soyarthurac).
-  Pull requests from other contributors are reviewed before merging.
-- **Privacy:** see the [privacy policy](PRIVACY.md).
-
 ## Thanks
 
-People who tested RevBox on their own hardware:
+People who tested PhoneBox, the project RevBox is based on, on their own hardware:
 
 - [anandyakshit](https://github.com/anandyakshit): Android 7 support, on an Android 7.1.1 phone ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
-
-## Sponsor
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="docs/sponsors/wrongstack.svg" width="900" alt="Sponsored by WrongStack — open-source AI coding with durable memory and multi-agent workflows. Explore wrongstack.com.">
-  </a>
-</p>
-<p align="center">
-  <strong>Supported by <a href="https://wrongstack.com">WrongStack</a></strong> ·
-  An open-source AI coding agent that remembers your codebase.<br>
-  <a href="https://wrongstack.com"><strong>Explore WrongStack →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>View on GitHub &amp; give it a star ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
 
 ## Star History
 
@@ -302,6 +267,19 @@ People who tested RevBox on their own hardware:
     <img alt="Star history of soyarthurac/RevBox" src="https://api.star-history.com/svg?repos=soyarthurac/RevBox&type=Date">
   </picture>
 </a>
+
+## Credits
+
+RevBox is built on **[PhoneBox](https://github.com/ersinkoc/phonebox)**, created by
+**[Ersin KOÇ](https://github.com/ersinkoc)** together with the PhoneBox contributors. RevBox would not exist without
+their work: most of what it does comes from PhoneBox.
+
+- **Original project and author:** PhoneBox, by Ersin KOÇ ([@ersinkoc](https://github.com/ersinkoc)) and the
+  [PhoneBox contributors](https://github.com/ersinkoc/phonebox/graphs/contributors).
+- **RevBox developer:** Arthur ([@soyarthurac](https://github.com/soyarthurac)), who builds RevBox on PhoneBox's
+  base: its own name, icon and ports, the Microsoft To Do widget, app logos on shortcuts, the Home page and more.
+
+Both are free software under the [MIT License](LICENSE). The original copyright notice is kept in it.
 
 ## License
 

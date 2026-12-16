@@ -89,10 +89,6 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 Το πρόγραμμα εγκατάστασης κατεβάζει την τελευταία έκδοση, ελέγχει το άθροισμα SHA-256, προτείνει τις εξαρτήσεις που λείπουν και την εκκίνηση κατά τη σύνδεση, και ανοίγει τις ρυθμίσεις στη διεύθυνση <http://127.0.0.1:27765>. Μπορεί επίσης να εγκαταστήσει την εφαρμογή Android μέσω USB.
 Εκτελέστε ξανά το πρόγραμμα εγκατάστασης για ενημέρωση ή επισκευή της εγκατάστασης, διατηρώντας τις ρυθμίσεις και τις συζεύξεις.
 
-> **Υπογραφή στα Windows:** οι πράκτορες των εκδόσεων δεν είναι ακόμη υπογεγραμμένοι: το SignPath Foundation αποδέχτηκε το RevBox και η δοκιμαστική υπογραφή λειτουργεί· οι εκδόσεις θα υπογράφονται μόλις εκδοθεί το πιστοποιητικό εκδόσεων.
-> Το SmartScreen ή το antivirus ενδέχεται να εμφανίσουν προειδοποίηση ή να τους μπλοκάρουν. Δείτε την [πολιτική υπογραφής κώδικα](#πολιτική-υπογραφής-κώδικα)
-> και τις [προειδοποιήσεις εγκατάστασης](SETUP.md#quick-start). Εγκρίνετε τον εντοπισμό σφαλμάτων USB μόνο σε υπολογιστές που εμπιστεύεστε.
-
 Διαβάστε τα scripts πριν τα εκτελέσετε: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
 Ο [οδηγός εγκατάστασης](SETUP.md) καλύπτει επιλογές, εξαρτήσεις, διαδρομές εγκατάστασης, αντιμετώπιση προβλημάτων και απεγκατάσταση.
 
@@ -202,41 +198,11 @@ python tools/demo-server.py
 Δείτε τις [εντολές ανάπτυξης](DEVELOPMENT.md#development) για την εκτέλεση του πράκτορα, το build του APK και τη δοκιμή των αλλαγών.
 Οι συνεισφορές είναι ευπρόσδεκτες· ξεκινήστε από το [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Πολιτική υπογραφής κώδικα
-
-Δωρεάν υπογραφή κώδικα από το [SignPath.io](https://about.signpath.io/), πιστοποιητικό από το
-[SignPath Foundation](https://signpath.org/).
-
-- **Πράκτορας Windows:** το SignPath Foundation αποδέχτηκε το έργο και μια δοκιμαστικά υπογεγραμμένη έκδοση πέρασε τον έλεγχο· οι εκδόσεις μένουν χωρίς υπογραφή μέχρι να εκδοθεί το πιστοποιητικό εκδόσεων του Foundation.
-  Στόχος της υπογραφής είναι το `RevBoxAgent.exe` στο zip έκδοσης `win-x64`, που χτίζεται από τη
-  [ροή εργασίας έκδοσης](../.github/workflows/release.yml). Κάθε αίτημα υπογραφής απαιτεί χειροκίνητη έγκριση.
-  Οι ειδοποιήσεις για το runtime και τις βιβλιοθήκες που περιλαμβάνονται βρίσκονται στο [THIRD-PARTY-NOTICES.txt](../agent/RevBox.Agent/THIRD-PARTY-NOTICES.txt).
-- **Εφαρμογή Android:** τα APK των εκδόσεων χρησιμοποιούν το δικό τους κλειδί υπογραφής του έργου, ανεξάρτητα από το SignPath.
-- **Ρόλοι ομάδας:** committer, reviewer και εγκρίνων υπογραφής: [soyarthurac](https://github.com/soyarthurac).
-  Τα pull requests από άλλους συνεισφέροντες ελέγχονται πριν από τη συγχώνευση.
-- **Απόρρητο:** δείτε την [πολιτική απορρήτου](../PRIVACY.md).
-
 ## Ευχαριστίες
 
 Άνθρωποι που δοκίμασαν το RevBox στο δικό τους υλικό:
 
 - [anandyakshit](https://github.com/anandyakshit): υποστήριξη Android 7, σε τηλέφωνο με Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
-
-## Χορηγός
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="sponsors/wrongstack.svg" width="900" alt="Με χορηγία της WrongStack — προγραμματισμός με AI ανοιχτού κώδικα με διαρκή μνήμη και ροές εργασίας πολλών πρακτόρων. Εξερευνήστε το wrongstack.com.">
-  </a>
-</p>
-<p align="center">
-  <strong>Με την υποστήριξη της <a href="https://wrongstack.com">WrongStack</a></strong> ·
-  Ένας πράκτορας προγραμματισμού με AI ανοιχτού κώδικα που θυμάται τον κώδικά σας.<br>
-  <a href="https://wrongstack.com"><strong>Εξερευνήστε τη WrongStack →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>Δείτε το στο GitHub &amp; δώστε ένα αστέρι ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
 
 ## Ιστορικό αστεριών
 
@@ -247,6 +213,19 @@ python tools/demo-server.py
     <img alt="Ιστορικό αστεριών του soyarthurac/RevBox" src="https://api.star-history.com/svg?repos=soyarthurac/RevBox&type=Date">
   </picture>
 </a>
+
+## Credits
+
+RevBox is built on **[PhoneBox](https://github.com/ersinkoc/phonebox)**, created by
+**[Ersin KOÇ](https://github.com/ersinkoc)** together with the PhoneBox contributors. RevBox would not exist without
+their work: most of what it does comes from PhoneBox.
+
+- **Original project and author:** PhoneBox, by Ersin KOÇ ([@ersinkoc](https://github.com/ersinkoc)) and the
+  [PhoneBox contributors](https://github.com/ersinkoc/phonebox/graphs/contributors).
+- **RevBox developer:** Arthur ([@soyarthurac](https://github.com/soyarthurac)), who builds RevBox on PhoneBox's
+  base: its own name, icon and ports, the Microsoft To Do widget, app logos on shortcuts, the Home page and more.
+
+Both are free software under the [MIT License](../LICENSE). The original copyright notice is kept in it.
 
 ## Άδεια χρήσης
 

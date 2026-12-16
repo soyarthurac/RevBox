@@ -102,6 +102,20 @@ Abre <http://127.0.0.1:27765>, elige una plantilla en **Páginas**, organiza tus
 | [Desarrollo](DEVELOPMENT.md) | Arquitectura, demo local, compilación y pruebas |
 | [Privacidad](../PRIVACY.md) | Conexiones salientes y seguridad |
 
+## Créditos
+
+RevBox está construido sobre **[PhoneBox](https://github.com/ersinkoc/phonebox)**, creado por
+**[Ersin KOÇ](https://github.com/ersinkoc)** junto con los colaboradores de PhoneBox. RevBox no existiría sin su
+trabajo: la mayor parte de lo que hace viene de PhoneBox.
+
+- **Proyecto y autor original:** PhoneBox, de Ersin KOÇ ([@ersinkoc](https://github.com/ersinkoc)) y los
+  [colaboradores de PhoneBox](https://github.com/ersinkoc/phonebox/graphs/contributors).
+- **Desarrollador de RevBox:** Arthur ([@soyarthurac](https://github.com/soyarthurac)), que desarrolla RevBox sobre
+  la base de PhoneBox: nombre, icono y puertos propios, el widget de Microsoft To Do, logos de apps en los atajos, la
+  página de inicio y más.
+
+Ambos son software libre bajo la [licencia MIT](../LICENSE), que conserva el aviso de copyright original.
+
 ## Licencia
 
 [MIT](../LICENSE)

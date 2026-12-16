@@ -98,10 +98,6 @@ Instalarea descarcă ultima versiune, îi verifică suma de control SHA-256, ofe
 apoi deschide setările la <http://127.0.0.1:27765>. Poate instala și aplicația Android prin USB.
 Rulează din nou instalarea pentru a actualiza sau repara instalarea; setările și asocierile se păstrează.
 
-> **Semnare pe Windows:** agenții publicați sunt încă nesemnați: SignPath Foundation a acceptat RevBox și semnarea de test funcționează, iar versiunile vor fi semnate după emiterea certificatului de lansare.
-> SmartScreen sau antivirusul te pot avertiza sau îi pot bloca. Vezi [politica de semnare a codului](#politica-de-semnare-a-codului)
-> și [avertismentele de instalare](SETUP.md#quick-start). Autorizează depanarea USB doar pe computere în care ai încredere.
-
 Citește scripturile înainte să le rulezi: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
 [Ghidul de instalare](SETUP.md) acoperă opțiunile, dependențele, căile de instalare, depanarea și dezinstalarea.
 
@@ -236,42 +232,11 @@ Deschide <http://127.0.0.1:8790/panel/> sau <http://127.0.0.1:8790/settings/>.
 Vezi [comenzile de dezvoltare](DEVELOPMENT.md#development) pentru rularea agentului, compilarea APK-ului și testarea modificărilor.
 Contribuțiile sunt binevenite; începe cu [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Politica de semnare a codului
-
-Semnare gratuită a codului oferită de [SignPath.io](https://about.signpath.io/), certificat oferit de
-[SignPath Foundation](https://signpath.org/).
-
-- **Agentul Windows:** SignPath Foundation a acceptat proiectul și un build semnat de test a trecut verificarea; versiunile rămân nesemnate
-  până la emiterea certificatului de lansare al Fundației.
-  Ținta de semnare prevăzută este `RevBoxAgent.exe` din arhivele zip `win-x64` și `win-arm64`, compilate de
-  [fluxul de lansare](../.github/workflows/release.yml). Fiecare cerere de semnare necesită aprobare manuală.
-  Notificările pentru mediul de rulare și bibliotecile incluse se află în [THIRD-PARTY-NOTICES.txt](../agent/RevBox.Agent/THIRD-PARTY-NOTICES.txt).
-- **Aplicația Android:** APK-urile publicate folosesc cheia de semnare proprie a proiectului, independent de SignPath.
-- **Roluri în echipă:** committer, reviewer și aprobator de semnare: [soyarthurac](https://github.com/soyarthurac).
-  Pull request-urile altor contribuitori sunt verificate înainte de îmbinare.
-- **Confidențialitate:** vezi [politica de confidențialitate](../PRIVACY.md).
-
 ## Mulțumiri
 
 Persoane care au testat RevBox pe propriul hardware:
 
 - [anandyakshit](https://github.com/anandyakshit): suport pentru Android 7, pe un telefon cu Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
-
-## Sponsor
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="sponsors/wrongstack.svg" width="900" alt="Sponsored by WrongStack — open-source AI coding with durable memory and multi-agent workflows. Explore wrongstack.com.">
-  </a>
-</p>
-<p align="center">
-  <strong>Susținut de <a href="https://wrongstack.com">WrongStack</a></strong> ·
-  Un agent de programare AI open-source care îți ține minte codul.<br>
-  <a href="https://wrongstack.com"><strong>Descoperă WrongStack →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>Vezi pe GitHub și dă-i o stea ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
 
 ## Istoricul stelelor
 
@@ -282,6 +247,19 @@ Persoane care au testat RevBox pe propriul hardware:
     <img alt="Star history of soyarthurac/RevBox" src="https://api.star-history.com/svg?repos=soyarthurac/RevBox&type=Date">
   </picture>
 </a>
+
+## Credits
+
+RevBox is built on **[PhoneBox](https://github.com/ersinkoc/phonebox)**, created by
+**[Ersin KOÇ](https://github.com/ersinkoc)** together with the PhoneBox contributors. RevBox would not exist without
+their work: most of what it does comes from PhoneBox.
+
+- **Original project and author:** PhoneBox, by Ersin KOÇ ([@ersinkoc](https://github.com/ersinkoc)) and the
+  [PhoneBox contributors](https://github.com/ersinkoc/phonebox/graphs/contributors).
+- **RevBox developer:** Arthur ([@soyarthurac](https://github.com/soyarthurac)), who builds RevBox on PhoneBox's
+  base: its own name, icon and ports, the Microsoft To Do widget, app logos on shortcuts, the Home page and more.
+
+Both are free software under the [MIT License](../LICENSE). The original copyright notice is kept in it.
 
 ## Licență
 

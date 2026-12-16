@@ -88,8 +88,6 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 
 Kurulum en son sürümü indirir, SHA-256 sağlama toplamını doğrular, eksik bağımlılıkları ve oturum açılışında başlatmayı sunar ve <http://127.0.0.1:27765> adresinde ayarları açar. Android uygulamasını USB üzerinden de yükleyebilir. Ayarları ve eşleştirmeleri koruyarak güncellemek veya onarmak için kurulumu tekrar çalıştırabilirsiniz.
 
-> **Windows imzalama:** sürüm ajanları henüz imzasızdır: SignPath Foundation RevBox'ı kabul etti ve test imzalama çalışıyor; sürümler, Foundation'ın sürüm sertifikası verilince imzalanacak. SmartScreen veya antivirüs yazılımları uyarı verebilir. Bkz. [kod imzalama politikası](#kod-imzalama-politikası) ve [kurulum uyarıları](SETUP.md#quick-start). USB hata ayıklamaya yalnızca güvendiğiniz bilgisayarlarda izin verin.
-
 Çalıştırmadan önce betikleri inceleyin: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
 [Kurulum kılavuzu](SETUP.md) seçenekleri, bağımlılıkları, kurulum yollarını, sorun gidermeyi ve kaldırmayı kapsar.
 
@@ -160,31 +158,6 @@ python tools/demo-server.py
 
 <http://127.0.0.1:8790/panel/> veya <http://127.0.0.1:8790/settings/> adresini açın.
 
-## Kod imzalama politikası
-
-Ücretsiz kod imzalama [SignPath.io](https://about.signpath.io/) tarafından, sertifika ise [SignPath Foundation](https://signpath.org/) tarafından sağlanmaktadır.
-
-- **Windows ajanı:** SignPath Foundation projeyi kabul etti ve test imzalı bir derleme başarılı oldu; sürümler, Foundation'ın sürüm sertifikası verilene kadar imzasız kalır.
-- **Android uygulaması:** Sürüm APK'ları SignPath'ten bağımsız olarak projenin kendi imzalama anahtarını kullanır.
-- **Ekip rolleri:** Commit, inceleme ve imzalama onaylayıcısı: [soyarthurac](https://github.com/soyarthurac).
-- **Gizlilik:** Bkz. [gizlilik politikası](../PRIVACY.md).
-
-## Sponsor
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="sponsors/wrongstack.svg" width="900" alt="WrongStack tarafından desteklenmektedir">
-  </a>
-</p>
-<p align="center">
-  <strong><a href="https://wrongstack.com">WrongStack</a> tarafından desteklenmektedir</strong> ·
-  Kod tabanınızı hatırlayan açık kaynaklı yapay zekâ kodlama ajanı.<br>
-  <a href="https://wrongstack.com"><strong>WrongStack'i Keşfet →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>GitHub'da görüntüle ve yıldız ver ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
-
 ## Star History
 
 <a href="https://www.star-history.com/#soyarthurac/RevBox&Date">
@@ -194,6 +167,19 @@ python tools/demo-server.py
     <img alt="soyarthurac/RevBox yıldız geçmişi" src="https://api.star-history.com/svg?repos=soyarthurac/RevBox&type=Date">
   </picture>
 </a>
+
+## Credits
+
+RevBox is built on **[PhoneBox](https://github.com/ersinkoc/phonebox)**, created by
+**[Ersin KOÇ](https://github.com/ersinkoc)** together with the PhoneBox contributors. RevBox would not exist without
+their work: most of what it does comes from PhoneBox.
+
+- **Original project and author:** PhoneBox, by Ersin KOÇ ([@ersinkoc](https://github.com/ersinkoc)) and the
+  [PhoneBox contributors](https://github.com/ersinkoc/phonebox/graphs/contributors).
+- **RevBox developer:** Arthur ([@soyarthurac](https://github.com/soyarthurac)), who builds RevBox on PhoneBox's
+  base: its own name, icon and ports, the Microsoft To Do widget, app logos on shortcuts, the Home page and more.
+
+Both are free software under the [MIT License](../LICENSE). The original copyright notice is kept in it.
 
 ## Lisans
 
