@@ -45,7 +45,7 @@ for (const distance of [undefined, 2]) {
     const body = page.locator('body');
     const dots = page.locator('#dots');
     await expect(body).toHaveClass(/shifted/);
-    await expect(page.locator('#pager .page').first()).toHaveCSS('padding-bottom', '17px');
+    await expect(page.locator('#pager .page').first()).toHaveCSS('padding-bottom', '32px'); // the room RevBox keeps under the widgets for the page dots
     await page.addStyleTag({ content: 'body.shifted { transition: none !important }' });
     const before = await dots.boundingBox();
     expect(await shift(page)).toBe('0px 0px');
