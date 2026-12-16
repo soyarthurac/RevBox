@@ -1196,6 +1196,12 @@
     }
     // Open windows: made-up windows of the demo computer; an action only answers ok (the demo has no windows to move)
     if (path === '/api/windows/action' && method === 'POST') return json({ ok: true });
+    // a program's icon (the Open windows widget asks by process name): a made-up tile with its first letter
+    if (path === '/api/procs/icon') {
+      const name = String(q.get('name') || '?'), hue = [...name].reduce((a, c) => a + c.charCodeAt(0) * 7, 0) % 360;
+      return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="hsl(${hue} 55% 45%)"/><text x="16" y="22" font-family="sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">${name.slice(0, 1).toUpperCase().replace(/[<&]/g, '')}</text></svg>`,
+        { headers: { 'Content-Type': 'image/svg+xml' } });
+    }
     if (path === '/api/windows') {
       const win = (id, title, process, app, front = false, minimized = false) => ({ id, title, process, app, front, minimized });
       return json({ supported: true, enabled: true, windows: [

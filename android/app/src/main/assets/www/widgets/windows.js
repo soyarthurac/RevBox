@@ -8,6 +8,20 @@ import { every } from './helpers.js';
 // whether it is the one in front. With the widget's "Allow switching and closing windows" option on, a tap brings a
 // window to the front and its small buttons minimize, maximize or close it (closing asks the app, like its X button).
 
+// Program icons by process name, fetched once with the panel header (as the Processes widget does: a plain <img> would
+// let any page in a widget's frame learn which programs run) and kept as blob URLs for the panel's lifetime.
+const ICONS = new Map();
+function iconUrl(proc) {
+  if (!proc) return Promise.resolve(null);
+  if (!ICONS.has(proc)) {
+    ICONS.set(proc, fetch(`${API}/procs/icon?name=${encodeURIComponent(proc)}`, { headers: PANEL_HEADERS })
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((blob) => (blob ? URL.createObjectURL(blob) : null))
+      .catch(() => null));
+  }
+  return ICONS.get(proc);
+}
+
 W.windows = {
   needs: ['tick'],
   create(box, { o, w, page }) {
@@ -41,12 +55,15 @@ W.windows = {
     };
 
     const icon = (proc) => {
-      const img = h('img', 'ow-icon');
-      img.alt = '';
-      img.loading = 'lazy';
-      img.src = `${API}/procs/icon?name=${encodeURIComponent(proc)}`;
-      img.onerror = () => { img.replaceWith(h('span', 'ow-icon ow-letter', (proc || '?').slice(0, 1).toUpperCase())); };
-      return img;
+      const letter = h('span', 'ow-icon ow-letter', (proc || '?').slice(0, 1).toUpperCase());
+      iconUrl(proc).then((url) => {
+        if (!url || !letter.isConnected) return;
+        const img = h('img', 'ow-icon');
+        img.alt = '';
+        img.src = url;
+        letter.replaceWith(img);
+      });
+      return letter;
     };
 
     const small = (label, glyph, fn) => {

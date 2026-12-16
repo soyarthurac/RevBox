@@ -3084,7 +3084,12 @@ export function frameSwipe(dir) {
   else goPage(i, false, true);
 }
 /** The width of one page: the pager's, which a docked side page bar makes narrower than the window. */
-const pageWidth = () => pager.clientWidth || window.innerWidth;
+// Pages side by side (the default) or one above the other (Settings › Display › Page direction: vertical), where a
+// swipe up or down turns the page. Everything that measures or moves the pager goes through these three.
+export const pagerVertical = () => cfg.display?.pageDirection === 'vertical';
+const pageWidth = () => (pagerVertical() ? pager.clientHeight || window.innerHeight : pager.clientWidth || window.innerWidth);
+const pagerPos = () => (pagerVertical() ? pager.scrollTop : pager.scrollLeft);
+const setPagerPos = (v) => { if (pagerVertical()) { pager.scrollTop = v; pager.scrollLeft = 0; } else { pager.scrollLeft = v; pager.scrollTop = 0; } };
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 export const scrollBehavior = () => eInk || reducedMotion.matches ? 'auto' : 'smooth';
 
@@ -3138,7 +3143,7 @@ function ringCenter(c = curPage) {
   ringShift = shift;
   [...pager.children].forEach((sec, i) => { sec.style.order = shift ? String(slotOf(i)) : ''; });
   pager.style.scrollSnapType = 'none'; // as in goPage(): a snap must not animate the jump
-  pager.scrollLeft = slotOf(c) * pageWidth();
+  setPagerPos(slotOf(c) * pageWidth());
   clearTimeout(snapTimer);
   snapTimer = setTimeout(() => (pager.style.scrollSnapType = ''), 120);
 }
@@ -3151,7 +3156,7 @@ export function ringSettle() {
   if (!ringOn() && !ringShift) return;
   ringTimer = setTimeout(() => {
     if (ringFingers > 0 || wrapping || subOpen >= 0) return;
-    const at = pager.scrollLeft / pageWidth();
+    const at = pagerPos() / pageWidth();
     if (Math.abs(at - Math.round(at)) < 0.02) ringCenter(pageAt(Math.round(at)));
   }, 150);
 }
@@ -3196,7 +3201,7 @@ export function goPage(i, instant = false, raw = false, auto = false) {
     pager.classList.toggle('sub-open', sub);
     document.body.classList.toggle('on-sub-page', sub);
     [...pager.children].forEach((sec, n) => sec.classList.toggle('sub-on', n === subOpen));
-    pager.scrollLeft = sub ? 0 : slotOf(i) * pageWidth();
+    setPagerPos(sub ? 0 : slotOf(i) * pageWidth());
     onScroll();   // turns the page, and ringSettle() inside it re-centres the ring if the page sits in an end slot
     applyPageBar();
     clearTimeout(snapTimer);
@@ -3231,7 +3236,7 @@ export function goPage(i, instant = false, raw = false, auto = false) {
     whenDone(out, swap);
     return;
   }
-  if (!instant && scrollBehavior() === 'smooth') { cancelPageJump(); pager.scrollTo({ left: slotOf(i) * pageWidth(), behavior: 'smooth' }); return; }
+  if (!instant && scrollBehavior() === 'smooth') { cancelPageJump(); pager.scrollTo({ [pagerVertical() ? 'top' : 'left']: slotOf(i) * pageWidth(), behavior: 'smooth' }); return; }
   cancelPageJump();
   jump();
 }
@@ -3578,7 +3583,7 @@ export function flashTitle() {
 
 export function onScroll() {
   ringSettle();
-  const p = subOpen >= 0 ? subOpen : Math.min(mainCount - 1, pageAt(Math.round(pager.scrollLeft / pageWidth())));
+  const p = subOpen >= 0 ? subOpen : Math.min(mainCount - 1, pageAt(Math.round(pagerPos() / pageWidth())));
   if (p === curPage) return;
   const prev = curPage;
   curPage = p;
@@ -3772,12 +3777,15 @@ export function applyPageBar() {
   const mode = pageBarMode(), side = pageBarSide(), edge = controlsSide();
   const docked = mode === 'bar' && mainCount > 1;
   const shown = docked || (mode === 'auto' && pageBarOpen && curPage < mainCount); // on a sub page only Back shows, in the dots' own place
-  const key = `${mode}|${side}|${docked}|${shown}|${edge}`;
+  const vertical = pagerVertical();
+  const key = `${mode}|${side}|${docked}|${shown}|${edge}|${vertical}`;
   if (key === pageBarKey) return;
-  const [wasMode, wasSide, wasDocked] = pageBarKey.split('|');
-  const reflow = (wasDocked === 'true') !== docked || (docked && (wasMode !== mode || wasSide !== side));
+  const [wasMode, wasSide, wasDocked, , , wasVertical] = pageBarKey.split('|');
+  const reflow = (wasDocked === 'true') !== docked || (docked && (wasMode !== mode || wasSide !== side))
+    || (wasVertical !== undefined && (wasVertical === 'true') !== vertical);
   pageBarKey = key;
   const b = document.body.classList;
+  b.toggle('pager-vertical', vertical);   // pages one above the other: swipe up or down to turn them
   b.toggle('pagebar-docked', docked);
   b.toggle('dots-hidden', mode === 'hidden'); // swipes, the volume keys and a long press on an empty spot still work (#475)
   b.toggle('pagebar-left', side === 'left');
@@ -3932,7 +3940,7 @@ let swipeLastX = 0, swipeLastY = 0;
 function swipeTurnsPage(el) {
   for (let n = el; n && n !== pager; n = n.parentElement) {
     const ta = getComputedStyle(n).touchAction;
-    if (ta !== 'auto' && ta !== 'manipulation' && !/pan-(x|left|right)/.test(ta)) return false;
+    if (ta !== 'auto' && ta !== 'manipulation' && !(pagerVertical() ? /pan-(y|up|down)/ : /pan-(x|left|right)/).test(ta)) return false;
   }
   return true;
 }
@@ -3965,8 +3973,10 @@ pager.addEventListener('touchmove', (e) => {
 function finishSwipe(x, y) {
   swipeTracking = false;
   if (mainCount < 2 || heldDrag()) return;
-  const dx = x - swipeStartX;
-  const dy = y - swipeStartY;
+  // along the pager and across it: sideways for pages side by side, up and down for pages one above the other
+  const vertical = pagerVertical();
+  const dx = vertical ? y - swipeStartY : x - swipeStartX;
+  const dy = vertical ? x - swipeStartX : y - swipeStartY;
   const dt = Date.now() - swipeStartTime;
 
   if (dt < 700 && Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
@@ -3989,7 +3999,7 @@ function wrapTo(i, dir) {
   haptic();
   if (scrollBehavior() === 'auto' || typeof pager.animate !== 'function') { goPage(i, true); return; }
   wrapping = true;
-  const at = (s) => `translateX(${s * 8}%)`;
+  const at = (s) => `${pagerVertical() ? 'translateY' : 'translateX'}(${s * 8}%)`;
   // forwards, so the old page stays out of view until the new one starts to come in
   const out = pager.animate([{ transform: 'none', opacity: 1 }, { transform: at(-dir), opacity: 0 }],
     { duration: 120, easing: 'ease-in', fill: 'forwards' });

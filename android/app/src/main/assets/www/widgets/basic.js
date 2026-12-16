@@ -1755,8 +1755,14 @@ W.shortcuts = {
     }
     const cols = Math.min(8, Math.max(1, o.columns || 4));
     const grid = h('div', 'deck-grid', ...list.map((s) => keyButton(s, { label: o.showLabel !== false })));
-    grid.style.gridTemplateColumns = `repeat(${Math.min(cols, list.length)}, 1fr)`;
-    grid.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;
+    if (o.scroll === true && list.length > cols) {
+      // one row of keys "columns" wide that slides sideways (a dock): the rest wait to the right, a swipe brings them in
+      grid.classList.add('deck-scroll');
+      grid.style.setProperty('--deck-cols', String(cols));
+    } else {
+      grid.style.gridTemplateColumns = `repeat(${Math.min(cols, list.length)}, 1fr)`;
+      grid.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;
+    }
     box.append(grid);
     return { update: () => applyToggles(box) };
   },
