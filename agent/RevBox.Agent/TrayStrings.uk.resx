@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>RevBox не може запуститися: порт {0} зарезервований Windows. Зазвичай його звільняє перезавантаження комп’ютера. Щоб переглянути зарезервовані порти, виконайте: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>Перевірити оновлення</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>Оновити до {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>RevBox {0} оновлено.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>Оновлення…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>Не вдалося оновити:</value>
+  </data>
 </root>

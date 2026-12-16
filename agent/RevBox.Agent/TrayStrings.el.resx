@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>Το RevBox δεν μπορεί να ξεκινήσει: η θύρα {0} είναι δεσμευμένη από τα Windows. Η επανεκκίνηση του υπολογιστή συνήθως την ελευθερώνει. Για να δεις τις δεσμευμένες θύρες, εκτέλεσε: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>Ενημέρωση σε {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>Το RevBox {0} είναι ενημερωμένο.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>Ενημέρωση…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>Η ενημέρωση απέτυχε:</value>
+  </data>
 </root>

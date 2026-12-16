@@ -2178,6 +2178,30 @@ button.tb-row { cursor: pointer; }
 @container (max-height: 110px) { .w-mstodo .td-row { padding: 3px 6px; } .w-mstodo .td-list { gap: 4px; } }
 body[data-theme="white"] .td-tab.on { color: #fff; }
 body[data-theme="white"] .td-row, body[data-theme="white"] .td-tab { background: rgba(0, 0, 0, .05); }
+/* Agenda and Next up: the Join button of an online meeting, from 15 minutes before it starts */
+.join-btn { flex: none; border: 0; border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12px; font-weight: 650; color: #fff; background: #4f52b2; cursor: pointer; white-space: nowrap; }
+.join-btn:disabled { opacity: .6; }
+.ag-row:has(.join-btn) { grid-template-columns: 8px fit-content(40%) minmax(0, 1fr) fit-content(30%) auto; }
+.ag-row .join-btn { padding: 2px 9px; font-size: 11px; }
+.nu-join { margin-top: 6px; }
+.nu-join[hidden] { display: none; }
+/* Open windows: the computer's windows like Alt+Tab, the one in front marked; small buttons minimize, maximize, close */
+.w-windows { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; }
+.ow-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; touch-action: pan-x pan-y; scrollbar-width: none; }
+.ow-list::-webkit-scrollbar { display: none; }
+.ow-row { flex: none; display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13px; padding: 6px 8px; border-radius: 9px; background: rgba(255, 255, 255, .035); cursor: pointer; border: 1px solid transparent; }
+.ow-row.front { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ow-row.min { opacity: .62; }
+.ow-icon { width: 22px; height: 22px; flex: 0 0 22px; object-fit: contain; border-radius: 5px; }
+.ow-letter { display: grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, .12); }
+.ow-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ow-name, .ow-app { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-app { font-size: 11px; color: var(--muted); }
+.ow-btns { flex: none; display: flex; gap: 4px; }
+.ow-btn { width: 28px; height: 28px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; line-height: 1; color: inherit; background: rgba(255, 255, 255, .07); cursor: pointer; }
+.ow-btn:last-child:hover, .ow-btn:last-child:active { background: rgba(239, 68, 68, .75); color: #fff; }
+@container (max-height: 110px) { .w-windows .ow-row { padding: 3px 6px; } .w-windows .ow-list { gap: 3px; } }
+body[data-theme="white"] .ow-row, body[data-theme="white"] .ow-btn { background: rgba(0, 0, 0, .05); }
 /* Mail: one row per account with its unread count; with several folders, a row for each under it */
 .w-mail { padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; }
 .ml-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }

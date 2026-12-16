@@ -394,3 +394,46 @@ public class RuleWindowTests
     public void TimeWindows(string window, string now, bool expected) =>
         Assert.Equal(expected, RuleEngine.InWindow(window, TimeSpan.Parse(now)));
 }
+
+public class IcsMeetingTests
+{
+    private static readonly DateTime From = new(2026, 11, 9, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime To = From.AddDays(14);
+
+    private static string Cal(params string[] events) =>
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n" + string.Concat(events.Select(e => "BEGIN:VEVENT\r\n" + e.Trim().Replace("\n", "\r\n") + "\r\nEND:VEVENT\r\n")) + "END:VCALENDAR\r\n";
+
+    [Fact]
+    public void MeetingLinksComeFromTheTeamsFieldTheDescriptionOrTheLocation()
+    {
+        var teams = Ics.Parse(Cal("UID:t\nDTSTART:20261110T090000Z\nDTEND:20261110T093000Z\nSUMMARY:Sync\n" +
+            "DESCRIPTION:Agenda: https://example.com/doc\\nJoin: <https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc%40thread.v2/0?context=%7b%7d>\n" +
+            "LOCATION:Microsoft Teams Meeting"), From, To).Single();
+        Assert.Equal("https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc%40thread.v2/0?context=%7b%7d", teams.Join);
+        var field = Ics.Parse(Cal("UID:f\nDTSTART:20261110T090000Z\nDTEND:20261110T093000Z\nSUMMARY:Call\n" +
+            "X-MICROSOFT-SKYPETEAMSMEETINGURL:https://teams.microsoft.com/l/meetup-join/xyz\nDESCRIPTION:https://us02web.zoom.us/j/123"), From, To).Single();
+        Assert.Equal("https://teams.microsoft.com/l/meetup-join/xyz", field.Join);
+        var zoom = Ics.Parse(Cal("UID:z\nDTSTART:20261110T090000Z\nDTEND:20261110T093000Z\nSUMMARY:Zoom\nLOCATION:https://us02web.zoom.us/j/123?pwd=x."), From, To).Single();
+        Assert.Equal("https://us02web.zoom.us/j/123?pwd=x", zoom.Join);
+    }
+
+    [Theory]
+    [InlineData("See http://teams.microsoft.com/l/meetup-join/x")]          // not https
+    [InlineData("https://teams.microsoft.com.evil.example/l/x")]            // a look-alike host
+    [InlineData("https://notzoom.us/j/1 and https://example.com")]           // a host ending in the name, not under it
+    [InlineData("Room 4")]
+    public void OtherAddressesAreNotMeetings(string text) => Assert.Null(Ics.MeetingLink([text]));
+
+    [Fact]
+    public void JoinOpensOnlyALinkOfAKnownEvent()
+    {
+        var opened = new List<Uri>();
+        var cal = new CalendarMonitor(null!, Microsoft.Extensions.Logging.Abstractions.NullLogger<CalendarMonitor>.Instance) { Opener = opened.Add };
+        cal.Set([new CalendarEvent("Sync", 0, 1, false, null, "Work", "#fff") { Join = "https://teams.microsoft.com/l/meetup-join/xyz" }]);
+        Assert.Null(cal.OpenJoin("https://teams.microsoft.com/l/meetup-join/xyz"));
+        Assert.NotNull(cal.OpenJoin("https://teams.microsoft.com/l/meetup-join/other"));
+        Assert.NotNull(cal.OpenJoin("https://example.com"));
+        Assert.NotNull(cal.OpenJoin(null));
+        Assert.Equal(["https://teams.microsoft.com/l/meetup-join/xyz"], opened.Select(u => u.AbsoluteUri));
+    }
+}

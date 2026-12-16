@@ -461,7 +461,7 @@
     const work = '#60a5fa', home = '#34d399';
     const utcDay = (n) => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n); };
     return { updated: t - 4 * M, errors: [], events: [
-      ev('Design review', t - 20 * M, 45, 'Work', work, 'Room 4'),
+      { ...ev('Design review', t - 20 * M, 45, 'Work', work, 'Room 4'), join: 'https://teams.microsoft.com/l/meetup-join/demo' },
       ev('1:1 with Sam', t + 90 * M, 30, 'Work', work, null),
       ev('Gym', day + 18.5 * H, 60, 'Personal', home, null),
       ev('Release day', utcDay(1), 24 * 60, 'Work', work, null, true), // all-day: UTC midnight of the date, as the agent sends it
@@ -1028,6 +1028,8 @@
         ] });
     }
     if (path === '/api/calendar') return json(calendar());
+    // the Join button: the demo has no computer to open a meeting on, so it only answers ok
+    if (path === '/api/calendar/join' && method === 'POST') return json({ ok: true });
     if (path === '/api/docker') return json({ ...docker(), control: allows(await config(), (t) => t === 'docker') });
     // the MQTT widget: the state, the time of the last message and a kind of error, as the agent answers (never the broker or a topic)
     if (path === '/api/mqtt/status') { const c = await config(); return json(c.mqtt?.enabled === false ? { state: 'off', lastMessageAt: null, errorKind: null } : { state: 'connected', lastMessageAt: now() - 4000, errorKind: null }); }
@@ -1191,6 +1193,18 @@
         card('c', 'Book the dentist', t0.getTime() + 5 * day, 'Home', 'To do', [{ name: '', color: 'green' }]),
         card('d', 'Plan the garden', null, 'Home', 'Ideas'),
       ] } });
+    }
+    // Open windows: made-up windows of the demo computer; an action only answers ok (the demo has no windows to move)
+    if (path === '/api/windows/action' && method === 'POST') return json({ ok: true });
+    if (path === '/api/windows') {
+      const win = (id, title, process, app, front = false, minimized = false) => ({ id, title, process, app, front, minimized });
+      return json({ supported: true, enabled: true, windows: [
+        win(1001, 'RevBox – Visual Studio Code', 'Code', 'Visual Studio Code', true),
+        win(1002, 'Inbox - Outlook', 'olk', 'Outlook'),
+        win(1003, 'Weekly sync | Microsoft Teams', 'ms-teams', 'Microsoft Teams'),
+        win(1004, 'Downloads', 'explorer', 'Windows Explorer'),
+        win(1005, 'Spotify Premium', 'Spotify', 'Spotify', false, true),
+      ] });
     }
     // Microsoft To Do: made-up lists with open tasks; a tick only answers ok (the demo has no Microsoft account)
     if (path === '/api/mstodo/toggle' && method === 'POST') return json({ ok: true });

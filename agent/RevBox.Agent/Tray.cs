@@ -14,14 +14,16 @@ public sealed class Tray : IHostedService
     private readonly IHostApplicationLifetime _life;
     private readonly AdbReverse _adb;
     private readonly ConfigStore _config;
+    private readonly UpdateService _updates;
     private static readonly ResourceManager Strings = new("RevBox.Agent.TrayStrings", typeof(Tray).Assembly);
     private Thread? _thread;
     private ApplicationContext? _ctx;
     private Control? _invoker;
     private NotifyIcon? _icon;
 
-    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config)
+    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, UpdateService updates)
     {
+        _updates = updates;
         SettingsUrl = endpoint.SettingsUrl;
         _life = life;
         _adb = adb;
@@ -62,6 +64,31 @@ public sealed class Tray : IHostedService
         MessageBox.Show(text, "RevBox", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, options);
     }
 
+    /// <summary>
+    /// The tray's "Check for updates": looks for a newer GitHub release and installs it (the phone app over USB or the
+    /// paired link, then the agent, which restarts), or says that RevBox is up to date.
+    /// </summary>
+    private async Task UpdateNowAsync()
+    {
+        var culture = UiCulture();
+        try
+        {
+            await _updates.CheckAsync();
+            var u = _updates.Status();
+            if (u.Error is { } checkError) { Balloon(Text("updateFailed", culture) + " " + checkError, ToolTipIcon.Warning); return; }
+            if (!u.AgentUpdate && !u.AppUpdate) { Balloon(string.Format(culture, Text("upToDate", culture), AppPaths.Version), ToolTipIcon.Info); return; }
+            Balloon(string.Format(culture, Text("updateTo", culture), u.Latest) + "…", ToolTipIcon.Info);
+            await _updates.ApplyAsync();
+            if (_updates.Status().Error is { } applyError) Balloon(Text("updateFailed", culture) + " " + applyError, ToolTipIcon.Warning);
+        }
+        catch (Exception ex) { Balloon(Text("updateFailed", culture) + " " + ex.Message, ToolTipIcon.Warning); }
+    }
+
+    private void Balloon(string text, ToolTipIcon icon)
+    {
+        try { _invoker?.BeginInvoke(() => _icon?.ShowBalloonTip(6000, "RevBox", text.Length > 250 ? text[..250] : text, icon)); } catch { }
+    }
+
     private static string Text(string key, CultureInfo culture) =>
         Strings.GetString(key, culture) ?? throw new MissingManifestResourceException(key);
 
@@ -90,6 +117,8 @@ public sealed class Tray : IHostedService
         using var iconStream = AppPaths.Resource("revbox.ico");
         var status = new ToolStripMenuItem { Enabled = false };
         var autostart = new ToolStripMenuItem();
+        var update = new ToolStripMenuItem();
+        update.Click += (_, _) => _ = UpdateNowAsync();
         autostart.Click += (_, _) => { ToggleAutostart(UiCulture()); autostart.Checked = File.Exists(AppPaths.StartupShortcut); };
 
         var menu = new ContextMenuStrip();
@@ -100,6 +129,7 @@ public sealed class Tray : IHostedService
         menu.Items.Add(settings);
         // cancelled while Windows is ending the session (no adb is started then, for at most a minute): nothing to show
         var openPanel = menu.Items.Add("", null, async (_, _) => { try { await _adb.OpenPanelAsync(); } catch (OperationCanceledException) { } });
+        menu.Items.Add(update);
         menu.Items.Add(new ToolStripSeparator());
         var editConfig = menu.Items.Add("", null, (_, _) => OpenInEditor(AppPaths.ConfigPath));
         var openLog = menu.Items.Add("", null, (_, _) => OpenInEditor(AppPaths.LogPath));
@@ -116,6 +146,11 @@ public sealed class Tray : IHostedService
             editConfig.Text = Text("editConfig", culture);
             openLog.Text = Text("openLog", culture);
             autostart.Text = Text("autostart", culture);
+            var u = _updates.Status();
+            update.Text = u.State is not "idle" ? Text("updating", culture)
+                : u.AgentUpdate || u.AppUpdate ? string.Format(culture, Text("updateTo", culture), u.Latest)
+                : Text("checkUpdates", culture);
+            update.Enabled = u.State is "idle";
             quit.Text = Text("quit", culture);
             status.Text = Status(culture);
             _icon!.Text = Tooltip(culture);

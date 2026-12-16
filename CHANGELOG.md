@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-12-16
+
+The first RevBox release of its own, based on PhoneBox 0.11.6 by Ersin KOÇ. RevBox counts its versions from 1.0.0 so its updates never mix with PhoneBox's.
+
+**New widget:** Open windows, in the Computer category.
+
+- **Open windows (Windows)**: the windows open on the computer, like Alt+Tab, front-most first with the app's icon and name. With *Allow switching and closing windows from the phone* on (off by default), a tap brings a window to the front and small buttons minimize, maximize or close it; closing asks the app, like its X button, so unsaved work is never lost. Titles reach the phone only while the widget is on a page, and *Show the window titles* can hide them.
+- **Agenda and Next up: Join button**: an event with a Microsoft Teams, Google Meet, Zoom, Webex or Skype link gets a **Join** button from 15 minutes before it starts until it ends, and the meeting opens on the computer. The agent only opens a link it read from your calendar.
+- **Tray: Check for updates**: the tray menu looks for a newer RevBox release and installs it (the phone app over USB or the paired link, then the agent, which restarts), or says RevBox is up to date. Releases are now published on GitHub with an APK signed with RevBox's own key.
+- **More themes**: six colour themes (RevBox blue, Nord, Forest, Ocean, Neon, Rose) and six system styles (Windows 11, macOS, Liquid Glass, One UI, HarmonyOS, HyperOS); the system styles draw their glass over your own wallpaper (Settings › Display › Wallpaper).
+- **Own ports**: 27765 (settings and USB), 27766 (Wi-Fi) and 27767 (iOS relay), so RevBox and PhoneBox can run side by side.
+- **Microsoft To Do widget**, the **Show the label** option of the Shortcut grid, brand icons on shortcuts and a Home template with a row of 8 app shortcuts.
+
+From PhoneBox after 0.11.6:
 
 - **Antigravity quota with the newer sign-in (#1799)**: newer `agy` versions keep their sign-in in Windows Credential Manager (or the Linux Secret Service) as `gemini:antigravity-unified`. The agent only looked for `gemini:antigravity`, so a signed-in `agy` was started the cautious way, without its keyring, and the card showed "Could not read local Antigravity quotas". Both names are checked now (presence only, the secret is never read), and the agent log says why a read gave no quota.
 

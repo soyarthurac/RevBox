@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>RevBox nelze spustit: port {0} je rezervovaný systémem Windows. Restart počítače ho obvykle uvolní. Seznam rezervovaných portů zobrazíte příkazem: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>Zkontrolovat aktualizace</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>Aktualizovat na {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>RevBox {0} je aktuální.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>Aktualizace…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>Aktualizace se nezdařila:</value>
+  </data>
 </root>

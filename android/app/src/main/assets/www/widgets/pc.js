@@ -1,6 +1,6 @@
 import { $, API, BROWSER, D, curPage, pages, PANEL_HEADERS, PREVIEW, LOCALE, Q_STYLE, agentClock, ago, api, bridge, cfg, cfgVersion, configMark, configReadSince, localWriteStored, loadConfig, noteFrameTouch, frameSwipe, color, cssVar, rulesPaused, toggleRulesPause, fillIcon, fmtDur, fmtHM, fmtMem, fmtReset, gotoPageRef, gpuMem, gpusOf, h, en, haptic, icon, openSheet, paceInfo, pad, pairedPcs, quotaProviders, r1, shortDur, shortGpu, store, switchPc, t, tick, toast, transport, emo, labelled, rich, tp, tpv, quotaText } from '../main.js';
 import { W } from '../registry.js';
-import { canKillAnywhere, dialEl, every } from './helpers.js';
+import { canKillAnywhere, dialEl, every, joinable, joinButton } from './helpers.js';
 import { sameOriginFrame } from '../browser.js';
 
 // ---------------------------------------------------------------- phone & PC
@@ -2320,7 +2320,8 @@ W.agenda = {
       const until = new Date(today.getFullYear(), today.getMonth(), today.getDate() + wholeDays).getTime() + (days - wholeDays) * 864e5;
       const list = (cal?.events || []).filter((e) => e.end > now && e.start < until && (!only.length || only.includes(e.calendar.toLowerCase())));
       const small = box.clientHeight < 110;
-      const key = JSON.stringify([list.map((e) => e.start + e.title), Math.floor(now / 30000), small, box.clientHeight]);
+      const join = o.join !== false;
+      const key = JSON.stringify([list.map((e) => e.start + e.title + (join && joinable(e, now) ? '+' : '')), Math.floor(now / 30000), small, box.clientHeight]);
       if (key === lastKey) return;
       lastKey = key;
       box.classList.toggle('small', small);
@@ -2335,7 +2336,8 @@ W.agenda = {
         box.style.setProperty('--c', e.color);
         box.replaceChildren(
           h('div', 'ag-big-s', e === cur ? tpv('Now · until {time}', { time: hm(e.end) }) : e.allDay ? dayName(e.start) + tp(' · all day') : `${dayName(e.start) === t('time.today') ? inMin(e.start) || t('time.today') : dayName(e.start)} · ${hm(e.start)}`),
-          h('div', 'ag-big-t', e.title));
+          h('div', 'ag-big-t', e.title),
+          join && joinable(e, now) ? joinButton(e) : '');
         return;
       }
       const rows = [];
@@ -2350,7 +2352,8 @@ W.agenda = {
           h('span', 'ag-dot'),
           h('span', 'ag-time', e.allDay ? tp('all day') : hm(e.start)),
           h('span', 'ag-title', e.title, o.location !== false && e.location ? h('small', null, ' · ' + e.location) : null),
-          h('span', 'ag-when', isNow ? `until ${hm(e.end)}` : e === next ? inMin(e.start) : ''));
+          h('span', 'ag-when', isNow ? `until ${hm(e.end)}` : e === next ? inMin(e.start) : ''),
+          join && joinable(e, now) ? joinButton(e) : '');
         row.style.setProperty('--c', e.color);
         if (isNow) row.style.setProperty('--p', Math.min(1, (now - e.start) / Math.max(1, e.end - e.start)));
         rows.push(row);
@@ -2633,7 +2636,8 @@ W.nextup = {
   create(box, { o }) {
     const only = String(o.calendars || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
     const when = h('div', 'nu-when'), title = h('div', 'nu-title'), meta = h('div', 'nu-meta'), bar = h('i'), track = h('div', 'track nu-track', bar);
-    box.append(h('div', 'w-title', o.title || en('Next up')), when, title, meta, track);
+    const joinSlot = h('div', 'nu-join');
+    box.append(h('div', 'w-title', o.title || en('Next up')), when, title, meta, joinSlot, track);
     let key = '';
     const hm = (ms) => fmtHM(new Date(ms));
     return {
@@ -2642,9 +2646,12 @@ W.nextup = {
         const evs = (cal?.events || []).filter((e) => !e.allDay && e.end > now && (!only.length || only.includes(e.calendar.toLowerCase()))).sort((a, b) => a.start - b.start);
         const cur = evs.find((e) => e.start <= now), next = evs.find((e) => e.start > now);
         const ev = cur || next;
-        const k = JSON.stringify([ev?.start, ev?.title, Math.floor(now / 15000), !!cal]);
+        const canJoin = o.join !== false && joinable(ev, now);
+        const k = JSON.stringify([ev?.start, ev?.title, Math.floor(now / 15000), !!cal, canJoin]);
         if (k === key) return;
         key = k;
+        joinSlot.replaceChildren(canJoin ? joinButton(ev) : '');
+        joinSlot.hidden = !canJoin;
         box.classList.toggle('now', !!cur);
         track.hidden = !cur;
         if (!ev) {

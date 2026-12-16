@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>RevBox can't start: port {0} is reserved by Windows. Restarting the computer usually frees it. To list the reserved ports, run: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>Update to {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>RevBox {0} is up to date.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>Updating…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>Could not update:</value>
+  </data>
 </root>

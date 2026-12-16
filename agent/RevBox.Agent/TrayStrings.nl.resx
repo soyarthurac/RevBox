@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>RevBox kan niet starten: poort {0} is door Windows gereserveerd. Een herstart van de computer maakt hem meestal vrij. Voer dit uit om de gereserveerde poorten te zien: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>Naar updates zoeken</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>Bijwerken naar {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>RevBox {0} is up-to-date.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>Bijwerken…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>Bijwerken mislukt:</value>
+  </data>
 </root>

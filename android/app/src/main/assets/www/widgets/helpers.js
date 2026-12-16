@@ -1,4 +1,4 @@
-import { $, LOCALE, cfg, h, ringSvg, safeFetch, sizeCanvas, store } from '../main.js';
+import { $, API, LOCALE, PANEL_HEADERS, cfg, h, ringSvg, safeFetch, sizeCanvas, store, t, toast } from '../main.js';
 
 // ---------------------------------------------------------------- more widgets: helpers
 export const inflight = {};
@@ -138,4 +138,34 @@ export function dialEl() {
 
 export function canKillAnywhere() {
   return (cfg.pages || []).some((p) => p.enabled !== false && (p.widgets || []).some((w) => w.type === 'processes' && w.options?.allowKill !== false));
+}
+
+// ---------------------------------------------------------------- calendar: joining an online meeting
+// The agent finds an event's Teams, Meet, Zoom or Webex link (event.join); from 15 minutes before it starts until it
+// ends, the Agenda and Next up widgets show a Join button that has the computer open that meeting.
+export const JOIN_EARLY_MS = 15 * 60_000;
+
+/** The event has a meeting link and it is time to join: from 15 minutes before its start until its end. */
+export function joinable(e, now = Date.now()) {
+  return !!e?.join && !e.allDay && now >= e.start - JOIN_EARLY_MS && now < e.end;
+}
+
+/** A Join button that opens the event's meeting on the computer. */
+export function joinButton(e) {
+  const b = h('button', 'join-btn', t('w.calendar.join'));
+  b.type = 'button';
+  b.onclick = async (ev) => {
+    ev.stopPropagation();
+    if (b.disabled) return;
+    b.disabled = true;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch(`${API}/calendar/join?link=${encodeURIComponent(e.join)}`, { method: 'POST', cache: 'no-store', headers: PANEL_HEADERS, signal: ctl.signal });
+      const j = await r.json().catch(() => ({}));
+      toast(r.ok ? t('w.calendar.joining') : j.error || t('w.calendar.joinFailed'), r.ok ? undefined : 'err');
+    } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
+    finally { clearTimeout(timer); b.disabled = false; }
+  };
+  return b;
 }

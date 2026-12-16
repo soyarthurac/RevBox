@@ -907,6 +907,9 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true, string? 
 
 // Upcoming calendar events (Agenda widget); the feed URLs stay here.
 app.MapGet("/api/calendar", (CalendarMonitor cal) => Results.Json(cal.Snapshot()));
+// Opens an event's online meeting (Teams, Meet, Zoom, Webex) on this computer: only a link of an event the phone was given.
+app.MapPost("/api/calendar/join", (string? link, CalendarMonitor cal) =>
+    cal.OpenJoin(link) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 
 // Headlines for the Feeds widget; the feed and article addresses stay here, the phone opens an article by its id.
 app.MapGet("/api/feeds", (FeedMonitor feeds) =>
@@ -1075,6 +1078,15 @@ app.MapGet("/api/gitea", (GiteaMonitor gitea, ConfigStore cfg, HttpResponse res)
 // Opens a card on this computer by its id, with the link the agent read for it (only with the asking widget's own option on).
 app.MapPost("/api/trello/open", (string? id, string? page, string? widget, TrelloMonitor trello) =>
     trello.Open(id, page, widget) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
+// Open windows widget (Windows): the windows the taskbar shows, only while such a widget is on an enabled page.
+app.MapGet("/api/windows", (ConfigStore cfg, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(OpenWindows.View(cfg.Get()));
+});
+// Brings a listed window to the front, minimizes, maximizes or closes it (only with the asking widget's own option on).
+app.MapPost("/api/windows/action", (long? id, string? action, string? page, string? widget, ConfigStore cfg) =>
+    OpenWindows.Act(cfg.Get(), id ?? 0, action, page, widget) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 // To Do widget: the cached Microsoft To Do lists and their open tasks (a phone request never calls Microsoft to read).
 app.MapGet("/api/mstodo", (MsTodoService todo, HttpResponse res) =>
 {

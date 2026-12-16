@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>اجرای RevBox ممکن نیست: پورت ⁨{0}⁩ توسط Windows رزرو شده است. راه‌اندازی مجدد رایانه معمولاً آن را آزاد می‌کند. برای دیدن پورت‌های رزروشده اجرا کنید: ⁨netsh interface ipv4 show excludedportrange protocol=tcp⁩</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>بررسی به‌روزرسانی</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>به‌روزرسانی به {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>RevBox {0} به‌روز است.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>در حال به‌روزرسانی…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>به‌روزرسانی انجام نشد:</value>
+  </data>
 </root>

@@ -11,6 +11,12 @@ public sealed record CalendarEvent(string Title, long Start, long End, bool AllD
     /// </summary>
     internal string Source { get; init; } = "";
 
+    /// <summary>
+    /// The online meeting's link (Microsoft Teams, Google Meet, Zoom, Webex, Skype), when the event has one, for the
+    /// calendar widgets' Join button. Only an https link to one of those services, never any other address in the event.
+    /// </summary>
+    public string? Join { get; init; }
+
     internal static string SourceOf(string url) =>
         Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(url.Trim())))[..16];
 }
@@ -86,6 +92,25 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
         _snap = new(events.OrderBy(e => e.Start).ThenBy(e => e.Title).ToList(), DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), errors);
         if (sources.Count > 0) log.LogInformation("calendars: {Count} events{Errors}", events.Count, errors.Count > 0 ? "; " + string.Join("; ", errors) : "");
     }
+
+    internal Action<Uri> Opener { get; init; } = FeedMonitor.OpenInBrowser;
+
+    /// <summary>
+    /// Opens an event's meeting link on this computer (the Join button with "Join on the computer"): only a link the agent
+    /// read from one of the events it gave the phone, so the phone cannot have it open any other address.
+    /// </summary>
+    public string? OpenJoin(string? link)
+    {
+        if (string.IsNullOrEmpty(link) || !_snap.Events.Any(e => e.Join == link) || !Uri.TryCreate(link, UriKind.Absolute, out var uri))
+            return "That meeting is no longer in the calendar";
+        try { Opener(uri); }
+        catch (Exception ex) { log.LogWarning("calendar: could not open a meeting link: {Msg}", ex.GetType().Name); return "Could not open the meeting on the computer"; }
+        log.LogInformation("calendar: meeting opened from the phone");
+        return null;
+    }
+
+    /// <summary>For tests: the events as if read from the feeds.</summary>
+    internal void Set(IReadOnlyList<CalendarEvent> events) => _snap = new(events, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), []);
 
     /// <summary>The event happening now (not all-day), if any, optionally only those whose title contains one of the names.</summary>
     public CalendarEvent? Current(string[] names)
@@ -176,6 +201,8 @@ public static class Ics
             var length = end - start;
             var title = Unescape(e.FirstOrDefault(p => p.Name == "SUMMARY")?.Value ?? "(no title)");
             var location = e.FirstOrDefault(p => p.Name == "LOCATION")?.Value is { Length: > 0 } loc ? Unescape(loc) : null;
+            var join = MeetingLink(e.Where(p => p.Name is "X-MICROSOFT-SKYPETEAMSMEETINGURL" or "X-GOOGLE-CONFERENCE" or "URL")
+                .Concat(e.Where(p => p.Name is "LOCATION" or "DESCRIPTION" or "X-ALT-DESC")).Select(p => Unescape(p.Value)));
             var uid = e.FirstOrDefault(p => p.Name == "UID")?.Value ?? "";
             var rrule = e.FirstOrDefault(p => p.Name == "RRULE")?.Value;
             var isOverride = e.Any(p => p.Name == "RECURRENCE-ID");
@@ -202,7 +229,7 @@ public static class Ics
                     var f = s + length;
                     if (f <= fromUtc && !(length == TimeSpan.Zero && s >= fromUtc)) continue;
                     if (s >= toUtc) break;
-                    result.Add(new CalendarEvent(title, Ms(s), Ms(f), allDay, location, "", ""));
+                    result.Add(new CalendarEvent(title, Ms(s), Ms(f), allDay, location, "", "") { Join = join });
                 }
             }
             catch (ArgumentOutOfRangeException)
@@ -468,6 +495,29 @@ public static class Ics
     }
 
     /// <summary>TEXT escapes (\\ \; \, \n \N), read left to right so "\\n" stays a backslash and an "n".</summary>
+    private static readonly System.Text.RegularExpressions.Regex Links = new(@"https://[^\s<>""'\\)\]]+", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>The first link to an online meeting service in <paramref name="texts"/> (in their order), or null.</summary>
+    internal static string? MeetingLink(IEnumerable<string> texts)
+    {
+        foreach (var text in texts)
+            foreach (System.Text.RegularExpressions.Match m in Links.Matches(text))
+            {
+                var link = m.Value.TrimEnd('.', ',', ';', '>');
+                if (link.Length <= 2048 && Uri.TryCreate(link, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps && IsMeetingHost(u.Host))
+                    return u.AbsoluteUri;
+            }
+        return null;
+    }
+
+    private static bool IsMeetingHost(string host)
+    {
+        host = host.ToLowerInvariant();
+        static bool Under(string h, string domain) => h == domain || h.EndsWith("." + domain, StringComparison.Ordinal);
+        return host is "teams.microsoft.com" or "teams.live.com" or "meet.google.com" or "join.skype.com"
+            || Under(host, "zoom.us") || Under(host, "zoomgov.com") || Under(host, "webex.com");
+    }
+
     private static string Unescape(string s)
     {
         var sb = new StringBuilder(s.Length);

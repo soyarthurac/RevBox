@@ -54,4 +54,19 @@
     <data xml:space="preserve" name="portReserved">
         <value>O RevBox não pode iniciar: a porta {0} está reservada pelo Windows. Reiniciar o computador costuma liberá-la. Para ver as portas reservadas, execute: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
+  <data name="checkUpdates" xml:space="preserve">
+    <value>Procurar atualizações</value>
+  </data>
+  <data name="updateTo" xml:space="preserve">
+    <value>Atualizar para {0}</value>
+  </data>
+  <data name="upToDate" xml:space="preserve">
+    <value>O RevBox {0} está atualizado.</value>
+  </data>
+  <data name="updating" xml:space="preserve">
+    <value>Atualizando…</value>
+  </data>
+  <data name="updateFailed" xml:space="preserve">
+    <value>Não foi possível atualizar:</value>
+  </data>
 </root>
