@@ -2,6 +2,18 @@ const { test, expect } = require('@playwright/test');
 
 // The media position is counted on the phone between states. A new sample must not make the bar jump every second:
 // small differences are ignored, middling ones are eased in, only a real jump (seek, track change, pause) snaps.
+// RevBox's Home page gives Now Playing a short row (with the shortcut row under it), too short for its times at the test
+// size: these tests show it on a page of its own
+async function mediaPage(page) {
+  await page.goto('/panel/');
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], display: { language: 'en' },
+      pages: [{ id: 'm', title: 'Media', widgets: [{ id: 'media', type: 'media', x: 0, y: 0, w: 12, h: 6 }] }] }));
+  });
+  await page.reload();
+}
+
 async function run(page, steps) {
   await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
   await page.goto('/panel/');
@@ -78,7 +90,7 @@ test('non-1.0x playback rate scales age, live progression and smoothing without 
 
 test('Now Playing widget renders time scaled by playback rate between agent samples', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
-  await page.goto('/panel/');
+  await mediaPage(page);
   await expect(page.locator('.w-media .m-pos').first()).toBeVisible();
   await page.evaluate(() => window.onAppPause(true));
   await page.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));
@@ -102,7 +114,7 @@ test('Now Playing widget renders time scaled by playback rate between agent samp
 
 test('pausing updates the Now Playing widget state and snaps its displayed position before the next fast tick', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
-  await page.goto('/panel/');
+  await mediaPage(page);
   await expect(page.locator('.w-media .m-pos').first()).toBeVisible();
   await page.evaluate(() => window.onAppPause(true));
   await page.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));

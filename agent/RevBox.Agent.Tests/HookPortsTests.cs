@@ -401,7 +401,7 @@ public sealed class HookPortsTests : IDisposable
         Directory.CreateDirectory(LastPort + ".tmp");
         Move(27765, Kind(() => [file]));
         Assert.Equal("18765", File.ReadAllText(LastPort));
-        Assert.Equal(new[] { 27765, 18765 }, HookPorts.ReadPorts(OldPorts));
+        Assert.Equal(new[] { 18765, 27765 }, HookPorts.ReadPorts(OldPorts));
 
         // the next start on 18765 still moves the hook on 27765
         Directory.Delete(LastPort + ".tmp");

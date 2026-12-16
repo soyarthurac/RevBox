@@ -143,8 +143,8 @@
   function page(element, grid, appearance = {}) {
     grid.style.gap = appearance.gap != null ? appearance.gap + 'px' : '';
     if (appearance.pagePadding != null) {
-      const padding = (edge, min = 0) => `max(${appearance.pagePadding}px, ${min}px, env(safe-area-inset-${edge}), var(--sub-clear-${edge}, 0px), var(--shift-clear-${edge}, var(--page-shift-margin, 0px)))`;
-      element.style.padding = [padding('top'), padding('right'), padding('bottom', 17), padding('left')].join(' ');
+      const padding = (edge, min = '0px') => `max(${appearance.pagePadding}px, ${min}, env(safe-area-inset-${edge}), var(--sub-clear-${edge}, 0px), var(--shift-clear-${edge}, var(--page-shift-margin, 0px)))`;
+      element.style.padding = [padding('top'), padding('right'), padding('bottom', 'var(--dots-clear, 17px)'), padding('left')].join(' ');
     } else element.style.padding = '';
   }
   // A variable custom font's weights (Appearance › Font › Custom font, display.customFontWeights). The panel's CSS
