@@ -75,6 +75,24 @@ When Copilot CLI runs on Windows, give each entry a `powershell` field next to `
 | WSL2 with mirrored networking | `http://127.0.0.1:27765` (the default) | Not needed |
 | WSL2 with NAT networking (WSL's default) | `https://<windows-host>:27766` | Needed |
 
+**Another local port than 27765.** The two `http://` addresses above contain the agent's local port. If you change it
+under *Settings › System › Local port*, RevBox does not move this bridge, unlike the hooks it installs itself: set
+`REVBOX_URL` to the new address where you start Copilot CLI, then open a new terminal and start a new session. For
+port 8770, for example, in `~/.bashrc` (or your shell's profile):
+
+```sh
+export REVBOX_URL="http://127.0.0.1:8770"
+```
+
+or, when Copilot CLI runs on Windows, once in PowerShell:
+
+```powershell
+setx REVBOX_URL "http://127.0.0.1:8770"
+```
+
+Until then the widget gets no new state, and Remote Approval (section 5) denies every request, since the bridge cannot
+reach RevBox. WSL2 with NAT networking goes through the Wi-Fi port, so its `REVBOX_URL` stays as it is.
+
 In WSL2, `wslinfo --networking-mode` prints `mirrored` or `nat`. Mirrored networking (Windows 11 22H2 or later: set
 `networkingMode=mirrored` under `[wsl2]` in `%USERPROFILE%\.wslconfig`, then run `wsl --shutdown`) is the simplest:
 nothing to set up.
@@ -91,8 +109,9 @@ over HTTPS and with the webhook key. That key opens only the webhook endpoints, 
    (umask 077; d="${XDG_CONFIG_HOME:-$HOME/.config}/revbox"; mkdir -p "$d"; touch "$d/webhook-key"; chmod 600 "$d/webhook-key"; cat > "$d/webhook-key")
    ```
 
-3. On Windows, open `http://127.0.0.1:27765/api/lan` and copy the `fingerprint` value. The agent's certificate is
-   self-signed; the script sends the key only after checking the certificate against this fingerprint.
+3. On Windows, open `http://127.0.0.1:27765/api/lan` (with your own local port if you changed it) and copy the
+   `fingerprint` value. The agent's certificate is self-signed; the script sends the key only after checking the
+   certificate against this fingerprint.
 4. Add to `~/.bashrc` (or the profile of the shell you start Copilot CLI from), then open a new terminal:
 
    ```sh
@@ -102,7 +121,7 @@ over HTTPS and with the webhook key. That key opens only the webhook endpoints, 
 
 | Variable | Meaning |
 |---|---|
-| `REVBOX_URL` | Where the agent is. `http://` is accepted for `127.0.0.1` only |
+| `REVBOX_URL` | Where the agent is (default `http://127.0.0.1:27765`; set it when you change the local port). `http://` is accepted for `127.0.0.1` only |
 | `REVBOX_WEBHOOK_KEY` | The webhook key, for `https://` only. Read from `REVBOX_WEBHOOK_KEY_FILE` when not set |
 | `REVBOX_WEBHOOK_KEY_FILE` | The file holding the key (default `$XDG_CONFIG_HOME/revbox/webhook-key`, or `~/.config/revbox/webhook-key` without it) |
 | `REVBOX_CERT_SHA256` | The agent's certificate fingerprint, required for `https://` |

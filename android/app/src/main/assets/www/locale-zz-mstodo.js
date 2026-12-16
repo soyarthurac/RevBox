@@ -666,5 +666,33 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "One list at a time, with tabs": "一次一個清單，附索引標籤",
       "Every list, one after another": "所有清單，依序顯示"
     }
+  },
+  "fa": {
+    "strings": {
+      "s.mstodo.title": "Microsoft To Do",
+      "s.mstodo.enable": "اتصال Microsoft To Do (برای ابزارک To Do)",
+      "s.mstodo.hint": "عامل هر ۲ دقیقه، فقط تا وقتی ابزارک To Do روی یک صفحه است، فهرست‌ها و کارهای باز شما را می‌خواند و وقتی روی تلفن به کاری ضربه بزنید آن را انجام‌شده علامت می‌زند. یک برنامهٔ رایگان از آن خودتان در Microsoft Entra ثبت کنید، شناسهٔ برنامه (کلاینت) آن را اینجا بچسبانید، روی ذخیره و سپس ورود کلیک کنید. ورود روی همین رایانه می‌ماند: هرگز به تلفن، این صفحه یا گزارش نمی‌رسد. گام‌به‌گام: docs/MSTODO.md.",
+      "s.mstodo.clientId": "شناسهٔ برنامه (کلاینت)",
+      "s.mstodo.signIn": "ورود",
+      "s.mstodo.signOut": "خروج",
+      "s.mstodo.signedIn": "وارد شده‌اید.",
+      "s.mstodo.signedOut": "وارد نشده‌اید.",
+      "s.mstodo.code": "{url} را باز کنید و کد {code} را وارد کنید",
+      "s.mstodo.waiting": "در انتظار ورود شما…",
+      "w.mstodo.title": "کارها",
+      "w.mstodo.turnOn": "Microsoft To Do را در تنظیمات › عمومی روشن کنید",
+      "w.mstodo.signIn": "در تنظیمات › عمومی وارد Microsoft To Do شوید",
+      "w.mstodo.none": "کار بازی نیست",
+      "w.mstodo.noLists": "فهرستی برای نمایش نیست",
+      "w.mstodo.failed": "تغییر کار ممکن نشد"
+    },
+    "catalog": {
+      "Microsoft To Do": "Microsoft To Do",
+      "Your Microsoft To Do lists and their open tasks; tap a task to mark it completed (needs your own app registration and a sign-in, see docs/MSTODO.md).": "فهرست‌های Microsoft To Do شما و کارهای باز آن‌ها؛ برای انجام‌شده علامت زدن یک کار روی آن ضربه بزنید (به ثبت برنامهٔ خودتان و ورود نیاز دارد، docs/MSTODO.md را ببینید).",
+      "Lists to show, by name, separated by commas (empty = all)": "فهرست‌های نمایش‌داده‌شده، با نام، جداشده با ویرگول (خالی = همه)",
+      "Layout": "چیدمان",
+      "One list at a time, with tabs": "هر بار یک فهرست، با زبانه‌ها",
+      "Every list, one after another": "همهٔ فهرست‌ها، یکی پس از دیگری"
+    }
   }
 }));

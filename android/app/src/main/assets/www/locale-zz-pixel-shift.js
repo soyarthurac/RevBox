@@ -23,5 +23,10 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
   "hi": { "strings": { "s.oled.pixelShiftDistance": "पिक्सेल खिसकाने की दूरी" } },
   "cs": { "strings": { "s.oled.pixelShiftDistance": "Vzdálenost posunu pixelů" } },
   "ar": { "strings": { "s.oled.pixelShiftDistance": "مسافة إزاحة البكسلات" } },
-  "zh-Hant": { "strings": { "s.oled.pixelShiftDistance": "像素偏移距離" } }
+  "zh-Hant": { "strings": { "s.oled.pixelShiftDistance": "像素偏移距離" } },
+  "fa": {
+    "strings": {
+      "s.oled.pixelShiftDistance": "فاصله جابه‌جایی پیکسل"
+    }
+  }
 }));

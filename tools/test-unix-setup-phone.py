@@ -13,7 +13,10 @@ SETUP = Path(__file__).resolve().parents[1] / 'setup.sh'
 
 
 class SetupPhoneTests(unittest.TestCase):
-    def install(self, mode, root, expected_code=0, options=()):
+    def install(self, mode, root, expected_code=0, options=(), port='', up='27765', save='', other=''):
+        """port: the agent's --write-port answer as space-separated key=value ('' for an agent from before the port
+        setting); up: the ports something answers /api/info on, the RevBox agent unless the port is also in other,
+        another program's; save: 'fail' to make --save-port refuse."""
         bin_dir = root / 'bin'
         bin_dir.mkdir()
         agent = root / 'RevBox/app'
@@ -27,6 +30,17 @@ if [ "$2" = --write-ignored-usb ]; then
       unreadable) exit 1 ;;
       ignored|two-devices) printf '%s\n' fixture-phone > "$3" ;;
     esac
+fi
+if [ "$2" = --write-port ] && [ "$REVBOX_TEST_PORT" = fail ]; then
+    echo "Could not write $3" >&2
+    exit 1
+elif [ "$2" = --write-port ] && [ -n "$REVBOX_TEST_PORT" ]; then
+    printf '%s\n' $REVBOX_TEST_PORT > "$3"
+    if [ "$4" = --wanted-port ]; then printf '%s' "$5" > "$REVBOX_TEST_ROOT/wanted-port"; fi
+fi
+if [ "$2" = --save-port ]; then
+    if [ "$REVBOX_TEST_SAVE" = fail ]; then echo "Port $3 is the Wi-Fi port" >&2; exit 1; fi
+    printf '%s' "$3" > "$REVBOX_TEST_ROOT/saved-port"
 fi
 printf '%s\n' "$REVBOX_TEST_AGENT"
 ''')
@@ -46,8 +60,9 @@ printf '%s\n' "$REVBOX_TEST_AGENT"
 import os, pathlib, shutil, sys
 args = sys.argv[1:]
 url = args[-1]
-if url == 'http://127.0.0.1:27765/api/info':
-    sys.exit(0)
+if url.startswith('http://127.0.0.1:') and url.endswith('/api/info'):
+    port = url[len('http://127.0.0.1:'):].split('/', 1)[0]
+    sys.exit(0 if port in os.environ['REVBOX_TEST_UP'].split() else 7)
 root = pathlib.Path(os.environ['REVBOX_TEST_ROOT'])
 source = root / url.rsplit('/', 1)[-1]
 dest = pathlib.Path(args[args.index('-o') + 1])
@@ -70,6 +85,11 @@ else:
         install:-r) printf '%s' "$2" > "$REVBOX_TEST_ROOT/phone-installed"; echo Success ;;
       esac ;;
 esac''')
+        # lsof -nP +c 0 -iTCP:<port> -sTCP:LISTEN -Fc: the program listening on the port, as setup names it
+        stub('lsof', '''for a in "$@"; do case "$a" in -iTCP:*) p="${a#-iTCP:}" ;; esac; done
+case " $REVBOX_TEST_OTHER " in *" $p "*) printf 'p1\ncnginx\n'; exit 0 ;; esac
+case " $REVBOX_TEST_UP " in *" $p "*) printf 'p1\ncRevBoxAgent\n'; exit 0 ;; esac
+exit 1''')
         stub('nohup', 'touch "$REVBOX_TEST_ROOT/agent-started"')
         for name in ('gh', 'systemctl', 'pgrep', 'ldd'):
             stub(name, 'exit 1')
@@ -78,6 +98,7 @@ esac''')
         env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ['PATH'],
                    HOME=str(root), XDG_CONFIG_HOME=str(root / '.config'), TMPDIR=str(root), REVBOX_TEST_ROOT=str(root),
                    REVBOX_TEST_AGENT=str(agent), REVBOX_TEST_MODE=mode,
+                   REVBOX_TEST_PORT=port, REVBOX_TEST_UP=up, REVBOX_TEST_SAVE=save, REVBOX_TEST_OTHER=other,
                    DISPLAY='', WAYLAND_DISPLAY='')
         result = subprocess.run(
             ['/bin/bash', str(SETUP), '--yes', '--no-autostart', '--no-extras', '--version', '0.0.1', *options],
@@ -141,6 +162,88 @@ esac''')
                 result = self.install('valid', root)
                 self.assertIn('could not read the USB ignore settings', result.stdout)
                 self.assertFalse((root / 'phone-installed').exists())
+
+    # The local port (#682): the agent answers --write-port, setup saves with --save-port once the new agent is installed.
+
+    def test_taken_port_is_replaced_by_the_free_one_offered(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.install('valid', root, port='saved=27765 port=27765 problem=in-use free=27767', up='27767')
+            self.assertIn('Port 27765 is used by another program', result.stdout)
+            self.assertIn('Use port 27767 for RevBox instead?', result.stdout)
+            self.assertEqual((root / 'saved-port').read_text(), '27767')
+            self.assertIn('RevBox is running: settings at http://127.0.0.1:27767', result.stdout)
+
+    def test_the_running_agent_on_the_saved_port_is_kept(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.install('valid', root, port='saved=8770 port=8770 problem=in-use free=27767', up='8770')
+            self.assertNotIn('Use port', result.stdout)
+            self.assertFalse((root / 'saved-port').exists())
+            self.assertIn('RevBox is running: settings at http://127.0.0.1:8770', result.stdout)
+
+    def test_another_program_that_answers_on_the_saved_port_keeps_the_conflict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            # it answers /api/info too, but it is not RevBox: setup stopping RevBox would not free the port
+            result = self.install('valid', root, port='saved=8770 port=8770 problem=in-use free=27767', up='8770 27767',
+                                  other='8770')
+            self.assertIn('Port 8770 is used by another program', result.stdout)
+            self.assertIn('Use port 27767 for RevBox instead?', result.stdout)
+            self.assertEqual((root / 'saved-port').read_text(), '27767')
+            self.assertIn('RevBox is running: settings at http://127.0.0.1:27767', result.stdout)
+
+    def test_another_program_on_the_port_is_not_taken_for_the_started_agent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.install('valid', root, options=('--port', '8770'),
+                                  port='saved=8770 port=8770 problem=in-use free=27767', up='8770', other='8770')
+            self.assertIn('RevBox will not start until it is free (--port 8770)', result.stdout)
+            self.assertNotIn('RevBox is running', result.stdout)
+            self.assertIn('The agent did not answer', result.stdout)
+
+    def test_port_option_is_asked_about_and_saved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.install('valid', root, options=('--port', '8770'), port='saved=27765 port=8770', up='8770')
+            self.assertEqual((root / 'wanted-port').read_text(), '8770')
+            self.assertEqual((root / 'saved-port').read_text(), '8770')
+            self.assertIn('Port 8770 saved', result.stdout)
+            self.assertIn('settings at http://127.0.0.1:8770', result.stdout)
+
+    def test_a_port_that_cannot_be_used_stops_setup_before_it_changes_anything(self):
+        cases = (
+            (('--port', '80'), '', '--port needs a port between 1024 and 65535'),
+            (('--port', 'x'), '', '--port needs a port between 1024 and 65535'),
+            (('--port', '6000'), '', 'a port browsers refuse to open'),
+            (('--port', '27766'), 'saved=27765 port=27766 problem=wifi free=27767', 'is the Wi-Fi port'),
+            # an agent from before the port setting starts on 27765 whatever it is told
+            (('--port', '8770'), '', '--port needs a newer release'),
+        )
+        for options, port, error in cases:
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                result = self.install('valid', root, expected_code=1, options=options, port=port)
+                self.assertIn(error, result.stderr)
+                self.assertFalse((root / 'saved-port').exists())
+                # refused before anything is installed: adb and the optional helpers come after the port
+                self.assertNotIn('Checking adb', result.stdout)
+
+    def test_an_agent_that_does_not_answer_about_its_port_does_not_stop_setup(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.install('valid', root, options=('--port', '8770'), port='fail')
+            self.assertIn('The new agent did not say which port it uses (Could not write', result.stdout)
+            self.assertIn('--port 8770 is not saved', result.stdout)
+            self.assertFalse((root / 'saved-port').exists())
+            self.assertIn('RevBox is running: settings at http://127.0.0.1:27765', result.stdout)
+
+    def test_a_port_that_was_not_saved_keeps_the_saved_one(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.install('valid', root, port='saved=27765 port=27765 problem=in-use free=27767', up='', save='fail')
+            self.assertIn('Port 27767 was not saved: Port 27767 is the Wi-Fi port. RevBox stays on port 27765.', result.stdout)
+            self.assertIn('Its log:', result.stdout)
 
 
 if __name__ == '__main__':

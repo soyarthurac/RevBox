@@ -61,7 +61,8 @@ public sealed partial class QuotaMonitor
 
     internal enum AntigravityCliOutcome { Ok, AuthRequired, Unavailable }
 
-    internal readonly record struct AntigravityCliRead(AntigravityCliOutcome Outcome, QuotaProvider? Provider);
+    /// <summary><paramref name="Why"/> is a short, content-free reason for the log (exit codes and reply shape only, never output text).</summary>
+    internal readonly record struct AntigravityCliRead(AntigravityCliOutcome Outcome, QuotaProvider? Provider, string? Why = null);
 
     internal readonly record struct AntigravityUsageRun(bool AuthRequired, ToolProcess.Result? Result);
 
@@ -197,9 +198,10 @@ public sealed partial class QuotaMonitor
             // asked again only after AntigravityCliRetryMs, while the app's own server is still read on every refresh
             _antigravityCliFailedAt = clock();
             _antigravityNeedsSignIn = cliRead.Outcome == AntigravityCliOutcome.AuthRequired;
-            log.LogInformation(_antigravityNeedsSignIn
-                ? "Antigravity CLI needs sign-in: asked again in 30 minutes"
-                : "Antigravity CLI gave no quota (not signed in?): asked again in 30 minutes");
+            if (_antigravityNeedsSignIn)
+                log.LogInformation("Antigravity CLI needs sign-in: asked again in 30 minutes");
+            else
+                log.LogInformation("Antigravity CLI gave no quota ({Why}): asked again in 30 minutes", cliRead.Why ?? "no reason recorded");
         }
 
         if (endpoints.Length == 0 && cli is null)
@@ -299,6 +301,13 @@ public sealed partial class QuotaMonitor
     internal const string AntigravityCredentialTarget = "gemini:antigravity";
 
     /// <summary>
+    /// The newer agy keeps its sign-in under <c>gemini:antigravity-unified</c> instead (seen with 1.5.31, #1799): with only
+    /// the first target checked, a signed-in agy looked "unknown" and was run as a remote SSH session, which skips the
+    /// keyring and fails to find the sign-in.
+    /// </summary>
+    internal const string AntigravityUnifiedCredentialTarget = "gemini:antigravity-unified";
+
+    /// <summary>
     /// Whether agy is known to have a sign-in in the system keyring, checked by its presence only, never its secret:
     /// on Windows, whether Credential Manager holds <see cref="AntigravityCredentialTarget"/> (the secret is freed
     /// unread); on Linux, whether the Secret Service holds an unlocked item for it (#1049). Null when that can't be told
@@ -311,9 +320,13 @@ public sealed partial class QuotaMonitor
         if (!OperatingSystem.IsWindows()) return null;
         try
         {
-            if (!CredReadW(AntigravityCredentialTarget, 1 /* CRED_TYPE_GENERIC */, 0, out var credential)) return null;
-            CredFree(credential);
-            return true;
+            foreach (var target in new[] { AntigravityCredentialTarget, AntigravityUnifiedCredentialTarget })
+            {
+                if (!CredReadW(target, 1 /* CRED_TYPE_GENERIC */, 0, out var credential)) continue;
+                CredFree(credential);
+                return true;
+            }
+            return null;
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException) { return null; }
     }
@@ -324,6 +337,9 @@ public sealed partial class QuotaMonitor
     /// </summary>
     internal const string AntigravitySecretServiceQuery = "{'service': 'gemini', 'username': 'antigravity'}";
 
+    /// <summary>The same attributes for the newer sign-in name, <see cref="AntigravityUnifiedCredentialTarget"/> (#1799).</summary>
+    internal const string AntigravityUnifiedSecretServiceQuery = "{'service': 'gemini', 'username': 'antigravity-unified'}";
+
     /// <summary>
     /// Asks the Secret Service over D-Bus (<c>gdbus</c>) which items match <see cref="AntigravitySecretServiceQuery"/>.
     /// <c>SearchItems</c> answers with item paths only, so no secret is read. Only an unlocked item counts: agy run with
@@ -333,17 +349,21 @@ public sealed partial class QuotaMonitor
     {
         var gdbus = ToolProcess.Find("gdbus");
         if (gdbus is null) return null;
-        var start = new ProcessStartInfo(gdbus);
-        foreach (var arg in new[] { "call", "--session", "--dest", "org.freedesktop.secrets",
-                     "--object-path", "/org/freedesktop/secrets",
-                     "--method", "org.freedesktop.Secret.Service.SearchItems", AntigravitySecretServiceQuery })
-            start.ArgumentList.Add(arg);
-        try
+        foreach (var query in new[] { AntigravitySecretServiceQuery, AntigravityUnifiedSecretServiceQuery })
         {
-            var result = await ToolProcess.RunAsync(start, TimeSpan.FromSeconds(3), ct, stdin: "");
-            return result.ExitCode == 0 ? UnlockedSecretServiceItem(result.Output) : null;
+            var start = new ProcessStartInfo(gdbus);
+            foreach (var arg in new[] { "call", "--session", "--dest", "org.freedesktop.secrets",
+                         "--object-path", "/org/freedesktop/secrets",
+                         "--method", "org.freedesktop.Secret.Service.SearchItems", query })
+                start.ArgumentList.Add(arg);
+            try
+            {
+                var result = await ToolProcess.RunAsync(start, TimeSpan.FromSeconds(3), ct, stdin: "");
+                if (result.ExitCode == 0 && UnlockedSecretServiceItem(result.Output) == true) return true;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested) { }
         }
-        catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested) { return null; }
+        return null;
     }
 
     /// <summary>
@@ -408,9 +428,16 @@ public sealed partial class QuotaMonitor
             return new AntigravityCliRead(AntigravityCliOutcome.AuthRequired, null);
         if (version.ExitCode != 0 || !Version.TryParse(version.Output.Trim().TrimStart('v'), out var parsed)
             || parsed < new Version(1, 1, 11))
-            return new AntigravityCliRead(AntigravityCliOutcome.Unavailable, null);
+            return new AntigravityCliRead(AntigravityCliOutcome.Unavailable, null,
+                version.ExitCode != 0 ? $"--version exited with {version.ExitCode}" : "--version gave no usable version");
 
-        var usageStart = Start("-p", "/usage", "--output-format", "json", "--print-timeout", "15s");
+        // agy 1.5.22 added a `usage` subcommand that reads the quota without starting a conversation and never goes
+        // through print mode. With agy 1.5.30 the print-mode `/usage` reply held no quota the agent could read, while
+        // `agy usage --json` returned all four windows (#1683). Older versions keep the print-mode command, since an
+        // unknown subcommand there could be taken as a prompt.
+        var usageStart = parsed >= AntigravityUsageSubcommandVersion
+            ? Start("usage", "--json")
+            : Start("-p", "/usage", "--output-format", "json", "--print-timeout", "15s");
         ToolProcess.Result result;
         if (run is null)
         {
@@ -420,32 +447,50 @@ public sealed partial class QuotaMonitor
             result = usageRun.Result;
         }
         else
-        {
             result = await run(usageStart, TimeSpan.FromSeconds(20), ct);
-            if (IsAntigravityAuthPrompt(result.Output) || IsAntigravityAuthPrompt(result.Error, allowJson: true))
-                return new AntigravityCliRead(AntigravityCliOutcome.AuthRequired, null);
-        }
+
+        // A valid usage reply wins over sign-in wording elsewhere in the run (#1535).
+        if (AntigravityUsageLimits(result.Output) is { } usage)
+            return new AntigravityCliRead(AntigravityCliOutcome.Ok, new QuotaProvider("antigravity", "Antigravity", "Antigravity", usage,
+                null, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), null));
+        if (IsAntigravityAuthPrompt(result.Output) || IsAntigravityAuthPrompt(result.Error, allowJson: true))
+            return new AntigravityCliRead(AntigravityCliOutcome.AuthRequired, null);
 
         if (result.ExitCode != 0)
             return new AntigravityCliRead(
                 IsAntigravityAuthPrompt(result.Output, allowJson: true) || IsAntigravityAuthPrompt(result.Error, allowJson: true)
                     ? AntigravityCliOutcome.AuthRequired
                     : AntigravityCliOutcome.Unavailable,
-                null);
+                null, $"usage exited with {result.ExitCode}");
         if (result.Output.Length > 1 << 20)
-            return new AntigravityCliRead(AntigravityCliOutcome.Unavailable, null);
+            return new AntigravityCliRead(AntigravityCliOutcome.Unavailable, null, "usage reply too large");
         using var doc = JsonDocument.Parse(result.Output);
         if (Str(doc.RootElement, "status") != "SUCCESS" || Str(AntigravityProp(doc.RootElement, "command"), "name") != "usage")
             return new AntigravityCliRead(
                 Str(doc.RootElement, "status") != "SUCCESS" && IsAntigravityAuthPrompt(result.Output, allowJson: true)
                     ? AntigravityCliOutcome.AuthRequired
                     : AntigravityCliOutcome.Unavailable,
-                null);
-        var limits = ParseAntigravityLimits(doc.RootElement);
-        return limits.Count == 0
-            ? new AntigravityCliRead(AntigravityCliOutcome.Unavailable, null)
-            : new AntigravityCliRead(AntigravityCliOutcome.Ok, new QuotaProvider("antigravity", "Antigravity", "Antigravity", limits,
-                null, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), null));
+                null, Str(doc.RootElement, "status") != "SUCCESS" ? "usage reply status was not SUCCESS" : "usage reply command was not usage");
+        // a usage reply without a quota in use (none, or all paused)
+        return new AntigravityCliRead(AntigravityCliOutcome.Unavailable, null, "usage reply held no measurable bucket");
+    }
+
+    /// <summary>The first agy version with the <c>usage</c> subcommand (its changelog, 1.5.22).</summary>
+    internal static readonly Version AntigravityUsageSubcommandVersion = new(1, 5, 22);
+
+    /// <summary>The limits of a successful structured usage reply, or null when the text is not one.</summary>
+    internal static List<QuotaLimit>? AntigravityUsageLimits(string? output)
+    {
+        if (string.IsNullOrWhiteSpace(output) || output.Length > 1 << 20 || !output.TrimStart().StartsWith('{')) return null;
+        try
+        {
+            using var doc = JsonDocument.Parse(output);
+            if (Str(doc.RootElement, "status") != "SUCCESS" || Str(AntigravityProp(doc.RootElement, "command"), "name") != "usage")
+                return null;
+            var limits = ParseAntigravityLimits(doc.RootElement);
+            return limits.Count > 0 ? limits : null;
+        }
+        catch (JsonException) { return null; }
     }
 
     /// <summary>
@@ -468,6 +513,7 @@ public sealed partial class QuotaMonitor
         using var runCts = CancellationTokenSource.CreateLinkedTokenSource(deadline.Token);
         var runToken = runCts.Token;
         var authDetected = 0;
+        var stdoutIsJson = 0;
 
         var outTask = ReadStreamAsync(process.StandardOutput, maxChars: (1 << 20) + 1, allowJson: false, runToken);
         var errTask = ReadStreamAsync(process.StandardError, maxChars: 64 * 1024, allowJson: true, runToken);
@@ -477,6 +523,9 @@ public sealed partial class QuotaMonitor
             await Task.WhenAll(outTask, errTask).WaitAsync(runToken);
             var outText = await outTask;
             var errText = await errTask;
+            // agy may still print sign-in wording on stderr while stdout holds a valid usage reply: the reply wins (#1535)
+            if (AntigravityUsageLimits(outText) is not null)
+                return new AntigravityUsageRun(AuthRequired: false, new ToolProcess.Result(process.ExitCode, outText, errText));
             if (Volatile.Read(ref authDetected) != 0
                 || IsAntigravityAuthPrompt(outText)
                 || IsAntigravityAuthPrompt(errText, allowJson: true))
@@ -492,6 +541,13 @@ public sealed partial class QuotaMonitor
             try { await Task.WhenAll(outTask, errTask).WaitAsync(TimeSpan.FromSeconds(5)); }
             catch (Exception ex) when (ex is OperationCanceledException or TimeoutException or IOException or ObjectDisposedException) { }
             ct.ThrowIfCancellationRequested();
+            if (outTask.IsCompletedSuccessfully && AntigravityUsageLimits(outTask.Result) is not null)
+            {
+                var exitCode = -1;
+                try { if (process.HasExited) exitCode = process.ExitCode; }
+                catch (InvalidOperationException) { }
+                return new AntigravityUsageRun(AuthRequired: false, new ToolProcess.Result(exitCode, outTask.Result, errTask.IsCompletedSuccessfully ? errTask.Result : ""));
+            }
             if (Volatile.Read(ref authDetected) != 0
                 || (outTask.IsCompletedSuccessfully && IsAntigravityAuthPrompt(outTask.Result))
                 || (errTask.IsCompletedSuccessfully && IsAntigravityAuthPrompt(errTask.Result, allowJson: true)))
@@ -518,11 +574,13 @@ public sealed partial class QuotaMonitor
                 {
                     var trimmed = chunk.TrimStart();
                     if (trimmed.Length > 0) isJsonStdout = trimmed[0] == '{';
+                    if (isJsonStdout == true) Interlocked.Exchange(ref stdoutIsJson, 1);
                 }
                 if (Volatile.Read(ref authDetected) == 0 && (allowJson || isJsonStdout != true))
                 {
                     var window = tail + chunk;
-                    if (IsAntigravityAuthPrompt(window, allowJson: true))
+                    // once stdout is a JSON reply, sign-in wording on stderr is left to the reply (#1535)
+                    if (IsAntigravityAuthPrompt(window, allowJson: true) && Volatile.Read(ref stdoutIsJson) == 0)
                     {
                         Interlocked.Exchange(ref authDetected, 1);
                         try { runCts.Cancel(); } catch (ObjectDisposedException) { }
@@ -620,14 +678,15 @@ public sealed partial class QuotaMonitor
         if (groups.ValueKind != JsonValueKind.Array)
             return list;
 
-        var groupCount = groups.GetArrayLength();
         foreach (var g in groups.EnumerateArray())
         {
             var groupName = Str(g, "displayName") ?? Str(g, "name") ?? "";
             var isGemini = groupName.Contains("Gemini", StringComparison.OrdinalIgnoreCase);
             var isClaudeOrGpt = groupName.Contains("Claude", StringComparison.OrdinalIgnoreCase)
                 || groupName.Contains("GPT", StringComparison.OrdinalIgnoreCase);
-            var groupPrefix = isGemini ? "Gemini" : isClaudeOrGpt ? "Claude/GPT" : groupName;
+            // Always named, even when it is the only group: a lone "Weekly 100 %" read as all Antigravity quota used up
+            // while the agy CLI only reports the Claude/GPT group (#1535).
+            var groupPrefix = isGemini ? "Gemini" : isClaudeOrGpt ? "Claude/GPT" : groupName.Trim();
 
             var buckets = AntigravityProp(g, "buckets");
             if (buckets.ValueKind != JsonValueKind.Array)
@@ -635,6 +694,9 @@ public sealed partial class QuotaMonitor
 
             foreach (var b in buckets.EnumerateArray())
             {
+                // A paused bucket (agy marks the 5-hour one disabled while the weekly limit is reached) is not a quota
+                // in use: neither 0 % nor 100 % would be true, so it is left out (#1535).
+                if (AntigravityProp(b, "disabled") is { ValueKind: JsonValueKind.True }) continue;
                 var bucketId = Str(b, "bucketId") ?? Str(b, "id") ?? "";
                 var window = Str(b, "window") ?? "";
                 var is5h = window == "5h" || bucketId.Contains("5h", StringComparison.OrdinalIgnoreCase);
@@ -644,12 +706,12 @@ public sealed partial class QuotaMonitor
                 long? windowSec;
                 if (is5h)
                 {
-                    label = groupCount > 1 ? $"5-hour ({groupPrefix})" : "5-hour session";
+                    label = groupPrefix.Length > 0 ? $"5-hour ({groupPrefix})" : "5-hour session";
                     windowSec = 5 * 3600L;
                 }
                 else if (isWeekly)
                 {
-                    label = groupCount > 1 ? $"Weekly ({groupPrefix})" : "Weekly";
+                    label = groupPrefix.Length > 0 ? $"Weekly ({groupPrefix})" : "Weekly";
                     windowSec = 7 * 86400L;
                 }
                 else

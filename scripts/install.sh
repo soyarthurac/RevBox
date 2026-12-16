@@ -169,4 +169,10 @@ if [ "$apk" = 1 ]; then
   fi
 fi
 
-echo "RevBox is running. Settings: http://127.0.0.1:27765"
+# its port: the one saved in its settings (#682), 27765 unless changed under Settings › System › Local port
+port=27765
+if "$app/RevBoxAgent" --print-install-dir --write-port "$tmp/port" >/dev/null 2>&1 && [ -f "$tmp/port" ]; then
+  saved="$(sed -n 's/^saved=\([0-9][0-9]*\)$/\1/p' "$tmp/port")"
+  [ -z "$saved" ] || port="$saved"
+fi
+echo "RevBox is running. Settings: http://127.0.0.1:$port"

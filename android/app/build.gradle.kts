@@ -17,8 +17,8 @@ android {
         applicationId = "com.revbox.deskpanel"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
         targetSdk = 35
-        versionCode = 74
-        versionName = "0.10.20"
+        versionCode = 81
+        versionName = "0.11.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
