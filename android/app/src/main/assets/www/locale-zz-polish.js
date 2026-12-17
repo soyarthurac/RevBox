@@ -18,7 +18,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Could not open the meeting",
       "s.pageSwitch.direction": "Page direction",
       "s.pageSwitch.direction.horizontal": "Horizontal (swipe left and right)",
-      "s.pageSwitch.direction.vertical": "Vertical (swipe up and down)"
+      "s.pageSwitch.direction.vertical": "Vertical (swipe up and down)",
+      "s.upd.checksAfter": "on GitHub every 30 minutes and when the agent starts. The phone app is installed over USB without a prompt on the phone; the agent replaces its own files and restarts."
     }
   },
   "tr": {
@@ -36,7 +37,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Toplantı açılamadı",
       "s.pageSwitch.direction": "Sayfa yönü",
       "s.pageSwitch.direction.horizontal": "Yatay (sola ve sağa kaydırın)",
-      "s.pageSwitch.direction.vertical": "Dikey (yukarı ve aşağı kaydırın)"
+      "s.pageSwitch.direction.vertical": "Dikey (yukarı ve aşağı kaydırın)",
+      "s.upd.checksAfter": "GitHub'da her 30 dakikada bir ve ajan başladığında. Telefon uygulaması telefonda soru sormadan USB üzerinden kurulur; ajan kendi dosyalarını değiştirir ve yeniden başlar."
     },
     "catalog": {
       "Open windows": "Açık pencereler",
@@ -63,7 +65,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Die Besprechung konnte nicht geöffnet werden",
       "s.pageSwitch.direction": "Seitenrichtung",
       "s.pageSwitch.direction.horizontal": "Waagerecht (nach links und rechts wischen)",
-      "s.pageSwitch.direction.vertical": "Senkrecht (nach oben und unten wischen)"
+      "s.pageSwitch.direction.vertical": "Senkrecht (nach oben und unten wischen)",
+      "s.upd.checksAfter": "auf GitHub alle 30 Minuten und beim Start des Agenten. Die Handy-App wird ohne Rückfrage am Handy über USB installiert; der Agent ersetzt seine eigenen Dateien und startet neu."
     },
     "catalog": {
       "Open windows": "Offene Fenster",
@@ -90,7 +93,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Impossible d’ouvrir la réunion",
       "s.pageSwitch.direction": "Sens des pages",
       "s.pageSwitch.direction.horizontal": "Horizontal (balayer à gauche et à droite)",
-      "s.pageSwitch.direction.vertical": "Vertical (balayer vers le haut et le bas)"
+      "s.pageSwitch.direction.vertical": "Vertical (balayer vers le haut et le bas)",
+      "s.upd.checksAfter": "sur GitHub toutes les 30 minutes et au démarrage de l'agent. L'app du téléphone s'installe par USB sans confirmation sur le téléphone ; l'agent remplace ses propres fichiers et redémarre."
     },
     "catalog": {
       "Open windows": "Fenêtres ouvertes",
@@ -117,7 +121,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "No se pudo abrir la reunión",
       "s.pageSwitch.direction": "Dirección de las páginas",
       "s.pageSwitch.direction.horizontal": "Horizontal (desliza a izquierda y derecha)",
-      "s.pageSwitch.direction.vertical": "Vertical (desliza arriba y abajo)"
+      "s.pageSwitch.direction.vertical": "Vertical (desliza arriba y abajo)",
+      "s.upd.checksAfter": "en GitHub cada 30 minutos y al arrancar el agente. La app del teléfono se instala por USB sin pedir confirmación en el teléfono; el agente reemplaza sus propios archivos y se reinicia."
     },
     "catalog": {
       "Open windows": "Ventanas abiertas",
@@ -144,7 +149,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Impossibile aprire la riunione",
       "s.pageSwitch.direction": "Direzione delle pagine",
       "s.pageSwitch.direction.horizontal": "Orizzontale (scorri a sinistra e a destra)",
-      "s.pageSwitch.direction.vertical": "Verticale (scorri in alto e in basso)"
+      "s.pageSwitch.direction.vertical": "Verticale (scorri in alto e in basso)",
+      "s.upd.checksAfter": "su GitHub ogni 30 minuti e all'avvio dell'agente. L'app del telefono si installa via USB senza conferma sul telefono; l'agente sostituisce i propri file e si riavvia."
     },
     "catalog": {
       "Open windows": "Finestre aperte",
@@ -171,7 +177,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Não foi possível abrir a reunião",
       "s.pageSwitch.direction": "Direção das páginas",
       "s.pageSwitch.direction.horizontal": "Horizontal (deslize para a esquerda e a direita)",
-      "s.pageSwitch.direction.vertical": "Vertical (deslize para cima e para baixo)"
+      "s.pageSwitch.direction.vertical": "Vertical (deslize para cima e para baixo)",
+      "s.upd.checksAfter": "no GitHub a cada 30 minutos e ao iniciar o agente. A app do telemóvel é instalada por USB sem confirmação no telemóvel; o agente substitui os seus próprios ficheiros e reinicia."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -198,7 +205,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Não foi possível abrir a reunião",
       "s.pageSwitch.direction": "Direção das páginas",
       "s.pageSwitch.direction.horizontal": "Horizontal (deslize para a esquerda e a direita)",
-      "s.pageSwitch.direction.vertical": "Vertical (deslize para cima e para baixo)"
+      "s.pageSwitch.direction.vertical": "Vertical (deslize para cima e para baixo)",
+      "s.upd.checksAfter": "no GitHub a cada 30 minutos e quando o agente inicia. O aplicativo do celular é instalado via USB sem pedir confirmação no celular; o agente substitui seus próprios arquivos e reinicia."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -225,7 +233,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Întâlnirea nu a putut fi deschisă",
       "s.pageSwitch.direction": "Direcția paginilor",
       "s.pageSwitch.direction.horizontal": "Orizontală (glisează la stânga și la dreapta)",
-      "s.pageSwitch.direction.vertical": "Verticală (glisează în sus și în jos)"
+      "s.pageSwitch.direction.vertical": "Verticală (glisează în sus și în jos)",
+      "s.upd.checksAfter": "pe GitHub la fiecare 30 de minute și la pornirea agentului. Aplicația de telefon se instalează prin USB fără confirmare pe telefon; agentul își înlocuiește propriile fișiere și repornește."
     },
     "catalog": {
       "Open windows": "Ferestre deschise",
@@ -252,7 +261,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "De vergadering kon niet worden geopend",
       "s.pageSwitch.direction": "Paginarichting",
       "s.pageSwitch.direction.horizontal": "Horizontaal (veeg naar links en rechts)",
-      "s.pageSwitch.direction.vertical": "Verticaal (veeg omhoog en omlaag)"
+      "s.pageSwitch.direction.vertical": "Verticaal (veeg omhoog en omlaag)",
+      "s.upd.checksAfter": "op GitHub elke 30 minuten en bij het starten van de agent. De telefoonapp wordt via USB geïnstalleerd zonder vraag op de telefoon; de agent vervangt zijn eigen bestanden en start opnieuw."
     },
     "catalog": {
       "Open windows": "Open vensters",
@@ -279,7 +289,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Nie udało się otworzyć spotkania",
       "s.pageSwitch.direction": "Kierunek stron",
       "s.pageSwitch.direction.horizontal": "Poziomo (przesuwaj w lewo i w prawo)",
-      "s.pageSwitch.direction.vertical": "Pionowo (przesuwaj w górę i w dół)"
+      "s.pageSwitch.direction.vertical": "Pionowo (przesuwaj w górę i w dół)",
+      "s.upd.checksAfter": "na GitHubie co 30 minut i przy starcie agenta. Aplikacja na telefon instaluje się przez USB bez pytania na telefonie; agent podmienia własne pliki i uruchamia się ponownie."
     },
     "catalog": {
       "Open windows": "Otwarte okna",
@@ -306,7 +317,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Не удалось открыть встречу",
       "s.pageSwitch.direction": "Направление страниц",
       "s.pageSwitch.direction.horizontal": "По горизонтали (листайте влево и вправо)",
-      "s.pageSwitch.direction.vertical": "По вертикали (листайте вверх и вниз)"
+      "s.pageSwitch.direction.vertical": "По вертикали (листайте вверх и вниз)",
+      "s.upd.checksAfter": "на GitHub каждые 30 минут и при запуске агента. Приложение на телефон ставится по USB без запроса на телефоне; агент заменяет свои файлы и перезапускается."
     },
     "catalog": {
       "Open windows": "Открытые окна",
@@ -333,7 +345,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Δεν ήταν δυνατό το άνοιγμα της σύσκεψης",
       "s.pageSwitch.direction": "Κατεύθυνση σελίδων",
       "s.pageSwitch.direction.horizontal": "Οριζόντια (σύρετε αριστερά και δεξιά)",
-      "s.pageSwitch.direction.vertical": "Κατακόρυφη (σύρετε πάνω και κάτω)"
+      "s.pageSwitch.direction.vertical": "Κατακόρυφη (σύρετε πάνω και κάτω)",
+      "s.upd.checksAfter": "στο GitHub κάθε 30 λεπτά και όταν ξεκινά ο agent. Η εφαρμογή τηλεφώνου εγκαθίσταται μέσω USB χωρίς ερώτηση στο τηλέφωνο· ο agent αντικαθιστά τα δικά του αρχεία και επανεκκινεί."
     },
     "catalog": {
       "Open windows": "Ανοιχτά παράθυρα",
@@ -360,7 +373,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Không thể mở cuộc họp",
       "s.pageSwitch.direction": "Hướng trang",
       "s.pageSwitch.direction.horizontal": "Ngang (vuốt sang trái và phải)",
-      "s.pageSwitch.direction.vertical": "Dọc (vuốt lên và xuống)"
+      "s.pageSwitch.direction.vertical": "Dọc (vuốt lên và xuống)",
+      "s.upd.checksAfter": "trên GitHub mỗi 30 phút và khi agent khởi động. Ứng dụng điện thoại được cài qua USB mà không hỏi gì trên điện thoại; agent tự thay các tệp của nó rồi khởi động lại."
     },
     "catalog": {
       "Open windows": "Cửa sổ đang mở",
@@ -387,7 +401,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "无法打开会议",
       "s.pageSwitch.direction": "页面方向",
       "s.pageSwitch.direction.horizontal": "水平（左右滑动）",
-      "s.pageSwitch.direction.vertical": "垂直（上下滑动）"
+      "s.pageSwitch.direction.vertical": "垂直（上下滑动）",
+      "s.upd.checksAfter": "在 GitHub 上每 30 分钟以及代理启动时检查一次。手机应用会通过 USB 安装，手机上无需确认；代理会替换自身文件并重新启动。"
     },
     "catalog": {
       "Open windows": "打开的窗口",
@@ -414,7 +429,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "会議を開けませんでした",
       "s.pageSwitch.direction": "ページの方向",
       "s.pageSwitch.direction.horizontal": "横（左右にスワイプ）",
-      "s.pageSwitch.direction.vertical": "縦（上下にスワイプ）"
+      "s.pageSwitch.direction.vertical": "縦（上下にスワイプ）",
+      "s.upd.checksAfter": "GitHub で 30 分ごとと、エージェントの起動時に確認します。電話アプリは電話側の確認なしに USB でインストールされ、エージェントは自分のファイルを置き換えて再起動します。"
     },
     "catalog": {
       "Open windows": "開いているウィンドウ",
@@ -441,7 +457,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "회의를 열 수 없습니다",
       "s.pageSwitch.direction": "페이지 방향",
       "s.pageSwitch.direction.horizontal": "가로(왼쪽·오른쪽으로 스와이프)",
-      "s.pageSwitch.direction.vertical": "세로(위·아래로 스와이프)"
+      "s.pageSwitch.direction.vertical": "세로(위·아래로 스와이프)",
+      "s.upd.checksAfter": "GitHub에서 30분마다, 그리고 에이전트가 시작될 때 확인합니다. 휴대폰 앱은 휴대폰에서 묻지 않고 USB로 설치되며, 에이전트는 자기 파일을 바꾸고 다시 시작합니다."
     },
     "catalog": {
       "Open windows": "열린 창",
@@ -468,7 +485,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Tidak dapat membuka rapat",
       "s.pageSwitch.direction": "Arah halaman",
       "s.pageSwitch.direction.horizontal": "Horizontal (geser ke kiri dan kanan)",
-      "s.pageSwitch.direction.vertical": "Vertikal (geser ke atas dan bawah)"
+      "s.pageSwitch.direction.vertical": "Vertikal (geser ke atas dan bawah)",
+      "s.upd.checksAfter": "di GitHub setiap 30 menit dan saat agen dimulai. Aplikasi ponsel dipasang lewat USB tanpa konfirmasi di ponsel; agen mengganti berkasnya sendiri lalu memulai ulang."
     },
     "catalog": {
       "Open windows": "Jendela terbuka",
@@ -495,7 +513,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "ไม่สามารถเปิดการประชุมได้",
       "s.pageSwitch.direction": "ทิศทางของหน้า",
       "s.pageSwitch.direction.horizontal": "แนวนอน (ปัดซ้ายและขวา)",
-      "s.pageSwitch.direction.vertical": "แนวตั้ง (ปัดขึ้นและลง)"
+      "s.pageSwitch.direction.vertical": "แนวตั้ง (ปัดขึ้นและลง)",
+      "s.upd.checksAfter": "บน GitHub ทุก 30 นาทีและเมื่อเอเจนต์เริ่มทำงาน แอปโทรศัพท์ติดตั้งผ่าน USB โดยไม่ต้องยืนยันบนโทรศัพท์ เอเจนต์จะแทนที่ไฟล์ของตัวเองแล้วเริ่มใหม่"
     },
     "catalog": {
       "Open windows": "หน้าต่างที่เปิดอยู่",
@@ -522,7 +541,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Не вдалося відкрити нараду",
       "s.pageSwitch.direction": "Напрямок сторінок",
       "s.pageSwitch.direction.horizontal": "Горизонтально (гортайте ліворуч і праворуч)",
-      "s.pageSwitch.direction.vertical": "Вертикально (гортайте вгору й униз)"
+      "s.pageSwitch.direction.vertical": "Вертикально (гортайте вгору й униз)",
+      "s.upd.checksAfter": "на GitHub кожні 30 хвилин і під час запуску агента. Застосунок на телефон ставиться через USB без запиту на телефоні; агент замінює власні файли й перезапускається."
     },
     "catalog": {
       "Open windows": "Відкриті вікна",
@@ -549,7 +569,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "मीटिंग नहीं खोली जा सकी",
       "s.pageSwitch.direction": "पेज की दिशा",
       "s.pageSwitch.direction.horizontal": "क्षैतिज (बाएँ और दाएँ स्वाइप करें)",
-      "s.pageSwitch.direction.vertical": "लंबवत (ऊपर और नीचे स्वाइप करें)"
+      "s.pageSwitch.direction.vertical": "लंबवत (ऊपर और नीचे स्वाइप करें)",
+      "s.upd.checksAfter": "GitHub पर हर 30 मिनट में और एजेंट शुरू होने पर। फ़ोन ऐप USB से फ़ोन पर बिना पूछे इंस्टॉल होता है; एजेंट अपनी फ़ाइलें बदलकर फिर से शुरू होता है।"
     },
     "catalog": {
       "Open windows": "खुली विंडो",
@@ -576,7 +597,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "Schůzku se nepodařilo otevřít",
       "s.pageSwitch.direction": "Směr stránek",
       "s.pageSwitch.direction.horizontal": "Vodorovně (přejeďte doleva a doprava)",
-      "s.pageSwitch.direction.vertical": "Svisle (přejeďte nahoru a dolů)"
+      "s.pageSwitch.direction.vertical": "Svisle (přejeďte nahoru a dolů)",
+      "s.upd.checksAfter": "na GitHubu každých 30 minut a při spuštění agenta. Aplikace do telefonu se instaluje přes USB bez dotazu v telefonu; agent nahradí své soubory a restartuje se."
     },
     "catalog": {
       "Open windows": "Otevřená okna",
@@ -603,7 +625,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "تعذّر فتح الاجتماع",
       "s.pageSwitch.direction": "اتجاه الصفحات",
       "s.pageSwitch.direction.horizontal": "أفقي (اسحب يمينًا ويسارًا)",
-      "s.pageSwitch.direction.vertical": "عمودي (اسحب للأعلى وللأسفل)"
+      "s.pageSwitch.direction.vertical": "عمودي (اسحب للأعلى وللأسفل)",
+      "s.upd.checksAfter": "على GitHub كل 30 دقيقة وعند بدء الوكيل. يُثبَّت تطبيق الهاتف عبر USB دون طلب تأكيد على الهاتف؛ ويستبدل الوكيل ملفاته ثم يعيد التشغيل."
     },
     "catalog": {
       "Open windows": "النوافذ المفتوحة",
@@ -630,7 +653,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "無法開啟會議",
       "s.pageSwitch.direction": "頁面方向",
       "s.pageSwitch.direction.horizontal": "水平（左右滑動）",
-      "s.pageSwitch.direction.vertical": "垂直（上下滑動）"
+      "s.pageSwitch.direction.vertical": "垂直（上下滑動）",
+      "s.upd.checksAfter": "在 GitHub 上每 30 分鐘以及代理程式啟動時檢查一次。手機應用程式會透過 USB 安裝，手機上無需確認；代理程式會替換自身檔案並重新啟動。"
     },
     "catalog": {
       "Open windows": "開啟的視窗",
@@ -657,7 +681,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "w.calendar.joinFailed": "جلسه باز نشد",
       "s.pageSwitch.direction": "جهت صفحه‌ها",
       "s.pageSwitch.direction.horizontal": "افقی (به چپ و راست بکشید)",
-      "s.pageSwitch.direction.vertical": "عمودی (به بالا و پایین بکشید)"
+      "s.pageSwitch.direction.vertical": "عمودی (به بالا و پایین بکشید)",
+      "s.upd.checksAfter": "در GitHub هر ۳۰ دقیقه و هنگام شروع ایجنت. برنامهٔ گوشی بدون پرسش روی گوشی از طریق USB نصب می‌شود؛ ایجنت فایل‌های خودش را جایگزین می‌کند و دوباره شروع می‌شود."
     },
     "catalog": {
       "Open windows": "پنجره‌های باز",
