@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-17
+
+- **Shortcut grid: endless loop**: with *One row that slides sideways* on, the new *Endless loop* option brings the first shortcut back after the last (and the last before the first), so the row never stops.
+- **Sliding row fits every screen**: the first and last keys are no longer clipped at the edges, and the icons size themselves by the key, so they look the same on a small phone and a large tablet.
+- The demo server now uses RevBox's own port, 27770.
+
 ## 1.0.1 — 2026-12-17
 
 - **New RevBox icon and logo**: the new icon on the Android app, the Windows agent and tray, the panel added to the home screen, iOS and macOS; the logo in the settings header, the demo site and on GitHub.

@@ -1743,6 +1743,33 @@ function applyCycles(root) {
   });
 }
 
+// "Endless loop" on a sliding Shortcut grid: three copies of the keys side by side, the view kept on the middle one.
+// When a swipe settles on the first or the last copy, the row jumps by one copy's width to the same keys in the
+// middle one, so the first key always follows the last (and the other way round) and the jump is never seen.
+function endlessRow(grid, keys, n) {
+  grid.classList.add('deck-loop');
+  grid.prepend(...keys());
+  grid.append(...keys());
+  const span = () => {
+    const k = grid.children;
+    return k[n] && k[0] ? k[n].offsetLeft - k[0].offsetLeft : 0;
+  };
+  let timer = 0;
+  const recentre = () => {
+    const w = span();
+    if (!w) return;
+    const x = grid.scrollLeft;
+    if (x < w * 0.5) grid.scrollLeft = x + w;
+    else if (x >= w * 1.5) grid.scrollLeft = x - w;
+  };
+  grid.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(recentre, 120); }, { passive: true });
+  if ('onscrollend' in grid) grid.addEventListener('scrollend', () => { clearTimeout(timer); recentre(); });
+  // start on the middle copy once the row has its size (and again if the widget is resized)
+  const start = () => { const w = span(); if (w && grid.scrollLeft < w * 0.5) grid.scrollLeft = w; };
+  requestAnimationFrame(start);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const w = span(); if (w) grid.scrollLeft = w + (grid.scrollLeft % w); }).observe(grid);
+}
+
 W.shortcuts = {
   needs: ['state'],
   create(box, { o }) {
@@ -1754,11 +1781,13 @@ W.shortcuts = {
       return {};
     }
     const cols = Math.min(8, Math.max(1, o.columns || 4));
-    const grid = h('div', 'deck-grid', ...list.map((s) => keyButton(s, { label: o.showLabel !== false })));
+    const keys = () => list.map((s) => keyButton(s, { label: o.showLabel !== false }));
+    const grid = h('div', 'deck-grid', ...keys());
     if (o.scroll === true && list.length > cols) {
       // one row of keys "columns" wide that slides sideways (a dock): the rest wait to the right, a swipe brings them in
       grid.classList.add('deck-scroll');
       grid.style.setProperty('--deck-cols', String(cols));
+      if (o.loop === true) endlessRow(grid, keys, list.length);
     } else {
       grid.style.gridTemplateColumns = `repeat(${Math.min(cols, list.length)}, 1fr)`;
       grid.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;

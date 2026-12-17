@@ -44,7 +44,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Telefondan pencereleri değiştirmeye ve kapatmaya izin ver",
       "Show the window titles (off = only the app names)": "Pencere başlıklarını göster (kapalı = yalnızca uygulama adları)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Çevrimiçi toplantılar için Katıl düğmesi (Teams, Meet, Zoom; bilgisayarda açılır)",
-      "One row that slides sideways (more shortcuts than columns)": "Yana kayan tek satır (sütundan fazla kısayol)"
+      "One row that slides sideways (more shortcuts than columns)": "Yana kayan tek satır (sütundan fazla kısayol)",
+      "Endless loop (after the last shortcut the first comes again)": "Sonsuz döngü (son kısayoldan sonra ilki yeniden gelir)"
     }
   },
   "de": {
@@ -70,7 +71,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Fenster vom Telefon aus wechseln und schließen erlauben",
       "Show the window titles (off = only the app names)": "Fenstertitel anzeigen (aus = nur die App-Namen)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Beitreten-Knopf für Online-Besprechungen (Teams, Meet, Zoom; öffnet sich auf dem Computer)",
-      "One row that slides sideways (more shortcuts than columns)": "Eine Reihe, die seitlich gleitet (mehr Kurzbefehle als Spalten)"
+      "One row that slides sideways (more shortcuts than columns)": "Eine Reihe, die seitlich gleitet (mehr Kurzbefehle als Spalten)",
+      "Endless loop (after the last shortcut the first comes again)": "Endlosschleife (nach dem letzten Kurzbefehl kommt wieder der erste)"
     }
   },
   "fr": {
@@ -96,7 +98,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Autoriser à changer et fermer les fenêtres depuis le téléphone",
       "Show the window titles (off = only the app names)": "Afficher les titres des fenêtres (désactivé = seulement le nom des apps)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Bouton Rejoindre pour les réunions en ligne (Teams, Meet, Zoom ; s’ouvre sur l’ordinateur)",
-      "One row that slides sideways (more shortcuts than columns)": "Une seule rangée qui glisse sur le côté (plus de raccourcis que de colonnes)"
+      "One row that slides sideways (more shortcuts than columns)": "Une seule rangée qui glisse sur le côté (plus de raccourcis que de colonnes)",
+      "Endless loop (after the last shortcut the first comes again)": "Boucle infinie (après le dernier raccourci, le premier revient)"
     }
   },
   "es": {
@@ -122,7 +125,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Permitir cambiar y cerrar ventanas desde el teléfono",
       "Show the window titles (off = only the app names)": "Mostrar los títulos de las ventanas (desactivado = solo el nombre de la app)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botón Unirse para reuniones en línea (Teams, Meet, Zoom; se abre en el ordenador)",
-      "One row that slides sideways (more shortcuts than columns)": "Una sola fila que se desliza de lado (más atajos que columnas)"
+      "One row that slides sideways (more shortcuts than columns)": "Una sola fila que se desliza de lado (más atajos que columnas)",
+      "Endless loop (after the last shortcut the first comes again)": "Bucle infinito (después del último atajo vuelve el primero)"
     }
   },
   "it": {
@@ -148,7 +152,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Consenti di cambiare e chiudere le finestre dal telefono",
       "Show the window titles (off = only the app names)": "Mostra i titoli delle finestre (disattivato = solo i nomi delle app)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Pulsante Partecipa per le riunioni online (Teams, Meet, Zoom; si apre sul computer)",
-      "One row that slides sideways (more shortcuts than columns)": "Una sola riga che scorre di lato (più scorciatoie che colonne)"
+      "One row that slides sideways (more shortcuts than columns)": "Una sola riga che scorre di lato (più scorciatoie che colonne)",
+      "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (dopo l'ultima scorciatoia torna la prima)"
     }
   },
   "pt": {
@@ -174,7 +179,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Permitir mudar e fechar janelas a partir do telemóvel",
       "Show the window titles (off = only the app names)": "Mostrar os títulos das janelas (desligado = só os nomes das apps)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botão Participar para reuniões online (Teams, Meet, Zoom; abre no computador)",
-      "One row that slides sideways (more shortcuts than columns)": "Uma só fila que desliza para o lado (mais atalhos do que colunas)"
+      "One row that slides sideways (more shortcuts than columns)": "Uma só fila que desliza para o lado (mais atalhos do que colunas)",
+      "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (depois do último atalho volta o primeiro)"
     }
   },
   "pt-BR": {
@@ -200,7 +206,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Permitir trocar e fechar janelas pelo celular",
       "Show the window titles (off = only the app names)": "Mostrar os títulos das janelas (desligado = só os nomes dos apps)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botão Participar para reuniões online (Teams, Meet, Zoom; abre no computador)",
-      "One row that slides sideways (more shortcuts than columns)": "Uma só fileira que desliza para o lado (mais atalhos que colunas)"
+      "One row that slides sideways (more shortcuts than columns)": "Uma só fileira que desliza para o lado (mais atalhos que colunas)",
+      "Endless loop (after the last shortcut the first comes again)": "Loop infinito (depois do último atalho volta o primeiro)"
     }
   },
   "ro": {
@@ -226,7 +233,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Permite comutarea și închiderea ferestrelor de pe telefon",
       "Show the window titles (off = only the app names)": "Afișează titlurile ferestrelor (dezactivat = doar numele aplicațiilor)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Buton Alătură-te pentru întâlniri online (Teams, Meet, Zoom; se deschide pe calculator)",
-      "One row that slides sideways (more shortcuts than columns)": "Un singur rând care glisează lateral (mai multe comenzi rapide decât coloane)"
+      "One row that slides sideways (more shortcuts than columns)": "Un singur rând care glisează lateral (mai multe comenzi rapide decât coloane)",
+      "Endless loop (after the last shortcut the first comes again)": "Buclă infinită (după ultima comandă rapidă revine prima)"
     }
   },
   "nl": {
@@ -252,7 +260,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Wisselen en sluiten van vensters vanaf de telefoon toestaan",
       "Show the window titles (off = only the app names)": "Venstertitels tonen (uit = alleen de app-namen)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Deelnemen-knop voor onlinevergaderingen (Teams, Meet, Zoom; opent op de computer)",
-      "One row that slides sideways (more shortcuts than columns)": "Eén rij die opzij schuift (meer snelkoppelingen dan kolommen)"
+      "One row that slides sideways (more shortcuts than columns)": "Eén rij die opzij schuift (meer snelkoppelingen dan kolommen)",
+      "Endless loop (after the last shortcut the first comes again)": "Eindeloze lus (na de laatste snelkoppeling komt de eerste weer)"
     }
   },
   "pl": {
@@ -278,7 +287,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Zezwalaj na przełączanie i zamykanie okien z telefonu",
       "Show the window titles (off = only the app names)": "Pokazuj tytuły okien (wyłączone = tylko nazwy aplikacji)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Przycisk Dołącz dla spotkań online (Teams, Meet, Zoom; otwiera się na komputerze)",
-      "One row that slides sideways (more shortcuts than columns)": "Jeden rząd przesuwany w bok (więcej skrótów niż kolumn)"
+      "One row that slides sideways (more shortcuts than columns)": "Jeden rząd przesuwany w bok (więcej skrótów niż kolumn)",
+      "Endless loop (after the last shortcut the first comes again)": "Pętla bez końca (po ostatnim skrócie znów pojawia się pierwszy)"
     }
   },
   "ru": {
@@ -304,7 +314,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Разрешить переключать и закрывать окна с телефона",
       "Show the window titles (off = only the app names)": "Показывать заголовки окон (выкл. = только названия приложений)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Кнопка «Подключиться» для онлайн-встреч (Teams, Meet, Zoom; открывается на компьютере)",
-      "One row that slides sideways (more shortcuts than columns)": "Один ряд с прокруткой вбок (ярлыков больше, чем столбцов)"
+      "One row that slides sideways (more shortcuts than columns)": "Один ряд с прокруткой вбок (ярлыков больше, чем столбцов)",
+      "Endless loop (after the last shortcut the first comes again)": "Бесконечная прокрутка (после последнего ярлыка снова идёт первый)"
     }
   },
   "el": {
@@ -330,7 +341,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Να επιτρέπεται η εναλλαγή και το κλείσιμο παραθύρων από το τηλέφωνο",
       "Show the window titles (off = only the app names)": "Εμφάνιση των τίτλων των παραθύρων (απενεργοποιημένο = μόνο τα ονόματα των εφαρμογών)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Κουμπί Συμμετοχή για διαδικτυακές συσκέψεις (Teams, Meet, Zoom· ανοίγει στον υπολογιστή)",
-      "One row that slides sideways (more shortcuts than columns)": "Μία σειρά που κυλά στο πλάι (περισσότερες συντομεύσεις από στήλες)"
+      "One row that slides sideways (more shortcuts than columns)": "Μία σειρά που κυλά στο πλάι (περισσότερες συντομεύσεις από στήλες)",
+      "Endless loop (after the last shortcut the first comes again)": "Ατέρμονη κύλιση (μετά την τελευταία συντόμευση έρχεται ξανά η πρώτη)"
     }
   },
   "vi": {
@@ -356,7 +368,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Cho phép chuyển và đóng cửa sổ từ điện thoại",
       "Show the window titles (off = only the app names)": "Hiện tiêu đề cửa sổ (tắt = chỉ tên ứng dụng)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Nút Tham gia cho cuộc họp trực tuyến (Teams, Meet, Zoom; mở trên máy tính)",
-      "One row that slides sideways (more shortcuts than columns)": "Một hàng trượt sang ngang (nhiều lối tắt hơn số cột)"
+      "One row that slides sideways (more shortcuts than columns)": "Một hàng trượt sang ngang (nhiều lối tắt hơn số cột)",
+      "Endless loop (after the last shortcut the first comes again)": "Vòng lặp vô tận (sau lối tắt cuối cùng là lối tắt đầu tiên)"
     }
   },
   "zh": {
@@ -382,7 +395,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "允许从手机切换和关闭窗口",
       "Show the window titles (off = only the app names)": "显示窗口标题（关闭 = 仅显示应用名称）",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "在线会议的“加入”按钮（Teams、Meet、Zoom；在电脑上打开）",
-      "One row that slides sideways (more shortcuts than columns)": "单行横向滑动（快捷键多于列数）"
+      "One row that slides sideways (more shortcuts than columns)": "单行横向滑动（快捷键多于列数）",
+      "Endless loop (after the last shortcut the first comes again)": "无限循环（最后一个快捷键之后又回到第一个）"
     }
   },
   "ja": {
@@ -408,7 +422,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "電話からウィンドウの切り替えと閉じるを許可",
       "Show the window titles (off = only the app names)": "ウィンドウのタイトルを表示（オフ = アプリ名のみ）",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "オンライン会議の参加ボタン（Teams、Meet、Zoom、パソコンで開きます）",
-      "One row that slides sideways (more shortcuts than columns)": "横にスライドする 1 行（列数より多いショートカット）"
+      "One row that slides sideways (more shortcuts than columns)": "横にスライドする 1 行（列数より多いショートカット）",
+      "Endless loop (after the last shortcut the first comes again)": "無限ループ（最後のショートカットの次に最初のものが戻ります）"
     }
   },
   "ko": {
@@ -434,7 +449,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "휴대폰에서 창 전환 및 닫기 허용",
       "Show the window titles (off = only the app names)": "창 제목 표시(끄면 앱 이름만)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "온라인 회의 참가 버튼(Teams, Meet, Zoom, 컴퓨터에서 열림)",
-      "One row that slides sideways (more shortcuts than columns)": "옆으로 넘기는 한 줄(열보다 많은 바로 가기)"
+      "One row that slides sideways (more shortcuts than columns)": "옆으로 넘기는 한 줄(열보다 많은 바로 가기)",
+      "Endless loop (after the last shortcut the first comes again)": "무한 반복 (마지막 바로 가기 다음에 첫 번째가 다시 나옵니다)"
     }
   },
   "id": {
@@ -460,7 +476,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Izinkan beralih dan menutup jendela dari ponsel",
       "Show the window titles (off = only the app names)": "Tampilkan judul jendela (mati = hanya nama aplikasi)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Tombol Gabung untuk rapat online (Teams, Meet, Zoom; terbuka di komputer)",
-      "One row that slides sideways (more shortcuts than columns)": "Satu baris yang bergeser ke samping (pintasan lebih banyak dari kolom)"
+      "One row that slides sideways (more shortcuts than columns)": "Satu baris yang bergeser ke samping (pintasan lebih banyak dari kolom)",
+      "Endless loop (after the last shortcut the first comes again)": "Putaran tanpa akhir (setelah pintasan terakhir, yang pertama muncul lagi)"
     }
   },
   "th": {
@@ -486,7 +503,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "อนุญาตให้สลับและปิดหน้าต่างจากโทรศัพท์",
       "Show the window titles (off = only the app names)": "แสดงชื่อหน้าต่าง (ปิด = เฉพาะชื่อแอป)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "ปุ่มเข้าร่วมสำหรับการประชุมออนไลน์ (Teams, Meet, Zoom; เปิดบนคอมพิวเตอร์)",
-      "One row that slides sideways (more shortcuts than columns)": "แถวเดียวที่เลื่อนไปด้านข้างได้ (ทางลัดมากกว่าจำนวนคอลัมน์)"
+      "One row that slides sideways (more shortcuts than columns)": "แถวเดียวที่เลื่อนไปด้านข้างได้ (ทางลัดมากกว่าจำนวนคอลัมน์)",
+      "Endless loop (after the last shortcut the first comes again)": "วนไม่สิ้นสุด (หลังทางลัดสุดท้ายจะกลับมาที่ทางลัดแรก)"
     }
   },
   "uk": {
@@ -512,7 +530,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Дозволити перемикати й закривати вікна з телефона",
       "Show the window titles (off = only the app names)": "Показувати заголовки вікон (вимк. = лише назви застосунків)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Кнопка «Приєднатися» для онлайн-нарад (Teams, Meet, Zoom; відкривається на комп’ютері)",
-      "One row that slides sideways (more shortcuts than columns)": "Один ряд із прокручуванням убік (ярликів більше, ніж стовпців)"
+      "One row that slides sideways (more shortcuts than columns)": "Один ряд із прокручуванням убік (ярликів більше, ніж стовпців)",
+      "Endless loop (after the last shortcut the first comes again)": "Нескінченна прокрутка (після останнього ярлика знову йде перший)"
     }
   },
   "hi": {
@@ -538,7 +557,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "फ़ोन से विंडो बदलने और बंद करने की अनुमति दें",
       "Show the window titles (off = only the app names)": "विंडो के शीर्षक दिखाएँ (बंद = केवल ऐप के नाम)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "ऑनलाइन मीटिंग के लिए शामिल हों बटन (Teams, Meet, Zoom; कंप्यूटर पर खुलता है)",
-      "One row that slides sideways (more shortcuts than columns)": "एक पंक्ति जो बगल में खिसकती है (कॉलम से ज़्यादा शॉर्टकट)"
+      "One row that slides sideways (more shortcuts than columns)": "एक पंक्ति जो बगल में खिसकती है (कॉलम से ज़्यादा शॉर्टकट)",
+      "Endless loop (after the last shortcut the first comes again)": "अनंत लूप (आख़िरी शॉर्टकट के बाद पहला फिर से आता है)"
     }
   },
   "cs": {
@@ -564,7 +584,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "Povolit přepínání a zavírání oken z telefonu",
       "Show the window titles (off = only the app names)": "Zobrazovat názvy oken (vypnuto = jen názvy aplikací)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Tlačítko Připojit se pro online schůzky (Teams, Meet, Zoom; otevře se na počítači)",
-      "One row that slides sideways (more shortcuts than columns)": "Jedna řada posouvaná do strany (víc zkratek než sloupců)"
+      "One row that slides sideways (more shortcuts than columns)": "Jedna řada posouvaná do strany (víc zkratek než sloupců)",
+      "Endless loop (after the last shortcut the first comes again)": "Nekonečná smyčka (po poslední zkratce přijde znovu první)"
     }
   },
   "ar": {
@@ -590,7 +611,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "السماح بالتبديل بين النوافذ وإغلاقها من الهاتف",
       "Show the window titles (off = only the app names)": "عرض عناوين النوافذ (إيقاف = أسماء التطبيقات فقط)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "زر انضمام للاجتماعات عبر الإنترنت (Teams وMeet وZoom؛ يُفتح على الحاسوب)",
-      "One row that slides sideways (more shortcuts than columns)": "صف واحد ينزلق جانبيًا (اختصارات أكثر من الأعمدة)"
+      "One row that slides sideways (more shortcuts than columns)": "صف واحد ينزلق جانبيًا (اختصارات أكثر من الأعمدة)",
+      "Endless loop (after the last shortcut the first comes again)": "حلقة لا نهائية (بعد آخر اختصار يعود الأول)"
     }
   },
   "zh-Hant": {
@@ -616,7 +638,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "允許從手機切換和關閉視窗",
       "Show the window titles (off = only the app names)": "顯示視窗標題（關閉 = 僅顯示 App 名稱）",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "線上會議的「加入」按鈕（Teams、Meet、Zoom；在電腦上開啟）",
-      "One row that slides sideways (more shortcuts than columns)": "單列橫向滑動（捷徑多於欄數）"
+      "One row that slides sideways (more shortcuts than columns)": "單列橫向滑動（捷徑多於欄數）",
+      "Endless loop (after the last shortcut the first comes again)": "無限循環（最後一個捷徑之後又回到第一個）"
     }
   },
   "fa": {
@@ -642,7 +665,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Allow switching and closing windows from the phone": "اجازه‌ی جابه‌جایی و بستن پنجره‌ها از تلفن",
       "Show the window titles (off = only the app names)": "نمایش عنوان پنجره‌ها (خاموش = فقط نام برنامه‌ها)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "دکمه‌ی پیوستن برای جلسه‌های آنلاین (Teams، Meet، Zoom؛ روی رایانه باز می‌شود)",
-      "One row that slides sideways (more shortcuts than columns)": "یک ردیف که به پهلو می‌لغزد (میان‌برهای بیشتر از ستون‌ها)"
+      "One row that slides sideways (more shortcuts than columns)": "یک ردیف که به پهلو می‌لغزد (میان‌برهای بیشتر از ستون‌ها)",
+      "Endless loop (after the last shortcut the first comes again)": "چرخش بی‌پایان (پس از آخرین میان‌بر، اولی دوباره می‌آید)"
     }
   }
 }));

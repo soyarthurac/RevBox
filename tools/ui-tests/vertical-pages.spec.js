@@ -81,3 +81,38 @@ test('a one-row Shortcut grid that slides keeps "columns" keys in view and scrol
   await open(page, {}, { shortcuts, pages: [{ id: 'one', title: 'one', widgets: [{ id: 'g', type: 'shortcuts', x: 0, y: 0, w: 12, h: 3, options: { columns: 4 } }] }] });
   await expect(page.locator('.deck-grid.deck-scroll')).toHaveCount(0);
 });
+
+test('"Endless loop" on a sliding Shortcut grid: past the last key comes the first, and back', async ({ page }) => {
+  const shortcuts = Array.from({ length: 6 }, (_, i) => ({ id: 's' + i, label: 'Key ' + i }));
+  await open(page, {}, { shortcuts, pages: [{ id: 'one', title: 'one', widgets: [{ id: 'g', type: 'shortcuts', x: 0, y: 0, w: 12, h: 1, options: { columns: 4, scroll: true, loop: true } }] }] });
+  const grid = page.locator('.deck-grid.deck-scroll.deck-loop');
+  await expect(grid.locator('.key')).toHaveCount(18);
+  // the first key in view: the row starts on Key 0
+  const first = () => grid.evaluate((g) => {
+    const r = g.getBoundingClientRect();
+    return [...g.querySelectorAll('.key')].find((k) => k.getBoundingClientRect().left >= r.left - 1)?.dataset.id;
+  });
+  await expect.poll(first).toBe('s0');
+  const step = await grid.evaluate((g) => g.children[1].offsetLeft - g.children[0].offsetLeft);
+  // four keys on from Key 4 is Key 2 again (6 keys): the row wraps
+  await grid.evaluate((g, s) => { g.scrollLeft += s * 8; }, step);
+  await expect.poll(first).toBe('s2');
+  // and backwards from Key 0 comes Key 5
+  await grid.evaluate((g, s) => { g.scrollLeft -= s * 3; }, step);
+  await expect.poll(first).toBe('s5');
+  // the row is always back on the middle copy, so there is room to go on either way
+  await expect.poll(() => grid.evaluate((g, s) => g.scrollLeft >= s * 3 && g.scrollLeft < s * 9, step)).toBe(true);
+});
+
+test('the first and last keys of a sliding row are drawn whole', async ({ page }) => {
+  const shortcuts = Array.from({ length: 10 }, (_, i) => ({ id: 's' + i, label: 'Key ' + i }));
+  await open(page, {}, { shortcuts, pages: [{ id: 'one', title: 'one', widgets: [{ id: 'g', type: 'shortcuts', x: 0, y: 0, w: 12, h: 1, options: { columns: 4, scroll: true } }] }] });
+  const grid = page.locator('.deck-grid.deck-scroll');
+  await expect(grid.locator('.key')).toHaveCount(10);
+  const inside = await grid.evaluate((g) => {
+    const r = g.getBoundingClientRect(), k = [...g.querySelectorAll('.key')];
+    const a = k[0].getBoundingClientRect(), b = k[3].getBoundingClientRect();
+    return a.left > r.left && b.right < r.right;
+  });
+  expect(inside).toBe(true);
+});

@@ -998,9 +998,17 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
 /* Shortcut grid with "Slide sideways": one row, "columns" keys wide, the rest reached by a swipe (snaps to a key; the
    page does not turn while the row still has keys to show) */
 .deck-grid.deck-scroll { grid-auto-flow: column; grid-template-rows: 1fr; grid-auto-columns: calc((100% - (var(--deck-cols) - 1) * 8px) / var(--deck-cols));
-  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; }
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none;
+  /* a scroller clips at its own edge: a little room keeps the first and last keys' borders and round corners whole */
+  padding: 2px; scroll-padding-inline: 2px; box-sizing: border-box; }
 .deck-grid.deck-scroll::-webkit-scrollbar { display: none; }
 .deck-grid.deck-scroll > .key { scroll-snap-align: start; }
+/* a dock key sizes its icon by itself, not by the widget: the same look on a small phone and a large tablet */
+.deck-grid.deck-scroll > .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) { container-type: size; }
+.deck-grid.deck-scroll > .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon { font-size: clamp(16px, min(46cqh, 36cqw), 44px); }
+.deck-grid.deck-scroll > .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max) .k-icon.k-icon-img img { width: clamp(16px, min(46cqh, 36cqw), 44px); height: clamp(16px, min(46cqh, 36cqw), 44px); }
+.deck-grid.deck-scroll > .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max):has(.k-label) .k-icon { font-size: clamp(14px, min(34cqh, 30cqw), 36px); }
+.deck-grid.deck-scroll > .key:not(.k-isz-m):not(.k-isz-l):not(.k-isz-max):has(.k-label) .k-icon.k-icon-img img { width: clamp(14px, min(34cqh, 30cqw), 36px); height: clamp(14px, min(34cqh, 30cqw), 36px); }
 .key {
   position: relative; min-width: 0; min-height: 0; width: 100%; height: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
