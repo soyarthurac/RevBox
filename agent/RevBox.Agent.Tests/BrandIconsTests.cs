@@ -17,6 +17,22 @@ public sealed class BrandIconsTests
     [InlineData("https://discord.com/channels/@me", null, "", "discord")]
     [InlineData("https://github.com", null, "Browser", "github")]
     [InlineData("some-launcher.exe", null, "Spotify", "spotify")]
+    [InlineData(@"shell:AppsFolder\Microsoft.Todos_8wekyb3d8bbwe!App", null, "Tareas", "microsofttodo")]
+    [InlineData("https://to-do.office.com/tasks/", null, "", "microsofttodo")]
+    [InlineData("other.exe", null, "To Do", "microsofttodo")]
+    [InlineData(@"shell:AppsFolder\MSTeams_8wekyb3d8bbwe!MSTeams", null, "", "microsoftteams")]
+    [InlineData(@"shell:AppsFolder\Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows", null, "", "microsoftoutlook")]
+    [InlineData("https://outlook.office.com/mail/", null, "", "microsoftoutlook")]
+    [InlineData(@"C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE", null, "", "microsoftword")]
+    [InlineData(@"C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE", null, "", "microsoftexcel")]
+    [InlineData("msedge", "https://example.com", "", "microsoftedge")]
+    [InlineData("https://www.office.com", null, "", "microsoft365")]
+    [InlineData("ms-windows-store:", null, "", "microsoftstore")]
+    [InlineData(@"shell:AppsFolder\Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App", null, "", "xbox")]
+    [InlineData("https://github.com/copilot", null, "", "githubcopilot")]
+    [InlineData("https://play.google.com/store", null, "", "googleplay")]
+    [InlineData("https://docs.google.com/spreadsheets/d/1", null, "", "googlesheets")]
+    [InlineData("https://www.google.com", null, "", "google")]
     public void FindsTheAppAShortcutOpens(string cmd, string? args, string label, string expected) =>
         Assert.Equal(expected, BrandIcons.Find(cmd, args, label, BrandIcons.Brands)?.Id);
 

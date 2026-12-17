@@ -15,3 +15,8 @@ python3 tools/brand-icons/build.py si/package dv/package agent/RevBox.Agent/bran
 
 The logos come from [Simple Icons](https://simpleicons.org) (CC0) and [Devicon](https://devicon.dev) (MIT). They are
 trademarks of their owners, used only to show which app a shortcut opens; see THIRD-PARTY-NOTICES.txt.
+
+Some apps (Microsoft To Do, Teams, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive, Edge, Copilot, Loop, Microsoft 365,
+Microsoft Store, Windows Terminal, Xbox) have no logo in those sets. For them `build.py` draws RevBox's own plain mark
+(`my:` entries: a letter or a simple symbol on the app's colour), not the company's logo. A user can still upload any
+image for a shortcut in Settings.

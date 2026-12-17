@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 — 2026-12-17
+
+- **94 more app logos on shortcuts** (185 in all): Microsoft To Do, Teams, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive, Edge, Copilot, Loop, Microsoft 365, Microsoft Store, Windows Terminal and Xbox (simple marks in each app's colour), Photoshop, Illustrator, Premiere Pro, After Effects, LinkedIn, Google Docs/Sheets/Slides/Keep/Translate/Play, Max, Crunchyroll, Apple TV, Audible, PlayStation, GOG, Riot, League of Legends, Valorant, Roblox, NVIDIA, AMD, Razer, Corsair, TeamViewer, AnyDesk, Notepad++, 7-Zip, Ollama, LM Studio, DeepSeek, Mistral, Hugging Face, PayPal, Mercado Pago, Binance, Uber, Duolingo, Pinterest, Threads, Bluesky, WeChat, LINE and more. Store apps (shell:AppsFolder) and web addresses are recognised too.
+
 ## 1.0.5 — 2026-12-17
 
 - **All pages: the header fits any phone**: with a long translation, many buttons (Pause rules, AOD, Phone music, Wi-Fi, Graphics) or a large Android font size, the buttons now move to a second line instead of squeezing the hint into one word per line.

@@ -1,6 +1,9 @@
 import json, re, sys
 si_dir, dv_dir, out = sys.argv[1], sys.argv[2], sys.argv[3]
 si = {e['slug']: e for e in json.load(open(f'{si_dir}/data/simple-icons.json'))}
+# RevBox's own plain marks ("my:<name>:<hex>") for apps whose logos the open icon sets do not carry (Microsoft):
+# a letter or a simple symbol in the brand's colour, never a copy of the logo
+MY = {'check': '<path d="M9.2 16.6 4.6 12l-1.5 1.5 6.1 6.1L21 7.8l-1.5-1.5z"/>', 'cloud': '<path d="M19.4 10.2A7 7 0 0 0 6.2 8.5 5 5 0 0 0 6 18.5h13a4.2 4.2 0 0 0 .4-8.3z"/>', 'bag': '<path fill-rule="evenodd" d="M8 7V6a4 4 0 0 1 8 0v1h4v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zm2 0h4V6a2 2 0 0 0-4 0zM7 10v4h4v-4zm6 0v4h4v-4zm-6 6v4h4v-4zm6 0v4h4v-4z"/>', 'term': '<path fill-rule="evenodd" d="M2 4h20v16H2zm2 2v12h16V6zm1.6 2.4L10.2 12l-4.6 3.6-1.2-1.6L7 12 4.4 10zM11 15h7v2h-7z"/>', 'spark': '<path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>', 'xcircle': '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M8.6 7.2 12 10.6l3.4-3.4 1.4 1.4-3.4 3.4 3.4 3.4-1.4 1.4-3.4-3.4-3.4 3.4-1.4-1.4 3.4-3.4-3.4-3.4z"/>', 'T': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">T</text>', 'O': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">O</text>', 'W': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">W</text>', 'X': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">X</text>', 'P': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">P</text>', 'N': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">N</text>', 'e': '<text x="12" y="17.5" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="20">e</text>', '365': '<text x="12" y="15.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="10">365</text>', 'L': '<text x="12" y="17.6" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-weight="700" font-size="17">L</text>'}
 # id, source ("si:slug" or "dv:name/file:hex"), exe names, boundary matches over "cmd args", extra labels
 B = [
  ('vscode','dv:vscode/vscode-plain.svg:007ACC','Visual Studio Code',['code','code-insiders','codium','vscodium'],['visualstudiocode','visual studio code','vscode:','com.visualstudio.code','vscodium'],['vs code','vscode','code']),
@@ -14,6 +17,7 @@ B = [
  ('webstorm','si:webstorm',None,['webstorm','webstorm64'],[],[]),
  ('androidstudio','si:androidstudio',None,['studio64','android-studio'],['android studio'],[]),
  ('jetbrains','si:jetbrains',None,['jetbrains-toolbox'],['jetbrains toolbox'],[]),
+ ('githubcopilot','si:githubcopilot',None,[],['github\\.com/copilot'],['github copilot']),
  ('github','si:github',None,['githubdesktop','github-desktop'],['github\\.com','github desktop','x-github-client:'],[]),
  ('docker','si:docker',None,['docker desktop'],['docker desktop','docker\\.com'],[]),
  ('postman','si:postman',None,['postman'],['postman\\.com'],[]),
@@ -94,11 +98,110 @@ B = [
  ('unity','si:unity',None,['unity','unity hub','unityhub'],['unityhub:','unity hub'],['unity hub']),
  ('unrealengine','si:unrealengine',None,['unrealeditor','ue4editor'],['unreal engine','com\\.epicgames\\.launcher://ue'],['unreal']),
  ('homeassistant','si:homeassistant',None,[],['homeassistant','home-assistant','homeassistant\\.local','nabu\\.casa','\\:8123'],[]),
+ # Microsoft apps: RevBox's own marks (see MY above); the Store and shell:AppsFolder names come first
+ ('microsofttodo','my:check:2564CF','Microsoft To Do',['todo'],['microsoft\\.todos','ms-todo:','to-do\\.office\\.com','to-do\\.live\\.com'],['to do','to-do','todo','microsoft to do']),
+ ('microsoftteams','my:T:4B53BC','Microsoft Teams',['ms-teams','teams'],['msteams_8wekyb3d8bbwe','msteams:','ms-teams:','teams\\.microsoft\\.com','teams\\.live\\.com'],['teams','microsoft teams']),
+ ('microsoftoutlook','my:O:0F6CBD','Outlook',['outlook','olk'],['microsoft\\.outlookforwindows','ms-outlook:','outlook\\.office\\.com','outlook\\.live\\.com','outlook\\.office365\\.com'],['outlook','microsoft outlook','correo outlook']),
+ ('microsoftword','my:W:185ABD','Word',['winword'],['ms-word:','word\\.office\\.com'],['word','microsoft word']),
+ ('microsoftexcel','my:X:107C41','Excel',['excel'],['ms-excel:','excel\\.office\\.com'],['excel','microsoft excel']),
+ ('microsoftpowerpoint','my:P:C43E1C','PowerPoint',['powerpnt'],['ms-powerpoint:','powerpoint\\.office\\.com'],['powerpoint','microsoft powerpoint']),
+ ('microsoftonenote','my:N:7719AA','OneNote',['onenote','onenoteim'],['onenote:','onenote\\.com','microsoft\\.office\\.onenote'],['onenote','microsoft onenote']),
+ ('microsoftonedrive','my:cloud:0364B8','OneDrive',['onedrive'],['onedrive\\.live\\.com','onedrive:','1drv\\.ms','sharepoint\\.com'],['onedrive','microsoft onedrive']),
+ ('microsoftedge','my:e:0C59A4','Microsoft Edge',['msedge'],['microsoft-edge:','microsoftedge'],['edge','microsoft edge']),
+ ('microsoftcopilot','my:spark:0F6CBD','Copilot',['copilot'],['microsoft\\.copilot','ms-copilot:','copilot\\.microsoft\\.com'],['copilot','microsoft copilot']),
+ ('microsoftloop','my:L:6264A7','Microsoft Loop',[],['loop\\.cloud\\.microsoft','loop\\.microsoft\\.com'],['loop','microsoft loop']),
+ ('microsoft365','my:365:D83B01','Microsoft 365',[],['microsoft\\.microsoftofficehub','office\\.com','microsoft365\\.com','m365\\.cloud\\.microsoft'],['office','microsoft 365','office 365','m365']),
+ ('microsoftstore','my:bag:0067B8','Microsoft Store',['winstore.app'],['ms-windows-store:','apps\\.microsoft\\.com','microsoft\\.windowsstore'],['microsoft store','tienda de microsoft']),
+ ('windowsterminal','my:term:2C2C2C','Windows Terminal',['wt','windowsterminal'],['microsoft\\.windowsterminal'],['windows terminal']),
+ ('xbox','my:xcircle:107C10','Xbox',['xboxpcapp'],['microsoft\\.gamingapp','xbox\\.com','ms-xbl-[0-9a-f]+','xbox:'],['xbox']),
+ # Adobe and others from Devicon
+ ('photoshop','dv:photoshop/photoshop-plain.svg:31A8FF','Adobe Photoshop',['photoshop'],['adobe photoshop'],['photoshop']),
+ ('illustrator','dv:illustrator/illustrator-plain.svg:FF9A00','Adobe Illustrator',['illustrator'],['adobe illustrator'],['illustrator']),
+ ('premierepro','dv:premierepro/premierepro-plain.svg:9999FF','Adobe Premiere Pro',['adobe premiere pro'],['adobe premiere pro','premiere pro'],['premiere','premiere pro']),
+ ('aftereffects','dv:aftereffects/aftereffects-plain.svg:9999FF','Adobe After Effects',['afterfx'],['after effects'],['after effects']),
+ ('linkedin','dv:linkedin/linkedin-plain.svg:0A66C2','LinkedIn',[],['linkedin\\.com','linkedin:'],['linkedin']),
+ # more from Simple Icons
+ ('googledocs','si:googledocs',None,[],['docs\\.google\\.com/document'],['google docs']),
+ ('googlesheets','si:googlesheets',None,[],['docs\\.google\\.com/spreadsheets'],['google sheets']),
+ ('googleslides','si:googleslides',None,[],['docs\\.google\\.com/presentation'],['google slides']),
+ ('googlekeep','si:googlekeep',None,[],['keep\\.google\\.com'],['google keep','keep']),
+ ('googletranslate','si:googletranslate',None,[],['translate\\.google\\.[a-z.]+'],['google translate','traductor']),
+ ('max','si:max',None,[],['max\\.com','hbomax\\.com'],['max','hbo max']),
+ ('crunchyroll','si:crunchyroll',None,['crunchyroll'],['crunchyroll\\.com'],['crunchyroll']),
+ ('appletv','si:appletv',None,[],['tv\\.apple\\.com','appletv'],['apple tv']),
+ ('audible','si:audible',None,[],['audible\\.[a-z.]+'],['audible']),
+ ('pocketcasts','si:pocketcasts',None,[],['pocketcasts\\.com'],['pocket casts']),
+ ('playstation','si:playstation',None,['playstationplus','remoteplay'],['playstation\\.com'],['playstation','ps remote play']),
+ ('gogdotcom','si:gogdotcom',None,['galaxyclient'],['gog\\.com','goggalaxy:'],['gog','gog galaxy']),
+ ('riotgames','si:riotgames',None,['riotclientservices','riotclient'],['riot client','riotgames\\.com'],['riot','riot client']),
+ ('leagueoflegends','si:leagueoflegends',None,['leagueclient'],['league of legends','--launch-product=league_of_legends'],['league of legends','lol']),
+ ('valorant','si:valorant',None,['valorant'],['--launch-product=valorant'],['valorant']),
+ ('roblox','si:roblox',None,['robloxplayerbeta','robloxplayerlauncher'],['roblox:','roblox\\.com'],['roblox']),
+ ('curseforge','si:curseforge',None,['curseforge'],['curseforge\\.com'],['curseforge']),
+ ('modrinth','si:modrinth',None,['modrinth app'],['modrinth\\.com'],['modrinth']),
+ ('itchdotio','si:itchdotio',None,['itch'],['itch\\.io'],['itch.io','itch']),
+ ('humblebundle','si:humblebundle',None,[],['humblebundle\\.com'],['humble bundle']),
+ ('nvidia','si:nvidia',None,['nvidia app','nvidia geforce experience'],['nvidia\\.com','nvidia app','geforce experience'],['nvidia','nvidia app','geforce experience']),
+ ('amd','si:amd',None,['radeonsoftware'],['amd software','radeon software'],['amd','adrenalin']),
+ ('razer','si:razer',None,['razer synapse','razer synapse 3'],['razer synapse','razer\\.com'],['razer','razer synapse']),
+ ('corsair','si:corsair',None,['icue'],['corsair\\.com'],['icue','corsair']),
+ ('steelseries','si:steelseries',None,['steelseriesgg'],['steelseries'],['steelseries','steelseries gg']),
+ ('msi','si:msi',None,['msiafterburner','msi center'],['msi afterburner','msi center'],['msi','afterburner','msi afterburner']),
+ ('asus','si:asus',None,['armourycrate','armoury crate'],['armoury crate','armourycrate'],['asus','armoury crate']),
+ ('teamviewer','si:teamviewer',None,['teamviewer'],['teamviewer'],['teamviewer']),
+ ('anydesk','si:anydesk',None,['anydesk'],['anydesk'],['anydesk']),
+ ('rustdesk','si:rustdesk',None,['rustdesk'],['rustdesk'],['rustdesk']),
+ ('virtualbox','si:virtualbox',None,['virtualbox','virtualboxvm'],['virtualbox'],['virtualbox']),
+ ('vmware','si:vmware',None,['vmware','vmplayer'],['vmware'],['vmware']),
+ ('streamlabs','si:streamlabs',None,['streamlabs obs','streamlabs desktop'],['streamlabs'],['streamlabs']),
+ ('notepadplusplus','si:notepadplusplus',None,['notepad++'],['notepad\\+\\+'],['notepad++']),
+ ('7zip','si:7zip',None,['7zfm','7zg'],['7-zip'],['7-zip','7zip']),
+ ('autohotkey','si:autohotkey',None,['autohotkey','autohotkey64','autohotkeyux'],['\\.ahk\\b'],['autohotkey']),
+ ('filezilla','si:filezilla',None,['filezilla'],['filezilla'],['filezilla']),
+ ('termius','si:termius',None,['termius'],['termius'],['termius']),
+ ('warp','si:warp',None,['warp'],['warp\\.dev','warp:'],['warp']),
+ ('wezterm','si:wezterm',None,['wezterm','wezterm-gui'],[],['wezterm']),
+ ('alacritty','si:alacritty',None,['alacritty'],[],['alacritty']),
+ ('windsurf','si:windsurf',None,['windsurf'],['windsurf:','windsurf\\.com'],['windsurf']),
+ ('jupyter','si:jupyter',None,['jupyter-lab','jupyter-notebook'],['jupyter'],['jupyter']),
+ ('anaconda','si:anaconda',None,['anaconda-navigator'],['anaconda'],['anaconda']),
+ ('dbeaver','si:dbeaver',None,['dbeaver'],['dbeaver'],['dbeaver']),
+ ('insomnia','si:insomnia',None,['insomnia'],['insomnia\\.rest'],['insomnia']),
+ ('gitlab','si:gitlab',None,[],['gitlab\\.com'],['gitlab']),
+ ('bitbucket','si:bitbucket',None,[],['bitbucket\\.org'],['bitbucket']),
+ ('gitkraken','si:gitkraken',None,['gitkraken'],['gitkraken'],['gitkraken']),
+ ('ollama','si:ollama',None,['ollama','ollama app'],['ollama'],['ollama']),
+ ('lmstudio','si:lmstudio',None,['lm studio'],['lmstudio\\.ai','lm studio'],['lm studio']),
+ ('mistralai','si:mistralai',None,[],['chat\\.mistral\\.ai','mistral\\.ai'],['mistral','le chat']),
+ ('deepseek','si:deepseek',None,[],['chat\\.deepseek\\.com','deepseek\\.com'],['deepseek']),
+ ('huggingface','si:huggingface',None,[],['huggingface\\.co'],['hugging face']),
+ ('poe','si:poe',None,['poe'],['poe\\.com'],['poe']),
+ ('tradingview','si:tradingview',None,['tradingview'],['tradingview\\.com'],['tradingview']),
+ ('paypal','si:paypal',None,[],['paypal\\.com','paypal\\.me'],['paypal']),
+ ('mercadopago','si:mercadopago',None,[],['mercadopago\\.com'],['mercado pago']),
+ ('binance','si:binance',None,['binance'],['binance\\.com'],['binance']),
+ ('coinbase','si:coinbase',None,[],['coinbase\\.com'],['coinbase']),
+ ('uber','si:uber',None,[],['uber\\.com'],['uber']),
+ ('duolingo','si:duolingo',None,[],['duolingo\\.com'],['duolingo']),
+ ('pinterest','si:pinterest',None,[],['pinterest\\.[a-z.]+'],['pinterest']),
+ ('threads','si:threads',None,[],['threads\\.net','threads\\.com'],['threads']),
+ ('bluesky','si:bluesky',None,[],['bsky\\.app'],['bluesky']),
+ ('mastodon','si:mastodon',None,[],['mastodon\\.social'],['mastodon']),
+ ('snapchat','si:snapchat',None,[],['snapchat\\.com'],['snapchat']),
+ ('wechat','si:wechat',None,['weixin','wechat'],['weixin:','wechat\\.com'],['wechat']),
+ ('line','si:line',None,['line'],['line\\.me'],['line']),
+ ('viber','si:viber',None,['viber'],['viber:','viber\\.com'],['viber']),
+ ('appstore','si:appstore',None,[],['apps\\.apple\\.com'],['app store']),
+ ('googleplay','si:googleplay',None,[],['play\\.google\\.com'],['google play']),
+ ('google','si:google',None,[],['(?:www\\.)?google\\.[a-z.]+/?(?:$|\\s|search)'],['google']),
 ]
 def si_entry(slug):
     e=si[slug]; svg=open(f'{si_dir}/icons/{slug}.svg').read()
     d=re.search(r'<path d="([^"]+)"',svg).group(1)
     return e['title'], e['hex'], '0 0 24 24', f'<path d="{d}"/>'
+def my_entry(spec):
+    name,hexv=spec.rsplit(':',1)
+    return None, hexv, '0 0 24 24', MY[name]
 def dv_entry(spec):
     path,hexv=spec.rsplit(':',1); svg=open(f'{dv_dir}/icons/{path}').read()
     vb=re.search(r'viewBox="([^"]+)"',svg).group(1)
@@ -108,7 +211,7 @@ def dv_entry(spec):
 res=[]
 for id_,src,title,exe,match,labels in B:
     kind,rest=src.split(':',1)
-    t,h,vb,inner = si_entry(rest) if kind=='si' else dv_entry(rest)
+    t,h,vb,inner = si_entry(rest) if kind=='si' else my_entry(rest) if kind=='my' else dv_entry(rest)
     title = title or t
     for m in match: re.compile(m)
     res.append(dict(id=id_,title=title,hex=h,viewBox=vb,svg=inner,exe=exe,match=match,labels=sorted({title.lower(),*labels})))
