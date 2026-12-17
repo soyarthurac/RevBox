@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 — 2026-12-17
+
+- **Shortcut grid: whole keys at the edges**: on a full page (and any size) the keys along the edges of the grid keep their borders and round corners; they were clipped at the corners on some phones and in the settings preview.
+
 ## 1.0.3 — 2026-12-17
 
 - **Updates arrive sooner**: the agent checks GitHub for a new release every 30 minutes (was 6 hours), and still right after it starts. With *Install new releases automatically* on (the default) it installs a newer version by itself, on the computer and on the phone; it never goes back to an older one.
