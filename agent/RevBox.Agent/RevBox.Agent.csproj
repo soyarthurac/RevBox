@@ -13,7 +13,7 @@
     <Product>RevBox</Product>
     <Company>RevBox</Company>
     <Description>RevBox desktop agent: feeds the RevBox Android desk panel over USB or Wi-Fi.</Description>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->
     <ServerGarbageCollection>false</ServerGarbageCollection>

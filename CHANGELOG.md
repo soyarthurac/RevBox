@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 — 2026-12-17
+
+- **All pages: the header fits any phone**: with a long translation, many buttons (Pause rules, AOD, Phone music, Wi-Fi, Graphics) or a large Android font size, the buttons now move to a second line instead of squeezing the hint into one word per line.
+- **All pages: tiles never overlap**: with many pages the tiles keep a readable size and the overview scrolls.
+
 ## 1.0.4 — 2026-12-17
 
 - **Shortcut grid: whole keys at the edges**: on a full page (and any size) the keys along the edges of the grid keep their borders and round corners; they were clipped at the corners on some phones and in the settings preview.
