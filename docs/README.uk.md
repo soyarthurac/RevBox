@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -38,7 +38,7 @@
   <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>Звантажити</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox показує автоматизацію, домашню сторінку та сторінки планувальника на трьох телефонах Android"></p>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox показує автоматизацію, домашню сторінку та сторінки планувальника на трьох телефонах Android"></p>
 
 ## Що можна робити
 
@@ -48,8 +48,11 @@
 - Показувати годинники, погоду, календарі, нотатки, мультимедійні файли та елементи керування Home Assistant.
 - Створювати сторінки й віджети у візуальному редакторі та переглядати зміни перед збереженням.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="RevBox екскурсія, що показує сповіщення, запит на дозвіл і автоматичне перемикання сторінок"></a><br>
-<sub>Демонстраційні дані: сповіщення, запит на дозвіл і автоматичне перемикання сторінок. <a href="tour-0.6.mp4">Переглянути MP4</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## Швидкий запуск
 

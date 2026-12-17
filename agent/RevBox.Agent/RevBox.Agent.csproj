@@ -13,7 +13,7 @@
     <Product>RevBox</Product>
     <Company>RevBox</Company>
     <Description>RevBox desktop agent: feeds the RevBox Android desk panel over USB or Wi-Fi.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->
     <ServerGarbageCollection>false</ServerGarbageCollection>
@@ -65,6 +65,7 @@
     <EmbeddedResource Include="config.default.linux.json" LogicalName="config.default.linux.json" />
     <EmbeddedResource Include="config.default.macos.json" LogicalName="config.default.macos.json" />
     <EmbeddedResource Include="revbox.ico" LogicalName="revbox.ico" />
+    <EmbeddedResource Include="revbox-logo.png" LogicalName="revbox-logo.png" />
     <EmbeddedResource Include="brand-icons.json" LogicalName="brand-icons.json" />
     <EmbeddedResource Include="Unix/notifier.swift" LogicalName="notifier.swift" />
     <EmbeddedResource Include="settings.html" LogicalName="settings.html" />

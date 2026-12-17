@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="Εικονίδιο RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="Εικονίδιο RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -48,10 +48,10 @@ Windows, Linux και macOS. Χωρίς root, λογαριασμό RevBox ή υ�
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Άδεια MIT"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="Το RevBox σε τρία τηλέφωνα που δείχνουν σελίδες αυτοματισμών, αρχικής και προγραμματισμού"><br>
+<p align="center"><img src="hero-1.0.png" width="900" alt="Το RevBox σε τρία τηλέφωνα που δείχνουν σελίδες αυτοματισμών, αρχικής και προγραμματισμού"><br>
 <sub>Παραδείγματα διατάξεων με δεδομένα demo.</sub></p>
 
-Το RevBox συνδυάζει μια **εφαρμογή Android** πλήρους οθόνης με έναν μικρό **πράκτορα (agent) για τον υπολογιστή**. Φτιάξτε το πάνελ σας σε έναν οπτικό επεξεργαστή που τρέχει στον browser: **140+ widgets**, **31 πρότυπα**, πολλές σελίδες και ζωντανή προεπισκόπηση. Συνδέστε πολλά τηλέφωνα, το καθένα με τη δική του διάταξη, ή εναλλάξτε ένα τηλέφωνο ανάμεσα σε ζευγαρωμένους υπολογιστές.
+Το RevBox συνδυάζει μια **εφαρμογή Android** πλήρους οθόνης με έναν μικρό **πράκτορα (agent) για τον υπολογιστή**. Φτιάξτε το πάνελ σας σε έναν οπτικό επεξεργαστή που τρέχει στον browser: **166 widgets**, **34 πρότυπα**, πολλές σελίδες και ζωντανή προεπισκόπηση. Συνδέστε πολλά τηλέφωνα, το καθένα με τη δική του διάταξη, ή εναλλάξτε ένα τηλέφωνο ανάμεσα σε ζευγαρωμένους υπολογιστές.
 
 ## Τι μπορείτε να κάνετε
 
@@ -65,8 +65,11 @@ Windows, Linux και macOS. Χωρίς root, λογαριασμό RevBox ή υ�
 
 Πατήστε σε μια συνεδρία AI για λεπτομέρειες μοντέλου, χρονισμού και tokens. Ενεργοποιήστε προαιρετικά τα αιτήματα άδειας του Claude Code, για να απαντάτε **Allow** ή **Deny** από το τηλέφωνο. Η προαιρετική [ενσωμάτωση CodexBar](GUIDE.md#widgets) προσθέτει παρόχους ορίων χρήσης και μια επισκόπηση κόστους.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="Περιήγηση στο RevBox με ειδοποιήσεις, ένα αίτημα άδειας του Claude Code και αυτόματη αλλαγή σελίδας"></a><br>
-<sub>Μια περιήγηση με δεδομένα demo: ειδοποιήσεις, αιτήματα άδειας και αυτόματη αλλαγή σελίδας. <a href="tour-0.6.mp4">Δείτε το MP4</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## Γρήγορη εκκίνηση
 
@@ -115,15 +118,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 
 - **Χειροκίνητη λήψη:** αποσυμπιέστε τον πράκτορα για το σύστημά σας από τη [σελίδα εκδόσεων](https://github.com/soyarthurac/RevBox/releases/latest)
   και εκτελέστε τον. Εγκαταστήστε το APK στο τηλέφωνο. Τα αθροίσματα ελέγχου και η προέλευση του build συνοδεύουν τα αρχεία της έκδοσης.
-- **Scoop (Windows):**
-
-  ```powershell
-  scoop bucket add revbox https://github.com/soyarthurac/RevBox
-  scoop install main/adb revbox/revbox
-  ```
-
 - **Από τον πηγαίο κώδικα:** δείτε τον [οδηγό εγκατάστασης](SETUP.md#other-ways-to-install) και τον [οδηγό ανάπτυξης](DEVELOPMENT.md).
-- **winget:** τα manifests είναι έτοιμα στο [packaging/winget](../packaging/winget)· δείτε τον οδηγό εγκατάστασης για λεπτομέρειες.
 
 </details>
 
@@ -197,12 +192,6 @@ python tools/demo-server.py
 Ανοίξτε <http://127.0.0.1:8790/panel/> ή <http://127.0.0.1:8790/settings/>.
 Δείτε τις [εντολές ανάπτυξης](DEVELOPMENT.md#development) για την εκτέλεση του πράκτορα, το build του APK και τη δοκιμή των αλλαγών.
 Οι συνεισφορές είναι ευπρόσδεκτες· ξεκινήστε από το [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## Ευχαριστίες
-
-Άνθρωποι που δοκίμασαν το RevBox στο δικό τους υλικό:
-
-- [anandyakshit](https://github.com/anandyakshit): υποστήριξη Android 7, σε τηλέφωνο με Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
 
 ## Ιστορικό αστεριών
 

@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox 图标"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox 图标"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -48,10 +48,16 @@
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT 许可证"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="三部手机上的 RevBox 示例"><br>
+<p align="center"><img src="hero-1.0.png" width="900" alt="三部手机上的 RevBox 示例"><br>
 <sub>使用演示数据的示例布局。</sub></p>
 
-RevBox 将全屏 **Android 应用**与轻量级**桌面代理**配对。通过浏览器可视化编辑器打造专属面板：**140+ 个小组件**、**31 个模板**、多页面以及实时预览。
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
+
+RevBox 将全屏 **Android 应用**与轻量级**桌面代理**配对。通过浏览器可视化编辑器打造专属面板：**166 个小组件**、**34 个模板**、多页面以及实时预览。
 
 ## 主要功能
 

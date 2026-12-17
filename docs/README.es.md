@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="Icono de RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="Icono de RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -48,10 +48,16 @@ Windows, Linux y macOS. Sin root, sin cuenta de RevBox ni servicio en la nube.</
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licencia MIT"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox en tres teléfonos"><br>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox en tres teléfonos"><br>
 <sub>Diseños de ejemplo con datos de demostración.</sub></p>
 
-RevBox combina una **aplicación Android** a pantalla completa con un ligero **agente de escritorio**. Diseña tu panel en un editor visual web: **140+ widgets**, **31 plantillas**, varias páginas y vista previa en vivo.
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
+
+RevBox combina una **aplicación Android** a pantalla completa con un ligero **agente de escritorio**. Diseña tu panel en un editor visual web: **166 widgets**, **34 plantillas**, varias páginas y vista previa en vivo.
 
 ## Qué puedes hacer
 

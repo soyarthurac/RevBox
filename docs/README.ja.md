@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -38,7 +38,7 @@ USB または Wi-Fi で接続し、PC の状態や AI コーディングセッ�
   <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>ダウンロード</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="3 台の Android スマートフォンに自動化、ホーム、プランナーを表示した RevBox"></p>
+<p align="center"><img src="hero-1.0.png" width="900" alt="3 台の Android スマートフォンに自動化、ホーム、プランナーを表示した RevBox"></p>
 
 ## できること
 
@@ -48,8 +48,11 @@ USB または Wi-Fi で接続し、PC の状態や AI コーディングセッ�
 - 時計、天気、予定、メモ、メディア、Home Assistant の操作ボタンを表示する。
 - ビジュアルエディターでページやウィジェットを配置し、保存前にプレビューする。
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="通知、許可の確認、ページの自動切り替えを紹介する RevBox のデモ"></a><br>
-<sub>デモデータを使用。通知、許可の確認、ページの自動切り替えを紹介します。 <a href="tour-0.6.mp4">MP4 を見る</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## クイックスタート
 

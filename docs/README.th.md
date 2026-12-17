@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -38,7 +38,7 @@
   <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>ดาวน์โหลด</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox แสดงหน้าอัตโนมัติ, หน้าบ้าน และหน้าวางแผนบนสาม Android โทรศัพท์"></p>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox แสดงหน้าอัตโนมัติ, หน้าบ้าน และหน้าวางแผนบนสาม Android โทรศัพท์"></p>
 
 ## สิ่งที่ทำได้
 
@@ -48,8 +48,11 @@
 - แสดงนาฬิกา อากาศ ปฏิทิน โน๊ต สื่อมวลชน และตัวควบคุม Home Assistant
 - จัดหน้าและวิดเจ็ตในตัวแก้ไขแบบภาพ แล้วดูตัวอย่างก่อนบันทึก
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="RevBox การแสดงการแจ้งเตือน, คำถามขออนุญาต และเปลี่ยนหน้าอัตโนมัติ"></a><br>
-<sub>ข้อมูลการทดลอง: การแจ้งเตือน, คำถามขออนุญาต และเปลี่ยนหน้าอัตโนมัติ <a href="tour-0.6.mp4">ดู MP4</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## เริ่มเร็ว
 

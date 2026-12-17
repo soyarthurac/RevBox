@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- **New RevBox icon and logo**: the new icon on the Android app, the Windows agent and tray, the panel added to the home screen, iOS and macOS; the logo in the settings header, the demo site and on GitHub.
+- **New screenshots**: the README and the guides show RevBox today, with the Windows 11, macOS, Liquid Glass, One UI, HarmonyOS and HyperOS themes; the README keeps only what belongs to RevBox.
+- **README media**: `tools/ui-tests/media.js` can take a page in any theme (`--theme`), the settings editor (`settings`) and a hero image with one theme per phone (`--themes`), with a made-up forecast so no weather service is needed.
+
 ## 1.0.0 — 2026-12-16
 
 The first RevBox release of its own, based on PhoneBox 0.11.6 by Ersin KOÇ. RevBox counts its versions from 1.0.0 so its updates never mix with PhoneBox's.

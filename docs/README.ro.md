@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox icon"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox icon"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -48,11 +48,11 @@ Windows, Linux și macOS. Fără root, fără cont RevBox și fără serviciu cl
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox on three phones showing automation, home and planner pages"><br>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox on three phones showing automation, home and planner pages"><br>
 <sub>Exemple de layout-uri cu date demo.</sub></p>
 
 RevBox combină o **aplicație Android** pe tot ecranul cu un mic **agent desktop**. Îți construiești panoul într-un
-editor vizual din browser: **peste 140 de widgeturi**, **31 de șabloane**, mai multe pagini și previzualizare în timp real. Conectează mai multe
+editor vizual din browser: **peste 140 de widgeturi**, **34 de șabloane**, mai multe pagini și previzualizare în timp real. Conectează mai multe
 telefoane, fiecare cu propriul layout, sau comută un telefon între mai multe computere asociate.
 
 ## Ce poți face
@@ -71,8 +71,11 @@ pentru OpenCode) direct de pe telefon, să răspunzi la întrebările din Claude
 Code când termină o tură.
 [Integrarea opțională CodexBar](GUIDE.md#widgets) adaugă furnizori de cote și o privire de ansamblu asupra costurilor.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="RevBox tour showing notifications, a Claude Code permission prompt and automatic page switching"></a><br>
-<sub>Un tur cu date demo: notificări, solicitări de permisiune și comutare automată a paginilor. <a href="tour-0.6.mp4">Vezi MP4-ul</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## Pornire rapidă
 
@@ -126,15 +129,7 @@ Glisează, atinge punctele de pagină sau folosește tastele de volum ale telefo
 
 - **Descărcare manuală:** dezarhivează agentul pentru sistemul tău de pe [pagina versiunilor](https://github.com/soyarthurac/RevBox/releases/latest)
   și rulează-l. Instalează APK-ul pe telefon. Sumele de control și proveniența build-ului însoțesc fișierele versiunii.
-- **Scoop (Windows):**
-
-  ```powershell
-  scoop bucket add revbox https://github.com/soyarthurac/RevBox
-  scoop install main/adb revbox/revbox
-  ```
-
 - **Din sursă:** vezi [ghidul de instalare](SETUP.md#other-ways-to-install) și [ghidul de dezvoltare](DEVELOPMENT.md).
-- **winget:** manifestele sunt pregătite în [packaging/winget](../packaging/winget); vezi ghidul de instalare pentru detalii.
 
 </details>
 
@@ -189,19 +184,6 @@ Linux cu musl (de exemplu Alpine) nu are build publicat. Vezi [tabelul complet d
 
 [Suplimentele pentru UMIDIGI BISON](../extras/umidigi-bison) conțin optimizarea reversibilă, fără root, folosită pe telefonul inițial de dezvoltare.
 
-## Extensii din comunitate
-
-Extensiile sunt scrise și întreținute de autorii lor. RevBox nu le verifică și nu le distribuie. Ele rulează cu propriile tale
-drepturi pe computer și pot modifica setările RevBox prin `PUT /api/settings`, așa că citește ce face o extensie
-înainte să o instalezi.
-
-| Extensie                                                                                       | Ce face                                                                                                                                           | Ce trimite în afara PC-ului                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [RevBox Games Tab](https://github.com/lucasaz/phonebox-games-tab) (Windows)                  | O pagină Games cu FPS în timp real, coperți și timp de joc, prin API-ul push și un widget Custom HTML                                                     | Numele pachetelor aplicațiilor Store / Xbox, împreună cu limba de afișare și regiunea Windows, către catalogul Microsoft Store (`displaycatalog.mp.microsoft.com`); ID-urile aplicațiilor jocurilor Steam către magazinul Steam (`store.steampowered.com`), pentru adresa copertei; telefonul încarcă imaginile copertelor de pe serverele de imagini Microsoft și Steam, al căror URL conține ID-ul aplicației Steam a jocului |
-| [RevBox for GNOME](https://github.com/Gabrielmororo180/phonebox-gnome) (Linux, GNOME)        | CPU și cota sesiunii Claude în bara de sus GNOME; un clic deschide panoul, cu file de pagini, chiar sub ea. Funcționează și ca widget de desktop  | Nimic propriu; panoul pe care îl deschide face aceleași cereri ca pe telefon, de exemplu vremea de la `api.open-meteo.com` (vezi [PRIVACY.md](../PRIVACY.md))                                                                                                                                                                                                                                        |
-| [Revbox Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-PhoneBox) (Windows) | Scurtături globale de tastatură pentru navigarea directă între pagini, plus comenzi Următoarea / Anterioara și un panou de setări în bara de sistem | Nimic; apelează doar agentul local pe `127.0.0.1`                                                                                                                                                                                                                                                                                                                                                 |
-| [RevBox Spellbox](https://github.com/OtosanX/phonebox-spellbox) (Windows) | O aplicație însoțitoare și un add-on WoW Forever: vrăji, bare de acțiuni, macrocomenzi, obiecte și comenzi pentru animale pe panou, prin API-ul push și un widget Custom HTML | Datele personajului și ale barelor de acțiuni, etichetele lansatorului și imaginile adăugate de tine, doar către panourile RevBox asociate; niciun alt server |
-
 ## Securitate și confidențialitate
 
 Serverul de setări de pe desktop ascultă pe `127.0.0.1:27765`. Prin USB, telefonul ajunge la agent prin `adb reverse` pe un port
@@ -231,12 +213,6 @@ python tools/demo-server.py
 Deschide <http://127.0.0.1:8790/panel/> sau <http://127.0.0.1:8790/settings/>.
 Vezi [comenzile de dezvoltare](DEVELOPMENT.md#development) pentru rularea agentului, compilarea APK-ului și testarea modificărilor.
 Contribuțiile sunt binevenite; începe cu [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## Mulțumiri
-
-Persoane care au testat RevBox pe propriul hardware:
-
-- [anandyakshit](https://github.com/anandyakshit): suport pentru Android 7, pe un telefon cu Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
 
 ## Istoricul stelelor
 

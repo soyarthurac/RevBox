@@ -1,4 +1,4 @@
-<p align="center"><img src="agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox icon"></p>
+<p align="center"><img src="docs/brand/revbox-logo.png" width="180" alt="RevBox logo"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -50,8 +50,8 @@ Windows, Linux and macOS. No root, RevBox account or cloud service required.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-<p align="center"><img src="docs/hero-0.6.png" width="900" alt="RevBox on three phones showing automation, home and planner pages"><br>
-<sub>Example layouts with demo data.</sub></p>
+<p align="center"><img src="docs/hero-1.0.png" width="900" alt="RevBox on three phones in the macOS, Windows 11 and Liquid Glass themes"><br>
+<sub>Example layouts with demo data, in the macOS, Windows 11 and Liquid Glass themes.</sub></p>
 
 RevBox pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
 visual editor: **166 widgets**, **34 templates**, multiple pages and a live preview. Connect several phones with
@@ -76,8 +76,22 @@ Shell or WorkBuddy permission prompts to answer **Allow**, **Deny** (and **Alway
 answer Claude Code's and OpenCode's questions, or reply to Claude Code when a turn ends. Optional
 [CodexBar integration](docs/GUIDE.md#widgets) adds quota providers and a cost overview.
 
-<p align="center"><a href="docs/tour-0.6.mp4"><img src="docs/tour-0.6.gif" width="780" alt="RevBox tour showing notifications, a Claude Code permission prompt and automatic page switching"></a><br>
-<sub>A tour with demo data: notifications, permission prompts and automatic page switching. <a href="docs/tour-0.6.mp4">Watch the MP4</a></sub></p>
+
+## Themes
+
+Pick a look in **Settings › Display › Theme**: six system-style themes and the colour themes, each with
+your own wallpaper if you like.
+
+| | |
+|---|---|
+| ![Windows 11 theme: clock, weather, media and PC stats](docs/screenshots/theme-win11.png) | ![macOS theme: gauges, media and shortcut keys](docs/screenshots/theme-macos.png) |
+| **Windows 11** | **macOS** |
+| ![Liquid Glass theme: now playing, clock and forecast](docs/screenshots/theme-liquidglass.png) | ![One UI theme: next meeting with a Join button, agenda, calendar and tasks](docs/screenshots/theme-oneui.png) |
+| **Liquid Glass** | **One UI** |
+| ![HarmonyOS theme: tasks, time progress, timers and a stopwatch](docs/screenshots/theme-harmonyos.png) | ![HyperOS theme: CPU, GPU, memory and network charts](docs/screenshots/theme-hyperos.png) |
+| **HarmonyOS** | **HyperOS** |
+| ![RevBox blue theme: AI coding sessions and GitHub](docs/screenshots/theme-revbox.png) | ![The settings page and visual layout editor](docs/screenshots/settings-editor.png) |
+| **RevBox blue** | **Settings and layout editor** |
 
 ## Quick start
 
@@ -130,15 +144,7 @@ Swipe, tap the page dots or use the phone's volume keys to move between pages.
 
 - **Manual download:** unzip the agent for your system from the [release page](https://github.com/soyarthurac/RevBox/releases/latest)
   and run it. Install the APK on the phone. Checksums and build provenance accompany the release assets.
-- **Scoop (Windows):**
-
-  ```powershell
-  scoop bucket add revbox https://github.com/soyarthurac/RevBox
-  scoop install main/adb revbox/revbox
-  ```
-
 - **From source:** see the [installation guide](docs/SETUP.md#other-ways-to-install) and [development guide](docs/DEVELOPMENT.md).
-- **winget:** manifests are prepared in [packaging/winget](packaging/winget); see the installation guide for details.
 
 </details>
 
@@ -198,28 +204,6 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 
 The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root tune-up used on the original development phone.
 
-## Community add-ons
-
-Add-ons are written and maintained by their authors. RevBox doesn't review or ship them. They run with your own
-rights on the computer and can change RevBox settings through `PUT /api/settings`, so read what an add-on does
-before you install it. `GET /api/settings` leaves out keys and tokens for them, but that is not a login: a program on
-your computer can imitate the settings page.
-
-| Add-on | What it does | What it sends outside the PC |
-|---|---|---|
-| [RevBox Games Tab](https://github.com/lucasaz/phonebox-games-tab) (Windows) | A Games page with live FPS, cover art and play time, through the push API and a Custom HTML widget | Store / Xbox apps' package names, with the Windows display language and region, to the Microsoft Store catalog (`displaycatalog.mp.microsoft.com`); Steam games' app IDs to the Steam store (`store.steampowered.com`), for the cover address; the phone loads cover images from Microsoft's image servers and from Steam's, whose URL contains the game's Steam app ID |
-| [RevBox for GNOME](https://github.com/Gabrielmororo180/phonebox-gnome) (Linux, GNOME) | CPU and the Claude session quota in the GNOME top bar; a click opens the panel, with page tabs, right below it. Also works as a desktop widget | Nothing of its own; the panel it opens makes the same requests as on the phone, such as the weather from `api.open-meteo.com` (see [PRIVACY.md](PRIVACY.md)) |
-| [Revbox Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-PhoneBox) (Windows) | Global keyboard shortcuts for direct page navigation, plus Next / Previous controls and a tray settings panel | Nothing; it only calls the local agent on `127.0.0.1`|
-| [RevBox Spellbox](https://github.com/OtosanX/phonebox-spellbox) (Windows) | A companion app and a WoW Forever add-on: spells, action bars, macros, items and pet controls on the panel, through the push API and a Custom HTML widget | Character and action-bar data, launcher labels and pictures you add, to your paired RevBox panels only; no other server |
-| [DeskPane](https://github.com/tomarai85/deskpane) (iPhone, iOS 15+) | An unofficial iPhone app built from the iOS companion in [ios/RevBox](ios/RevBox/README.md), with an iOS look, built and signed by its author, not by RevBox; a [TestFlight beta](https://testflight.apple.com/join/9BQYYgP9) for people who don't build with Xcode (TestFlight itself needs iOS 16 or later) | Nothing of its own; the panel makes the same requests as in the Android app, such as the weather from `api.open-meteo.com` (see [PRIVACY.md](PRIVACY.md)). TestFlight sends crash reports, usage data such as session and install counts, and feedback you choose to send, to Apple and the developer |
-| [RevBox Reminders](https://github.com/Varucard/phonebox-reminders) (Windows) | Reminders and alarms written in a note on the panel and shown as RevBox notifications, through the push API, Note, Pushed value and Custom HTML widgets. Adds one page and two shortcuts to the RevBox settings, a desktop shortcut that opens a window to manage reminders from the computer, a Startup shortcut with a background PowerShell process, one Task Scheduler task per reminder, and a copy of `config.json` (which can hold your RevBox keys) in its folder; its uninstaller removes all of them | Nothing; it only calls the local agent on `127.0.0.1` |
-| [RevBox Homelab](https://github.com/Rontaro/phonebox-homelab) (Linux server, e.g. Raspberry Pi) | A Homelab page for a server on your network: machine stats, Docker containers, Sonarr / Radarr downloads, imports with posters and the coming week, Jellyfin, Pi-hole, Uptime Kuma, backup age, and alerts when a monitor goes down; optional Epic free games and Steam wishlist deals. A Python script (standard library) on the server pushes over the Wi-Fi webhook port with the certificate pinned by SHA-256, read by a Custom HTML widget; read-only towards the server and its services, it only writes its own cache and state in `~/.cache/revbox-homelab` | The server's state to your RevBox PC over the Wi-Fi port; read-only requests to the services you configure on your network; the phone loads posters from the HTTPS URL Sonarr / Radarr give (usually `image.tmdb.org` / `artworks.thetvdb.com`), or through an image proxy if you set one in the widget; the URL says which title it is (`POSTERS=0` turns them off). Opt-in only: your country to the Epic Games Store (`store-site-backend-static.ak.epicgames.com`), your SteamID64 and wishlist app IDs to Steam (`api.steampowered.com`, `store.steampowered.com`) |
-| [RevBox NOX9GO panels](https://github.com/Pacoaldev/phonebox-widget) (Bun) | Live NOX9GO gateway state on the panel: routing topology, requests in flight, combo flow, connection health, a provider HUD, a latency and incident radar, the context and completion ratio, a bottleneck watcher and a connection inspector, through the push API and Custom HTML widgets | The bridge connects to `NOX9GO_URL` and `REVBOX_URL`, both loopback by default. It reads the dashboard with a read-only device token (or the CLI token if supplied) and sends data to RevBox through `/api/push/<key>` and `/api/notify`. Changing either URL can send data or credentials to a different host. Paired panels display provider and model names, request and token counts, latencies, statuses, and dashboard alert text when notifications are enabled. |
-| [RevBox FGO](https://github.com/Rontaro/phonebox-fgo) | A Fate/Grand Order (NA or JP) page and Home tile: the running events and campaigns, summon banners with a gallery of the featured servants, the daily reset and the weekly master missions. Two Custom HTML widgets that read the public Atlas Academy API from the phone; the optional installer adds one page, one tile and one shortcut | Nothing from the PC; the phone asks `api.atlasacademy.io` for game data and `static.atlasacademy.io` for pictures, the same requests for everyone, with no account or key. Small banners and pictures go through the public image resizer `wsrv.nl`, whose URL holds the Atlas Academy picture address (`--no-proxy` turns it off) |
-| [RevBox CYD](https://github.com/mattabott/phonebox-cyd) (ESP32 "Cheap Yellow Display", Linux tested) | The panel on a 2.8" ESP32-2432S028R touchscreen connected by USB: seven fixed pages (Home, AI quotas, sessions and GitHub, system, processes, shortcuts, music) in English or Italian. Firmware for the board plus a Python bridge that reads the agent's local API on `127.0.0.1` and sends it over the serial port; touches control media, volume, mute and the shortcuts in your settings. The bridge reads RevBox's `config.json` directly and uses only the shortcuts, weather location and language from it (that file also holds your integration keys), and opens a local control port on `127.0.0.1:8781` for taps, toasts, backlight, screenshots and the choice of computer. Optionally it shows other computers that run RevBox too (a tap on the Home header switches, and a page after Home shows them all): you pair each with the link from **Pair a phone over Wi-Fi**, and the bridge reads it as a paired phone does, over HTTPS to its Wi-Fi port with the certificate pinned by SHA-256 and its Wi-Fi key, which it keeps in `~/.config/revbox-cyd/computers.json` (owner-only); that computer lists the display among its phones. With other computers paired, the bridge also pushes each one's name, connection, state, CPU, GPU, RAM, download speed and Claude quota to this PC's agent every 2 s (`/api/push/cyd-computers` on `127.0.0.1`; `--no-panel` stops it), and its `add-page` command, which you run yourself, adds a page with a Custom HTML widget to RevBox's settings, so the phone shows them all too. It uses internal agent endpoints and was tested with 0.11.0 | The weather for the coordinates in RevBox's weather settings, from `api.open-meteo.com` every 10 minutes, a minute later after a failed request, or sooner when RevBox's settings change. Only with other computers paired: requests to their RevBox Wi-Fi port (on your network or Tailscale) for the data of the one on screen and the display's commands to it, and `/api/state` every 2 s and `/api/quotas` every 30 s from each of them, for the pages that show them all. Nothing else; the display has no network access |
-| [Polvo](https://github.com/FabioCastilho/phonebox-pet-polvo) (any system) | A character for the Pet widget: a pixel-art octopus who reads, types, runs tests and celebrates along with your AI coding sessions. Only PNG frames and a `pet.json` to copy into the `pets` folder (see [docs/PET-CHARACTERS.md](docs/PET-CHARACTERS.md)); no code runs | Nothing; the agent serves the frames to your paired panels only |
-| [RevBox plane radar](https://github.com/christophe034/phonebox-plane-radar) (Windows, Linux, macOS; Python) | Plane radar page: live aircraft around your place on a map, with routes, filters and notifications for low passes, helicopters, rare or military aircraft; plus an animated rain radar page | Your place's coordinates to adsb.lol (or adsb.fi) every 15 s, nearby callsigns to adsbdb.com, rain tiles from RainViewer (optional); the place name and map area to OpenStreetMap once, at install |
-
 ## Security & privacy
 
 The desktop settings server listens on `127.0.0.1:27765`, or on the port saved under **System → Local port**. USB
@@ -251,12 +235,6 @@ python tools/demo-server.py
 Open <http://127.0.0.1:8790/panel/> or <http://127.0.0.1:8790/settings/>.
 See [development commands](docs/DEVELOPMENT.md#development) for running the agent, building the APK and testing changes.
 Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Thanks
-
-People who tested PhoneBox, the project RevBox is based on, on their own hardware:
-
-- [anandyakshit](https://github.com/anandyakshit): Android 7 support, on an Android 7.1.1 phone ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
 
 ## Star History
 

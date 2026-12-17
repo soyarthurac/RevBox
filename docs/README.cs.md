@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -38,7 +38,7 @@ Stav počítače, relace programování s AI, hudba a dotykové ovládání pře
   <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>Stáhnout</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox zobrazující stránky automatizace, domova a plánovače na třech telefonech Android"></p>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox zobrazující stránky automatizace, domova a plánovače na třech telefonech Android"></p>
 
 ## Co můžete dělat
 
@@ -48,8 +48,11 @@ Stav počítače, relace programování s AI, hudba a dotykové ovládání pře
 - Zobrazit hodiny, počasí, kalendáře, poznámky, média a ovládací prvky Home Assistant.
 - Vytvářet stránky a widgety ve vizuálním editoru a prohlížet si změny před uložením.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="RevBox prohlídka zobrazující oznámení, výzvy k povolení a automatické přepínání stránek"></a><br>
-<sub>Demo data: oznámení, výzvy k oprávnění a automatické přepínání stránek. <a href="tour-0.6.mp4">Podívejte se na MP4</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## Rychlý start
 

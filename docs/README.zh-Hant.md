@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -38,7 +38,7 @@
   <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>下載</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox 顯示自動化、家庭和計劃頁面 Android 電話"></p>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox 顯示自動化、家庭和計劃頁面 Android 電話"></p>
 
 ## 可以做什麼
 
@@ -48,8 +48,11 @@
 - 顯示時鐘、天氣、日曆、筆記、媒體和 Home Assistant 控件。
 - 使用視覺化編輯器配置頁面與小工具，並在儲存前預覽變更。
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="RevBox 遊戲展示通知、權限提示和自動頁面切換"></a><br>
-<sub>示範資料：通知、權限提示和自動頁面切換。 <a href="tour-0.6.mp4">觀看 MP4</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## 快速入門
 

@@ -1,4 +1,4 @@
-<p align="center"><img src="../agent/RevBox.Agent/revbox.ico" width="72" alt="Biểu tượng RevBox"></p>
+<p align="center"><img src="brand/revbox-logo.png" width="180" alt="Biểu tượng RevBox"></p>
 
 <h1 align="center">RevBox</h1>
 
@@ -48,10 +48,10 @@ Windows, Linux và macOS. Không cần root, tài khoản RevBox hay dịch vụ
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Giấy phép MIT"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="RevBox trên ba chiếc điện thoại hiển thị các trang tự động hóa, trang chủ và lập kế hoạch"><br>
+<p align="center"><img src="hero-1.0.png" width="900" alt="RevBox trên ba chiếc điện thoại hiển thị các trang tự động hóa, trang chủ và lập kế hoạch"><br>
 <sub>Các bố cục ví dụ với dữ liệu demo.</sub></p>
 
-RevBox ghép nối một **ứng dụng Android** toàn màn hình với một **tác nhân máy tính (agent)** nhỏ gọn. Hãy xây dựng bảng điều khiển của bạn trong trình chỉnh sửa trực quan chạy trên trình duyệt: **153 widget**, **31 mẫu**, nhiều trang và xem trước trực tiếp. Kết nối nhiều điện thoại, mỗi chiếc với bố cục riêng, hoặc chuyển một chiếc điện thoại giữa các máy tính đã ghép nối.
+RevBox ghép nối một **ứng dụng Android** toàn màn hình với một **tác nhân máy tính (agent)** nhỏ gọn. Hãy xây dựng bảng điều khiển của bạn trong trình chỉnh sửa trực quan chạy trên trình duyệt: **153 widget**, **34 mẫu**, nhiều trang và xem trước trực tiếp. Kết nối nhiều điện thoại, mỗi chiếc với bố cục riêng, hoặc chuyển một chiếc điện thoại giữa các máy tính đã ghép nối.
 
 ## Bạn có thể làm gì
 
@@ -65,8 +65,11 @@ RevBox ghép nối một **ứng dụng Android** toàn màn hình với một *
 
 Chạm vào một phiên AI để xem chi tiết về mô hình, thời gian và token của nó. Bật tùy chọn nhắc cấp quyền của Codex, Claude Code, OpenCode, Cursor, Pi, Gentle Shell hoặc WorkBuddy để trả lời **Cho phép (Allow)**, **Từ chối (Deny)** (và **Luôn cho phép (Always allow)** đối với OpenCode) ngay từ điện thoại, trả lời các câu hỏi của Claude Code và OpenCode, hoặc trả lời Claude Code khi một lượt kết thúc. Tích hợp tùy chọn [CodexBar](GUIDE.md#widgets) bổ sung các nhà cung cấp hạn mức và tổng quan chi phí.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="Chuyến tham quan RevBox hiển thị thông báo, lời nhắc cấp quyền của Claude Code và chuyển trang tự động"></a><br>
-<sub>Một chuyến tham quan với dữ liệu demo: thông báo, lời nhắc cấp quyền và chuyển trang tự động. <a href="tour-0.6.mp4">Xem bản MP4</a></sub></p>
+<table>
+<tr><td align="center"><img src="screenshots/theme-win11.png" alt="Windows 11"><br><b>Windows 11</b></td><td align="center"><img src="screenshots/theme-macos.png" alt="macOS"><br><b>macOS</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-liquidglass.png" alt="Liquid Glass"><br><b>Liquid Glass</b></td><td align="center"><img src="screenshots/theme-oneui.png" alt="One UI"><br><b>One UI</b></td></tr>
+<tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
+</table>
 
 ## Bắt đầu nhanh
 
@@ -116,15 +119,7 @@ Vuốt, chạm vào các chấm chỉ trang hoặc dùng phím âm lượng củ
 
 - **Tải thủ công:** giải nén agent dành cho hệ điều hành của bạn từ [trang phát hành](https://github.com/soyarthurac/RevBox/releases/latest)
   và chạy nó. Cài APK lên điện thoại. Mã kiểm tra và thông tin nguồn gốc bản dựng đi kèm với các tệp của bản phát hành.
-- **Scoop (Windows):**
-
-  ```powershell
-  scoop bucket add revbox https://github.com/soyarthurac/RevBox
-  scoop install main/adb revbox/revbox
-  ```
-
 - **Từ mã nguồn:** xem [hướng dẫn cài đặt](SETUP.md#other-ways-to-install) và [hướng dẫn phát triển](DEVELOPMENT.md).
-- **winget:** các manifest đã được chuẩn bị sẵn trong [packaging/winget](../packaging/winget); xem hướng dẫn cài đặt để biết chi tiết.
 
 </details>
 
@@ -183,24 +178,6 @@ Linux musl (như Alpine) không có bản dựng phát hành. Xem [bảng tươn
 
 Các [tiện ích bổ sung cho UMIDIGI BISON](../extras/umidigi-bison) chứa bản tinh chỉnh có thể hoàn tác, không cần root, từng được dùng trên chiếc điện thoại phát triển gốc.
 
-## Tiện ích cộng đồng
-
-Các tiện ích bổ sung do chính tác giả của chúng viết và bảo trì. RevBox không review cũng không phân phối chúng. Chúng chạy bằng
-quyền của chính bạn trên máy tính và có thể thay đổi cài đặt RevBox thông qua `PUT /api/settings`, vì vậy hãy đọc kỹ tiện ích đó làm gì
-trước khi cài. `GET /api/settings` không trả về khóa và token cho chúng, nhưng đó không phải là một cơ chế đăng nhập: một chương trình trên
-máy tính của bạn có thể giả dạng trang cài đặt.
-
-| Tiện ích bổ sung | Chức năng | Những gì nó gửi ra ngoài PC |
-|---|---|---|
-| [RevBox Games Tab](https://github.com/lucasaz/phonebox-games-tab) (Windows) | Một trang Trò chơi với FPS trực tiếp, ảnh bìa và thời gian chơi, thông qua push API và một widget HTML tùy chỉnh | Tên gói của các ứng dụng Store / Xbox, kèm ngôn ngữ hiển thị và khu vực của Windows, gửi tới danh mục Microsoft Store (`displaycatalog.mp.microsoft.com`); ID ứng dụng của các trò chơi Steam gửi tới cửa hàng Steam (`store.steampowered.com`) để lấy địa chỉ ảnh bìa; điện thoại tải ảnh bìa từ các máy chủ hình ảnh của Microsoft và của Steam, mà URL của Steam chứa ID ứng dụng Steam của trò chơi |
-| [RevBox for GNOME](https://github.com/Gabrielmororo180/phonebox-gnome) (Linux, GNOME) | CPU và hạn mức phiên Claude trên thanh trên cùng của GNOME; một cú nhấp chuột sẽ mở bảng điều khiển, với các tab trang, ngay bên dưới nó. Cũng hoạt động như một widget trên màn hình nền | Không có gì của riêng nó; bảng điều khiển mà nó mở gửi các yêu cầu giống như trên điện thoại, chẳng hạn như dữ liệu thời tiết từ `api.open-meteo.com` (xem [PRIVACY.md](../PRIVACY.md)) |
-| [Revbox Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-PhoneBox) (Windows) | Phím tắt bàn phím toàn cục để điều hướng trang trực tiếp, cùng các nút điều khiển Tiếp / Trước và một bảng cài đặt trên khay hệ thống | Không có gì; nó chỉ gọi agent cục bộ tại `127.0.0.1`|
-| [RevBox Spellbox](https://github.com/OtosanX/phonebox-spellbox) (Windows) | Một ứng dụng đi kèm và một add-on cho WoW Forever: phép thuật, thanh hành động, macro, vật phẩm và điều khiển thú cưng trên bảng điều khiển, thông qua push API và một widget HTML tùy chỉnh | Dữ liệu nhân vật và thanh hành động, nhãn launcher và hình ảnh bạn thêm vào, chỉ gửi tới các bảng điều khiển RevBox đã ghép nối của bạn; không gửi tới máy chủ nào khác |
-| [DeskPane](https://github.com/tomarai85/deskpane) (iPhone, iOS 15+) | Một ứng dụng iPhone không chính thức được dựng từ ứng dụng iOS đi kèm trong [ios/RevBox](../ios/RevBox/README.md), với giao diện đậm chất iOS, do tác giả của nó dựng và ký, không phải RevBox; có [bản beta TestFlight](https://testflight.apple.com/join/9BQYYgP9) cho những người không tự dựng bằng Xcode (bản thân TestFlight cần iOS 16 trở lên) | Không có gì của riêng nó; bảng điều khiển gửi các yêu cầu giống như trong ứng dụng Android, chẳng hạn như dữ liệu thời tiết từ `api.open-meteo.com` (xem [PRIVACY.md](../PRIVACY.md)). TestFlight gửi báo cáo sự cố, dữ liệu sử dụng như số phiên và số lượt cài đặt, cùng phản hồi bạn chọn gửi, tới Apple và nhà phát triển |
-| [RevBox Reminders](https://github.com/Varucard/phonebox-reminders) (Windows) | Lời nhắc và báo thức được viết trong một ghi chú trên bảng điều khiển và hiển thị dưới dạng thông báo RevBox, thông qua push API cùng các widget Note, Pushed value và HTML tùy chỉnh. Nó thêm một trang và hai phím tắt vào cài đặt RevBox, một lối tắt trên màn hình nền để mở cửa sổ quản lý lời nhắc từ máy tính, một lối tắt Startup kèm tiến trình PowerShell chạy nền, một tác vụ Task Scheduler cho mỗi lời nhắc, và một bản sao của `config.json` (có thể chứa các khóa RevBox của bạn) trong thư mục của nó; trình gỡ cài đặt của nó sẽ xóa tất cả những thứ đó | Không có gì; nó chỉ gọi agent cục bộ tại `127.0.0.1` |
-| [RevBox Homelab](https://github.com/Rontaro/phonebox-homelab) (máy chủ Linux, vd Raspberry Pi) | Một trang Homelab cho một máy chủ trong mạng của bạn: thông số máy, các container Docker, lượt tải Sonarr / Radarr, các mục nhập kèm áp phích và tuần sắp tới, Jellyfin, Pi-hole, Uptime Kuma, tuổi của bản sao lưu, và cảnh báo khi một monitor bị sập; tùy chọn trò chơi miễn phí của Epic và ưu đãi danh sách mong muốn trên Steam. Một script Python (thư viện chuẩn) trên máy chủ đẩy dữ liệu qua cổng webhook Wi-Fi với chứng chỉ được ghim bằng SHA-256, được đọc bởi một widget HTML tùy chỉnh; chỉ đọc đối với máy chủ và các dịch vụ của nó, nó chỉ ghi bộ nhớ đệm và trạng thái của chính nó trong `~/.cache/revbox-homelab` | Trạng thái của máy chủ gửi tới PC RevBox của bạn qua cổng Wi-Fi; các yêu cầu chỉ đọc tới các dịch vụ bạn cấu hình trong mạng của bạn; điện thoại tải áp phích từ URL HTTPS mà Sonarr / Radarr cung cấp (thường là `image.tmdb.org` / `artworks.thetvdb.com`), hoặc qua một proxy hình ảnh nếu bạn đặt trong widget; URL cho biết đó là tiêu đề nào (`POSTERS=0` sẽ tắt chúng). Chỉ khi bạn bật: quốc gia của bạn gửi tới Epic Games Store (`store-site-backend-static.ak.epicgames.com`), SteamID64 và ID ứng dụng trong danh sách mong muốn của bạn gửi tới Steam (`api.steampowered.com`, `store.steampowered.com`) |
-| [RevBox FGO](https://github.com/Rontaro/phonebox-fgo) | Một trang Fate/Grand Order (NA hoặc JP) và ô trên Trang chủ: các sự kiện và chiến dịch đang chạy, các banner triệu hồi kèm thư viện ảnh các servant được giới thiệu, lần đặt lại hằng ngày và các nhiệm vụ master hằng tuần. Hai widget HTML tùy chỉnh đọc API công khai của Atlas Academy từ điện thoại; trình cài đặt tùy chọn thêm một trang, một ô và một phím tắt | Không có gì từ PC; điện thoại hỏi `api.atlasacademy.io` để lấy dữ liệu trò chơi và `static.atlasacademy.io` để lấy hình ảnh, các yêu cầu giống nhau cho mọi người, không cần tài khoản hay khóa. Các banner và hình ảnh nhỏ đi qua trình đổi kích thước ảnh công khai `wsrv.nl`, mà URL của nó chứa địa chỉ hình ảnh của Atlas Academy (`--no-proxy` sẽ tắt) |
-
 ## Bảo mật & quyền riêng tư
 
 Máy chủ cài đặt trên máy tính lắng nghe tại `127.0.0.1:27765`. USB truy cập tới agent qua `adb reverse` trên một cổng loopback
@@ -230,12 +207,6 @@ python tools/demo-server.py
 Mở <http://127.0.0.1:8790/panel/> hoặc <http://127.0.0.1:8790/settings/>.
 Xem [các lệnh phát triển](DEVELOPMENT.md#development) để chạy agent, dựng APK và kiểm thử thay đổi.
 Rất hoan nghênh đóng góp; hãy bắt đầu với [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## Lời cảm ơn
-
-Những người đã thử nghiệm RevBox trên phần cứng của chính họ:
-
-- [anandyakshit](https://github.com/anandyakshit): hỗ trợ Android 7, trên một chiếc điện thoại Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
 
 ## Lịch sử ngôi sao
 
