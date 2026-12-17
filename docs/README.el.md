@@ -189,7 +189,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 python tools/demo-server.py
 ```
 
-Ανοίξτε <http://127.0.0.1:8790/panel/> ή <http://127.0.0.1:8790/settings/>.
+Ανοίξτε <http://127.0.0.1:27770/panel/> ή <http://127.0.0.1:27770/settings/>.
 Δείτε τις [εντολές ανάπτυξης](DEVELOPMENT.md#development) για την εκτέλεση του πράκτορα, το build του APK και τη δοκιμή των αλλαγών.
 Οι συνεισφορές είναι ευπρόσδεκτες· ξεκινήστε από το [CONTRIBUTING.md](../CONTRIBUTING.md).
 

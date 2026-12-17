@@ -43,8 +43,8 @@ Run the following commands from the repository root unless a working directory i
 python tools/demo-server.py
 ```
 
-The server stays running in this terminal. Open <http://127.0.0.1:8790/panel/> or
-<http://127.0.0.1:8790/settings/>. Use a second terminal for other commands.
+The server stays running in this terminal. Open <http://127.0.0.1:27770/panel/> or
+<http://127.0.0.1:27770/settings/>. Use a second terminal for other commands.
 
 ### Checks
 
@@ -99,7 +99,7 @@ target frameworks. Set `ANDROID_HOME` or `android/local.properties` (`sdk.dir`) 
 The demo server needs only Python. It serves the same demo as the [live one](https://soyarthurac.github.io/RevBox/)
 (made-up data in [`tools/pages/demo.js`](../tools/pages/demo.js)) straight from the sources, so a reload shows your
 changes. Size the browser window to 780 × 360 (the phone's screen in CSS pixels) and the panel behaves as on the
-phone, including webhooks: `curl -X POST http://127.0.0.1:8790/api/notify -d hello` (also `/api/push/<key>`,
+phone, including webhooks: `curl -X POST http://127.0.0.1:27770/api/notify -d hello` (also `/api/push/<key>`,
 `/api/goto/<page>` and `/api/ask` for a made-up permission prompt).
 
 With the demo server running, generate media from a second terminal:

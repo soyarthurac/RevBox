@@ -204,7 +204,7 @@ Xem trước bảng điều khiển và trình chỉnh sửa từ mã nguồn b�
 python tools/demo-server.py
 ```
 
-Mở <http://127.0.0.1:8790/panel/> hoặc <http://127.0.0.1:8790/settings/>.
+Mở <http://127.0.0.1:27770/panel/> hoặc <http://127.0.0.1:27770/settings/>.
 Xem [các lệnh phát triển](DEVELOPMENT.md#development) để chạy agent, dựng APK và kiểm thử thay đổi.
 Rất hoan nghênh đóng góp; hãy bắt đầu với [CONTRIBUTING.md](../CONTRIBUTING.md).
 

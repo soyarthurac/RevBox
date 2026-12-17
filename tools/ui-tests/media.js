@@ -9,7 +9,7 @@
 //   node media.js shots home --theme win11 --file theme-win11   # a page in one theme, saved as docs/screenshots/theme-win11.png
 //   node media.js hero left center right --themes macos,win11,liquidglass
 //
-// Options: --base http://127.0.0.1:8790/  --out <dir>  --name <v> (the file name suffix, default "new")
+// Options: --base http://127.0.0.1:27770/  --out <dir>  --name <v> (the file name suffix, default "new")
 //          --theme <name> (the panel theme for shots and tour)  --file <name> (shots of one page: the file name)
 //          --wait <s> (seconds on the page before a shot, default 3.5; longer fills the charts)
 const { chromium } = require('@playwright/test');
@@ -20,7 +20,7 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args.splice(i, 2)[1] : d; };
-const BASE = opt('base', 'http://127.0.0.1:8790/');
+const BASE = opt('base', 'http://127.0.0.1:27770/');
 const NAME = opt('name', 'new');
 const DOCS = path.resolve(__dirname, '..', '..', 'docs');
 const OUT = opt('out', DOCS);

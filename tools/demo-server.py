@@ -5,13 +5,13 @@ run in a desktop browser with made-up data; no phone, agent or Windows needed. H
 screenshots. The made-up data lives in tools/pages/demo.js (the same as on the live demo); this server adds the
 webhook API, so curl can push values, notifications and page switches into the open browser tabs.
 
-    python tools/demo-server.py [port]     # http://127.0.0.1:8790/          the landing page with the panel in a phone
-                                           # http://127.0.0.1:8790/panel/    the panel (size the window to 780 x 360)
-                                           # http://127.0.0.1:8790/settings/ the settings page and layout editor
-    curl -X POST http://127.0.0.1:8790/api/notify -d hello
-    curl -X POST http://127.0.0.1:8790/api/push/temperature -d 21.5
-    curl -X POST http://127.0.0.1:8790/api/goto/music
-    curl -X POST http://127.0.0.1:8790/api/ask                     # a made-up Claude Code permission prompt
+    python tools/demo-server.py [port]     # http://127.0.0.1:27770/          the landing page with the panel in a phone
+                                           # http://127.0.0.1:27770/panel/    the panel (size the window to 780 x 360)
+                                           # http://127.0.0.1:27770/settings/ the settings page and layout editor
+    curl -X POST http://127.0.0.1:27770/api/notify -d hello
+    curl -X POST http://127.0.0.1:27770/api/push/temperature -d 21.5
+    curl -X POST http://127.0.0.1:27770/api/goto/music
+    curl -X POST http://127.0.0.1:27770/api/ask                     # a made-up Claude Code permission prompt
 
 Only the Python standard library is used. Layout changes are kept in the browser (as on the live demo).
 """
@@ -26,7 +26,7 @@ PAGES = ROOT / 'tools' / 'pages'
 _spec = importlib.util.spec_from_file_location('pages_build', PAGES / 'build.py')
 site = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(site)
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8790
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 27770
 
 # webhooks received by this server, relayed to the open tabs over /demo/events (server-sent events)
 EVENTS, LOCK = [], threading.Condition()

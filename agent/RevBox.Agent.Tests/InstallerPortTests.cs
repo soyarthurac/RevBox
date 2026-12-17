@@ -89,7 +89,7 @@ public sealed class InstallerPortTests : IDisposable
               // as in config.default.json
               "Port": 27765,
               "deviceSerial": "fixture-phone",
-              "lan": { "port": 8790 },
+              "lan": { "port": 27770 },
             }
             """);
         Assert.Null(InstallerPort.Run(["--print-install-dir", "--save-port", "18765"], Config, defaultConfig: false));
@@ -98,7 +98,7 @@ public sealed class InstallerPortTests : IDisposable
         var cfg = new ConfigStore(Config).Get();
         Assert.Equal(18765, cfg.Port);
         Assert.Equal("fixture-phone", cfg.DeviceSerial);
-        Assert.Equal(8790, cfg.Lan.Port);
+        Assert.Equal(27770, cfg.Lan.Port);
         // one "port" at the top: the one written in another case is gone
         using var json = JsonDocument.Parse(File.ReadAllText(Config));
         Assert.Single(json.RootElement.EnumerateObject(), p => p.Name.Equals("port", StringComparison.OrdinalIgnoreCase));

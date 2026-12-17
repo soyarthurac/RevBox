@@ -159,7 +159,7 @@ Python 3 ile simüle edilmiş veriler kullanarak paneli ve düzenleyiciyi kaynak
 python tools/demo-server.py
 ```
 
-<http://127.0.0.1:8790/panel/> veya <http://127.0.0.1:8790/settings/> adresini açın.
+<http://127.0.0.1:27770/panel/> veya <http://127.0.0.1:27770/settings/> adresini açın.
 
 ## Star History
 

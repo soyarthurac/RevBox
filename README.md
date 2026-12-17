@@ -232,7 +232,7 @@ Preview the panel and editor from source with Python 3, using simulated data:
 python tools/demo-server.py
 ```
 
-Open <http://127.0.0.1:8790/panel/> or <http://127.0.0.1:8790/settings/>.
+Open <http://127.0.0.1:27770/panel/> or <http://127.0.0.1:27770/settings/>.
 See [development commands](docs/DEVELOPMENT.md#development) for running the agent, building the APK and testing changes.
 Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
