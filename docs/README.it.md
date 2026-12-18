@@ -57,7 +57,7 @@ Windows, Linux e macOS. Nessun root, nessun account RevBox e nessun servizio clo
 <tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
 </table>
 
-RevBox abbina un'**app Android** a schermo intero a un piccolo **agente desktop**. Progetta il tuo pannello nell'editor visivo browser: **166 widget**, **34 modelli**, più pagine e anteprima live.
+RevBox abbina un'**app Android** a schermo intero a un piccolo **agente desktop**. Progetta il tuo pannello nell'editor visivo browser: **167 widget**, **35 modelli**, più pagine e anteprima live.
 
 ## Cosa puoi fare
 

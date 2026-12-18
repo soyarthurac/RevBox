@@ -57,7 +57,7 @@ Windows, Linux en macOS. Geen root, geen RevBox-account en geen clouddienst nodi
 <tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
 </table>
 
-RevBox koppelt een schermvullende **Android-app** aan een lichte **desktop-agent**. Ontwerp je paneel in de visuele editor in je browser: **166 widgets**, **34 sjablonen**, meerdere pagina's en een live voorbeeld.
+RevBox koppelt een schermvullende **Android-app** aan een lichte **desktop-agent**. Ontwerp je paneel in de visuele editor in je browser: **167 widgets**, **35 sjablonen**, meerdere pagina's en een live voorbeeld.
 
 ## Wat je kunt doen
 
