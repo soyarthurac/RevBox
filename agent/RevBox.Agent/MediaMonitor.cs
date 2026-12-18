@@ -8,6 +8,7 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
     private GlobalSystemMediaTransportControlsSessionManager? _mgr;
     private volatile MediaSnapshot? _snap;
     private readonly MediaArtworkCache _art = new();
+    private readonly MediaTrackClock _trackClock = new();
     private readonly SemaphoreSlim _pollGate = new(1, 1);
     private readonly object _selectGate = new();
     private GlobalSystemMediaTransportControlsSession? _observed;
@@ -31,7 +32,7 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
                 {
                     if (_mgr is null)
                     {
-                        _mgr = await GlobalSystemMediaTransportControlsSessionManager.RequestAsync();
+                        _mgr = await Within(GlobalSystemMediaTransportControlsSessionManager.RequestAsync(), ReadTimeout, ct);
                         _mgr.CurrentSessionChanged += SessionChanged;
                     }
                     await Poll(ct);
@@ -63,11 +64,36 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
         if (_observed is not null) _observed.MediaPropertiesChanged += PropertiesChanged;
     }
 
-    private async Task Poll(CancellationToken ct = default)
+    // A player can leave Windows' media calls hanging (Spotify does, for a moment, while it changes track): every call
+    // to it has a deadline, so neither the reading loop nor a button on the phone waits on it for good.
+    internal static readonly TimeSpan ReadTimeout = TimeSpan.FromSeconds(3);
+    internal static readonly TimeSpan ControlTimeout = TimeSpan.FromSeconds(3);
+    // a reading that outlived its deadline and still runs: no new one starts on top of it (each would hold a thread)
+    private Task? _stuck;
+    private int _stuckCount;
+    // the snapshot a reading publishes only if no later reading started meanwhile
+    private long _pollGen;
+
+    private async Task Poll(CancellationToken ct = default, TimeSpan? gateWait = null)
     {
-        await _pollGate.WaitAsync(ct);
+        if (!await _pollGate.WaitAsync(gateWait ?? Timeout.InfiniteTimeSpan, ct)) return;
         var before = _snap;
-        try { await PollCore(ct); }
+        try
+        {
+            if (_stuck is { IsCompleted: false }) return;
+            _stuck = null;
+            var gen = Interlocked.Increment(ref _pollGen);
+            var work = Task.Run(() => PollCore(gen, ct), ct);
+            try { await work.WaitAsync(ReadTimeout + ReadTimeout, ct); _stuckCount = 0; }
+            catch (TimeoutException)
+            {
+                _stuck = work;
+                _ = work.ContinueWith(t => _ = t.Exception, TaskScheduler.Default);
+                // a player that keeps hanging: start over with a new session manager after a few
+                if (++_stuckCount >= 3) { _stuckCount = 0; ResetManager(); }
+                log.LogInformation("media: the player did not answer in time; Now playing keeps its last reading");
+            }
+        }
         finally
         {
             _pollGate.Release();
@@ -75,6 +101,16 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
             if (StateSignal.MediaChanged(before, _snap)) StateSignal.Poke();
         }
     }
+
+    private void ResetManager()
+    {
+        try { if (_mgr is not null) _mgr.CurrentSessionChanged -= SessionChanged; } catch { }
+        try { Observe(null); } catch { }
+        _mgr = null;
+    }
+
+    private static Task<T> Within<T>(Windows.Foundation.IAsyncOperation<T> op, TimeSpan limit, CancellationToken ct) =>
+        op.AsTask(ct).WaitAsync(limit, ct);
 
     /// <summary>The player Now playing follows: the one picked by a swipe while it is still there, else Windows' current one.</summary>
     private GlobalSystemMediaTransportControlsSession? Shown()
@@ -122,14 +158,14 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
         return true;
     }
 
-    private async Task PollCore(CancellationToken ct)
+    private async Task PollCore(long gen, CancellationToken ct)
     {
         var s = Shown();
         Observe(s);
-        if (s is null) { _snap = null; _control = null; _art.Clear(); return; }
+        if (s is null) { if (gen == Interlocked.Read(ref _pollGen)) { _snap = null; _control = null; _art.Clear(); } return; }
         var revision = Interlocked.Read(ref _revision);
 
-        var props = await s.TryGetMediaPropertiesAsync();
+        var props = await Within(s.TryGetMediaPropertiesAsync(), ReadTimeout, ct);
         var pb = s.GetPlaybackInfo();
         var tl = s.GetTimelineProperties();
         var playing = pb.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
@@ -140,10 +176,10 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
         {
             await _art.UpdateAsync(key, revision, props.Thumbnail is { } thumb ? async token =>
             {
-                using var stream = await thumb.OpenReadAsync();
+                using var stream = await Within(thumb.OpenReadAsync(), ReadTimeout, token);
                 if (stream.Size > 8 * 1024 * 1024) return null;
                 using var ms = new MemoryStream();
-                await stream.AsStreamForRead().CopyToAsync(ms, token);
+                await stream.AsStreamForRead().CopyToAsync(ms, token).WaitAsync(ReadTimeout, token);
                 return ms.Length > 0 ? new AlbumArt(ms.ToArray(), string.IsNullOrEmpty(stream.ContentType) ? "image/png" : stream.ContentType) : null;
             } : null, ct);
         }
@@ -157,7 +193,9 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
             ? (DateTimeOffset.Now - tl.LastUpdatedTime).TotalMilliseconds
             : 0;
         var durMs = (long)Math.Max(0, (tl.EndTime - tl.StartTime).TotalMilliseconds);
-        var posMs = MediaTimeline.AdvancePositionMs((long)tl.Position.TotalMilliseconds, elapsedMs, playing, rate, durMs);
+        var posMs = _trackClock.PositionMs(key, tl.LastUpdatedTime, DateTimeOffset.Now,
+            MediaTimeline.AdvancePositionMs((long)tl.Position.TotalMilliseconds, elapsedMs, playing, rate, durMs), playing, rate, durMs);
+        if (gen != Interlocked.Read(ref _pollGen)) return; // a later reading already published (this one ran late)
 
         _control = s; // the session Control/PauseAsync use is published with the snapshot that describes it
         _snap = new MediaSnapshot(
@@ -186,15 +224,21 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
             if (action == "playpause") { Keys.Tap(Keys.VK_MEDIA_PLAY_PAUSE); return true; }
             return false;
         }
-        var ok = action switch
+        Windows.Foundation.IAsyncOperation<bool>? op = action switch
         {
-            "playpause" => await s.TryTogglePlayPauseAsync(),
-            "next" => await s.TrySkipNextAsync(),
-            "prev" => await s.TrySkipPreviousAsync(),
-            "seek" when ms is { } m => await s.TryChangePlaybackPositionAsync(TimeSpan.FromMilliseconds(m).Ticks),
-            _ => false,
+            "playpause" => s.TryTogglePlayPauseAsync(),
+            "next" => s.TrySkipNextAsync(),
+            "prev" => s.TrySkipPreviousAsync(),
+            "seek" when ms is { } m => s.TryChangePlaybackPositionAsync(TimeSpan.FromMilliseconds(m).Ticks),
+            _ => null,
         };
-        try { await Poll(); } catch { }
+        if (op is null) return false;
+        bool ok;
+        // the player may take the order and not say so in time (Spotify while it loads the next song): it was sent
+        try { ok = await Within(op, ControlTimeout, CancellationToken.None); }
+        catch (TimeoutException) { log.LogDebug("media: {Action} sent, the player did not confirm in time", action); ok = true; }
+        // the new reading is not worth holding the phone's button for: it comes with the next second anyway
+        try { await Poll(gateWait: TimeSpan.FromMilliseconds(500)); } catch { }
         return ok;
     }
 
@@ -203,8 +247,10 @@ public sealed class MediaMonitor(ILogger<MediaMonitor> log) : BackgroundService
         var s = _control;
         if (s is null || s.GetPlaybackInfo().PlaybackStatus != GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing)
             return false;
-        var ok = await s.TryPauseAsync();
-        try { await Poll(); } catch { }
+        bool ok;
+        try { ok = await Within(s.TryPauseAsync(), ControlTimeout, CancellationToken.None); }
+        catch (TimeoutException) { ok = true; }
+        try { await Poll(gateWait: TimeSpan.FromMilliseconds(500)); } catch { }
         return ok;
     }
 }

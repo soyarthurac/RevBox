@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Не вдалося оновити:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Брандмауер Windows може блокувати телефон у загальнодоступних мережах. Дозвольте RevBox у загальнодоступних і приватних мережах. Натисніть тут, щоб дозволити.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox дозволено в загальнодоступних і приватних мережах</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows не надала дозволу; нічого не змінено</value>
+  </data>
 </root>

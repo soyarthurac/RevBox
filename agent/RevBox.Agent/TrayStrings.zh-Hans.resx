@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>无法更新：</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows 防火墙可能会在公用网络上阻止手机。允许 RevBox 在公用和专用网络上运行。点击此处允许。</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>已允许 RevBox 在公用和专用网络上运行</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows 未授予权限；未做任何更改</value>
+  </data>
 </root>

@@ -15,14 +15,16 @@ public sealed class Tray : IHostedService
     private readonly AdbReverse _adb;
     private readonly ConfigStore _config;
     private readonly UpdateService _updates;
+    private readonly ILogger<Tray> _log;
     private static readonly ResourceManager Strings = new("RevBox.Agent.TrayStrings", typeof(Tray).Assembly);
     private Thread? _thread;
     private ApplicationContext? _ctx;
     private Control? _invoker;
     private NotifyIcon? _icon;
 
-    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, UpdateService updates)
+    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, UpdateService updates, ILogger<Tray> log)
     {
+        _log = log;
         _updates = updates;
         SettingsUrl = endpoint.SettingsUrl;
         _life = life;
@@ -82,6 +84,16 @@ public sealed class Tray : IHostedService
             if (_updates.Status().Error is { } applyError) Balloon(Text("updateFailed", culture) + " " + applyError, ToolTipIcon.Warning);
         }
         catch (Exception ex) { Balloon(Text("updateFailed", culture) + " " + ex.Message, ToolTipIcon.Warning); }
+    }
+
+    private volatile bool _firewallOffer;
+
+    private async Task AllowFirewallAsync()
+    {
+        var culture = UiCulture();
+        var result = await WindowsFirewall.AllowAsync(_config.Get().Lan.Port, _log);
+        if (result == "ok") Balloon(Text("fwDone", culture), ToolTipIcon.Info);
+        else if (result == "cancelled") Balloon(Text("fwCancelled", culture), ToolTipIcon.Warning);
     }
 
     private void Balloon(string text, ToolTipIcon icon)
@@ -177,6 +189,17 @@ public sealed class Tray : IHostedService
             if (_icon.Text != text) _icon.Text = text;
         };
         linkTimer.Start();
+
+        // Wi-Fi on, but Windows Firewall has no rule for its port on every network type: offer to add it (one UAC prompt)
+        _icon.BalloonTipClicked += (_, _) => { if (_firewallOffer) { _firewallOffer = false; _ = AllowFirewallAsync(); } };
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(15));
+            var lan = _config.Get().Lan;
+            if (!lan.Enabled || WindowsFirewall.Allowed(lan.Port) != false) return;
+            _firewallOffer = true;
+            Balloon(Text("fwBlocked", UiCulture()), ToolTipIcon.Warning);
+        });
 
         Application.Run(_ctx);
         _icon.Visible = false;

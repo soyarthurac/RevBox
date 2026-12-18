@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Güncellenemedi:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı, genel ağlarda telefonu engelleyebilir. RevBox'a genel ve özel ağlarda izin verin. İzin vermek için buraya tıklayın.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox'a genel ve özel ağlarda izin verildi</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows izin vermedi; hiçbir şey değişmedi</value>
+  </data>
 </root>

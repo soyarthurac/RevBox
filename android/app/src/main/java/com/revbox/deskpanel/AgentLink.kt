@@ -641,7 +641,8 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
         val f = factory?.takeIf { it.first == pin }?.second ?: pinnedFactory(pin).also { factory = pin to it }
         for (host in preferredHosts.order(pin, hosts)) {
             try {
-                val c = URL("https://$host:$port$pathAndQuery").openConnection() as HttpsURLConnection
+                val url = URL("https://$host:$port$pathAndQuery")
+                val c = (lanNetworkFor(host)?.openConnection(url) ?: url.openConnection()) as HttpsURLConnection
                 c.sslSocketFactory = f
                 c.hostnameVerifier = PINNED_HOSTNAME_VERIFIER // identity is the pinned certificate
                 c.connectTimeout = 1500
@@ -772,6 +773,29 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
      * the subnet's broadcast address are not something Android's ConnectivityManager gives. The Android network that
      * runs on the interface is looked up separately by [networkOwning]. Private addresses only.
      */
+    @Volatile private var lanRoute: Triple<String, android.net.Network?, Long>? = null
+
+    /**
+     * The Wi-Fi/Ethernet network a request to [host] must be bound to, or null to use the default route. Android sends an
+     * unbound socket over the default network: when the Wi-Fi has no internet (or loses it for a moment) and mobile data
+     * takes over, a request to the computer's 192.168.x address went out over mobile data and failed, and the panel
+     * said "Computer not connected" although the phone was still on the same Wi-Fi. Only an address on one of the
+     * phone's own LAN subnets is bound, and only while that network is not the default one already (then nothing
+     * changes). Looked up at most every 5 seconds per address.
+     */
+    private fun lanNetworkFor(host: String): android.net.Network? {
+        lanRoute?.let { (h, n, at) -> if (h == host && System.currentTimeMillis() - at < 5_000) return n }
+        val network = try {
+            val ip = java.net.InetAddress.getByName(host.takeIf { h -> h.all { it.isDigit() || it == '.' } } ?: return null) as? java.net.Inet4Address
+            val link = ip?.let { a -> lanLinks().firstOrNull { it.contains(a) } }
+            val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+            val owner = link?.let { networkOwning(it) }
+            if (owner != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && owner != cm.activeNetwork) owner else null
+        } catch (_: Exception) { null }
+        lanRoute = Triple(host, network, System.currentTimeMillis())
+        return network
+    }
+
     private fun lanLinks(): List<LanLink> = try {
         (java.net.NetworkInterface.getNetworkInterfaces()?.toList() ?: emptyList())
             .filter { it.isUp && !it.isLoopback && (it.name.startsWith("wlan") || it.name.startsWith("eth")) }

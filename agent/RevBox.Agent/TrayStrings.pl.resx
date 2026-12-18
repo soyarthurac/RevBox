@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Nie udało się zaktualizować:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Zapora systemu Windows może blokować telefon w sieciach publicznych. Zezwól na RevBox w sieciach publicznych i prywatnych. Kliknij tutaj, aby zezwolić.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox jest dozwolony w sieciach publicznych i prywatnych</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows nie udzielił zgody; nic nie zmieniono</value>
+  </data>
 </root>

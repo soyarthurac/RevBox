@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>تعذّر التحديث:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>قد يحظر جدار حماية Windows الهاتف على الشبكات العامة. اسمح لـ RevBox على الشبكات العامة والخاصة. انقر هنا للسماح.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>تم السماح لـ RevBox على الشبكات العامة والخاصة</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>لم يمنح Windows الإذن؛ لم يتغير شيء</value>
+  </data>
 </root>

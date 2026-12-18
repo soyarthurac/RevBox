@@ -19,7 +19,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Page direction",
       "s.pageSwitch.direction.horizontal": "Horizontal (swipe left and right)",
       "s.pageSwitch.direction.vertical": "Vertical (swipe up and down)",
-      "s.upd.checksAfter": "on GitHub every 30 minutes and when the agent starts. The phone app is installed over USB without a prompt on the phone; the agent replaces its own files and restarts."
+      "s.upd.checksAfter": "on GitHub every 30 minutes and when the agent starts. The phone app is installed over USB without a prompt on the phone; the agent replaces its own files and restarts.",
+      "s.wifi.fwBlocked": "Windows Firewall may block the phone on public networks. Allow RevBox on public and private networks (Windows asks once for permission).",
+      "s.wifi.fwAllow": "Allow in Windows Firewall",
+      "s.wifi.fwDone": "RevBox is allowed on public and private networks",
+      "s.wifi.fwCancelled": "Windows did not give permission; nothing was changed",
+      "w.games.noCollector": "No game data yet. Play a game with Games Hub on (Settings › Connections, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Count the FPS and play time of the game you play (for the Games widget)",
+      "s.gh.hint": "Windows only. RevBox finds the game in front (Steam, Xbox / Game Pass, Epic, GOG or any program), counts its frames from Windows' own events (nothing is injected into the game, so anti-cheat is not involved) and keeps your play time on this computer. Add the Games widget to a page to see it. Based on PhoneBox Games Tab by lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS needs this Windows user in the Performance Log Users group. Play time and hardware already work.",
+      "s.gh.allowFps": "Allow FPS (Windows asks once)",
+      "s.gh.allowDone": "Done. Sign out of Windows and back in to see the FPS."
     }
   },
   "tr": {
@@ -38,7 +49,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Sayfa yönü",
       "s.pageSwitch.direction.horizontal": "Yatay (sola ve sağa kaydırın)",
       "s.pageSwitch.direction.vertical": "Dikey (yukarı ve aşağı kaydırın)",
-      "s.upd.checksAfter": "GitHub'da her 30 dakikada bir ve ajan başladığında. Telefon uygulaması telefonda soru sormadan USB üzerinden kurulur; ajan kendi dosyalarını değiştirir ve yeniden başlar."
+      "s.upd.checksAfter": "GitHub'da her 30 dakikada bir ve ajan başladığında. Telefon uygulaması telefonda soru sormadan USB üzerinden kurulur; ajan kendi dosyalarını değiştirir ve yeniden başlar.",
+      "s.wifi.fwBlocked": "Windows Güvenlik Duvarı, genel ağlarda telefonu engelleyebilir. RevBox'a genel ve özel ağlarda izin verin (Windows bir kez izin ister).",
+      "s.wifi.fwAllow": "Windows Güvenlik Duvarı'nda izin ver",
+      "s.wifi.fwDone": "RevBox'a genel ve özel ağlarda izin verildi",
+      "s.wifi.fwCancelled": "Windows izin vermedi; hiçbir şey değişmedi",
+      "w.games.noCollector": "Henüz oyun verisi yok. Games Hub açıkken oynayın (Ayarlar › Bağlantılar, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Oynadığınız oyunun FPS ve oyun süresini say (Oyunlar widget'ı için)",
+      "s.gh.hint": "Yalnızca Windows. RevBox öndeki oyunu bulur (Steam, Xbox / Game Pass, Epic, GOG veya herhangi bir program), karelerini Windows'un kendi olaylarıyla sayar (oyuna hiçbir şey enjekte edilmez, hile koruması etkilenmez) ve oyun sürenizi bu bilgisayarda tutar. Görmek için Oyunlar widget'ını bir sayfaya ekleyin. lucasaz'ın PhoneBox Games Tab'ına dayanır (MIT).",
+      "s.gh.fpsMissing": "FPS için bu Windows kullanıcısı Performance Log Users grubunda olmalı. Oyun süresi ve donanım zaten çalışıyor.",
+      "s.gh.allowFps": "FPS'ye izin ver (Windows bir kez sorar)",
+      "s.gh.allowDone": "Tamam. FPS'yi görmek için Windows'tan çıkıp yeniden girin."
     },
     "catalog": {
       "Open windows": "Açık pencereler",
@@ -47,7 +69,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Pencere başlıklarını göster (kapalı = yalnızca uygulama adları)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Çevrimiçi toplantılar için Katıl düğmesi (Teams, Meet, Zoom; bilgisayarda açılır)",
       "One row that slides sideways (more shortcuts than columns)": "Yana kayan tek satır (sütundan fazla kısayol)",
-      "Endless loop (after the last shortcut the first comes again)": "Sonsuz döngü (son kısayoldan sonra ilki yeniden gelir)"
+      "Endless loop (after the last shortcut the first comes again)": "Sonsuz döngü (son kısayoldan sonra ilki yeniden gelir)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "de": {
@@ -66,7 +89,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Seitenrichtung",
       "s.pageSwitch.direction.horizontal": "Waagerecht (nach links und rechts wischen)",
       "s.pageSwitch.direction.vertical": "Senkrecht (nach oben und unten wischen)",
-      "s.upd.checksAfter": "auf GitHub alle 30 Minuten und beim Start des Agenten. Die Handy-App wird ohne Rückfrage am Handy über USB installiert; der Agent ersetzt seine eigenen Dateien und startet neu."
+      "s.upd.checksAfter": "auf GitHub alle 30 Minuten und beim Start des Agenten. Die Handy-App wird ohne Rückfrage am Handy über USB installiert; der Agent ersetzt seine eigenen Dateien und startet neu.",
+      "s.wifi.fwBlocked": "Die Windows-Firewall kann das Handy in öffentlichen Netzwerken blockieren. Erlaube RevBox in öffentlichen und privaten Netzwerken (Windows fragt einmal nach der Berechtigung).",
+      "s.wifi.fwAllow": "In der Windows-Firewall zulassen",
+      "s.wifi.fwDone": "RevBox ist in öffentlichen und privaten Netzwerken zugelassen",
+      "s.wifi.fwCancelled": "Windows hat keine Berechtigung erteilt; nichts wurde geändert",
+      "w.games.noCollector": "Noch keine Spieldaten. Spiele mit eingeschaltetem Games Hub (Einstellungen › Verbindungen, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "FPS und Spielzeit des laufenden Spiels zählen (für das Spiele-Widget)",
+      "s.gh.hint": "Nur Windows. RevBox erkennt das Spiel im Vordergrund (Steam, Xbox / Game Pass, Epic, GOG oder jedes Programm), zählt seine Bilder über Windows' eigene Ereignisse (nichts wird ins Spiel eingeschleust, Anti-Cheat ist nicht betroffen) und speichert deine Spielzeit auf diesem Computer. Füge das Spiele-Widget einer Seite hinzu. Basiert auf PhoneBox Games Tab von lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS brauchen diesen Windows-Benutzer in der Gruppe Leistungsprotokollbenutzer. Spielzeit und Hardware funktionieren schon.",
+      "s.gh.allowFps": "FPS erlauben (Windows fragt einmal)",
+      "s.gh.allowDone": "Fertig. Melde dich bei Windows ab und wieder an, um die FPS zu sehen."
     },
     "catalog": {
       "Open windows": "Offene Fenster",
@@ -75,7 +109,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Fenstertitel anzeigen (aus = nur die App-Namen)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Beitreten-Knopf für Online-Besprechungen (Teams, Meet, Zoom; öffnet sich auf dem Computer)",
       "One row that slides sideways (more shortcuts than columns)": "Eine Reihe, die seitlich gleitet (mehr Kurzbefehle als Spalten)",
-      "Endless loop (after the last shortcut the first comes again)": "Endlosschleife (nach dem letzten Kurzbefehl kommt wieder der erste)"
+      "Endless loop (after the last shortcut the first comes again)": "Endlosschleife (nach dem letzten Kurzbefehl kommt wieder der erste)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "fr": {
@@ -94,7 +129,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Sens des pages",
       "s.pageSwitch.direction.horizontal": "Horizontal (balayer à gauche et à droite)",
       "s.pageSwitch.direction.vertical": "Vertical (balayer vers le haut et le bas)",
-      "s.upd.checksAfter": "sur GitHub toutes les 30 minutes et au démarrage de l'agent. L'app du téléphone s'installe par USB sans confirmation sur le téléphone ; l'agent remplace ses propres fichiers et redémarre."
+      "s.upd.checksAfter": "sur GitHub toutes les 30 minutes et au démarrage de l'agent. L'app du téléphone s'installe par USB sans confirmation sur le téléphone ; l'agent remplace ses propres fichiers et redémarre.",
+      "s.wifi.fwBlocked": "Le pare-feu Windows peut bloquer le téléphone sur les réseaux publics. Autorisez RevBox sur les réseaux publics et privés (Windows demande l'autorisation une fois).",
+      "s.wifi.fwAllow": "Autoriser dans le pare-feu Windows",
+      "s.wifi.fwDone": "RevBox est autorisé sur les réseaux publics et privés",
+      "s.wifi.fwCancelled": "Windows n'a pas donné l'autorisation ; rien n'a été modifié",
+      "w.games.noCollector": "Pas encore de données de jeu. Jouez avec Games Hub activé (Réglages › Connexions, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Compter les FPS et le temps de jeu du jeu en cours (pour le widget Jeux)",
+      "s.gh.hint": "Windows uniquement. RevBox repère le jeu au premier plan (Steam, Xbox / Game Pass, Epic, GOG ou tout programme), compte ses images grâce aux événements de Windows (rien n'est injecté dans le jeu, l'anti-triche n'est pas concerné) et garde votre temps de jeu sur cet ordinateur. Ajoutez le widget Jeux à une page pour le voir. Basé sur PhoneBox Games Tab de lucasaz (MIT).",
+      "s.gh.fpsMissing": "Les FPS demandent que cet utilisateur Windows soit dans le groupe Utilisateurs du journal de performances. Le temps de jeu et le matériel fonctionnent déjà.",
+      "s.gh.allowFps": "Autoriser les FPS (Windows demande une fois)",
+      "s.gh.allowDone": "C'est fait. Fermez la session Windows et rouvrez-la pour voir les FPS."
     },
     "catalog": {
       "Open windows": "Fenêtres ouvertes",
@@ -103,7 +149,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Afficher les titres des fenêtres (désactivé = seulement le nom des apps)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Bouton Rejoindre pour les réunions en ligne (Teams, Meet, Zoom ; s’ouvre sur l’ordinateur)",
       "One row that slides sideways (more shortcuts than columns)": "Une seule rangée qui glisse sur le côté (plus de raccourcis que de colonnes)",
-      "Endless loop (after the last shortcut the first comes again)": "Boucle infinie (après le dernier raccourci, le premier revient)"
+      "Endless loop (after the last shortcut the first comes again)": "Boucle infinie (après le dernier raccourci, le premier revient)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "es": {
@@ -122,7 +169,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Dirección de las páginas",
       "s.pageSwitch.direction.horizontal": "Horizontal (desliza a izquierda y derecha)",
       "s.pageSwitch.direction.vertical": "Vertical (desliza arriba y abajo)",
-      "s.upd.checksAfter": "en GitHub cada 30 minutos y al arrancar el agente. La app del teléfono se instala por USB sin pedir confirmación en el teléfono; el agente reemplaza sus propios archivos y se reinicia."
+      "s.upd.checksAfter": "en GitHub cada 30 minutos y al arrancar el agente. La app del teléfono se instala por USB sin pedir confirmación en el teléfono; el agente reemplaza sus propios archivos y se reinicia.",
+      "s.wifi.fwBlocked": "El Firewall de Windows puede bloquear el teléfono en redes públicas. Permite RevBox en redes públicas y privadas (Windows pide permiso una vez).",
+      "s.wifi.fwAllow": "Permitir en el Firewall de Windows",
+      "s.wifi.fwDone": "RevBox está permitido en redes públicas y privadas",
+      "s.wifi.fwCancelled": "Windows no dio permiso; no se cambió nada",
+      "w.games.noCollector": "Aún no hay datos de juegos. Juega con Games Hub encendido (Ajustes › Conexiones, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Contar los FPS y el tiempo de juego del juego que juegas (para el widget Juegos)",
+      "s.gh.hint": "Solo en Windows. RevBox detecta el juego al frente (Steam, Xbox / Game Pass, Epic, GOG o cualquier programa), cuenta sus fotogramas con los eventos del propio Windows (no se inyecta nada en el juego, así que el antitrampas no interviene) y guarda tu tiempo de juego en esta computadora. Agrega el widget Juegos a una página para verlo. Basado en PhoneBox Games Tab de lucasaz (MIT).",
+      "s.gh.fpsMissing": "Los FPS necesitan este usuario de Windows en el grupo Performance Log Users. El tiempo de juego y el hardware ya funcionan.",
+      "s.gh.allowFps": "Permitir FPS (Windows pide permiso una vez)",
+      "s.gh.allowDone": "Listo. Cierra sesión en Windows y vuelve a entrar para ver los FPS."
     },
     "catalog": {
       "Open windows": "Ventanas abiertas",
@@ -131,7 +189,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Mostrar los títulos de las ventanas (desactivado = solo el nombre de la app)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botón Unirse para reuniones en línea (Teams, Meet, Zoom; se abre en el ordenador)",
       "One row that slides sideways (more shortcuts than columns)": "Una sola fila que se desliza de lado (más atajos que columnas)",
-      "Endless loop (after the last shortcut the first comes again)": "Bucle infinito (después del último atajo vuelve el primero)"
+      "Endless loop (after the last shortcut the first comes again)": "Bucle infinito (después del último atajo vuelve el primero)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "El juego al frente en la computadora: FPS en vivo, tiempo de fotograma, mínimos, gráfica de 2 minutos, sesión y tiempo de juego, y el hardware. En Windows lo cuenta el Games Hub del agente (Ajustes › Conexiones)."
     }
   },
   "it": {
@@ -150,7 +209,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Direzione delle pagine",
       "s.pageSwitch.direction.horizontal": "Orizzontale (scorri a sinistra e a destra)",
       "s.pageSwitch.direction.vertical": "Verticale (scorri in alto e in basso)",
-      "s.upd.checksAfter": "su GitHub ogni 30 minuti e all'avvio dell'agente. L'app del telefono si installa via USB senza conferma sul telefono; l'agente sostituisce i propri file e si riavvia."
+      "s.upd.checksAfter": "su GitHub ogni 30 minuti e all'avvio dell'agente. L'app del telefono si installa via USB senza conferma sul telefono; l'agente sostituisce i propri file e si riavvia.",
+      "s.wifi.fwBlocked": "Windows Firewall può bloccare il telefono sulle reti pubbliche. Consenti RevBox sulle reti pubbliche e private (Windows chiede il permesso una volta).",
+      "s.wifi.fwAllow": "Consenti in Windows Firewall",
+      "s.wifi.fwDone": "RevBox è consentito sulle reti pubbliche e private",
+      "s.wifi.fwCancelled": "Windows non ha dato il permesso; non è cambiato nulla",
+      "w.games.noCollector": "Ancora nessun dato di gioco. Gioca con Games Hub attivo (Impostazioni › Connessioni, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Conta gli FPS e il tempo di gioco del gioco in corso (per il widget Giochi)",
+      "s.gh.hint": "Solo Windows. RevBox trova il gioco in primo piano (Steam, Xbox / Game Pass, Epic, GOG o qualsiasi programma), conta i fotogrammi con gli eventi di Windows (nulla viene iniettato nel gioco, l'anti-cheat non è coinvolto) e tiene il tempo di gioco su questo computer. Aggiungi il widget Giochi a una pagina. Basato su PhoneBox Games Tab di lucasaz (MIT).",
+      "s.gh.fpsMissing": "Gli FPS richiedono questo utente Windows nel gruppo Performance Log Users. Tempo di gioco e hardware funzionano già.",
+      "s.gh.allowFps": "Consenti FPS (Windows chiede una volta)",
+      "s.gh.allowDone": "Fatto. Esci da Windows e rientra per vedere gli FPS."
     },
     "catalog": {
       "Open windows": "Finestre aperte",
@@ -159,7 +229,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Mostra i titoli delle finestre (disattivato = solo i nomi delle app)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Pulsante Partecipa per le riunioni online (Teams, Meet, Zoom; si apre sul computer)",
       "One row that slides sideways (more shortcuts than columns)": "Una sola riga che scorre di lato (più scorciatoie che colonne)",
-      "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (dopo l'ultima scorciatoia torna la prima)"
+      "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (dopo l'ultima scorciatoia torna la prima)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "pt": {
@@ -178,7 +249,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Direção das páginas",
       "s.pageSwitch.direction.horizontal": "Horizontal (deslize para a esquerda e a direita)",
       "s.pageSwitch.direction.vertical": "Vertical (deslize para cima e para baixo)",
-      "s.upd.checksAfter": "no GitHub a cada 30 minutos e ao iniciar o agente. A app do telemóvel é instalada por USB sem confirmação no telemóvel; o agente substitui os seus próprios ficheiros e reinicia."
+      "s.upd.checksAfter": "no GitHub a cada 30 minutos e ao iniciar o agente. A app do telemóvel é instalada por USB sem confirmação no telemóvel; o agente substitui os seus próprios ficheiros e reinicia.",
+      "s.wifi.fwBlocked": "A Firewall do Windows pode bloquear o telemóvel em redes públicas. Permita o RevBox em redes públicas e privadas (o Windows pede autorização uma vez).",
+      "s.wifi.fwAllow": "Permitir na Firewall do Windows",
+      "s.wifi.fwDone": "O RevBox está permitido em redes públicas e privadas",
+      "s.wifi.fwCancelled": "O Windows não deu autorização; nada foi alterado",
+      "w.games.noCollector": "Ainda não há dados de jogos. Jogue com o Games Hub ligado (Definições › Ligações, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Contar os FPS e o tempo de jogo do jogo que joga (para o widget Jogos)",
+      "s.gh.hint": "Só no Windows. O RevBox deteta o jogo em primeiro plano (Steam, Xbox / Game Pass, Epic, GOG ou qualquer programa), conta os fotogramas com os eventos do próprio Windows (nada é injetado no jogo, por isso o anti-batota não intervém) e guarda o tempo de jogo neste computador. Adicione o widget Jogos a uma página para o ver. Baseado no PhoneBox Games Tab de lucasaz (MIT).",
+      "s.gh.fpsMissing": "Os FPS precisam deste utilizador do Windows no grupo Performance Log Users. O tempo de jogo e o hardware já funcionam.",
+      "s.gh.allowFps": "Permitir FPS (o Windows pede uma vez)",
+      "s.gh.allowDone": "Feito. Termine a sessão do Windows e volte a entrar para ver os FPS."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -187,7 +269,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Mostrar os títulos das janelas (desligado = só os nomes das apps)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botão Participar para reuniões online (Teams, Meet, Zoom; abre no computador)",
       "One row that slides sideways (more shortcuts than columns)": "Uma só fila que desliza para o lado (mais atalhos do que colunas)",
-      "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (depois do último atalho volta o primeiro)"
+      "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (depois do último atalho volta o primeiro)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "pt-BR": {
@@ -206,7 +289,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Direção das páginas",
       "s.pageSwitch.direction.horizontal": "Horizontal (deslize para a esquerda e a direita)",
       "s.pageSwitch.direction.vertical": "Vertical (deslize para cima e para baixo)",
-      "s.upd.checksAfter": "no GitHub a cada 30 minutos e quando o agente inicia. O aplicativo do celular é instalado via USB sem pedir confirmação no celular; o agente substitui seus próprios arquivos e reinicia."
+      "s.upd.checksAfter": "no GitHub a cada 30 minutos e quando o agente inicia. O aplicativo do celular é instalado via USB sem pedir confirmação no celular; o agente substitui seus próprios arquivos e reinicia.",
+      "s.wifi.fwBlocked": "O Firewall do Windows pode bloquear o celular em redes públicas. Permita o RevBox em redes públicas e privadas (o Windows pede permissão uma vez).",
+      "s.wifi.fwAllow": "Permitir no Firewall do Windows",
+      "s.wifi.fwDone": "O RevBox está permitido em redes públicas e privadas",
+      "s.wifi.fwCancelled": "O Windows não deu permissão; nada foi alterado",
+      "w.games.noCollector": "Ainda não há dados de jogos. Jogue com o Games Hub ligado (Configurações › Conexões, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Contar os FPS e o tempo de jogo do jogo que você joga (para o widget Jogos)",
+      "s.gh.hint": "Só no Windows. O RevBox detecta o jogo em primeiro plano (Steam, Xbox / Game Pass, Epic, GOG ou qualquer programa), conta os quadros com os eventos do próprio Windows (nada é injetado no jogo, então o anti-cheat não interfere) e guarda seu tempo de jogo neste computador. Adicione o widget Jogos a uma página para ver. Baseado no PhoneBox Games Tab de lucasaz (MIT).",
+      "s.gh.fpsMissing": "Os FPS precisam deste usuário do Windows no grupo Performance Log Users. O tempo de jogo e o hardware já funcionam.",
+      "s.gh.allowFps": "Permitir FPS (o Windows pede uma vez)",
+      "s.gh.allowDone": "Pronto. Saia do Windows e entre de novo para ver os FPS."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -215,7 +309,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Mostrar os títulos das janelas (desligado = só os nomes dos apps)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botão Participar para reuniões online (Teams, Meet, Zoom; abre no computador)",
       "One row that slides sideways (more shortcuts than columns)": "Uma só fileira que desliza para o lado (mais atalhos que colunas)",
-      "Endless loop (after the last shortcut the first comes again)": "Loop infinito (depois do último atalho volta o primeiro)"
+      "Endless loop (after the last shortcut the first comes again)": "Loop infinito (depois do último atalho volta o primeiro)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "ro": {
@@ -234,7 +329,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Direcția paginilor",
       "s.pageSwitch.direction.horizontal": "Orizontală (glisează la stânga și la dreapta)",
       "s.pageSwitch.direction.vertical": "Verticală (glisează în sus și în jos)",
-      "s.upd.checksAfter": "pe GitHub la fiecare 30 de minute și la pornirea agentului. Aplicația de telefon se instalează prin USB fără confirmare pe telefon; agentul își înlocuiește propriile fișiere și repornește."
+      "s.upd.checksAfter": "pe GitHub la fiecare 30 de minute și la pornirea agentului. Aplicația de telefon se instalează prin USB fără confirmare pe telefon; agentul își înlocuiește propriile fișiere și repornește.",
+      "s.wifi.fwBlocked": "Paravanul de protecție Windows poate bloca telefonul în rețelele publice. Permite RevBox în rețelele publice și private (Windows cere permisiunea o dată).",
+      "s.wifi.fwAllow": "Permite în Paravanul de protecție Windows",
+      "s.wifi.fwDone": "RevBox este permis în rețelele publice și private",
+      "s.wifi.fwCancelled": "Windows nu a dat permisiunea; nu s-a schimbat nimic",
+      "w.games.noCollector": "Încă nu există date de joc. Joacă cu Games Hub pornit (Setări › Conexiuni, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Numără FPS-ul și timpul de joc al jocului curent (pentru widgetul Jocuri)",
+      "s.gh.hint": "Doar Windows. RevBox găsește jocul din prim-plan (Steam, Xbox / Game Pass, Epic, GOG sau orice program), îi numără cadrele din evenimentele Windows (nimic nu e injectat în joc, deci anti-cheat nu e implicat) și păstrează timpul de joc pe acest computer. Adaugă widgetul Jocuri pe o pagină. Bazat pe PhoneBox Games Tab de lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS-ul necesită acest utilizator Windows în grupul Performance Log Users. Timpul de joc și hardware-ul funcționează deja.",
+      "s.gh.allowFps": "Permite FPS (Windows întreabă o dată)",
+      "s.gh.allowDone": "Gata. Deconectează-te din Windows și reconectează-te pentru a vedea FPS-ul."
     },
     "catalog": {
       "Open windows": "Ferestre deschise",
@@ -243,7 +349,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Afișează titlurile ferestrelor (dezactivat = doar numele aplicațiilor)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Buton Alătură-te pentru întâlniri online (Teams, Meet, Zoom; se deschide pe calculator)",
       "One row that slides sideways (more shortcuts than columns)": "Un singur rând care glisează lateral (mai multe comenzi rapide decât coloane)",
-      "Endless loop (after the last shortcut the first comes again)": "Buclă infinită (după ultima comandă rapidă revine prima)"
+      "Endless loop (after the last shortcut the first comes again)": "Buclă infinită (după ultima comandă rapidă revine prima)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "nl": {
@@ -262,7 +369,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Paginarichting",
       "s.pageSwitch.direction.horizontal": "Horizontaal (veeg naar links en rechts)",
       "s.pageSwitch.direction.vertical": "Verticaal (veeg omhoog en omlaag)",
-      "s.upd.checksAfter": "op GitHub elke 30 minuten en bij het starten van de agent. De telefoonapp wordt via USB geïnstalleerd zonder vraag op de telefoon; de agent vervangt zijn eigen bestanden en start opnieuw."
+      "s.upd.checksAfter": "op GitHub elke 30 minuten en bij het starten van de agent. De telefoonapp wordt via USB geïnstalleerd zonder vraag op de telefoon; de agent vervangt zijn eigen bestanden en start opnieuw.",
+      "s.wifi.fwBlocked": "Windows Firewall kan de telefoon op openbare netwerken blokkeren. Sta RevBox toe op openbare en privénetwerken (Windows vraagt één keer om toestemming).",
+      "s.wifi.fwAllow": "Toestaan in Windows Firewall",
+      "s.wifi.fwDone": "RevBox is toegestaan op openbare en privénetwerken",
+      "s.wifi.fwCancelled": "Windows gaf geen toestemming; er is niets gewijzigd",
+      "w.games.noCollector": "Nog geen spelgegevens. Speel met Games Hub aan (Instellingen › Verbindingen, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "FPS en speeltijd tellen van het spel dat je speelt (voor de widget Games)",
+      "s.gh.hint": "Alleen Windows. RevBox vindt het spel op de voorgrond (Steam, Xbox / Game Pass, Epic, GOG of elk programma), telt de frames via Windows' eigen gebeurtenissen (er wordt niets in het spel geïnjecteerd, anti-cheat speelt geen rol) en houdt je speeltijd bij op deze computer. Zet de widget Games op een pagina. Gebaseerd op PhoneBox Games Tab van lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS vraagt deze Windows-gebruiker in de groep Gebruikers van prestatielogboeken. Speeltijd en hardware werken al.",
+      "s.gh.allowFps": "FPS toestaan (Windows vraagt het één keer)",
+      "s.gh.allowDone": "Klaar. Meld je af bij Windows en weer aan om de FPS te zien."
     },
     "catalog": {
       "Open windows": "Open vensters",
@@ -271,7 +389,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Venstertitels tonen (uit = alleen de app-namen)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Deelnemen-knop voor onlinevergaderingen (Teams, Meet, Zoom; opent op de computer)",
       "One row that slides sideways (more shortcuts than columns)": "Eén rij die opzij schuift (meer snelkoppelingen dan kolommen)",
-      "Endless loop (after the last shortcut the first comes again)": "Eindeloze lus (na de laatste snelkoppeling komt de eerste weer)"
+      "Endless loop (after the last shortcut the first comes again)": "Eindeloze lus (na de laatste snelkoppeling komt de eerste weer)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "pl": {
@@ -290,7 +409,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Kierunek stron",
       "s.pageSwitch.direction.horizontal": "Poziomo (przesuwaj w lewo i w prawo)",
       "s.pageSwitch.direction.vertical": "Pionowo (przesuwaj w górę i w dół)",
-      "s.upd.checksAfter": "na GitHubie co 30 minut i przy starcie agenta. Aplikacja na telefon instaluje się przez USB bez pytania na telefonie; agent podmienia własne pliki i uruchamia się ponownie."
+      "s.upd.checksAfter": "na GitHubie co 30 minut i przy starcie agenta. Aplikacja na telefon instaluje się przez USB bez pytania na telefonie; agent podmienia własne pliki i uruchamia się ponownie.",
+      "s.wifi.fwBlocked": "Zapora systemu Windows może blokować telefon w sieciach publicznych. Zezwól na RevBox w sieciach publicznych i prywatnych (Windows raz poprosi o zgodę).",
+      "s.wifi.fwAllow": "Zezwól w Zaporze systemu Windows",
+      "s.wifi.fwDone": "RevBox jest dozwolony w sieciach publicznych i prywatnych",
+      "s.wifi.fwCancelled": "Windows nie udzielił zgody; nic nie zmieniono",
+      "w.games.noCollector": "Brak danych o grach. Graj z włączonym Games Hub (Ustawienia › Połączenia, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Licz FPS i czas gry w grze, w którą grasz (dla widżetu Gry)",
+      "s.gh.hint": "Tylko Windows. RevBox znajduje grę na pierwszym planie (Steam, Xbox / Game Pass, Epic, GOG lub dowolny program), liczy klatki ze zdarzeń samego Windows (nic nie jest wstrzykiwane do gry, więc anti-cheat nie reaguje) i zapisuje czas gry na tym komputerze. Dodaj widżet Gry do strony. Na podstawie PhoneBox Games Tab autorstwa lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS wymaga tego użytkownika Windows w grupie Użytkownicy dzienników wydajności. Czas gry i sprzęt już działają.",
+      "s.gh.allowFps": "Zezwól na FPS (Windows zapyta raz)",
+      "s.gh.allowDone": "Gotowe. Wyloguj się z Windows i zaloguj ponownie, aby zobaczyć FPS."
     },
     "catalog": {
       "Open windows": "Otwarte okna",
@@ -299,7 +429,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Pokazuj tytuły okien (wyłączone = tylko nazwy aplikacji)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Przycisk Dołącz dla spotkań online (Teams, Meet, Zoom; otwiera się na komputerze)",
       "One row that slides sideways (more shortcuts than columns)": "Jeden rząd przesuwany w bok (więcej skrótów niż kolumn)",
-      "Endless loop (after the last shortcut the first comes again)": "Pętla bez końca (po ostatnim skrócie znów pojawia się pierwszy)"
+      "Endless loop (after the last shortcut the first comes again)": "Pętla bez końca (po ostatnim skrócie znów pojawia się pierwszy)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "ru": {
@@ -318,7 +449,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Направление страниц",
       "s.pageSwitch.direction.horizontal": "По горизонтали (листайте влево и вправо)",
       "s.pageSwitch.direction.vertical": "По вертикали (листайте вверх и вниз)",
-      "s.upd.checksAfter": "на GitHub каждые 30 минут и при запуске агента. Приложение на телефон ставится по USB без запроса на телефоне; агент заменяет свои файлы и перезапускается."
+      "s.upd.checksAfter": "на GitHub каждые 30 минут и при запуске агента. Приложение на телефон ставится по USB без запроса на телефоне; агент заменяет свои файлы и перезапускается.",
+      "s.wifi.fwBlocked": "Брандмауэр Windows может блокировать телефон в общедоступных сетях. Разрешите RevBox в общедоступных и частных сетях (Windows один раз запросит разрешение).",
+      "s.wifi.fwAllow": "Разрешить в брандмауэре Windows",
+      "s.wifi.fwDone": "RevBox разрешён в общедоступных и частных сетях",
+      "s.wifi.fwCancelled": "Windows не дала разрешения; ничего не изменено",
+      "w.games.noCollector": "Пока нет данных об играх. Играйте с включённым Games Hub (Настройки › Подключения, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Считать FPS и время игры (для виджета «Игры»)",
+      "s.gh.hint": "Только Windows. RevBox находит игру на переднем плане (Steam, Xbox / Game Pass, Epic, GOG или любая программа), считает кадры по событиям самой Windows (в игру ничего не внедряется, античит не затронут) и хранит время игры на этом компьютере. Добавьте виджет «Игры» на страницу. Основано на PhoneBox Games Tab от lucasaz (MIT).",
+      "s.gh.fpsMissing": "Для FPS этот пользователь Windows должен быть в группе «Пользователи журналов производительности». Время игры и железо уже работают.",
+      "s.gh.allowFps": "Разрешить FPS (Windows спросит один раз)",
+      "s.gh.allowDone": "Готово. Выйдите из Windows и войдите снова, чтобы увидеть FPS."
     },
     "catalog": {
       "Open windows": "Открытые окна",
@@ -327,7 +469,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Показывать заголовки окон (выкл. = только названия приложений)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Кнопка «Подключиться» для онлайн-встреч (Teams, Meet, Zoom; открывается на компьютере)",
       "One row that slides sideways (more shortcuts than columns)": "Один ряд с прокруткой вбок (ярлыков больше, чем столбцов)",
-      "Endless loop (after the last shortcut the first comes again)": "Бесконечная прокрутка (после последнего ярлыка снова идёт первый)"
+      "Endless loop (after the last shortcut the first comes again)": "Бесконечная прокрутка (после последнего ярлыка снова идёт первый)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "el": {
@@ -346,7 +489,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Κατεύθυνση σελίδων",
       "s.pageSwitch.direction.horizontal": "Οριζόντια (σύρετε αριστερά και δεξιά)",
       "s.pageSwitch.direction.vertical": "Κατακόρυφη (σύρετε πάνω και κάτω)",
-      "s.upd.checksAfter": "στο GitHub κάθε 30 λεπτά και όταν ξεκινά ο agent. Η εφαρμογή τηλεφώνου εγκαθίσταται μέσω USB χωρίς ερώτηση στο τηλέφωνο· ο agent αντικαθιστά τα δικά του αρχεία και επανεκκινεί."
+      "s.upd.checksAfter": "στο GitHub κάθε 30 λεπτά και όταν ξεκινά ο agent. Η εφαρμογή τηλεφώνου εγκαθίσταται μέσω USB χωρίς ερώτηση στο τηλέφωνο· ο agent αντικαθιστά τα δικά του αρχεία και επανεκκινεί.",
+      "s.wifi.fwBlocked": "Το Τείχος προστασίας των Windows μπορεί να μπλοκάρει το τηλέφωνο σε δημόσια δίκτυα. Επιτρέψτε το RevBox σε δημόσια και ιδιωτικά δίκτυα (τα Windows ζητούν άδεια μία φορά).",
+      "s.wifi.fwAllow": "Να επιτρέπεται στο Τείχος προστασίας των Windows",
+      "s.wifi.fwDone": "Το RevBox επιτρέπεται σε δημόσια και ιδιωτικά δίκτυα",
+      "s.wifi.fwCancelled": "Τα Windows δεν έδωσαν άδεια· δεν άλλαξε τίποτα",
+      "w.games.noCollector": "Δεν υπάρχουν ακόμη δεδομένα παιχνιδιών. Παίξτε με ενεργό το Games Hub (Ρυθμίσεις › Συνδέσεις, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Μέτρηση FPS και χρόνου παιχνιδιού (για το widget Παιχνίδια)",
+      "s.gh.hint": "Μόνο Windows. Το RevBox βρίσκει το παιχνίδι στο προσκήνιο (Steam, Xbox / Game Pass, Epic, GOG ή οποιοδήποτε πρόγραμμα), μετρά τα καρέ από τα συμβάντα των Windows (τίποτα δεν εισάγεται στο παιχνίδι) και κρατά τον χρόνο παιχνιδιού σε αυτόν τον υπολογιστή. Προσθέστε το widget Παιχνίδια σε μια σελίδα. Βασισμένο στο PhoneBox Games Tab του lucasaz (MIT).",
+      "s.gh.fpsMissing": "Τα FPS χρειάζονται αυτόν τον χρήστη Windows στην ομάδα Performance Log Users. Ο χρόνος παιχνιδιού και το υλικό λειτουργούν ήδη.",
+      "s.gh.allowFps": "Να επιτρέπονται τα FPS (τα Windows ρωτούν μία φορά)",
+      "s.gh.allowDone": "Έγινε. Αποσυνδεθείτε από τα Windows και συνδεθείτε ξανά για να δείτε τα FPS."
     },
     "catalog": {
       "Open windows": "Ανοιχτά παράθυρα",
@@ -355,7 +509,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Εμφάνιση των τίτλων των παραθύρων (απενεργοποιημένο = μόνο τα ονόματα των εφαρμογών)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Κουμπί Συμμετοχή για διαδικτυακές συσκέψεις (Teams, Meet, Zoom· ανοίγει στον υπολογιστή)",
       "One row that slides sideways (more shortcuts than columns)": "Μία σειρά που κυλά στο πλάι (περισσότερες συντομεύσεις από στήλες)",
-      "Endless loop (after the last shortcut the first comes again)": "Ατέρμονη κύλιση (μετά την τελευταία συντόμευση έρχεται ξανά η πρώτη)"
+      "Endless loop (after the last shortcut the first comes again)": "Ατέρμονη κύλιση (μετά την τελευταία συντόμευση έρχεται ξανά η πρώτη)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "vi": {
@@ -374,7 +529,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Hướng trang",
       "s.pageSwitch.direction.horizontal": "Ngang (vuốt sang trái và phải)",
       "s.pageSwitch.direction.vertical": "Dọc (vuốt lên và xuống)",
-      "s.upd.checksAfter": "trên GitHub mỗi 30 phút và khi agent khởi động. Ứng dụng điện thoại được cài qua USB mà không hỏi gì trên điện thoại; agent tự thay các tệp của nó rồi khởi động lại."
+      "s.upd.checksAfter": "trên GitHub mỗi 30 phút và khi agent khởi động. Ứng dụng điện thoại được cài qua USB mà không hỏi gì trên điện thoại; agent tự thay các tệp của nó rồi khởi động lại.",
+      "s.wifi.fwBlocked": "Tường lửa Windows có thể chặn điện thoại trên mạng công cộng. Cho phép RevBox trên mạng công cộng và riêng tư (Windows sẽ hỏi quyền một lần).",
+      "s.wifi.fwAllow": "Cho phép trong Tường lửa Windows",
+      "s.wifi.fwDone": "RevBox đã được cho phép trên mạng công cộng và riêng tư",
+      "s.wifi.fwCancelled": "Windows không cấp quyền; không có gì thay đổi",
+      "w.games.noCollector": "Chưa có dữ liệu trò chơi. Hãy chơi khi Games Hub đang bật (Cài đặt › Kết nối, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Đếm FPS và thời gian chơi của trò chơi bạn đang chơi (cho tiện ích Trò chơi)",
+      "s.gh.hint": "Chỉ trên Windows. RevBox tìm trò chơi ở phía trước (Steam, Xbox / Game Pass, Epic, GOG hoặc bất kỳ chương trình nào), đếm khung hình từ sự kiện của chính Windows (không chèn gì vào trò chơi nên chống gian lận không bị ảnh hưởng) và lưu thời gian chơi trên máy này. Thêm tiện ích Trò chơi vào một trang để xem. Dựa trên PhoneBox Games Tab của lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS cần người dùng Windows này trong nhóm Performance Log Users. Thời gian chơi và phần cứng đã hoạt động.",
+      "s.gh.allowFps": "Cho phép FPS (Windows hỏi một lần)",
+      "s.gh.allowDone": "Xong. Đăng xuất Windows rồi đăng nhập lại để thấy FPS."
     },
     "catalog": {
       "Open windows": "Cửa sổ đang mở",
@@ -383,7 +549,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Hiện tiêu đề cửa sổ (tắt = chỉ tên ứng dụng)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Nút Tham gia cho cuộc họp trực tuyến (Teams, Meet, Zoom; mở trên máy tính)",
       "One row that slides sideways (more shortcuts than columns)": "Một hàng trượt sang ngang (nhiều lối tắt hơn số cột)",
-      "Endless loop (after the last shortcut the first comes again)": "Vòng lặp vô tận (sau lối tắt cuối cùng là lối tắt đầu tiên)"
+      "Endless loop (after the last shortcut the first comes again)": "Vòng lặp vô tận (sau lối tắt cuối cùng là lối tắt đầu tiên)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "zh": {
@@ -402,7 +569,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "页面方向",
       "s.pageSwitch.direction.horizontal": "水平（左右滑动）",
       "s.pageSwitch.direction.vertical": "垂直（上下滑动）",
-      "s.upd.checksAfter": "在 GitHub 上每 30 分钟以及代理启动时检查一次。手机应用会通过 USB 安装，手机上无需确认；代理会替换自身文件并重新启动。"
+      "s.upd.checksAfter": "在 GitHub 上每 30 分钟以及代理启动时检查一次。手机应用会通过 USB 安装，手机上无需确认；代理会替换自身文件并重新启动。",
+      "s.wifi.fwBlocked": "Windows 防火墙可能会在公用网络上阻止手机。允许 RevBox 在公用和专用网络上运行（Windows 会请求一次权限）。",
+      "s.wifi.fwAllow": "在 Windows 防火墙中允许",
+      "s.wifi.fwDone": "已允许 RevBox 在公用和专用网络上运行",
+      "s.wifi.fwCancelled": "Windows 未授予权限；未做任何更改",
+      "w.games.noCollector": "暂无游戏数据。请在开启 Games Hub 时玩游戏（设置 › 连接，Windows）。",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "统计正在玩的游戏的 FPS 和游戏时间（用于游戏小组件）",
+      "s.gh.hint": "仅限 Windows。RevBox 识别前台游戏（Steam、Xbox / Game Pass、Epic、GOG 或任意程序），通过 Windows 自身的事件统计帧数（不向游戏注入任何内容，不涉及反作弊），并在本机记录游戏时间。将游戏小组件添加到页面即可查看。基于 lucasaz 的 PhoneBox Games Tab（MIT）。",
+      "s.gh.fpsMissing": "FPS 需要此 Windows 用户在 Performance Log Users 组中。游戏时间和硬件信息已可用。",
+      "s.gh.allowFps": "允许 FPS（Windows 会询问一次）",
+      "s.gh.allowDone": "完成。注销 Windows 并重新登录即可看到 FPS。"
     },
     "catalog": {
       "Open windows": "打开的窗口",
@@ -411,7 +589,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "显示窗口标题（关闭 = 仅显示应用名称）",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "在线会议的“加入”按钮（Teams、Meet、Zoom；在电脑上打开）",
       "One row that slides sideways (more shortcuts than columns)": "单行横向滑动（快捷键多于列数）",
-      "Endless loop (after the last shortcut the first comes again)": "无限循环（最后一个快捷键之后又回到第一个）"
+      "Endless loop (after the last shortcut the first comes again)": "无限循环（最后一个快捷键之后又回到第一个）",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "ja": {
@@ -430,7 +609,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "ページの方向",
       "s.pageSwitch.direction.horizontal": "横（左右にスワイプ）",
       "s.pageSwitch.direction.vertical": "縦（上下にスワイプ）",
-      "s.upd.checksAfter": "GitHub で 30 分ごとと、エージェントの起動時に確認します。電話アプリは電話側の確認なしに USB でインストールされ、エージェントは自分のファイルを置き換えて再起動します。"
+      "s.upd.checksAfter": "GitHub で 30 分ごとと、エージェントの起動時に確認します。電話アプリは電話側の確認なしに USB でインストールされ、エージェントは自分のファイルを置き換えて再起動します。",
+      "s.wifi.fwBlocked": "Windows ファイアウォールがパブリック ネットワークで電話をブロックすることがあります。パブリックとプライベートの両方のネットワークで RevBox を許可してください（Windows が一度だけ許可を求めます）。",
+      "s.wifi.fwAllow": "Windows ファイアウォールで許可",
+      "s.wifi.fwDone": "RevBox はパブリックとプライベートのネットワークで許可されました",
+      "s.wifi.fwCancelled": "Windows が許可しなかったため、何も変更していません",
+      "w.games.noCollector": "まだゲームのデータがありません。Games Hub をオンにしてプレイしてください（設定 › 接続、Windows）。",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "プレイ中のゲームの FPS とプレイ時間を数える（ゲーム ウィジェット用）",
+      "s.gh.hint": "Windows のみ。RevBox は前面のゲーム（Steam、Xbox / Game Pass、Epic、GOG、任意のプログラム）を見つけ、Windows 自身のイベントでフレームを数え（ゲームには何も注入しないのでアンチチートに影響しません）、プレイ時間をこのコンピューターに記録します。ゲーム ウィジェットをページに追加して表示します。lucasaz の PhoneBox Games Tab（MIT）が元です。",
+      "s.gh.fpsMissing": "FPS にはこの Windows ユーザーが Performance Log Users グループに入っている必要があります。プレイ時間とハードウェアはすでに使えます。",
+      "s.gh.allowFps": "FPS を許可（Windows が一度だけ確認します）",
+      "s.gh.allowDone": "完了しました。FPS を表示するには Windows からサインアウトして再度サインインしてください。"
     },
     "catalog": {
       "Open windows": "開いているウィンドウ",
@@ -439,7 +629,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "ウィンドウのタイトルを表示（オフ = アプリ名のみ）",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "オンライン会議の参加ボタン（Teams、Meet、Zoom、パソコンで開きます）",
       "One row that slides sideways (more shortcuts than columns)": "横にスライドする 1 行（列数より多いショートカット）",
-      "Endless loop (after the last shortcut the first comes again)": "無限ループ（最後のショートカットの次に最初のものが戻ります）"
+      "Endless loop (after the last shortcut the first comes again)": "無限ループ（最後のショートカットの次に最初のものが戻ります）",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "ko": {
@@ -458,7 +649,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "페이지 방향",
       "s.pageSwitch.direction.horizontal": "가로(왼쪽·오른쪽으로 스와이프)",
       "s.pageSwitch.direction.vertical": "세로(위·아래로 스와이프)",
-      "s.upd.checksAfter": "GitHub에서 30분마다, 그리고 에이전트가 시작될 때 확인합니다. 휴대폰 앱은 휴대폰에서 묻지 않고 USB로 설치되며, 에이전트는 자기 파일을 바꾸고 다시 시작합니다."
+      "s.upd.checksAfter": "GitHub에서 30분마다, 그리고 에이전트가 시작될 때 확인합니다. 휴대폰 앱은 휴대폰에서 묻지 않고 USB로 설치되며, 에이전트는 자기 파일을 바꾸고 다시 시작합니다.",
+      "s.wifi.fwBlocked": "Windows 방화벽이 공용 네트워크에서 휴대폰을 차단할 수 있습니다. 공용 및 개인 네트워크에서 RevBox를 허용하세요 (Windows가 한 번 권한을 요청합니다).",
+      "s.wifi.fwAllow": "Windows 방화벽에서 허용",
+      "s.wifi.fwDone": "RevBox가 공용 및 개인 네트워크에서 허용되었습니다",
+      "s.wifi.fwCancelled": "Windows가 권한을 주지 않아 아무것도 바뀌지 않았습니다",
+      "w.games.noCollector": "아직 게임 데이터가 없습니다. Games Hub를 켠 채로 플레이하세요 (설정 › 연결, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "플레이 중인 게임의 FPS와 플레이 시간 측정 (게임 위젯용)",
+      "s.gh.hint": "Windows 전용. RevBox는 앞에 있는 게임(Steam, Xbox / Game Pass, Epic, GOG 또는 모든 프로그램)을 찾아 Windows 자체 이벤트로 프레임을 세고(게임에 아무것도 주입하지 않으므로 안티치트와 무관), 플레이 시간을 이 컴퓨터에 저장합니다. 게임 위젯을 페이지에 추가해 보세요. lucasaz의 PhoneBox Games Tab(MIT) 기반.",
+      "s.gh.fpsMissing": "FPS를 보려면 이 Windows 사용자가 Performance Log Users 그룹에 있어야 합니다. 플레이 시간과 하드웨어는 이미 작동합니다.",
+      "s.gh.allowFps": "FPS 허용 (Windows가 한 번 묻습니다)",
+      "s.gh.allowDone": "완료. FPS를 보려면 Windows에서 로그아웃했다가 다시 로그인하세요."
     },
     "catalog": {
       "Open windows": "열린 창",
@@ -467,7 +669,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "창 제목 표시(끄면 앱 이름만)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "온라인 회의 참가 버튼(Teams, Meet, Zoom, 컴퓨터에서 열림)",
       "One row that slides sideways (more shortcuts than columns)": "옆으로 넘기는 한 줄(열보다 많은 바로 가기)",
-      "Endless loop (after the last shortcut the first comes again)": "무한 반복 (마지막 바로 가기 다음에 첫 번째가 다시 나옵니다)"
+      "Endless loop (after the last shortcut the first comes again)": "무한 반복 (마지막 바로 가기 다음에 첫 번째가 다시 나옵니다)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "id": {
@@ -486,7 +689,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Arah halaman",
       "s.pageSwitch.direction.horizontal": "Horizontal (geser ke kiri dan kanan)",
       "s.pageSwitch.direction.vertical": "Vertikal (geser ke atas dan bawah)",
-      "s.upd.checksAfter": "di GitHub setiap 30 menit dan saat agen dimulai. Aplikasi ponsel dipasang lewat USB tanpa konfirmasi di ponsel; agen mengganti berkasnya sendiri lalu memulai ulang."
+      "s.upd.checksAfter": "di GitHub setiap 30 menit dan saat agen dimulai. Aplikasi ponsel dipasang lewat USB tanpa konfirmasi di ponsel; agen mengganti berkasnya sendiri lalu memulai ulang.",
+      "s.wifi.fwBlocked": "Windows Firewall dapat memblokir ponsel di jaringan publik. Izinkan RevBox di jaringan publik dan pribadi (Windows meminta izin sekali).",
+      "s.wifi.fwAllow": "Izinkan di Windows Firewall",
+      "s.wifi.fwDone": "RevBox diizinkan di jaringan publik dan pribadi",
+      "s.wifi.fwCancelled": "Windows tidak memberi izin; tidak ada yang diubah",
+      "w.games.noCollector": "Belum ada data game. Mainkan game dengan Games Hub menyala (Pengaturan › Koneksi, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Hitung FPS dan waktu bermain game yang Anda mainkan (untuk widget Game)",
+      "s.gh.hint": "Hanya Windows. RevBox menemukan game di depan (Steam, Xbox / Game Pass, Epic, GOG, atau program apa pun), menghitung frame dari event Windows sendiri (tidak ada yang disuntikkan ke game, jadi anti-cheat tidak terlibat), dan menyimpan waktu bermain di komputer ini. Tambahkan widget Game ke halaman untuk melihatnya. Berdasarkan PhoneBox Games Tab oleh lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS memerlukan pengguna Windows ini di grup Performance Log Users. Waktu bermain dan perangkat keras sudah berfungsi.",
+      "s.gh.allowFps": "Izinkan FPS (Windows bertanya sekali)",
+      "s.gh.allowDone": "Selesai. Keluar dari Windows lalu masuk lagi untuk melihat FPS."
     },
     "catalog": {
       "Open windows": "Jendela terbuka",
@@ -495,7 +709,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Tampilkan judul jendela (mati = hanya nama aplikasi)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Tombol Gabung untuk rapat online (Teams, Meet, Zoom; terbuka di komputer)",
       "One row that slides sideways (more shortcuts than columns)": "Satu baris yang bergeser ke samping (pintasan lebih banyak dari kolom)",
-      "Endless loop (after the last shortcut the first comes again)": "Putaran tanpa akhir (setelah pintasan terakhir, yang pertama muncul lagi)"
+      "Endless loop (after the last shortcut the first comes again)": "Putaran tanpa akhir (setelah pintasan terakhir, yang pertama muncul lagi)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "th": {
@@ -514,7 +729,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "ทิศทางของหน้า",
       "s.pageSwitch.direction.horizontal": "แนวนอน (ปัดซ้ายและขวา)",
       "s.pageSwitch.direction.vertical": "แนวตั้ง (ปัดขึ้นและลง)",
-      "s.upd.checksAfter": "บน GitHub ทุก 30 นาทีและเมื่อเอเจนต์เริ่มทำงาน แอปโทรศัพท์ติดตั้งผ่าน USB โดยไม่ต้องยืนยันบนโทรศัพท์ เอเจนต์จะแทนที่ไฟล์ของตัวเองแล้วเริ่มใหม่"
+      "s.upd.checksAfter": "บน GitHub ทุก 30 นาทีและเมื่อเอเจนต์เริ่มทำงาน แอปโทรศัพท์ติดตั้งผ่าน USB โดยไม่ต้องยืนยันบนโทรศัพท์ เอเจนต์จะแทนที่ไฟล์ของตัวเองแล้วเริ่มใหม่",
+      "s.wifi.fwBlocked": "ไฟร์วอลล์ Windows อาจบล็อกโทรศัพท์บนเครือข่ายสาธารณะ อนุญาต RevBox บนเครือข่ายสาธารณะและส่วนตัว (Windows จะขอสิทธิ์หนึ่งครั้ง)",
+      "s.wifi.fwAllow": "อนุญาตในไฟร์วอลล์ Windows",
+      "s.wifi.fwDone": "อนุญาต RevBox บนเครือข่ายสาธารณะและส่วนตัวแล้ว",
+      "s.wifi.fwCancelled": "Windows ไม่ให้สิทธิ์ จึงไม่มีการเปลี่ยนแปลง",
+      "w.games.noCollector": "ยังไม่มีข้อมูลเกม เล่นเกมโดยเปิด Games Hub (การตั้งค่า › การเชื่อมต่อ, Windows)",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "นับ FPS และเวลาเล่นของเกมที่คุณเล่น (สำหรับวิดเจ็ตเกม)",
+      "s.gh.hint": "เฉพาะ Windows RevBox จะหาเกมที่อยู่ด้านหน้า (Steam, Xbox / Game Pass, Epic, GOG หรือโปรแกรมใดก็ได้) นับเฟรมจากเหตุการณ์ของ Windows เอง (ไม่มีการฉีดอะไรเข้าเกม จึงไม่เกี่ยวกับระบบกันโกง) และเก็บเวลาเล่นไว้ในคอมพิวเตอร์นี้ เพิ่มวิดเจ็ตเกมลงในหน้าเพื่อดู อ้างอิงจาก PhoneBox Games Tab ของ lucasaz (MIT)",
+      "s.gh.fpsMissing": "FPS ต้องให้ผู้ใช้ Windows นี้อยู่ในกลุ่ม Performance Log Users เวลาเล่นและฮาร์ดแวร์ใช้ได้แล้ว",
+      "s.gh.allowFps": "อนุญาต FPS (Windows จะถามหนึ่งครั้ง)",
+      "s.gh.allowDone": "เสร็จแล้ว ออกจากระบบ Windows แล้วเข้าใหม่เพื่อดู FPS"
     },
     "catalog": {
       "Open windows": "หน้าต่างที่เปิดอยู่",
@@ -523,7 +749,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "แสดงชื่อหน้าต่าง (ปิด = เฉพาะชื่อแอป)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "ปุ่มเข้าร่วมสำหรับการประชุมออนไลน์ (Teams, Meet, Zoom; เปิดบนคอมพิวเตอร์)",
       "One row that slides sideways (more shortcuts than columns)": "แถวเดียวที่เลื่อนไปด้านข้างได้ (ทางลัดมากกว่าจำนวนคอลัมน์)",
-      "Endless loop (after the last shortcut the first comes again)": "วนไม่สิ้นสุด (หลังทางลัดสุดท้ายจะกลับมาที่ทางลัดแรก)"
+      "Endless loop (after the last shortcut the first comes again)": "วนไม่สิ้นสุด (หลังทางลัดสุดท้ายจะกลับมาที่ทางลัดแรก)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "uk": {
@@ -542,7 +769,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Напрямок сторінок",
       "s.pageSwitch.direction.horizontal": "Горизонтально (гортайте ліворуч і праворуч)",
       "s.pageSwitch.direction.vertical": "Вертикально (гортайте вгору й униз)",
-      "s.upd.checksAfter": "на GitHub кожні 30 хвилин і під час запуску агента. Застосунок на телефон ставиться через USB без запиту на телефоні; агент замінює власні файли й перезапускається."
+      "s.upd.checksAfter": "на GitHub кожні 30 хвилин і під час запуску агента. Застосунок на телефон ставиться через USB без запиту на телефоні; агент замінює власні файли й перезапускається.",
+      "s.wifi.fwBlocked": "Брандмауер Windows може блокувати телефон у загальнодоступних мережах. Дозвольте RevBox у загальнодоступних і приватних мережах (Windows один раз попросить дозвіл).",
+      "s.wifi.fwAllow": "Дозволити в брандмауері Windows",
+      "s.wifi.fwDone": "RevBox дозволено в загальнодоступних і приватних мережах",
+      "s.wifi.fwCancelled": "Windows не надала дозволу; нічого не змінено",
+      "w.games.noCollector": "Ще немає даних про ігри. Грайте з увімкненим Games Hub (Налаштування › Підключення, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Рахувати FPS і час гри (для віджета «Ігри»)",
+      "s.gh.hint": "Лише Windows. RevBox знаходить гру на передньому плані (Steam, Xbox / Game Pass, Epic, GOG або будь-яка програма), рахує кадри за подіями самої Windows (у гру нічого не впроваджується, античит не зачіпається) і зберігає час гри на цьому комп'ютері. Додайте віджет «Ігри» на сторінку. На основі PhoneBox Games Tab від lucasaz (MIT).",
+      "s.gh.fpsMissing": "Для FPS цей користувач Windows має бути в групі «Користувачі журналів продуктивності». Час гри й обладнання вже працюють.",
+      "s.gh.allowFps": "Дозволити FPS (Windows запитає один раз)",
+      "s.gh.allowDone": "Готово. Вийдіть із Windows і увійдіть знову, щоб побачити FPS."
     },
     "catalog": {
       "Open windows": "Відкриті вікна",
@@ -551,7 +789,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Показувати заголовки вікон (вимк. = лише назви застосунків)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Кнопка «Приєднатися» для онлайн-нарад (Teams, Meet, Zoom; відкривається на комп’ютері)",
       "One row that slides sideways (more shortcuts than columns)": "Один ряд із прокручуванням убік (ярликів більше, ніж стовпців)",
-      "Endless loop (after the last shortcut the first comes again)": "Нескінченна прокрутка (після останнього ярлика знову йде перший)"
+      "Endless loop (after the last shortcut the first comes again)": "Нескінченна прокрутка (після останнього ярлика знову йде перший)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "hi": {
@@ -570,7 +809,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "पेज की दिशा",
       "s.pageSwitch.direction.horizontal": "क्षैतिज (बाएँ और दाएँ स्वाइप करें)",
       "s.pageSwitch.direction.vertical": "लंबवत (ऊपर और नीचे स्वाइप करें)",
-      "s.upd.checksAfter": "GitHub पर हर 30 मिनट में और एजेंट शुरू होने पर। फ़ोन ऐप USB से फ़ोन पर बिना पूछे इंस्टॉल होता है; एजेंट अपनी फ़ाइलें बदलकर फिर से शुरू होता है।"
+      "s.upd.checksAfter": "GitHub पर हर 30 मिनट में और एजेंट शुरू होने पर। फ़ोन ऐप USB से फ़ोन पर बिना पूछे इंस्टॉल होता है; एजेंट अपनी फ़ाइलें बदलकर फिर से शुरू होता है।",
+      "s.wifi.fwBlocked": "Windows फ़ायरवॉल सार्वजनिक नेटवर्क पर फ़ोन को रोक सकता है। RevBox को सार्वजनिक और निजी नेटवर्क पर अनुमति दें (Windows एक बार अनुमति माँगेगा)।",
+      "s.wifi.fwAllow": "Windows फ़ायरवॉल में अनुमति दें",
+      "s.wifi.fwDone": "RevBox को सार्वजनिक और निजी नेटवर्क पर अनुमति है",
+      "s.wifi.fwCancelled": "Windows ने अनुमति नहीं दी; कुछ नहीं बदला",
+      "w.games.noCollector": "अभी कोई गेम डेटा नहीं। Games Hub चालू रखकर खेलें (सेटिंग्स › कनेक्शन, Windows)।",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "आप जो गेम खेल रहे हैं उसके FPS और खेलने का समय गिनें (गेम्स विजेट के लिए)",
+      "s.gh.hint": "केवल Windows। RevBox सामने वाले गेम (Steam, Xbox / Game Pass, Epic, GOG या कोई भी प्रोग्राम) को पहचानता है, Windows की अपनी घटनाओं से फ़्रेम गिनता है (गेम में कुछ नहीं डाला जाता, इसलिए एंटी-चीट प्रभावित नहीं होता) और खेलने का समय इसी कंप्यूटर पर रखता है। देखने के लिए गेम्स विजेट किसी पेज पर जोड़ें। lucasaz के PhoneBox Games Tab (MIT) पर आधारित।",
+      "s.gh.fpsMissing": "FPS के लिए यह Windows उपयोगकर्ता Performance Log Users समूह में होना चाहिए। खेलने का समय और हार्डवेयर पहले से काम करते हैं।",
+      "s.gh.allowFps": "FPS की अनुमति दें (Windows एक बार पूछेगा)",
+      "s.gh.allowDone": "हो गया। FPS देखने के लिए Windows से साइन आउट करके फिर साइन इन करें।"
     },
     "catalog": {
       "Open windows": "खुली विंडो",
@@ -579,7 +829,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "विंडो के शीर्षक दिखाएँ (बंद = केवल ऐप के नाम)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "ऑनलाइन मीटिंग के लिए शामिल हों बटन (Teams, Meet, Zoom; कंप्यूटर पर खुलता है)",
       "One row that slides sideways (more shortcuts than columns)": "एक पंक्ति जो बगल में खिसकती है (कॉलम से ज़्यादा शॉर्टकट)",
-      "Endless loop (after the last shortcut the first comes again)": "अनंत लूप (आख़िरी शॉर्टकट के बाद पहला फिर से आता है)"
+      "Endless loop (after the last shortcut the first comes again)": "अनंत लूप (आख़िरी शॉर्टकट के बाद पहला फिर से आता है)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "cs": {
@@ -598,7 +849,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "Směr stránek",
       "s.pageSwitch.direction.horizontal": "Vodorovně (přejeďte doleva a doprava)",
       "s.pageSwitch.direction.vertical": "Svisle (přejeďte nahoru a dolů)",
-      "s.upd.checksAfter": "na GitHubu každých 30 minut a při spuštění agenta. Aplikace do telefonu se instaluje přes USB bez dotazu v telefonu; agent nahradí své soubory a restartuje se."
+      "s.upd.checksAfter": "na GitHubu každých 30 minut a při spuštění agenta. Aplikace do telefonu se instaluje přes USB bez dotazu v telefonu; agent nahradí své soubory a restartuje se.",
+      "s.wifi.fwBlocked": "Brána Windows Firewall může ve veřejných sítích blokovat telefon. Povolte RevBox ve veřejných i soukromých sítích (Windows jednou požádá o svolení).",
+      "s.wifi.fwAllow": "Povolit v bráně Windows Firewall",
+      "s.wifi.fwDone": "RevBox je povolen ve veřejných i soukromých sítích",
+      "s.wifi.fwCancelled": "Windows nedal svolení; nic se nezměnilo",
+      "w.games.noCollector": "Zatím žádná herní data. Hrajte se zapnutým Games Hub (Nastavení › Připojení, Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "Počítat FPS a herní čas hry, kterou hrajete (pro widget Hry)",
+      "s.gh.hint": "Jen Windows. RevBox najde hru v popředí (Steam, Xbox / Game Pass, Epic, GOG nebo jakýkoli program), počítá snímky z vlastních událostí Windows (do hry se nic nevkládá, anti-cheat se to netýká) a ukládá herní čas na tomto počítači. Přidejte widget Hry na stránku. Založeno na PhoneBox Games Tab od lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS vyžaduje tohoto uživatele Windows ve skupině Performance Log Users. Herní čas a hardware už fungují.",
+      "s.gh.allowFps": "Povolit FPS (Windows se zeptá jednou)",
+      "s.gh.allowDone": "Hotovo. Odhlaste se z Windows a znovu přihlaste, abyste viděli FPS."
     },
     "catalog": {
       "Open windows": "Otevřená okna",
@@ -607,7 +869,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "Zobrazovat názvy oken (vypnuto = jen názvy aplikací)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Tlačítko Připojit se pro online schůzky (Teams, Meet, Zoom; otevře se na počítači)",
       "One row that slides sideways (more shortcuts than columns)": "Jedna řada posouvaná do strany (víc zkratek než sloupců)",
-      "Endless loop (after the last shortcut the first comes again)": "Nekonečná smyčka (po poslední zkratce přijde znovu první)"
+      "Endless loop (after the last shortcut the first comes again)": "Nekonečná smyčka (po poslední zkratce přijde znovu první)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "ar": {
@@ -626,7 +889,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "اتجاه الصفحات",
       "s.pageSwitch.direction.horizontal": "أفقي (اسحب يمينًا ويسارًا)",
       "s.pageSwitch.direction.vertical": "عمودي (اسحب للأعلى وللأسفل)",
-      "s.upd.checksAfter": "على GitHub كل 30 دقيقة وعند بدء الوكيل. يُثبَّت تطبيق الهاتف عبر USB دون طلب تأكيد على الهاتف؛ ويستبدل الوكيل ملفاته ثم يعيد التشغيل."
+      "s.upd.checksAfter": "على GitHub كل 30 دقيقة وعند بدء الوكيل. يُثبَّت تطبيق الهاتف عبر USB دون طلب تأكيد على الهاتف؛ ويستبدل الوكيل ملفاته ثم يعيد التشغيل.",
+      "s.wifi.fwBlocked": "قد يحظر جدار حماية Windows الهاتف على الشبكات العامة. اسمح لـ RevBox على الشبكات العامة والخاصة (يطلب Windows الإذن مرة واحدة).",
+      "s.wifi.fwAllow": "السماح في جدار حماية Windows",
+      "s.wifi.fwDone": "تم السماح لـ RevBox على الشبكات العامة والخاصة",
+      "s.wifi.fwCancelled": "لم يمنح Windows الإذن؛ لم يتغير شيء",
+      "w.games.noCollector": "لا توجد بيانات ألعاب بعد. العب وGames Hub مُفعّل (الإعدادات › الاتصالات، Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "احسب معدل الإطارات ووقت اللعب للعبة التي تلعبها (لأداة الألعاب)",
+      "s.gh.hint": "Windows فقط. يعثر RevBox على اللعبة في المقدمة (Steam أو Xbox / Game Pass أو Epic أو GOG أو أي برنامج)، ويحسب إطاراتها من أحداث Windows نفسه (لا يُحقن شيء في اللعبة، فلا يتأثر مانع الغش)، ويحفظ وقت اللعب على هذا الكمبيوتر. أضف أداة الألعاب إلى صفحة لرؤيتها. مبني على PhoneBox Games Tab من lucasaz (MIT).",
+      "s.gh.fpsMissing": "يحتاج معدل الإطارات أن يكون مستخدم Windows هذا في مجموعة Performance Log Users. وقت اللعب والعتاد يعملان بالفعل.",
+      "s.gh.allowFps": "السماح بمعدل الإطارات (يسأل Windows مرة واحدة)",
+      "s.gh.allowDone": "تم. سجّل الخروج من Windows ثم ادخل مجددًا لرؤية معدل الإطارات."
     },
     "catalog": {
       "Open windows": "النوافذ المفتوحة",
@@ -635,7 +909,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "عرض عناوين النوافذ (إيقاف = أسماء التطبيقات فقط)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "زر انضمام للاجتماعات عبر الإنترنت (Teams وMeet وZoom؛ يُفتح على الحاسوب)",
       "One row that slides sideways (more shortcuts than columns)": "صف واحد ينزلق جانبيًا (اختصارات أكثر من الأعمدة)",
-      "Endless loop (after the last shortcut the first comes again)": "حلقة لا نهائية (بعد آخر اختصار يعود الأول)"
+      "Endless loop (after the last shortcut the first comes again)": "حلقة لا نهائية (بعد آخر اختصار يعود الأول)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "zh-Hant": {
@@ -654,7 +929,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "頁面方向",
       "s.pageSwitch.direction.horizontal": "水平（左右滑動）",
       "s.pageSwitch.direction.vertical": "垂直（上下滑動）",
-      "s.upd.checksAfter": "在 GitHub 上每 30 分鐘以及代理程式啟動時檢查一次。手機應用程式會透過 USB 安裝，手機上無需確認；代理程式會替換自身檔案並重新啟動。"
+      "s.upd.checksAfter": "在 GitHub 上每 30 分鐘以及代理程式啟動時檢查一次。手機應用程式會透過 USB 安裝，手機上無需確認；代理程式會替換自身檔案並重新啟動。",
+      "s.wifi.fwBlocked": "Windows 防火牆可能會在公用網路上封鎖手機。允許 RevBox 在公用和私人網路上運作（Windows 會請求一次權限）。",
+      "s.wifi.fwAllow": "在 Windows 防火牆中允許",
+      "s.wifi.fwDone": "已允許 RevBox 在公用和私人網路上運作",
+      "s.wifi.fwCancelled": "Windows 未授予權限；未做任何變更",
+      "w.games.noCollector": "尚無遊戲資料。請在開啟 Games Hub 時玩遊戲（設定 › 連線，Windows）。",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "統計正在玩的遊戲的 FPS 與遊戲時間（用於遊戲小工具）",
+      "s.gh.hint": "僅限 Windows。RevBox 會辨識前景遊戲（Steam、Xbox / Game Pass、Epic、GOG 或任何程式），透過 Windows 本身的事件計算影格（不會注入遊戲，不涉及反作弊），並在這台電腦記錄遊戲時間。把遊戲小工具加到頁面即可查看。以 lucasaz 的 PhoneBox Games Tab 為基礎（MIT）。",
+      "s.gh.fpsMissing": "FPS 需要此 Windows 使用者在 Performance Log Users 群組中。遊戲時間與硬體資訊已可使用。",
+      "s.gh.allowFps": "允許 FPS（Windows 會詢問一次）",
+      "s.gh.allowDone": "完成。登出 Windows 再登入即可看到 FPS。"
     },
     "catalog": {
       "Open windows": "開啟的視窗",
@@ -663,7 +949,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "顯示視窗標題（關閉 = 僅顯示 App 名稱）",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "線上會議的「加入」按鈕（Teams、Meet、Zoom；在電腦上開啟）",
       "One row that slides sideways (more shortcuts than columns)": "單列橫向滑動（捷徑多於欄數）",
-      "Endless loop (after the last shortcut the first comes again)": "無限循環（最後一個捷徑之後又回到第一個）"
+      "Endless loop (after the last shortcut the first comes again)": "無限循環（最後一個捷徑之後又回到第一個）",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   },
   "fa": {
@@ -682,7 +969,18 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.pageSwitch.direction": "جهت صفحه‌ها",
       "s.pageSwitch.direction.horizontal": "افقی (به چپ و راست بکشید)",
       "s.pageSwitch.direction.vertical": "عمودی (به بالا و پایین بکشید)",
-      "s.upd.checksAfter": "در GitHub هر ۳۰ دقیقه و هنگام شروع ایجنت. برنامهٔ گوشی بدون پرسش روی گوشی از طریق USB نصب می‌شود؛ ایجنت فایل‌های خودش را جایگزین می‌کند و دوباره شروع می‌شود."
+      "s.upd.checksAfter": "در GitHub هر ۳۰ دقیقه و هنگام شروع ایجنت. برنامهٔ گوشی بدون پرسش روی گوشی از طریق USB نصب می‌شود؛ ایجنت فایل‌های خودش را جایگزین می‌کند و دوباره شروع می‌شود.",
+      "s.wifi.fwBlocked": "دیوار آتش Windows ممکن است گوشی را در شبکه‌های عمومی مسدود کند. به RevBox در شبکه‌های عمومی و خصوصی اجازه دهید (Windows یک بار اجازه می‌خواهد).",
+      "s.wifi.fwAllow": "اجازه در دیوار آتش Windows",
+      "s.wifi.fwDone": "به RevBox در شبکه‌های عمومی و خصوصی اجازه داده شد",
+      "s.wifi.fwCancelled": "Windows اجازه نداد؛ چیزی تغییر نکرد",
+      "w.games.noCollector": "هنوز داده‌ای از بازی نیست. با Games Hub روشن بازی کنید (تنظیمات › اتصال‌ها، Windows).",
+      "s.gh.title": "Games Hub",
+      "s.gh.enable": "شمارش FPS و زمان بازی برای بازی‌ای که انجام می‌دهید (برای ویجت بازی‌ها)",
+      "s.gh.hint": "فقط Windows. RevBox بازی جلوی صفحه را پیدا می‌کند (Steam، Xbox / Game Pass، Epic، GOG یا هر برنامه‌ای)، فریم‌ها را از رویدادهای خود Windows می‌شمارد (چیزی به بازی تزریق نمی‌شود و ضدتقلب درگیر نمی‌شود) و زمان بازی را روی همین رایانه نگه می‌دارد. ویجت بازی‌ها را به یک صفحه اضافه کنید. بر پایهٔ PhoneBox Games Tab از lucasaz (MIT).",
+      "s.gh.fpsMissing": "FPS نیاز دارد این کاربر Windows در گروه Performance Log Users باشد. زمان بازی و سخت‌افزار هم‌اکنون کار می‌کنند.",
+      "s.gh.allowFps": "اجازهٔ FPS (Windows یک بار می‌پرسد)",
+      "s.gh.allowDone": "انجام شد. برای دیدن FPS از Windows خارج و دوباره وارد شوید."
     },
     "catalog": {
       "Open windows": "پنجره‌های باز",
@@ -691,7 +989,8 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Show the window titles (off = only the app names)": "نمایش عنوان پنجره‌ها (خاموش = فقط نام برنامه‌ها)",
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "دکمه‌ی پیوستن برای جلسه‌های آنلاین (Teams، Meet، Zoom؛ روی رایانه باز می‌شود)",
       "One row that slides sideways (more shortcuts than columns)": "یک ردیف که به پهلو می‌لغزد (میان‌برهای بیشتر از ستون‌ها)",
-      "Endless loop (after the last shortcut the first comes again)": "چرخش بی‌پایان (پس از آخرین میان‌بر، اولی دوباره می‌آید)"
+      "Endless loop (after the last shortcut the first comes again)": "چرخش بی‌پایان (پس از آخرین میان‌بر، اولی دوباره می‌آید)",
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
     }
   }
 }));
