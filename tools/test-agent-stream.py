@@ -111,11 +111,12 @@ object Settings { object Secure { const val ANDROID_ID = "android_id"; @JvmStati
 class Uri private constructor(val scheme: String?, val host: String?, val path: String?, val encodedFragment: String?, val encodedQuery: String?) {
     companion object { @JvmStatic fun decode(s: String): String = java.net.URLDecoder.decode(s, "UTF-8") }
 }
-class Network { fun bindSocket(socket: java.net.DatagramSocket) {}; fun bindSocket(socket: java.net.Socket) {} }
+class Network { fun bindSocket(socket: java.net.DatagramSocket) {}; fun bindSocket(socket: java.net.Socket) {}; fun openConnection(url: java.net.URL): java.net.URLConnection = url.openConnection() }
 class LinkAddress(val address: java.net.InetAddress)
 class LinkProperties { val linkAddresses: List<LinkAddress> = emptyList(); val interfaceName: String? = null }
 class ConnectivityManager {
     val allNetworks: Array<Network> = emptyArray()
+    val activeNetwork: Network? = null
     fun getLinkProperties(network: Network): LinkProperties? = null
 }
 """,

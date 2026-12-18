@@ -1290,7 +1290,6 @@
       's.wifi.lead': 'Pair a phone by plugging it in once over USB after turning this on (and restarting), or without a cable: <b>Pair a phone over Wi-Fi</b> shows a QR code to scan with the phone\'s camera. The phone then talks HTTPS to this PC, trusts only this PC\'s certificate and has to present a secret key. The phone and this PC must be on the same network &mdash; or both on <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, which also works from another place or across separate Wi-Fi networks. Windows Firewall asks once &mdash; allow it (tick the network type Tailscale uses, too).',
       's.upd.checksBefore': 'Checks',
       's.upd.checksAfter': 'on GitHub every 30 minutes and when the agent starts. The phone app is installed over USB without a prompt on the phone; the agent replaces its own files and restarts.',
-      's.wh.payloadHint': 'JSON payloads may carry',
       's.k.argsPlaceholderWindows': 'e.g. -d D:\\Projects claude',
       's.k.argsPlaceholderUnix': 'e.g. --new-window ~/Projects',
       's.restartApplyTitle': 'Wi-Fi settings change after a restart',

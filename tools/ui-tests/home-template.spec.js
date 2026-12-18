@@ -1,5 +1,5 @@
-// The Home template (templates.json): Clock, Now playing, Synced lyrics and Notifications, the last two hidden while
-// they have nothing to show, so Now playing takes their cells, and a notification brings the bottom strip back.
+// RevBox's Home template (templates.json): Clock and Now playing side by side, four metric tiles under them and a row of
+// eight app shortcuts along the bottom.
 const { test, expect } = require('@playwright/test');
 
 async function openHome(page) {
@@ -17,28 +17,18 @@ const HOME = '#pager > .page[data-id="home"]';
 const homeWidgets = (page) => page.evaluate(async () => (await import('/panel/main.js')).cfg.pages.find((p) => p.id === 'home').widgets);
 const area = (page, cls) => page.locator(`${HOME} ${cls}`).first().evaluate((el) => el.style.gridArea.replace(/\s/g, ''));
 
-test('a Home page made from the template has the clock, the player, the lyrics, the memory and disks, the notifications and four tiles', async ({ page }) => {
+test('a Home page made from the template has the clock, the player, four tiles and a row of shortcuts', async ({ page }) => {
   await openHome(page);
   const ws = await homeWidgets(page);
-  expect(ws.map((w) => w.type)).toEqual(['clock', 'media', 'lyrics', 'meters', 'inbox', 'stat', 'stat', 'stat', 'stat']);
-  expect(ws.filter((w) => w.type === 'lyrics' || w.type === 'inbox').map((w) => [w.options.autoHide, w.options.giveTo])).toEqual([[true, 'left'], [true, 'left']]);
-  // the new widgets only hide: the lyrics lookup, which sends the track to LRCLIB, stays off
-  const lookup = ws.find((w) => w.type === 'lyrics').options.lookup;
-  expect(lookup === undefined || lookup === false).toBe(true);
+  expect(ws.map((w) => w.type)).toEqual(['clock', 'media', 'stat', 'stat', 'stat', 'stat', 'shortcuts']);
+  expect(ws.filter((w) => w.type === 'stat').map((w) => w.options.metric)).toEqual(['cpu', 'gpu', 'ram', 'net']);
+  expect(ws.find((w) => w.type === 'shortcuts').options.columns).toBe(8);
 });
 
-test('with no lyrics and no notification the player and the memory card fill the right two thirds, a notification takes its corner back', async ({ page }) => {
+test('the clock and the player share the top half, the tiles and the shortcuts fill the rows under them', async ({ page }) => {
   await openHome(page);
-  await expect(page.locator(`${HOME} .w-lyrics`)).toBeHidden(); // nothing with words is playing in the demo
-  await expect(page.locator(`${HOME} .w-inbox`)).toBeHidden();
-  // the player (x 4, 4 wide) takes the lyrics' columns, the memory and disks card (x 4, 4 wide) the empty notifications'
-  expect(await area(page, '.w-media')).toBe('1/5/span4/span8');
-  expect(await area(page, '.w-meters')).toBe('5/5/span2/span8');
-  await page.evaluate(async () => {
-    const main = await import('/panel/main.js');
-    main.handleEvent({ kind: 'notify', data: { title: 'Hello', text: 'x', source: 'computer' } });
-  });
-  await expect(page.locator(`${HOME} .w-inbox`)).toBeVisible();
-  expect(await area(page, '.w-meters')).toBe('5/5/span2/span4');
-  expect(await area(page, '.w-inbox')).toBe('5/9/span2/span4');
+  expect(await area(page, '.w-clock')).toBe('1/1/span3/span6');
+  expect(await area(page, '.w-media')).toBe('1/7/span3/span6');
+  await expect(page.locator(`${HOME} .w-stat`)).toHaveCount(4);
+  expect(await area(page, '.w-shortcuts')).toBe('6/1/span1/span12');
 });

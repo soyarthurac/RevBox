@@ -70,7 +70,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Çevrimiçi toplantılar için Katıl düğmesi (Teams, Meet, Zoom; bilgisayarda açılır)",
       "One row that slides sideways (more shortcuts than columns)": "Yana kayan tek satır (sütundan fazla kısayol)",
       "Endless loop (after the last shortcut the first comes again)": "Sonsuz döngü (son kısayoldan sonra ilki yeniden gelir)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Bilgisayarda öndeki oyun: canlı FPS, kare süresi, en düşük değerler, 2 dakikalık grafik, oturum ve oyun süresi ve donanım. Windows'ta bunu ajanın Games Hub'ı sayar (Ayarlar › Bağlantılar)."
     }
   },
   "de": {
@@ -110,7 +110,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Beitreten-Knopf für Online-Besprechungen (Teams, Meet, Zoom; öffnet sich auf dem Computer)",
       "One row that slides sideways (more shortcuts than columns)": "Eine Reihe, die seitlich gleitet (mehr Kurzbefehle als Spalten)",
       "Endless loop (after the last shortcut the first comes again)": "Endlosschleife (nach dem letzten Kurzbefehl kommt wieder der erste)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Das Spiel im Vordergrund am Computer: FPS live, Frametime, Tiefstwerte, ein 2-Minuten-Diagramm, Sitzungs- und Spielzeit und die Hardware. Unter Windows zählt es der Games Hub des Agenten (Einstellungen › Verbindungen)."
     }
   },
   "fr": {
@@ -150,7 +150,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Bouton Rejoindre pour les réunions en ligne (Teams, Meet, Zoom ; s’ouvre sur l’ordinateur)",
       "One row that slides sideways (more shortcuts than columns)": "Une seule rangée qui glisse sur le côté (plus de raccourcis que de colonnes)",
       "Endless loop (after the last shortcut the first comes again)": "Boucle infinie (après le dernier raccourci, le premier revient)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Le jeu au premier plan sur l'ordinateur : FPS en direct, temps d'image, minimums, graphique sur 2 minutes, session et temps de jeu, et le matériel. Sous Windows, le Games Hub de l'agent le compte (Réglages › Connexions)."
     }
   },
   "es": {
@@ -230,7 +230,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Pulsante Partecipa per le riunioni online (Teams, Meet, Zoom; si apre sul computer)",
       "One row that slides sideways (more shortcuts than columns)": "Una sola riga che scorre di lato (più scorciatoie che colonne)",
       "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (dopo l'ultima scorciatoia torna la prima)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Il gioco in primo piano sul computer: FPS dal vivo, frame time, minimi, grafico di 2 minuti, sessione e tempo di gioco, e l'hardware. Su Windows lo conta il Games Hub dell'agente (Impostazioni › Connessioni)."
     }
   },
   "pt": {
@@ -270,7 +270,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botão Participar para reuniões online (Teams, Meet, Zoom; abre no computador)",
       "One row that slides sideways (more shortcuts than columns)": "Uma só fila que desliza para o lado (mais atalhos do que colunas)",
       "Endless loop (after the last shortcut the first comes again)": "Ciclo infinito (depois do último atalho volta o primeiro)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "O jogo em primeiro plano no computador: FPS ao vivo, tempo de fotograma, mínimos, gráfico de 2 minutos, sessão e tempo de jogo, e o hardware. No Windows conta-o o Games Hub do agente (Definições › Ligações)."
     }
   },
   "pt-BR": {
@@ -310,7 +310,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Botão Participar para reuniões online (Teams, Meet, Zoom; abre no computador)",
       "One row that slides sideways (more shortcuts than columns)": "Uma só fileira que desliza para o lado (mais atalhos que colunas)",
       "Endless loop (after the last shortcut the first comes again)": "Loop infinito (depois do último atalho volta o primeiro)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "O jogo em primeiro plano no computador: FPS ao vivo, tempo de quadro, mínimos, gráfico de 2 minutos, sessão e tempo de jogo, e o hardware. No Windows o Games Hub do agente faz a contagem (Configurações › Conexões)."
     }
   },
   "ro": {
@@ -350,7 +350,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Buton Alătură-te pentru întâlniri online (Teams, Meet, Zoom; se deschide pe calculator)",
       "One row that slides sideways (more shortcuts than columns)": "Un singur rând care glisează lateral (mai multe comenzi rapide decât coloane)",
       "Endless loop (after the last shortcut the first comes again)": "Buclă infinită (după ultima comandă rapidă revine prima)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Jocul din prim-plan pe computer: FPS în timp real, timp de cadru, minime, grafic de 2 minute, sesiune și timp de joc, plus hardware-ul. Pe Windows îl numără Games Hub al agentului (Setări › Conexiuni)."
     }
   },
   "nl": {
@@ -390,7 +390,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Deelnemen-knop voor onlinevergaderingen (Teams, Meet, Zoom; opent op de computer)",
       "One row that slides sideways (more shortcuts than columns)": "Eén rij die opzij schuift (meer snelkoppelingen dan kolommen)",
       "Endless loop (after the last shortcut the first comes again)": "Eindeloze lus (na de laatste snelkoppeling komt de eerste weer)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Het spel op de voorgrond op de computer: live FPS, frametijd, dieptepunten, een grafiek van 2 minuten, sessie- en speeltijd en de hardware. Op Windows telt de Games Hub van de agent het (Instellingen › Verbindingen)."
     }
   },
   "pl": {
@@ -430,7 +430,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Przycisk Dołącz dla spotkań online (Teams, Meet, Zoom; otwiera się na komputerze)",
       "One row that slides sideways (more shortcuts than columns)": "Jeden rząd przesuwany w bok (więcej skrótów niż kolumn)",
       "Endless loop (after the last shortcut the first comes again)": "Pętla bez końca (po ostatnim skrócie znów pojawia się pierwszy)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Gra na pierwszym planie na komputerze: FPS na żywo, czas klatki, spadki, wykres z 2 minut, sesja i czas gry oraz sprzęt. W Windows liczy to Games Hub agenta (Ustawienia › Połączenia)."
     }
   },
   "ru": {
@@ -470,7 +470,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Кнопка «Подключиться» для онлайн-встреч (Teams, Meet, Zoom; открывается на компьютере)",
       "One row that slides sideways (more shortcuts than columns)": "Один ряд с прокруткой вбок (ярлыков больше, чем столбцов)",
       "Endless loop (after the last shortcut the first comes again)": "Бесконечная прокрутка (после последнего ярлыка снова идёт первый)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Игра на переднем плане на компьютере: FPS в реальном времени, время кадра, просадки, график за 2 минуты, сессия и время игры, а также железо. В Windows их считает Games Hub агента (Настройки › Подключения)."
     }
   },
   "el": {
@@ -510,7 +510,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Κουμπί Συμμετοχή για διαδικτυακές συσκέψεις (Teams, Meet, Zoom· ανοίγει στον υπολογιστή)",
       "One row that slides sideways (more shortcuts than columns)": "Μία σειρά που κυλά στο πλάι (περισσότερες συντομεύσεις από στήλες)",
       "Endless loop (after the last shortcut the first comes again)": "Ατέρμονη κύλιση (μετά την τελευταία συντόμευση έρχεται ξανά η πρώτη)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Το παιχνίδι στο προσκήνιο στον υπολογιστή: ζωντανά FPS, χρόνος καρέ, ελάχιστα, γράφημα 2 λεπτών, συνεδρία και χρόνος παιχνιδιού, και το υλικό. Στα Windows τα μετρά το Games Hub του agent (Ρυθμίσεις › Συνδέσεις)."
     }
   },
   "vi": {
@@ -535,7 +535,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.wifi.fwDone": "RevBox đã được cho phép trên mạng công cộng và riêng tư",
       "s.wifi.fwCancelled": "Windows không cấp quyền; không có gì thay đổi",
       "w.games.noCollector": "Chưa có dữ liệu trò chơi. Hãy chơi khi Games Hub đang bật (Cài đặt › Kết nối, Windows).",
-      "s.gh.title": "Games Hub",
+      "s.gh.title": "Trung tâm trò chơi (Games Hub)",
       "s.gh.enable": "Đếm FPS và thời gian chơi của trò chơi bạn đang chơi (cho tiện ích Trò chơi)",
       "s.gh.hint": "Chỉ trên Windows. RevBox tìm trò chơi ở phía trước (Steam, Xbox / Game Pass, Epic, GOG hoặc bất kỳ chương trình nào), đếm khung hình từ sự kiện của chính Windows (không chèn gì vào trò chơi nên chống gian lận không bị ảnh hưởng) và lưu thời gian chơi trên máy này. Thêm tiện ích Trò chơi vào một trang để xem. Dựa trên PhoneBox Games Tab của lucasaz (MIT).",
       "s.gh.fpsMissing": "FPS cần người dùng Windows này trong nhóm Performance Log Users. Thời gian chơi và phần cứng đã hoạt động.",
@@ -550,7 +550,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Nút Tham gia cho cuộc họp trực tuyến (Teams, Meet, Zoom; mở trên máy tính)",
       "One row that slides sideways (more shortcuts than columns)": "Một hàng trượt sang ngang (nhiều lối tắt hơn số cột)",
       "Endless loop (after the last shortcut the first comes again)": "Vòng lặp vô tận (sau lối tắt cuối cùng là lối tắt đầu tiên)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Trò chơi đang ở phía trước trên máy tính: FPS trực tiếp, thời gian khung hình, mức thấp, biểu đồ 2 phút, thời gian phiên và thời gian chơi, cùng phần cứng. Trên Windows, Trung tâm trò chơi của tác nhân sẽ đếm (Cài đặt › Kết nối)."
     }
   },
   "zh": {
@@ -590,7 +590,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "在线会议的“加入”按钮（Teams、Meet、Zoom；在电脑上打开）",
       "One row that slides sideways (more shortcuts than columns)": "单行横向滑动（快捷键多于列数）",
       "Endless loop (after the last shortcut the first comes again)": "无限循环（最后一个快捷键之后又回到第一个）",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "电脑前台的游戏：实时 FPS、帧时间、低帧、2 分钟图表、本次与累计游戏时间，以及电脑硬件。在 Windows 上由代理的 Games Hub 统计（设置 › 连接）。"
     }
   },
   "ja": {
@@ -630,7 +630,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "オンライン会議の参加ボタン（Teams、Meet、Zoom、パソコンで開きます）",
       "One row that slides sideways (more shortcuts than columns)": "横にスライドする 1 行（列数より多いショートカット）",
       "Endless loop (after the last shortcut the first comes again)": "無限ループ（最後のショートカットの次に最初のものが戻ります）",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "コンピューターの前面のゲーム：ライブ FPS、フレーム時間、最低値、2 分間のグラフ、セッションとプレイ時間、ハードウェア。Windows ではエージェントの Games Hub が計測します（設定 › 接続）。"
     }
   },
   "ko": {
@@ -670,7 +670,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "온라인 회의 참가 버튼(Teams, Meet, Zoom, 컴퓨터에서 열림)",
       "One row that slides sideways (more shortcuts than columns)": "옆으로 넘기는 한 줄(열보다 많은 바로 가기)",
       "Endless loop (after the last shortcut the first comes again)": "무한 반복 (마지막 바로 가기 다음에 첫 번째가 다시 나옵니다)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "컴퓨터 앞에 있는 게임: 실시간 FPS, 프레임 시간, 최저치, 2분 차트, 세션과 플레이 시간, 하드웨어. Windows에서는 에이전트의 Games Hub가 측정합니다 (설정 › 연결)."
     }
   },
   "id": {
@@ -710,7 +710,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Tombol Gabung untuk rapat online (Teams, Meet, Zoom; terbuka di komputer)",
       "One row that slides sideways (more shortcuts than columns)": "Satu baris yang bergeser ke samping (pintasan lebih banyak dari kolom)",
       "Endless loop (after the last shortcut the first comes again)": "Putaran tanpa akhir (setelah pintasan terakhir, yang pertama muncul lagi)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Game di depan pada komputer: FPS langsung, waktu frame, titik terendah, grafik 2 menit, sesi dan waktu bermain, serta perangkat keras. Di Windows dihitung oleh Games Hub milik agen (Pengaturan › Koneksi)."
     }
   },
   "th": {
@@ -750,7 +750,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "ปุ่มเข้าร่วมสำหรับการประชุมออนไลน์ (Teams, Meet, Zoom; เปิดบนคอมพิวเตอร์)",
       "One row that slides sideways (more shortcuts than columns)": "แถวเดียวที่เลื่อนไปด้านข้างได้ (ทางลัดมากกว่าจำนวนคอลัมน์)",
       "Endless loop (after the last shortcut the first comes again)": "วนไม่สิ้นสุด (หลังทางลัดสุดท้ายจะกลับมาที่ทางลัดแรก)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "เกมที่อยู่ด้านหน้าบนคอมพิวเตอร์: FPS สด เวลาเฟรม ค่าต่ำสุด กราฟ 2 นาที เวลาเซสชันและเวลาเล่น และฮาร์ดแวร์ บน Windows Games Hub ของเอเจนต์เป็นผู้นับ (การตั้งค่า › การเชื่อมต่อ)"
     }
   },
   "uk": {
@@ -790,7 +790,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Кнопка «Приєднатися» для онлайн-нарад (Teams, Meet, Zoom; відкривається на комп’ютері)",
       "One row that slides sideways (more shortcuts than columns)": "Один ряд із прокручуванням убік (ярликів більше, ніж стовпців)",
       "Endless loop (after the last shortcut the first comes again)": "Нескінченна прокрутка (після останнього ярлика знову йде перший)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Гра на передньому плані на комп'ютері: FPS наживо, час кадру, просідання, графік за 2 хвилини, сесія та час гри, а також залізо. У Windows їх рахує Games Hub агента (Налаштування › Підключення)."
     }
   },
   "hi": {
@@ -830,7 +830,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "ऑनलाइन मीटिंग के लिए शामिल हों बटन (Teams, Meet, Zoom; कंप्यूटर पर खुलता है)",
       "One row that slides sideways (more shortcuts than columns)": "एक पंक्ति जो बगल में खिसकती है (कॉलम से ज़्यादा शॉर्टकट)",
       "Endless loop (after the last shortcut the first comes again)": "अनंत लूप (आख़िरी शॉर्टकट के बाद पहला फिर से आता है)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "कंप्यूटर पर सामने चल रहा गेम: लाइव FPS, फ्रेम टाइम, न्यूनतम, 2 मिनट का चार्ट, सत्र और खेलने का समय, और हार्डवेयर। Windows पर इसे एजेंट का Games Hub गिनता है (सेटिंग्स › कनेक्शन)।"
     }
   },
   "cs": {
@@ -870,7 +870,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "Tlačítko Připojit se pro online schůzky (Teams, Meet, Zoom; otevře se na počítači)",
       "One row that slides sideways (more shortcuts than columns)": "Jedna řada posouvaná do strany (víc zkratek než sloupců)",
       "Endless loop (after the last shortcut the first comes again)": "Nekonečná smyčka (po poslední zkratce přijde znovu první)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "Hra v popředí na počítači: živé FPS, čas snímku, propady, graf za 2 minuty, relace a herní čas a hardware. Ve Windows je počítá Games Hub agenta (Nastavení › Připojení)."
     }
   },
   "ar": {
@@ -910,7 +910,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "زر انضمام للاجتماعات عبر الإنترنت (Teams وMeet وZoom؛ يُفتح على الحاسوب)",
       "One row that slides sideways (more shortcuts than columns)": "صف واحد ينزلق جانبيًا (اختصارات أكثر من الأعمدة)",
       "Endless loop (after the last shortcut the first comes again)": "حلقة لا نهائية (بعد آخر اختصار يعود الأول)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "اللعبة في الواجهة على الكمبيوتر: معدل الإطارات مباشرة، زمن الإطار، أدنى القيم، مخطط لدقيقتين، وقت الجلسة واللعب، والعتاد. على Windows يحسبها Games Hub التابع للوكيل (الإعدادات › الاتصالات)."
     }
   },
   "zh-Hant": {
@@ -950,7 +950,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "線上會議的「加入」按鈕（Teams、Meet、Zoom；在電腦上開啟）",
       "One row that slides sideways (more shortcuts than columns)": "單列橫向滑動（捷徑多於欄數）",
       "Endless loop (after the last shortcut the first comes again)": "無限循環（最後一個捷徑之後又回到第一個）",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "電腦前景的遊戲：即時 FPS、影格時間、低幀、2 分鐘圖表、本次與累計遊戲時間，以及電腦硬體。在 Windows 上由代理程式的 Games Hub 統計（設定 › 連線）。"
     }
   },
   "fa": {
@@ -990,7 +990,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "Join button for online meetings (Teams, Meet, Zoom; opens on the computer)": "دکمه‌ی پیوستن برای جلسه‌های آنلاین (Teams، Meet، Zoom؛ روی رایانه باز می‌شود)",
       "One row that slides sideways (more shortcuts than columns)": "یک ردیف که به پهلو می‌لغزد (میان‌برهای بیشتر از ستون‌ها)",
       "Endless loop (after the last shortcut the first comes again)": "چرخش بی‌پایان (پس از آخرین میان‌بر، اولی دوباره می‌آید)",
-      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections)."
+      "The game in front on the computer: live FPS, frame time, lows, a 2-minute chart, session and play time, and the computer's hardware. On Windows the agent's Games Hub counts it (Settings › Connections).": "بازی جلوی صفحه روی کامپیوتر: FPS زنده، زمان فریم، کمینه‌ها، نمودار ۲ دقیقه‌ای، زمان جلسه و بازی، و سخت‌افزار. در Windows آن را Games Hub عامل می‌شمارد (تنظیمات › اتصال‌ها)."
     }
   }
 }));
