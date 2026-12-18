@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
 const bg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-const LIGHT = 'rgb(244, 245, 247)';
-const DARK = 'rgb(12, 14, 18)';
+const LIGHT = 'rgb(244, 247, 252)';
+const DARK = 'rgb(7, 12, 24)';
 
 async function open(page, scheme, saved) {
   await page.emulateMedia({ colorScheme: scheme });

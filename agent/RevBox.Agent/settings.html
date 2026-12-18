@@ -729,18 +729,18 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 body { background: var(--bg); font-family: "Public Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 h2 { font-size: 24px; font-weight: 600; letter-spacing: 0; }
 .card h3 { font-size: 17px; font-weight: 600; }
-/* top bar: a floating white card */
-header { margin: 12px 24px 0; border-radius: var(--r-lg); background: color-mix(in srgb, var(--panel) 92%, transparent); border: 0;
-  box-shadow: var(--shadow); backdrop-filter: blur(10px); top: 12px; }
-html { scroll-padding-top: calc(var(--hdr-h, 61px) + 24px); }
+/* top bar: a floating card. The bar itself keeps the full width and draws the card inside its padding, so its measured
+   height (--hdr-h) still says where the content may start */
+header { padding: 24px 48px; background: linear-gradient(var(--bg) 50%, transparent); border: 0; backdrop-filter: none; isolation: isolate; }
+header::before { content: ""; position: absolute; inset: 12px 24px; z-index: -1; border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--panel) 92%, transparent); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
 header h1 { font-weight: 700; font-size: 20px; }
 .pill { border: 0; background: color-mix(in srgb, var(--muted) 16%, transparent); font-weight: 500; }
 .pill.on { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
 .pill.on i { box-shadow: none; }
 /* side menu: a white column */
-.layout { padding-top: 24px; }
-#nav { background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 12px; top: calc(var(--hdr-h, 61px) + 24px);
-  max-height: calc(100vh - var(--hdr-h, 61px) - 48px); }
+.layout { padding-top: 0; }
+#nav { background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 12px; }
 nav a, .idx-rest a { color: var(--text); border: 0; border-radius: var(--r-md); }
 nav a:hover, .idx-rest a:hover { background: color-mix(in srgb, var(--muted) 12%, transparent); }
 nav a.on, .idx-rest a.on { background: linear-gradient(72deg, var(--accent) 22%, var(--accent-2) 100%); color: #fff; font-weight: 500;
@@ -775,7 +775,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .ptab.on .pt-num { color: var(--accent); }
 .switch input:checked + span { background: var(--accent); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 40%, transparent); }
 .check input { accent-color: var(--accent); }
-@media (max-width: 800px) { header { margin: 8px 8px 0; top: 8px; } #nav { position: static; max-height: 45vh; } }
+@media (max-width: 800px) { header { padding: 18px 24px; } header::before { inset: 8px; } }
 </style>
 </head>
 <body>
