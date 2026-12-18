@@ -2082,6 +2082,8 @@ if (lanPortProblem is not null)
 // down. HostFailure notes the failed services (and names them in the log) as the host begins stopping; the exit code
 // below says it. Resolved now: Run disposes the services.
 var hostFailure = app.Services.GetRequiredService<HostFailure>();
+// a service or thread that never returns must not keep the agent (and its single-instance lock) alive after Quit
+app.Lifetime.ApplicationStopping.Register(() => ShutdownWatchdog.Arm(app.Logger, args));
 
 // macOS, running as RevBox.app: the main thread belongs to the menu bar icon and the host runs beside it (MenuBarHost)
 try
@@ -2098,7 +2100,7 @@ var restartUnderServiceManager = false;
 if (AppRestart.Requested && (AppRestart.Executable ?? Environment.ProcessPath) is { } exe)
 {
     if (AppRestart.ServiceManaged(Environment.GetEnvironmentVariable, Environment.ProcessId, AppRestart.ParentName)) restartUnderServiceManager = true;
-    else System.Diagnostics.Process.Start(AppRestart.StartInfo(exe, args));
+    else { ShutdownWatchdog.RestartHandedOver(); System.Diagnostics.Process.Start(AppRestart.StartInfo(exe, args)); }
 }
 Environment.ExitCode = HostFailure.ExitCodeFor(restartUnderServiceManager, hostFailure.Failures.Count > 0);
 

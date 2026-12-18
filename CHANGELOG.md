@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 — 2026-12-18
+
+- **Quit always closes RevBox**: if something inside the agent does not stop within 45 seconds after *Quit* (or after an update restart), the agent now ends itself. Before, the tray icon disappeared but the process stayed in memory, and starting RevBox again only opened the settings page until it was ended in Task Manager. The log now says `stopping` when the agent shuts down.
+
 ## 1.0.6 — 2026-12-17
 
 - **94 more app logos on shortcuts** (185 in all): Microsoft To Do, Teams, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive, Edge, Copilot, Loop, Microsoft 365, Microsoft Store, Windows Terminal and Xbox (simple marks in each app's colour), Photoshop, Illustrator, Premiere Pro, After Effects, LinkedIn, Google Docs/Sheets/Slides/Keep/Translate/Play, Max, Crunchyroll, Apple TV, Audible, PlayStation, GOG, Riot, League of Legends, Valorant, Roblox, NVIDIA, AMD, Razer, Corsair, TeamViewer, AnyDesk, Notepad++, 7-Zip, Ollama, LM Studio, DeepSeek, Mistral, Hugging Face, PayPal, Mercado Pago, Binance, Uber, Duolingo, Pinterest, Threads, Bluesky, WeChat, LINE and more. Store apps (shell:AppsFolder) and web addresses are recognised too.
