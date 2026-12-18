@@ -52,6 +52,8 @@ public sealed class AgentConfig
     public NightConfig Night { get; set; } = new();
     public DisplayConfig Display { get; set; } = new();
     public LanConfig Lan { get; set; } = new();
+    /// <summary>Settings › General › Games Hub (Windows): FPS and play time for the Games widget.</summary>
+    public GamesHubConfig GamesHub { get; set; } = new();
     /// <summary>Settings › Phone connection › Wi-Fi ADB: connect remembered phones again by themselves.</summary>
     public WifiAdbConfig WifiAdb { get; set; } = new();
     /// <summary>Settings › Display › Kiosk: follow the computer's lock, sleep and resume on Windows.</summary>
@@ -2293,6 +2295,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.Standby = c.Display.Standby?.Trim().ToLowerInvariant() switch { "power" => "power", "data" => "data", _ => "off" };
         c.Display.StandbyGraceSec = Math.Clamp(c.Display.StandbyGraceSec, 3, 600);
         c.Lan ??= new();
+        c.GamesHub ??= new();
         c.WifiAdb ??= new();
         c.WindowsSession ??= new();
         c.Updates ??= new();

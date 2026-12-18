@@ -232,13 +232,14 @@ runtimes (Proton, Steamworks Common Redistributables…) are left out.
 **Games** shows the game in front on the computer while you play: live FPS with frame time, the 1% and 0.1% lows,
 average and max, a chart of the last 2 minutes, cover art, the session timer, today's play time and the total on
 Steam, your play time over the last 7 days or in all (tap a game for its sessions), and the computer's GPU, CPU and
-memory next to the game's own use. It reads what the companion [PhoneBox Games Tab](https://github.com/lucasaz/phonebox-games-tab)
-collector by lucasaz pushes to the agent (`/api/push/game` and `/api/push/gamestats`, once a second while playing):
+memory next to the game's own use. On Windows the agent's own **Games Hub** (Settings › Connections, on by default)
+feeds it, with nothing else to install; it is based on the [PhoneBox Games Tab](https://github.com/lucasaz/phonebox-games-tab)
+collector by lucasaz, which can be used instead (the hub then steps aside). Either one pushes to the agent (`/api/push/game` and `/api/push/gamestats`, once a second while playing):
 the collector counts frames through Windows' own ETW events (nothing is hooked into the game), works out which game
 is in front — Steam (name, cover and total hours from Steam), Xbox/Game Pass (official name and art from the
 Microsoft Store catalog), Epic, GOG and plain programs — and keeps the history on the computer. For FPS your
 Windows user must be in the **Performance Log Users** group (the widget says so when it is missing; play time and
-hardware still show). Without the collector running the widget says there is no game data yet instead of staying
+hardware still show; Games Hub's **Allow FPS** button adds it after one Windows prompt, then sign out and back in). Without the hub or a collector running the widget says there is no game data yet instead of staying
 empty. A collector on this PC pushes to the local agent, which needs no key; one on another machine uses the **webhook key**
 like every other sender (see [Webhooks](#webhooks)). Cover art is off until you turn it on: then the phone loads it from Steam's, Microsoft's and Epic's image
 servers (a pushed cover address is only ever loaded from those hosts; anything else falls back to the collector's icon);

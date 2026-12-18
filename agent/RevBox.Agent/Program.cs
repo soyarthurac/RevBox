@@ -214,6 +214,8 @@ AddMonitor<ChargeGuard>(builder.Services);
 // the phone's microphone into a virtual cable (off by default)
 AddMonitor<PhoneMic>(builder.Services);
 builder.Services.AddHostedService<Tray>();
+// the Games widget's data on Windows (Settings › General › Games Hub)
+builder.Services.AddHostedService<GamesHubService>();
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
 builder.Services.AddHostedService(sp => sp.GetRequiredService<HostFailure>());
@@ -521,6 +523,9 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
     localPortRestart = endpoint.FromArgument || cfg.Get().Port == Port ? (int?)null : cfg.Get().Port,
 }));
 
+// Settings › General › Games Hub: whether it runs and why FPS is missing; the button adds this user to Performance Log Users
+app.MapGet("/api/gameshub", () => Results.Json(new { windows = OperatingSystem.IsWindows(), running = GamesHubService.Running, fpsProblem = GamesHubService.FpsProblem }));
+app.MapPost("/api/gameshub/allow-fps", async () => Results.Json(new { result = await GamesHubService.AllowFpsAsync(app.Logger) }));
 // Settings › Wi-Fi: allow the Wi-Fi port through Windows Firewall on public and private networks (one UAC prompt; local only)
 app.MapPost("/api/lan/firewall", async () => Results.Json(new { result = await WindowsFirewall.AllowAsync(lanCfg.Port, app.Logger) }));
 

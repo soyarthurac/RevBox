@@ -1035,6 +1035,17 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <p class="hint" style="margin:0" data-i18n="s.discord.chatHint">Sends the text of the channels you open in the Discord widget — and, while a Discord quick view widget is on screen, the chosen chat or your active voice channel or call — to the phone. Asks Discord for permission to read messages, so Discord asks you to approve RevBox once more. The text stays in memory only (never in a file or the log) and is gone when Discord disconnects or this is turned off. If you decline, only the chat stays off.</p>
       </div>
 
+      <!-- RevBox Games Hub (GamesHub.cs): the Games widget's data, built into the agent on Windows -->
+      <div class="card" data-status="gamesHub.enabled" data-area="connections" id="gamesHubCard" data-keywords="games fps play time juegos">
+        <h3 data-i18n="s.gh.title">Games Hub</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="gamesHub.enabled" aria-labelledby="ghLabel"><span></span></label> <span id="ghLabel" data-i18n="s.gh.enable">Count the FPS and play time of the game you play (for the Games widget)</span></div>
+        <p class="hint" style="margin:0 0 10px" data-i18n="s.gh.hint">Windows only. RevBox finds the game in front (Steam, Xbox / Game Pass, Epic, GOG or any program), counts its frames from Windows' own events (nothing is injected into the game, so anti-cheat is not involved) and keeps your play time on this computer. Add the Games widget to a page to see it. Based on PhoneBox Games Tab by lucasaz (MIT).</p>
+        <div class="row" id="ghFps" hidden style="gap:10px;align-items:center">
+          <span style="color:var(--warn);font-size:13px;flex:1 1 20em" data-i18n="s.gh.fpsMissing">FPS needs this Windows user in the Performance Log Users group. Play time and hardware already work.</span>
+          <button class="btn" id="ghAllowFps" data-i18n="s.gh.allowFps">Allow FPS (Windows asks once)</button>
+        </div>
+      </div>
+
       <div class="card" data-status="steam.enabled" data-area="connections">
         <h3 data-i18n="s.steam.title">Steam</h3>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="steam.enabled" aria-labelledby="steamEnabledLabel"><span></span></label> <span id="steamEnabledLabel" data-i18n="s.steam.enable">Connect Steam (for the Steam friends widget)</span></div>
@@ -8343,6 +8354,27 @@ function renderLanStatus() {
   const fw = $('lanFirewall');
   if (fw) fw.hidden = !(want && lanInfo.active && lanInfo.firewall === false);
 }
+
+// Settings › General › Games Hub: the FPS row shows while Windows refuses the frame events
+async function renderGamesHub() {
+  const card = $('gamesHubCard');
+  if (!card) return;
+  let g;
+  try { g = await (await fetch('/api/gameshub', { cache: 'no-store' })).json(); } catch (_) { return; }
+  if (!g.windows) { card.hidden = true; return; }
+  $('ghFps').hidden = !(g.running && g.fpsProblem);
+}
+setTimeout(renderGamesHub, 1500);
+$('ghAllowFps')?.addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const r = await (await fetch('/api/gameshub/allow-fps', { method: 'POST' })).json();
+    if (r.result === 'ok') toast(t('s.gh.allowDone'));
+    else toast(t(r.result === 'cancelled' ? 's.wifi.fwCancelled' : 's.js.couldNotRun'), true);
+  } catch (_) { toast(t('s.js.couldNotRun'), true); }
+  btn.disabled = false;
+});
 
 // Settings › Wi-Fi: one UAC prompt adds allow rules for the agent and its Wi-Fi port on every network type
 $('lanFirewallAllow')?.addEventListener('click', async (e) => {

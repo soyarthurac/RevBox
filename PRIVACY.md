@@ -155,12 +155,15 @@ Last updated: 2026-11-26 (RevBox 0.9.30).
   up to the drive's root and, on Windows, their owners and permissions, and refuses a program reached through a link or
   one that an account other than you, SYSTEM, Administrators or TrustedInstaller owns or could change; nothing of this
   is stored.
-- **Games**: the Games widget draws only what the companion PhoneBox Games Tab collector pushes to this computer's
-  agent over `/api/push` (the game in front, its FPS and play-time history, and the cover art addresses it found) and
-  the computer numbers the agent already sends to every panel. The collector itself is not part of RevBox: it
-  sends a Steam game's app id to Steam's store and a Microsoft Store app's package name (with the Windows display
-  language and region) to the Microsoft Store catalog to learn whether it is a game and to get its name and art, as
-  its own README describes; nothing else leaves this computer. With **Cover art** turned on, the phone loads
+- **Games**: on Windows the agent's **Games Hub** (Settings › Connections, on by default; based on PhoneBox Games
+  Tab by lucasaz) looks at the program in front every second, counts its frames from Windows' own ETW events (nothing
+  is injected into the game) and keeps the play-time history in `%LOCALAPPDATA%\RevBox\games-hub` (sessions, totals and
+  small icons, never sent anywhere but your paired phones). The Games widget draws it, with the computer numbers the
+  agent already sends to every panel. To name a game and find its art, the hub sends a Steam game's app id to Steam's
+  store (`store.steampowered.com`) and a Microsoft Store app's package name (with the Windows display language and
+  region) to the Microsoft Store catalog (`displaycatalog.mp.microsoft.com`); nothing else leaves this computer. The
+  separate PhoneBox Games Tab collector can be used instead: then the hub stays off and the collector pushes the same
+  data. With **Cover art** turned on, the phone loads
   the covers from Steam's, Microsoft's and Epic's image servers (and only from those hosts); a Steam cover's
   address contains its app id, so Steam's server can tell which game it is (a Microsoft or Epic cover's address
   carries no Steam id); turn the option off to keep only the icons the collector pushes.
