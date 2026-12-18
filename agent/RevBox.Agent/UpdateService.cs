@@ -865,7 +865,10 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         }
     }
 
-    /// <summary>Removes *.old files left behind by the previous update, plus old downloads.</summary>
+    /// <summary>
+    /// Runs at start, before any download: removes the *.old files the previous update left behind and every
+    /// downloaded package (agent zip, unpacked copy, APK, checksums), so an update leaves nothing behind.
+    /// </summary>
     private static void CleanupOldFiles()
     {
         try
@@ -874,7 +877,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 foreach (var f in Directory.EnumerateFiles(InstallDir, "*.old", SearchOption.AllDirectories))
                     try { File.Delete(f); } catch { }
             if (Directory.Exists(Downloads))
-                foreach (var f in Directory.EnumerateFileSystemEntries(Downloads).Where(f => File.GetLastWriteTimeUtc(f) < DateTime.UtcNow.AddDays(-7)))
+                foreach (var f in Directory.EnumerateFileSystemEntries(Downloads))
                     try { if (Directory.Exists(f)) Directory.Delete(f, true); else File.Delete(f); } catch { }
         }
         catch { }

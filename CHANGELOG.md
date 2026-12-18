@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8 — 2026-12-18
+
+- **Updates leave nothing behind**: RevBox always lives in one folder (`%LOCALAPPDATA%\RevBox\app` on Windows). After an update, the next start now deletes the replaced files and every downloaded package (agent zip, unpacked copy, APK) right away, instead of keeping downloads for 7 days. Your settings stay where they are.
+
 ## 1.0.7 — 2026-12-18
 
 - **Quit always closes RevBox**: if something inside the agent does not stop within 45 seconds after *Quit* (or after an update restart), the agent now ends itself. Before, the tray icon disappeared but the process stayed in memory, and starting RevBox again only opened the settings page until it was ended in Task Manager. The log now says `stopping` when the agent shuts down.
