@@ -726,16 +726,16 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 }
 :root[data-theme="dark"] { --bg: #070c18; --panel: #0f172a; --panel-2: #141f38; --line: #1f2c4a; --text: #e3ebff; --muted: #8e9bb8;
   --accent: #2979ff; --accent-ink: #ffffff; --shadow: 0 3px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(80, 140, 255, .08); --shadow-sm: 0 2px 6px rgba(0, 0, 0, .35); }
-body { background: var(--bg); font-family: "Public Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+body { background: var(--bg); }
 h2 { font-size: 24px; font-weight: 600; letter-spacing: 0; }
-.card h3 { font-size: 17px; font-weight: 600; }
+.card h3 { font-weight: 600; }
 /* top bar: a floating card. The bar itself keeps the full width and draws the card inside its padding, so its measured
    height (--hdr-h) still says where the content may start */
-header { padding: 24px 48px; background: linear-gradient(var(--bg) 50%, transparent); border: 0; backdrop-filter: none; isolation: isolate; }
-header::before { content: ""; position: absolute; inset: 12px 24px; z-index: -1; border-radius: var(--r-lg);
+header { padding: 12px 28px; background: linear-gradient(var(--bg) 50%, transparent); border: 0; backdrop-filter: none; isolation: isolate; }
+header::before { content: ""; position: absolute; inset: 4px 12px; z-index: -1; border-radius: var(--r-lg);
   background: color-mix(in srgb, var(--panel) 92%, transparent); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
-header h1 { font-weight: 700; font-size: 20px; }
-.pill { border: 0; background: color-mix(in srgb, var(--muted) 16%, transparent); font-weight: 500; }
+header h1 { font-weight: 700; }
+.pill { border-color: transparent; background: color-mix(in srgb, var(--muted) 16%, transparent); }
 .pill.on { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
 .pill.on i { box-shadow: none; }
 /* side menu: a white column */
@@ -759,7 +759,7 @@ input[type=text], input[type=number], input[type=time], input[type=password], se
 input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 30%, transparent); }
 .idx-filter input:focus { border-color: var(--accent); }
 /* buttons: tonal by default, the main one filled with a coloured shadow */
-.btn, .icon-btn { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border-color: transparent; font-weight: 500; }
+.btn, .icon-btn { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border-color: transparent; }
 .btn:hover, .icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 24%, transparent); border-color: transparent; }
 .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 45%, transparent); }
 .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 90%, #000); }
