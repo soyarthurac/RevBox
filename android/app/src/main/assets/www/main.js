@@ -5612,7 +5612,9 @@ export async function poll() {
       // on, and so does an answer that ends before the seqs pushed out of the full buffer — the next pass gets them
       if (applyState(s, replay ? gen : null) && replay && gen === evGen) { evReplay = s.evSeq != null && s.evSeq < evDrop; evDrop = 0; if (!evReplay) evDrain(); }
     }
-    catch (_) { if (!streaming()) { setOnline(false); pollFails++; } }
+    // one missed answer is not an outage: a busy Wi-Fi (a song change, a cover loading) can drop one poll, and the
+    // "Computer not connected" screen would flash for it. The second failure in a row (about 2 s later) shows it.
+    catch (_) { if (!streaming()) { pollFails++; if (pollFails >= 2 || online !== true) setOnline(false); } }
   } else pollFails = 0; // the live stream answers
   setTimeout(poll, pollWait(pollFails));
 }
