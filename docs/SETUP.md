@@ -106,7 +106,9 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 - **USB debugging gives a computer you allow control over the phone.** Allow only your own computers. You can
   withdraw them on the phone under *Developer options › Revoke USB debugging authorisations*.
 - **Wi-Fi is off until you turn it on.** Until then the agent listens only on this computer (`127.0.0.1:27765`).
-  When you turn it on, Windows asks to let RevBox through the firewall: allow *Private* networks only. On Linux
+  When you turn it on, Windows asks to let RevBox through the firewall. If the phone can't connect on a network Windows
+  counts as public, use *Allow in Windows Firewall* in Settings › Wi-Fi (or click the tray notice): it allows RevBox's
+  Wi-Fi port on public and private networks after one Windows permission prompt. On Linux
   with ufw or firewalld, open TCP port 27766 for your local network. Every connection RevBox makes is listed in
   the [privacy policy](../PRIVACY.md).
 - **Linux USB permissions**: if `adb devices` shows `no permissions`, adb also needs udev rules. Install

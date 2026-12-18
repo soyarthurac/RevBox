@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>アップデートできませんでした:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows ファイアウォールがパブリック ネットワークで電話をブロックすることがあります。パブリックとプライベートの両方のネットワークで RevBox を許可してください。ここをクリックして許可します。</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox はパブリックとプライベートのネットワークで許可されました</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows が許可しなかったため、何も変更していません</value>
+  </data>
 </root>

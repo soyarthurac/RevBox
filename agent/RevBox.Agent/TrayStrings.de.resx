@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Aktualisierung fehlgeschlagen:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Die Windows-Firewall kann das Handy in öffentlichen Netzwerken blockieren. Erlaube RevBox in öffentlichen und privaten Netzwerken. Hier klicken, um es zuzulassen.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox ist in öffentlichen und privaten Netzwerken zugelassen</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows hat keine Berechtigung erteilt; nichts wurde geändert</value>
+  </data>
 </root>

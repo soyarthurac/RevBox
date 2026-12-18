@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>अपडेट नहीं हो सका:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows फ़ायरवॉल सार्वजनिक नेटवर्क पर फ़ोन को रोक सकता है। RevBox को सार्वजनिक और निजी नेटवर्क पर अनुमति दें. अनुमति देने के लिए यहाँ क्लिक करें।</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox को सार्वजनिक और निजी नेटवर्क पर अनुमति है</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows ने अनुमति नहीं दी; कुछ नहीं बदला</value>
+  </data>
 </root>

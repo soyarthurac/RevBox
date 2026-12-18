@@ -2,6 +2,7 @@
 
 ## 1.0.8 — 2026-12-18
 
+- **Wi-Fi works on public and private networks (Windows)**: when Windows Firewall has no rule for RevBox's Wi-Fi port on every network type, the tray shows a notice and *Settings › Wi-Fi* a button, *Allow in Windows Firewall*. One Windows permission prompt replaces RevBox's own firewall rules with two allow rules (the agent and its Wi-Fi port) for public and private networks, so the phone connects even on a network Windows counts as public, and your shared folders stay as they are. The port still answers only paired phones.
 - **Updates leave nothing behind**: RevBox always lives in one folder (`%LOCALAPPDATA%\RevBox\app` on Windows). After an update, the next start now deletes the replaced files and every downloaded package (agent zip, unpacked copy, APK) right away, instead of keeping downloads for 7 days. Your settings stay where they are.
 
 ## 1.0.7 — 2026-12-18

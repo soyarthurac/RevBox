@@ -503,12 +503,17 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
         ? cfg.Get().Lan.Enabled && cfg.Get().Lan.Port != lanCfg.Port
         : cfg.Get().Lan.Enabled != (lanCert is not null) || (lanCert is not null && cfg.Get().Lan.Port != lanCfg.Port),
     portProblem = lanPortProblem,
+    // Windows: is the Wi-Fi port allowed through the firewall on every network type (null elsewhere or when off)
+    firewall = lanCert is null ? null : WindowsFirewall.Allowed(lanCfg.Port),
     hosts = Lan.Addresses(cfg.Get().Lan.ExtraHosts),
     fingerprint = lanCert is null ? null : Lan.Fingerprint(lanCert),
     // a new saved local port applies at the next start too (the page then waits for it there); a development agent
     // keeps its --port
     localPortRestart = endpoint.FromArgument || cfg.Get().Port == Port ? (int?)null : cfg.Get().Port,
 }));
+
+// Settings › Wi-Fi: allow the Wi-Fi port through Windows Firewall on public and private networks (one UAC prompt; local only)
+app.MapPost("/api/lan/firewall", async () => Results.Json(new { result = await WindowsFirewall.AllowAsync(lanCfg.Port, app.Logger) }));
 
 app.MapGet("/api/update", (UpdateService upd, ConfigStore cfg, HttpRequest req) =>
     Results.Json(new { status = upd.Status(!RequestGate.IsIosApp(req.Headers)), auto = cfg.Get().Updates.Auto, installed = UpdateService.CanUpdateAgent }));

@@ -1648,6 +1648,11 @@ codex</pre>
             <p id="lanExtraHostsHint" class="hint" style="margin:6px 0 0" data-i18n="s.wifi.extraHostsHint">IPv4 addresses for a second router or NAT route, offered before the detected ones (up to 6, one per line). Only private LAN and Tailscale ranges are accepted.</p>
         </div>
         <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
+        <!-- Windows: the Wi-Fi port is not allowed through the firewall on every network type (see WindowsFirewall.cs) -->
+        <div class="row" id="lanFirewall" role="status" hidden style="margin-top:8px;gap:10px;align-items:center">
+          <span style="color:var(--warn);font-size:13px;flex:1 1 20em" data-i18n="s.wifi.fwBlocked">Windows Firewall may block the phone on public networks. Allow RevBox on public and private networks (Windows asks once for permission).</span>
+          <button class="btn" id="lanFirewallAllow" data-i18n="s.wifi.fwAllow">Allow in Windows Firewall</button>
+        </div>
         <!-- the browser panel (#41): the panel in any browser on the Wi-Fi port, paired with a code (see BrowserPanel.cs) -->
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
           <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" id="lanBrowserPanel" data-bind="lan.browserPanel"><span></span></label> <span data-i18n="s.browser.enable">Browser panel: open this panel in a browser on another device</span></div>
@@ -7923,7 +7928,21 @@ function renderLanStatus() {
     // the port could not be opened when the agent started, so it left Wi-Fi off rather than stop
     : lanInfo.portProblem ? t({ reserved: 's.wifi.portReserved', 'in-use': 's.wifi.portInUse' }[lanInfo.portProblem] || 's.wifi.portFailed', { port: lanInfo.port })
     : lanInfo.active ? t('s.wifi.listening', { port: lanInfo.port }) : t('s.wifi.restartToListen');
+  const fw = $('lanFirewall');
+  if (fw) fw.hidden = !(want && lanInfo.active && lanInfo.firewall === false);
 }
+
+// Settings › Wi-Fi: one UAC prompt adds allow rules for the agent and its Wi-Fi port on every network type
+$('lanFirewallAllow')?.addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const r = await (await fetch('/api/lan/firewall', { method: 'POST' })).json();
+    if (r.result === 'ok') { toast(t('s.wifi.fwDone')); if (lanInfo) { lanInfo.firewall = true; renderLanStatus(); } }
+    else toast(t(r.result === 'cancelled' ? 's.wifi.fwCancelled' : 's.js.couldNotRun'), true);
+  } catch (_) { toast(t('s.js.couldNotRun'), true); }
+  btn.disabled = false;
+});
 
 // What adb lists now and what the agent remembers, for the two things Settings › Phone connection says about the choice
 let lastPhoneChoice = { entries: [], remembered: [] };

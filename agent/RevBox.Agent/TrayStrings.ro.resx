@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Actualizarea a eșuat:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Paravanul de protecție Windows poate bloca telefonul în rețelele publice. Permite RevBox în rețelele publice și private. Fă clic aici pentru a permite.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox este permis în rețelele publice și private</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows nu a dat permisiunea; nu s-a schimbat nimic</value>
+  </data>
 </root>

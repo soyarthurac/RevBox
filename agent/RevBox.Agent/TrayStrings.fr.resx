@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Mise à jour impossible :</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Le pare-feu Windows peut bloquer le téléphone sur les réseaux publics. Autorisez RevBox sur les réseaux publics et privés. Cliquez ici pour l'autoriser.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox est autorisé sur les réseaux publics et privés</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows n'a pas donné l'autorisation ; rien n'a été modifié</value>
+  </data>
 </root>

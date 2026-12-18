@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Could not update:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows Firewall may block the phone on public networks. Allow RevBox on public and private networks. Click here to allow it.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox is allowed on public and private networks</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows did not give permission; nothing was changed</value>
+  </data>
 </root>

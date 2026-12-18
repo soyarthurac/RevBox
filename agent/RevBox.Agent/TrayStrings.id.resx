@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Tidak dapat memperbarui:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows Firewall dapat memblokir ponsel di jaringan publik. Izinkan RevBox di jaringan publik dan pribadi. Klik di sini untuk mengizinkan.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox diizinkan di jaringan publik dan pribadi</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows tidak memberi izin; tidak ada yang diubah</value>
+  </data>
 </root>

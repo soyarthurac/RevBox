@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Bijwerken mislukt:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Windows Firewall kan de telefoon op openbare netwerken blokkeren. Sta RevBox toe op openbare en privénetwerken. Klik hier om het toe te staan.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox is toegestaan op openbare en privénetwerken</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows gaf geen toestemming; er is niets gewijzigd</value>
+  </data>
 </root>

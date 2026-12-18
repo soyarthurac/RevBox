@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Η ενημέρωση απέτυχε:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Το Τείχος προστασίας των Windows μπορεί να μπλοκάρει το τηλέφωνο σε δημόσια δίκτυα. Επιτρέψτε το RevBox σε δημόσια και ιδιωτικά δίκτυα. Κάντε κλικ εδώ για να το επιτρέψετε.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>Το RevBox επιτρέπεται σε δημόσια και ιδιωτικά δίκτυα</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Τα Windows δεν έδωσαν άδεια· δεν άλλαξε τίποτα</value>
+  </data>
 </root>

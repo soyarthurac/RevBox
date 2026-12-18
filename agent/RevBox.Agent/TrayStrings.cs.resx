@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>Aktualizace se nezdařila:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>Brána Windows Firewall může ve veřejných sítích blokovat telefon. Povolte RevBox ve veřejných i soukromých sítích. Klikněte sem a povolte to.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>RevBox je povolen ve veřejných i soukromých sítích</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows nedal svolení; nic se nezměnilo</value>
+  </data>
 </root>

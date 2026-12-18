@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>อัปเดตไม่สำเร็จ:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>ไฟร์วอลล์ Windows อาจบล็อกโทรศัพท์บนเครือข่ายสาธารณะ อนุญาต RevBox บนเครือข่ายสาธารณะและส่วนตัว คลิกที่นี่เพื่ออนุญาต</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>อนุญาต RevBox บนเครือข่ายสาธารณะและส่วนตัวแล้ว</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows ไม่ให้สิทธิ์ จึงไม่มีการเปลี่ยนแปลง</value>
+  </data>
 </root>

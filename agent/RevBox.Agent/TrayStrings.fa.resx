@@ -69,4 +69,13 @@
   <data name="updateFailed" xml:space="preserve">
     <value>به‌روزرسانی انجام نشد:</value>
   </data>
+  <data name="fwBlocked" xml:space="preserve">
+    <value>دیوار آتش Windows ممکن است گوشی را در شبکه‌های عمومی مسدود کند. به RevBox در شبکه‌های عمومی و خصوصی اجازه دهید. برای اجازه دادن اینجا کلیک کنید.</value>
+  </data>
+  <data name="fwDone" xml:space="preserve">
+    <value>به RevBox در شبکه‌های عمومی و خصوصی اجازه داده شد</value>
+  </data>
+  <data name="fwCancelled" xml:space="preserve">
+    <value>Windows اجازه نداد؛ چیزی تغییر نکرد</value>
+  </data>
 </root>
