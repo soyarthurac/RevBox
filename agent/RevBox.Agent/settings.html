@@ -713,6 +713,69 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   .grid2 { grid-template-columns: 1fr; }
   .deck { --cols: 3 !important; }
 }
+/* ---------------------------------------------------------------- RevBox look: admin dashboard */
+/* A soft canvas, a floating top bar and side menu as cards, cards with a light shadow, RevBox's blue accent with a
+   blue-to-cyan gradient on the open item (the logo's colours) and tonal (tinted) secondary buttons. Dark mode keeps the same layers on a slate background. */
+:root { --bg: #f4f7fc; --panel: #ffffff; --panel-2: #f1f5fb; --line: #e2e8f2; --text: #2b3552; --muted: #7d879e;
+  --accent: #2979ff; --accent-ink: #ffffff; --accent-2: #00b8f0; --ok: #28c76f; --danger: #ff4c51; --warn: #ff9f43;
+  --shadow: 0 3px 12px rgba(20, 40, 90, .12); --shadow-sm: 0 2px 6px rgba(20, 40, 90, .09);
+  --r-sm: 4px; --r-md: 6px; --r-lg: 8px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #070c18; --panel: #0f172a; --panel-2: #141f38; --line: #1f2c4a; --text: #e3ebff; --muted: #8e9bb8;
+    --accent: #2979ff; --accent-ink: #ffffff; --shadow: 0 3px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(80, 140, 255, .08); --shadow-sm: 0 2px 6px rgba(0, 0, 0, .35); }
+}
+:root[data-theme="dark"] { --bg: #070c18; --panel: #0f172a; --panel-2: #141f38; --line: #1f2c4a; --text: #e3ebff; --muted: #8e9bb8;
+  --accent: #2979ff; --accent-ink: #ffffff; --shadow: 0 3px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(80, 140, 255, .08); --shadow-sm: 0 2px 6px rgba(0, 0, 0, .35); }
+body { background: var(--bg); font-family: "Public Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+h2 { font-size: 24px; font-weight: 600; letter-spacing: 0; }
+.card h3 { font-size: 17px; font-weight: 600; }
+/* top bar: a floating white card */
+header { margin: 12px 24px 0; border-radius: var(--r-lg); background: color-mix(in srgb, var(--panel) 92%, transparent); border: 0;
+  box-shadow: var(--shadow); backdrop-filter: blur(10px); top: 12px; }
+html { scroll-padding-top: calc(var(--hdr-h, 61px) + 24px); }
+header h1 { font-weight: 700; font-size: 20px; }
+.pill { border: 0; background: color-mix(in srgb, var(--muted) 16%, transparent); font-weight: 500; }
+.pill.on { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.pill.on i { box-shadow: none; }
+/* side menu: a white column */
+.layout { padding-top: 24px; }
+#nav { background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 12px; top: calc(var(--hdr-h, 61px) + 24px);
+  max-height: calc(100vh - var(--hdr-h, 61px) - 48px); }
+nav a, .idx-rest a { color: var(--text); border: 0; border-radius: var(--r-md); }
+nav a:hover, .idx-rest a:hover { background: color-mix(in srgb, var(--muted) 12%, transparent); }
+nav a.on, .idx-rest a.on { background: linear-gradient(72deg, var(--accent) 22%, var(--accent-2) 100%); color: #fff; font-weight: 500;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 48%, transparent); }
+nav a.on::before { color: #fff; }
+nav a.on .st { color: rgba(255, 255, 255, .8); }
+.idx-title, .idx-sub { color: color-mix(in srgb, var(--muted) 80%, transparent); font-weight: 500; font-size: 12px; letter-spacing: .05em; }
+.idx-filter input { background: var(--panel-2); border-color: transparent; }
+/* cards */
+.card { border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.pe-card { box-shadow: var(--shadow); }
+/* fields */
+input[type=text], input[type=number], input[type=time], input[type=password], select, textarea,
+.klipper-printer input[type=password], .octoprint-printer input[type=password], #jellyfinKey {
+  background: transparent; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: var(--r-md); }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 30%, transparent); }
+.idx-filter input:focus { border-color: var(--accent); }
+/* buttons: tonal by default, the main one filled with a coloured shadow */
+.btn, .icon-btn { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border-color: transparent; font-weight: 500; }
+.btn:hover, .icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 24%, transparent); border-color: transparent; }
+.btn.primary { background: var(--accent); color: #fff; box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 45%, transparent); }
+.btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 90%, #000); }
+.btn.danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+#peHead .pe-actions .btn.sm { background: transparent; }
+.seg { background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: transparent; }
+.seg button.on { background: var(--accent); color: #fff; box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 40%, transparent); border-radius: var(--r-md); }
+.pal-chip { border-radius: var(--r-md); }
+.pal-chip[aria-pressed="true"], .pal-chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); color: #fff; }
+/* page list of the layout editor */
+.ptab:hover { background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.ptab.on { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: transparent; color: var(--accent); }
+.ptab.on .pt-num { color: var(--accent); }
+.switch input:checked + span { background: var(--accent); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 40%, transparent); }
+.check input { accent-color: var(--accent); }
+@media (max-width: 800px) { header { margin: 8px 8px 0; top: 8px; } #nav { position: static; max-height: 45vh; } }
 </style>
 </head>
 <body>
