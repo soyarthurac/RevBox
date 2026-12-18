@@ -154,8 +154,9 @@ Last updated: 2026-11-26 (RevBox 0.9.30).
   `~/Library/Application Support/RevBox` (macOS).
 - **Phone app**: caches (weather, rates, widget state) and the keys to your paired computers in its own app storage,
   which is left out of Android's cloud backup and device-to-device transfer (a new phone is paired again). The app asks for `INTERNET`,
-  `VIBRATE` and `ACCESS_NETWORK_STATE` (only to tell which network is Wi-Fi when the Wake button sends its packet; Android
-  grants it without a prompt), and for the microphone (`RECORD_AUDIO`) only when a Dictation widget's button is tapped for
+  `VIBRATE`, `ACCESS_NETWORK_STATE` (only to tell which network is Wi-Fi, so the Wake button's packet and the requests
+  to your computer go over the Wi-Fi even when mobile data is the default) and `WAKE_LOCK` (only for a Wi-Fi lock while the
+  panel is on screen, so the Wi-Fi does not doze; Android grants both without a prompt), and for the microphone (`RECORD_AUDIO`) only when a Dictation widget's button is tapped for
   the first time. It holds `REQUEST_INSTALL_PACKAGES` for one thing: when you tap the status line's update notice on a
   phone that is not on USB, it gets the newer app from your computer over the paired connection and hands it to
   Android's installer, which asks you to allow RevBox to install apps and to confirm each install. The phone itself

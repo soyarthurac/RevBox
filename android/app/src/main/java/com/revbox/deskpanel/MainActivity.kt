@@ -1062,6 +1062,9 @@ class MainActivity : Activity(), SensorEventListener {
 
     private fun notifySystemTheme(view: WebView) = view.evaluateJavascript("window.onAndroidTheme && window.onAndroidTheme()", null)
 
+    /** Keeps the Wi-Fi out of power saving while the panel is on screen (see [PanelWifiLock]). */
+    private val wifiLock by lazy { PanelWifiLock(applicationContext) }
+
     override fun onResume() {
         super.onResume()
         ClipboardService.sync(applicationContext) // Phone bridge: starts, stops or reconnects it to match the switch
@@ -1080,6 +1083,7 @@ class MainActivity : Activity(), SensorEventListener {
         notifySystemTheme(web) // the phone's light/dark setting may have changed meanwhile
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
         stream.start()
+        wifiLock.acquire()
         // the phone's own music for the Now playing widget: told about every change while the panel is on screen, and
         // handed what is playing now (the page also asks once when it starts)
         PhoneMediaMonitor.clearReturnWatch()
@@ -1113,6 +1117,7 @@ class MainActivity : Activity(), SensorEventListener {
         cancelHaVoiceRequests()
         link.searchesAutomatically = false
         PhoneMediaMonitor.onChange = null
+        wifiLock.release()
         dictation.cancel(0) // the microphone is never left open behind another app or a dark screen
         if (haVoiceTtsLazy.isInitialized()) haVoiceTts.stop()
         sensors?.unregisterListener(this)

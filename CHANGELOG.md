@@ -2,6 +2,7 @@
 
 ## 1.0.8 — 2026-12-18
 
+- **Steadier Wi-Fi connection (Android)**: requests to the computer now always go over the Wi-Fi it is on, even when the Wi-Fi has no internet for a moment and Android switches to mobile data (they used to follow mobile data and fail, and the panel said *Computer not connected*). While the panel is on screen, the phone keeps its Wi-Fi out of power saving (a Wi-Fi lock, released as soon as the panel leaves the screen), so the live stream no longer stalls after the phone sits idle.
 - **Wi-Fi works on public and private networks (Windows)**: when Windows Firewall has no rule for RevBox's Wi-Fi port on every network type, the tray shows a notice and *Settings › Wi-Fi* a button, *Allow in Windows Firewall*. One Windows permission prompt replaces RevBox's own firewall rules with two allow rules (the agent and its Wi-Fi port) for public and private networks, so the phone connects even on a network Windows counts as public, and your shared folders stay as they are. The port still answers only paired phones.
 - **Updates leave nothing behind**: RevBox always lives in one folder (`%LOCALAPPDATA%\RevBox\app` on Windows). After an update, the next start now deletes the replaced files and every downloaded package (agent zip, unpacked copy, APK) right away, instead of keeping downloads for 7 days. Your settings stay where they are.
 
