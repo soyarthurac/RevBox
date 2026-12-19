@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.11 — 2026-12-19
+## 1.0.0 — 2026-12-19
+
+**RevBox starts its version numbers again at 1.0.0.** This release brings everything RevBox has so far: all the work of
+the earlier builds (listed below as "Earlier build 1.0.x", whose downloads were removed from GitHub) and the new work
+that follows. Updating from an earlier build: on Windows, run this release's installer once (the tray updater only
+looks for higher numbers, so it does not offer a "lower" 1.0.0); the phone updates as usual.
 
 Brings in **PhoneBox 0.11.8** (Ersin KOÇ's upstream release of 19 December 2026); its own notes are in the 0.11.8 section below.
 
@@ -12,12 +17,12 @@ Brings in **PhoneBox 0.11.8** (Ersin KOÇ's upstream release of 19 December 2026
 - **New look for the web demo** (soyarthurac.github.io/RevBox): the same design as the settings page (top bar and side menu as cards, RevBox blue, light or dark with the system), and the phone opens in the **Windows 11** theme.
 - RevBox's own work stays: its themes, Home template, Outlook and Teams, the Join button, the 30-minute update check, ports 27765–27767 and the shortcut picker grid.
 
-## 1.0.10 — 2026-12-19
+## Earlier build 1.0.10 (before the version reset) — 2026-12-19
 
 - **Shortcut picker as a grid**: in the Shortcut grid widget's settings, the chosen shortcuts are now small coloured tiles, eight to a row, with their number and a ⠿ mark to drag them. A click on a tile shows its buttons under it: ← → to move it, ✎ to customize it and ✕ to remove it (another click, Esc or a click elsewhere hides them). The last tile, **Add shortcut**, opens the list of shortcuts, where the ones already added are marked with ✓.
 - **Grid or List**: a toggle switches to the list, now compact with icon buttons. The section can be minimized to one row of small icons and expanded again. Both choices are remembered in the browser.
 
-## 1.0.9 — 2026-12-19
+## Earlier build 1.0.9 (before the version reset) — 2026-12-19
 
 - **Windows notifications on the phone**: the notifications of the apps you choose (Teams, Outlook, WhatsApp, Discord…) now reach the phone from Windows' notification centre too, like on Linux. Settings › Device › Computer notifications lists the apps that sent notifications on this computer, one click adds one. Only the allow-listed apps, at most 10 notifications in 10 seconds, nothing stored on the phone.
 - **Outlook through your Microsoft sign-in**: with *Outlook* on under Settings › General › Microsoft To Do (off by default), the Mail widget gets an **Outlook** account with the inbox's unread count and the calendar widgets an **Outlook** calendar with the next two weeks and a **Join** button for Teams meetings. Same app registration and sign-in as To Do; RevBox asks you to sign in again for the new permissions (docs/MSTODO.md).
@@ -32,7 +37,7 @@ Brings in **PhoneBox 0.11.8** (Ersin KOÇ's upstream release of 19 December 2026
 - Translated into all 25 languages.
 - **Fix**: a phone opened for the first time between 00:30 and 07:30 no longer shows the night screen for a moment over the page before its settings arrive (new settings now take the night screen down at once).
 
-## 1.0.8 — 2026-12-18
+## Earlier build 1.0.8 (before the version reset) — 2026-12-18
 
 - **New look for the settings page**: RevBox's colours (the logo's blue and cyan), a floating top bar and side menu, cards with a soft shadow and the open item in a blue-to-cyan gradient, in light and dark.
 - **Spotify on Windows**: a song change no longer freezes Now playing or drops the phone's Wi-Fi connection. Every call to the player now has a deadline (Spotify can leave Windows waiting while it loads the next song), a reading that hangs is not repeated on top of itself, and the play/next buttons answer at once. Synced lyrics and the progress bar count the new song from its start while Spotify still reports the last song's timeline, and the cover is read again until the new one arrives. The panel also waits for a second missed answer before it shows "Computer not connected".
@@ -43,36 +48,36 @@ Brings in **PhoneBox 0.11.8** (Ersin KOÇ's upstream release of 19 December 2026
 - **Wi-Fi works on public and private networks (Windows)**: when Windows Firewall has no rule for RevBox's Wi-Fi port on every network type, the tray shows a notice and *Settings › Wi-Fi* a button, *Allow in Windows Firewall*. One Windows permission prompt replaces RevBox's own firewall rules with two allow rules (the agent and its Wi-Fi port) for public and private networks, so the phone connects even on a network Windows counts as public, and your shared folders stay as they are. The port still answers only paired phones.
 - **Updates leave nothing behind**: RevBox always lives in one folder (`%LOCALAPPDATA%\RevBox\app` on Windows). After an update, the next start now deletes the replaced files and every downloaded package (agent zip, unpacked copy, APK) right away, instead of keeping downloads for 7 days. Your settings stay where they are.
 
-## 1.0.6 — 2026-12-17
+## Earlier build 1.0.6 (before the version reset) — 2026-12-17
 
 - **94 more app logos on shortcuts** (185 in all): Microsoft To Do, Teams, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive, Edge, Copilot, Loop, Microsoft 365, Microsoft Store, Windows Terminal and Xbox (simple marks in each app's colour), Photoshop, Illustrator, Premiere Pro, After Effects, LinkedIn, Google Docs/Sheets/Slides/Keep/Translate/Play, Max, Crunchyroll, Apple TV, Audible, PlayStation, GOG, Riot, League of Legends, Valorant, Roblox, NVIDIA, AMD, Razer, Corsair, TeamViewer, AnyDesk, Notepad++, 7-Zip, Ollama, LM Studio, DeepSeek, Mistral, Hugging Face, PayPal, Mercado Pago, Binance, Uber, Duolingo, Pinterest, Threads, Bluesky, WeChat, LINE and more. Store apps (shell:AppsFolder) and web addresses are recognised too.
 
-## 1.0.5 — 2026-12-17
+## Earlier build 1.0.5 (before the version reset) — 2026-12-17
 
 - **All pages: the header fits any phone**: with a long translation, many buttons (Pause rules, AOD, Phone music, Wi-Fi, Graphics) or a large Android font size, the buttons now move to a second line instead of squeezing the hint into one word per line.
 - **All pages: tiles never overlap**: with many pages the tiles keep a readable size and the overview scrolls.
 
-## 1.0.4 — 2026-12-17
+## Earlier build 1.0.4 (before the version reset) — 2026-12-17
 
 - **Shortcut grid: whole keys at the edges**: on a full page (and any size) the keys along the edges of the grid keep their borders and round corners; they were clipped at the corners on some phones and in the settings preview.
 
-## 1.0.3 — 2026-12-17
+## Earlier build 1.0.3 (before the version reset) — 2026-12-17
 
 - **Updates arrive sooner**: the agent checks GitHub for a new release every 30 minutes (was 6 hours), and still right after it starts. With *Install new releases automatically* on (the default) it installs a newer version by itself, on the computer and on the phone; it never goes back to an older one.
 
-## 1.0.2 — 2026-12-17
+## Earlier build 1.0.2 (before the version reset) — 2026-12-17
 
 - **Shortcut grid: endless loop**: with *One row that slides sideways* on, the new *Endless loop* option brings the first shortcut back after the last (and the last before the first), so the row never stops.
 - **Sliding row fits every screen**: the first and last keys are no longer clipped at the edges, and the icons size themselves by the key, so they look the same on a small phone and a large tablet.
 - The demo server now uses RevBox's own port, 27770.
 
-## 1.0.1 — 2026-12-17
+## Earlier build 1.0.1 (before the version reset) — 2026-12-17
 
 - **New RevBox icon and logo**: the new icon on the Android app, the Windows agent and tray, the panel added to the home screen, iOS and macOS; the logo in the settings header, the demo site and on GitHub.
 - **New screenshots**: the README and the guides show RevBox today, with the Windows 11, macOS, Liquid Glass, One UI, HarmonyOS and HyperOS themes; the README keeps only what belongs to RevBox.
 - **README media**: `tools/ui-tests/media.js` can take a page in any theme (`--theme`), the settings editor (`settings`) and a hero image with one theme per phone (`--themes`), with a made-up forecast so no weather service is needed.
 
-## 1.0.0 — 2026-12-16
+## Earlier build 1.0.0 (before the version reset) — 2026-12-16
 
 The first RevBox release of its own, based on PhoneBox 0.11.6 by Ersin KOÇ. RevBox counts its versions from 1.0.0 so its updates never mix with PhoneBox's.
 
