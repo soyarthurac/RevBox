@@ -4012,3 +4012,9 @@ body.card-edit .grid > .w { overflow: visible; }
 .fl-error .fl-meta { color: #ef9a9a; }
 .fl-act { flex: none; padding: 4px 9px; border: 0; border-radius: 7px; background: rgba(79, 195, 247, .14); color: #4fc3f7; font: inherit; font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; }
 @container (max-width: 460px) { .fl-body { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; overflow-y: auto; } .fl-send { min-height: auto; } .fl-drop { flex: none; } .fl-recent { overflow: visible; } }
+/* the white theme: the same labels in darker tones, readable on white */
+body[data-theme="white"] .md-blue, body[data-theme="white"] .fl-head, body[data-theme="white"] .fl-act { color: var(--info); }
+body[data-theme="white"] .md-amber, body[data-theme="white"] .fl-recent .fl-head { color: var(--warn); }
+body[data-theme="white"] .md-green, body[data-theme="white"] .fl-down { color: var(--ok); }
+body[data-theme="white"] .md-due, body[data-theme="white"] .fl-error .fl-meta { color: var(--err); }
+body[data-theme="white"] .fl-up { color: var(--info); }
