@@ -3936,7 +3936,8 @@ body.card-edit .grid > .w { overflow: visible; }
 .md-pres { display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 0; font: inherit; font-size: 12px; font-weight: 600; color: inherit; background: var(--card-hi); cursor: pointer; white-space: nowrap; }
 .md-pres .tm-dot { width: 9px; height: 9px; box-shadow: none; }
 .md-caret { opacity: .7; }
-.md-menu { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 6px); min-width: 170px; display: flex; flex-direction: column; padding: 5px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.md-menu { position: absolute; z-index: 5; right: 0; top: calc(100% + 6px); min-width: 170px; display: flex; flex-direction: column; padding: 5px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+[dir="rtl"] .md-menu { right: auto; left: 0; }
 .md-mitem { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
 .md-mitem:active, .md-mitem:hover { background: var(--card-hi); }
 .md-mitem .tm-dot { width: 9px; height: 9px; box-shadow: none; }
