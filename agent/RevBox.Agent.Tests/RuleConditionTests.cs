@@ -101,6 +101,24 @@ public sealed class RuleConditionTests : IDisposable
     }
 
     [Theory]
+    [InlineData("Arthur Studio", "arthur studio|Oficina", true)]
+    [InlineData("Oficina", "Arthur Studio", false)]
+    [InlineData(null, "Arthur Studio", false)]
+    [InlineData(null, "!", true)]
+    [InlineData("Casa", "!", false)]
+    [InlineData("Casa", "", true)]
+    public void TheWifiRuleFollowsTheComputersNetwork(string? network, string match, bool expected)
+    {
+        WifiNetwork.Fake = () => network;
+        try
+        {
+            var engine = Engine(Config($$"""[ { "id": "r", "when": "wifi", "match": "{{match}}", "then": "night" } ]"""));
+            Assert.Equal(expected, Active(engine));
+        }
+        finally { WifiNetwork.Fake = null; }
+    }
+
+    [Theory]
     [InlineData(true, false)]
     [InlineData(false, true)]
     public void NotTurnsASingleConditionAround(bool on, bool expected)

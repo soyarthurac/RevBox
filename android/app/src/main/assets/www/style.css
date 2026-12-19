@@ -3763,6 +3763,9 @@ body.e-ink :is(.w-onair.on .oa-sign, .dc-mic.on) {
 .cb-row:focus-visible { outline: 2px solid var(--accent, #4c8dff); outline-offset: 1px; }
 .cb-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
 .cb-row small { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.cb-image .cb-text { display: flex; align-items: center; gap: 8px; }
+.cb-pic { height: 44px; max-width: 70%; object-fit: contain; border-radius: 5px; background: rgba(255, 255, 255, .06); }
+.cb-row .cb-size { font-size: 10px; }
 
 
 /* ---------- Hermes office ---------- */
@@ -4022,3 +4025,19 @@ body[data-theme="white"] .md-amber, body[data-theme="white"] .fl-recent .fl-head
 body[data-theme="white"] .md-green, body[data-theme="white"] .fl-down { color: var(--ok); }
 body[data-theme="white"] .md-due, body[data-theme="white"] .fl-error .fl-meta { color: var(--err); }
 body[data-theme="white"] .fl-up { color: var(--info); }
+
+/* App in front (1.0.1) */
+.fa-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fa-icon { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 9px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.fa-icon img { width: 26px; height: 26px; object-fit: contain; }
+.fa-letter { font-weight: 700; font-size: 16px; }
+.fa-names { display: flex; flex-direction: column; min-width: 0; }
+.fa-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.fa-sub { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fa-cells { display: flex; gap: 8px; margin-top: 10px; }
+.fa-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, .05); }
+.fa-cell small { color: var(--muted); font-size: 10.5px; }
+.fa-cell b { font-size: 15px; white-space: nowrap; }
+.fa-chart { flex: 1; min-height: 18px; display: flex; align-items: flex-end; gap: 2px; margin-top: 8px; }
+.fa-chart i { flex: 1; background: var(--accent, #4c8dff); border-radius: 2px 2px 0 0; opacity: .75; }
+body[data-theme="white"] .fa-cell small, body[data-theme="white"] .fa-sub { color: var(--muted); }

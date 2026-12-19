@@ -20,6 +20,30 @@ public sealed class ClipboardHistoryTests
         Assert.Same(items, ClipboardHistory.Add(items, new string('x', ClipboardHistory.MaxChars + 1), 15, 15));
     }
 
+    [Fact]
+    public void PicturesAreKeptWithTextsAtMostFiveAndNeverTwice()
+    {
+        var items = ClipboardHistory.Add([], "hello", 1, 1);
+        for (int i = 2; i <= 8; i++) items = ClipboardHistory.AddImage(items, [(byte)i, 1, 2], 10, 20, i, i);
+        Assert.Equal(ClipboardHistory.MaxImages, items.Count(i => i.Image));
+        Assert.Contains(items, i => i.Text == "hello");
+        Assert.Equal(8, items[0].Id);
+        items = ClipboardHistory.AddImage(items, [5, 1, 2], 10, 20, 9, 9);
+        Assert.Single(items, i => i.Png is [5, 1, 2]);
+        Assert.Equal(9, items[0].Id);
+        Assert.Same(items, ClipboardHistory.AddImage(items, [], 10, 20, 10, 10));
+        Assert.Same(items, ClipboardHistory.AddImage(items, [1], 0, 20, 11, 11));
+    }
+
+    [Fact]
+    public void ThePhoneGetsAPictureFlagAndSizeButNotItsBytes()
+    {
+        var json = JsonSerializer.Serialize(new ClipItem(3, "", 0, 1, [1, 2, 3], 640, 480), new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.Contains("\"image\":true", json);
+        Assert.Contains("\"width\":640", json);
+        Assert.DoesNotContain("png", json, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static ClipboardHistory With(Dictionary<string, object>? options)
     {
         var dir = Directory.CreateTempSubdirectory("pb-clip-").FullName;

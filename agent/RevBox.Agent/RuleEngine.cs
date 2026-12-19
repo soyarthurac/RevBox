@@ -561,6 +561,14 @@ public sealed class RuleEngine(ConfigStore config, PushStore push, SessionMonito
             }
             case "always":
                 return (true, "");
+            case "wifi":
+            {
+                // the computer's Wi-Fi network, by its name (several with |); "!" alone: on no Wi-Fi at all
+                var network = WifiNetwork.Current();
+                if (match == "!") return network is null ? (true, "No Wi-Fi") : (false, "");
+                var hit = network is not null && (names.Length == 0 || names.Any(n => network.Equals(n, StringComparison.OrdinalIgnoreCase)));
+                return hit ? (true, network!) : (false, "");
+            }
             case "push":
             {
                 if (r.Op == "stale")
