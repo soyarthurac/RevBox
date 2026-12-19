@@ -84,7 +84,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Add a shortcut…",
       "s.sc.addAll": "Add all",
       "s.sc.all": "Every shortcut is shown, in the order of the Shortcuts section. Add shortcuts here to choose which ones appear and in what order.",
-      "s.sc.showAll": "Show all"
+      "s.sc.showAll": "Show all",
+      "s.sc.view": "View",
+      "s.sc.grid": "Grid",
+      "s.sc.list": "List",
+      "s.sc.collapse": "Minimize",
+      "s.sc.expand": "Expand",
+      "s.sc.more": "+{n} more",
+      "s.sc.addTile": "Add shortcut",
+      "s.sc.tapHint": "Click a shortcut to move, customize or remove it. Drag it to put it in another place."
     }
   },
   "tr": {
@@ -168,7 +176,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Kısayol ekle…",
       "s.sc.addAll": "Tümünü ekle",
       "s.sc.all": "Tüm kısayollar Kısayollar bölümündeki sırayla gösterilir. Hangilerinin hangi sırayla görüneceğini seçmek için buraya kısayol ekleyin.",
-      "s.sc.showAll": "Tümünü göster"
+      "s.sc.showAll": "Tümünü göster",
+      "s.sc.view": "Görünüm",
+      "s.sc.grid": "Izgara",
+      "s.sc.list": "Liste",
+      "s.sc.collapse": "Küçült",
+      "s.sc.expand": "Genişlet",
+      "s.sc.more": "+{n} tane daha",
+      "s.sc.addTile": "Kısayol ekle",
+      "s.sc.tapHint": "Taşımak, özelleştirmek veya kaldırmak için bir kısayola tıklayın. Başka bir yere koymak için sürükleyin."
     },
     "catalog": {
       "Open windows": "Açık pencereler",
@@ -265,7 +281,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Verknüpfung hinzufügen…",
       "s.sc.addAll": "Alle hinzufügen",
       "s.sc.all": "Alle Verknüpfungen werden gezeigt, in der Reihenfolge des Abschnitts Verknüpfungen. Füge hier welche hinzu, um auszuwählen, welche erscheinen und in welcher Reihenfolge.",
-      "s.sc.showAll": "Alle zeigen"
+      "s.sc.showAll": "Alle zeigen",
+      "s.sc.view": "Ansicht",
+      "s.sc.grid": "Raster",
+      "s.sc.list": "Liste",
+      "s.sc.collapse": "Einklappen",
+      "s.sc.expand": "Ausklappen",
+      "s.sc.more": "+{n} weitere",
+      "s.sc.addTile": "Verknüpfung hinzufügen",
+      "s.sc.tapHint": "Klicke auf eine Verknüpfung, um sie zu verschieben, anzupassen oder zu entfernen. Ziehe sie an eine andere Stelle."
     },
     "catalog": {
       "Open windows": "Offene Fenster",
@@ -362,7 +386,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Ajouter un raccourci…",
       "s.sc.addAll": "Tout ajouter",
       "s.sc.all": "Tous les raccourcis sont affichés, dans l’ordre de la section Raccourcis. Ajoutez-en ici pour choisir lesquels apparaissent et dans quel ordre.",
-      "s.sc.showAll": "Tout afficher"
+      "s.sc.showAll": "Tout afficher",
+      "s.sc.view": "Affichage",
+      "s.sc.grid": "Grille",
+      "s.sc.list": "Liste",
+      "s.sc.collapse": "Réduire",
+      "s.sc.expand": "Développer",
+      "s.sc.more": "+{n} de plus",
+      "s.sc.addTile": "Ajouter un raccourci",
+      "s.sc.tapHint": "Cliquez sur un raccourci pour le déplacer, le personnaliser ou le retirer. Faites-le glisser pour le placer ailleurs."
     },
     "catalog": {
       "Open windows": "Fenêtres ouvertes",
@@ -459,7 +491,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Añadir un atajo…",
       "s.sc.addAll": "Añadir todos",
       "s.sc.all": "Se muestran todos los atajos, en el orden de la sección Atajos. Añade atajos aquí para elegir cuáles aparecen y en qué orden.",
-      "s.sc.showAll": "Mostrar todos"
+      "s.sc.showAll": "Mostrar todos",
+      "s.sc.view": "Vista",
+      "s.sc.grid": "Cuadrícula",
+      "s.sc.list": "Lista",
+      "s.sc.collapse": "Minimizar",
+      "s.sc.expand": "Expandir",
+      "s.sc.more": "+{n} más",
+      "s.sc.addTile": "Añadir atajo",
+      "s.sc.tapHint": "Haz clic en un atajo para moverlo, personalizarlo o quitarlo. Arrástralo para ponerlo en otro lugar."
     },
     "catalog": {
       "Open windows": "Ventanas abiertas",
@@ -556,7 +596,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Aggiungi un collegamento…",
       "s.sc.addAll": "Aggiungi tutti",
       "s.sc.all": "Sono mostrati tutti i collegamenti, nell’ordine della sezione Collegamenti. Aggiungine qui per scegliere quali appaiono e in che ordine.",
-      "s.sc.showAll": "Mostra tutti"
+      "s.sc.showAll": "Mostra tutti",
+      "s.sc.view": "Vista",
+      "s.sc.grid": "Griglia",
+      "s.sc.list": "Elenco",
+      "s.sc.collapse": "Riduci",
+      "s.sc.expand": "Espandi",
+      "s.sc.more": "+{n} altri",
+      "s.sc.addTile": "Aggiungi collegamento",
+      "s.sc.tapHint": "Fai clic su un collegamento per spostarlo, personalizzarlo o rimuoverlo. Trascinalo per metterlo altrove."
     },
     "catalog": {
       "Open windows": "Finestre aperte",
@@ -653,7 +701,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Adicionar um atalho…",
       "s.sc.addAll": "Adicionar todos",
       "s.sc.all": "São mostrados todos os atalhos, pela ordem da secção Atalhos. Adicione atalhos aqui para escolher quais aparecem e por que ordem.",
-      "s.sc.showAll": "Mostrar todos"
+      "s.sc.showAll": "Mostrar todos",
+      "s.sc.view": "Vista",
+      "s.sc.grid": "Grelha",
+      "s.sc.list": "Lista",
+      "s.sc.collapse": "Minimizar",
+      "s.sc.expand": "Expandir",
+      "s.sc.more": "+{n} mais",
+      "s.sc.addTile": "Adicionar atalho",
+      "s.sc.tapHint": "Clique num atalho para o mover, personalizar ou remover. Arraste-o para o pôr noutro lugar."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -750,7 +806,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Adicionar um atalho…",
       "s.sc.addAll": "Adicionar todos",
       "s.sc.all": "Todos os atalhos aparecem, na ordem da seção Atalhos. Adicione atalhos aqui para escolher quais aparecem e em que ordem.",
-      "s.sc.showAll": "Mostrar todos"
+      "s.sc.showAll": "Mostrar todos",
+      "s.sc.view": "Visualização",
+      "s.sc.grid": "Grade",
+      "s.sc.list": "Lista",
+      "s.sc.collapse": "Minimizar",
+      "s.sc.expand": "Expandir",
+      "s.sc.more": "+{n} a mais",
+      "s.sc.addTile": "Adicionar atalho",
+      "s.sc.tapHint": "Clique em um atalho para movê-lo, personalizá-lo ou removê-lo. Arraste-o para colocá-lo em outro lugar."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -847,7 +911,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Adaugă o comandă rapidă…",
       "s.sc.addAll": "Adaugă toate",
       "s.sc.all": "Sunt afișate toate comenzile rapide, în ordinea din secțiunea Comenzi rapide. Adaugă aici ca să alegi care apar și în ce ordine.",
-      "s.sc.showAll": "Arată toate"
+      "s.sc.showAll": "Arată toate",
+      "s.sc.view": "Vizualizare",
+      "s.sc.grid": "Grilă",
+      "s.sc.list": "Listă",
+      "s.sc.collapse": "Restrânge",
+      "s.sc.expand": "Extinde",
+      "s.sc.more": "+{n} în plus",
+      "s.sc.addTile": "Adaugă comandă rapidă",
+      "s.sc.tapHint": "Fă clic pe o comandă rapidă ca s-o muți, s-o personalizezi sau s-o elimini. Trage-o ca s-o pui în alt loc."
     },
     "catalog": {
       "Open windows": "Ferestre deschise",
@@ -944,7 +1016,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Snelkoppeling toevoegen…",
       "s.sc.addAll": "Alle toevoegen",
       "s.sc.all": "Alle snelkoppelingen worden getoond, in de volgorde van de sectie Snelkoppelingen. Voeg er hier toe om te kiezen welke verschijnen en in welke volgorde.",
-      "s.sc.showAll": "Alle tonen"
+      "s.sc.showAll": "Alle tonen",
+      "s.sc.view": "Weergave",
+      "s.sc.grid": "Raster",
+      "s.sc.list": "Lijst",
+      "s.sc.collapse": "Minimaliseren",
+      "s.sc.expand": "Uitvouwen",
+      "s.sc.more": "+{n} meer",
+      "s.sc.addTile": "Snelkoppeling toevoegen",
+      "s.sc.tapHint": "Klik op een snelkoppeling om die te verplaatsen, aan te passen of te verwijderen. Sleep hem naar een andere plek."
     },
     "catalog": {
       "Open windows": "Open vensters",
@@ -1041,7 +1121,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Dodaj skrót…",
       "s.sc.addAll": "Dodaj wszystkie",
       "s.sc.all": "Pokazywane są wszystkie skróty, w kolejności z sekcji Skróty. Dodaj skróty tutaj, aby wybrać, które się pojawią i w jakiej kolejności.",
-      "s.sc.showAll": "Pokaż wszystkie"
+      "s.sc.showAll": "Pokaż wszystkie",
+      "s.sc.view": "Widok",
+      "s.sc.grid": "Siatka",
+      "s.sc.list": "Lista",
+      "s.sc.collapse": "Zwiń",
+      "s.sc.expand": "Rozwiń",
+      "s.sc.more": "+{n} więcej",
+      "s.sc.addTile": "Dodaj skrót",
+      "s.sc.tapHint": "Kliknij skrót, aby go przenieść, dostosować lub usunąć. Przeciągnij go, aby umieścić w innym miejscu."
     },
     "catalog": {
       "Open windows": "Otwarte okna",
@@ -1138,7 +1226,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Добавить ярлык…",
       "s.sc.addAll": "Добавить все",
       "s.sc.all": "Показываются все ярлыки в порядке раздела «Ярлыки». Добавьте ярлыки здесь, чтобы выбрать, какие и в каком порядке появятся.",
-      "s.sc.showAll": "Показать все"
+      "s.sc.showAll": "Показать все",
+      "s.sc.view": "Вид",
+      "s.sc.grid": "Сетка",
+      "s.sc.list": "Список",
+      "s.sc.collapse": "Свернуть",
+      "s.sc.expand": "Развернуть",
+      "s.sc.more": "Ещё {n}",
+      "s.sc.addTile": "Добавить ярлык",
+      "s.sc.tapHint": "Нажмите на ярлык, чтобы переместить, настроить или убрать его. Перетащите его, чтобы поставить в другое место."
     },
     "catalog": {
       "Open windows": "Открытые окна",
@@ -1235,7 +1331,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Προσθήκη συντόμευσης…",
       "s.sc.addAll": "Προσθήκη όλων",
       "s.sc.all": "Εμφανίζονται όλες οι συντομεύσεις, με τη σειρά της ενότητας Συντομεύσεις. Προσθέστε εδώ για να επιλέξετε ποιες εμφανίζονται και με ποια σειρά.",
-      "s.sc.showAll": "Εμφάνιση όλων"
+      "s.sc.showAll": "Εμφάνιση όλων",
+      "s.sc.view": "Προβολή",
+      "s.sc.grid": "Πλέγμα",
+      "s.sc.list": "Λίστα",
+      "s.sc.collapse": "Σύμπτυξη",
+      "s.sc.expand": "Ανάπτυξη",
+      "s.sc.more": "+{n} ακόμη",
+      "s.sc.addTile": "Προσθήκη συντόμευσης",
+      "s.sc.tapHint": "Κάντε κλικ σε μια συντόμευση για να τη μετακινήσετε, να την προσαρμόσετε ή να την αφαιρέσετε. Σύρετέ τη για να την βάλετε αλλού."
     },
     "catalog": {
       "Open windows": "Ανοιχτά παράθυρα",
@@ -1332,7 +1436,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Thêm phím tắt…",
       "s.sc.addAll": "Thêm tất cả",
       "s.sc.all": "Đang hiện mọi phím tắt, theo thứ tự trong mục Phím tắt. Thêm phím tắt ở đây để chọn phím nào xuất hiện và theo thứ tự nào.",
-      "s.sc.showAll": "Hiện tất cả"
+      "s.sc.showAll": "Hiện tất cả",
+      "s.sc.view": "Chế độ xem",
+      "s.sc.grid": "Lưới",
+      "s.sc.list": "Danh sách",
+      "s.sc.collapse": "Thu gọn",
+      "s.sc.expand": "Mở rộng",
+      "s.sc.more": "+{n} nữa",
+      "s.sc.addTile": "Thêm phím tắt",
+      "s.sc.tapHint": "Nhấp vào một phím tắt để di chuyển, tùy chỉnh hoặc xóa nó. Kéo nó để đặt vào chỗ khác."
     },
     "catalog": {
       "Open windows": "Cửa sổ đang mở",
@@ -1429,7 +1541,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "添加快捷键…",
       "s.sc.addAll": "全部添加",
       "s.sc.all": "正在按“快捷键”部分的顺序显示所有快捷键。在这里添加快捷键，可选择显示哪些以及顺序。",
-      "s.sc.showAll": "全部显示"
+      "s.sc.showAll": "全部显示",
+      "s.sc.view": "视图",
+      "s.sc.grid": "网格",
+      "s.sc.list": "列表",
+      "s.sc.collapse": "最小化",
+      "s.sc.expand": "展开",
+      "s.sc.more": "还有 {n} 个",
+      "s.sc.addTile": "添加快捷键",
+      "s.sc.tapHint": "点击快捷键可移动、自定义或移除它。拖动它可放到其他位置。"
     },
     "catalog": {
       "Open windows": "打开的窗口",
@@ -1526,7 +1646,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "ショートカットを追加…",
       "s.sc.addAll": "すべて追加",
       "s.sc.all": "「ショートカット」セクションの順ですべてのショートカットを表示しています。ここで追加すると、表示するものと順番を選べます。",
-      "s.sc.showAll": "すべて表示"
+      "s.sc.showAll": "すべて表示",
+      "s.sc.view": "表示",
+      "s.sc.grid": "グリッド",
+      "s.sc.list": "リスト",
+      "s.sc.collapse": "最小化",
+      "s.sc.expand": "展開",
+      "s.sc.more": "ほか {n} 件",
+      "s.sc.addTile": "ショートカットを追加",
+      "s.sc.tapHint": "ショートカットをクリックすると、移動・カスタマイズ・削除できます。ドラッグすると別の場所に置けます。"
     },
     "catalog": {
       "Open windows": "開いているウィンドウ",
@@ -1623,7 +1751,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "바로 가기 추가…",
       "s.sc.addAll": "모두 추가",
       "s.sc.all": "바로 가기 섹션의 순서대로 모든 바로 가기를 표시합니다. 여기에 추가하면 표시할 항목과 순서를 고를 수 있습니다.",
-      "s.sc.showAll": "모두 표시"
+      "s.sc.showAll": "모두 표시",
+      "s.sc.view": "보기",
+      "s.sc.grid": "격자",
+      "s.sc.list": "목록",
+      "s.sc.collapse": "최소화",
+      "s.sc.expand": "펼치기",
+      "s.sc.more": "+{n}개 더",
+      "s.sc.addTile": "바로 가기 추가",
+      "s.sc.tapHint": "바로 가기를 클릭하면 이동, 사용자 지정, 제거할 수 있습니다. 끌어서 다른 위치에 놓을 수 있습니다."
     },
     "catalog": {
       "Open windows": "열린 창",
@@ -1720,7 +1856,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Tambah pintasan…",
       "s.sc.addAll": "Tambah semua",
       "s.sc.all": "Semua pintasan ditampilkan, sesuai urutan di bagian Pintasan. Tambahkan pintasan di sini untuk memilih mana yang tampil dan urutannya.",
-      "s.sc.showAll": "Tampilkan semua"
+      "s.sc.showAll": "Tampilkan semua",
+      "s.sc.view": "Tampilan",
+      "s.sc.grid": "Kisi",
+      "s.sc.list": "Daftar",
+      "s.sc.collapse": "Ciutkan",
+      "s.sc.expand": "Luaskan",
+      "s.sc.more": "+{n} lagi",
+      "s.sc.addTile": "Tambah pintasan",
+      "s.sc.tapHint": "Klik pintasan untuk memindahkan, menyesuaikan, atau menghapusnya. Seret untuk menaruhnya di tempat lain."
     },
     "catalog": {
       "Open windows": "Jendela terbuka",
@@ -1817,7 +1961,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "เพิ่มทางลัด…",
       "s.sc.addAll": "เพิ่มทั้งหมด",
       "s.sc.all": "แสดงทางลัดทั้งหมดตามลำดับในส่วนทางลัด เพิ่มทางลัดที่นี่เพื่อเลือกว่าจะแสดงอันไหนและเรียงอย่างไร",
-      "s.sc.showAll": "แสดงทั้งหมด"
+      "s.sc.showAll": "แสดงทั้งหมด",
+      "s.sc.view": "มุมมอง",
+      "s.sc.grid": "ตาราง",
+      "s.sc.list": "รายการ",
+      "s.sc.collapse": "ย่อ",
+      "s.sc.expand": "ขยาย",
+      "s.sc.more": "+อีก {n}",
+      "s.sc.addTile": "เพิ่มทางลัด",
+      "s.sc.tapHint": "คลิกทางลัดเพื่อย้าย ปรับแต่ง หรือนำออก ลากเพื่อวางไว้ที่อื่น"
     },
     "catalog": {
       "Open windows": "หน้าต่างที่เปิดอยู่",
@@ -1914,7 +2066,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Додати ярлик…",
       "s.sc.addAll": "Додати всі",
       "s.sc.all": "Показано всі ярлики в порядку розділу «Ярлики». Додайте ярлики тут, щоб вибрати, які й у якому порядку з’являться.",
-      "s.sc.showAll": "Показати всі"
+      "s.sc.showAll": "Показати всі",
+      "s.sc.view": "Вигляд",
+      "s.sc.grid": "Сітка",
+      "s.sc.list": "Список",
+      "s.sc.collapse": "Згорнути",
+      "s.sc.expand": "Розгорнути",
+      "s.sc.more": "Ще {n}",
+      "s.sc.addTile": "Додати ярлик",
+      "s.sc.tapHint": "Натисніть на ярлик, щоб перемістити, налаштувати або прибрати його. Перетягніть його, щоб поставити в інше місце."
     },
     "catalog": {
       "Open windows": "Відкриті вікна",
@@ -2011,7 +2171,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "शॉर्टकट जोड़ें…",
       "s.sc.addAll": "सभी जोड़ें",
       "s.sc.all": "सभी शॉर्टकट शॉर्टकट अनुभाग के क्रम में दिख रहे हैं। कौन-से और किस क्रम में दिखें, यह चुनने के लिए यहाँ शॉर्टकट जोड़ें।",
-      "s.sc.showAll": "सभी दिखाएँ"
+      "s.sc.showAll": "सभी दिखाएँ",
+      "s.sc.view": "दृश्य",
+      "s.sc.grid": "ग्रिड",
+      "s.sc.list": "सूची",
+      "s.sc.collapse": "छोटा करें",
+      "s.sc.expand": "फैलाएँ",
+      "s.sc.more": "+{n} और",
+      "s.sc.addTile": "शॉर्टकट जोड़ें",
+      "s.sc.tapHint": "किसी शॉर्टकट को खिसकाने, अनुकूलित करने या हटाने के लिए उस पर क्लिक करें। दूसरी जगह रखने के लिए उसे खींचें।"
     },
     "catalog": {
       "Open windows": "खुली विंडो",
@@ -2108,7 +2276,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "Přidat zkratku…",
       "s.sc.addAll": "Přidat všechny",
       "s.sc.all": "Zobrazují se všechny zkratky v pořadí sekce Zkratky. Přidejte je sem a vyberte, které se objeví a v jakém pořadí.",
-      "s.sc.showAll": "Zobrazit všechny"
+      "s.sc.showAll": "Zobrazit všechny",
+      "s.sc.view": "Zobrazení",
+      "s.sc.grid": "Mřížka",
+      "s.sc.list": "Seznam",
+      "s.sc.collapse": "Sbalit",
+      "s.sc.expand": "Rozbalit",
+      "s.sc.more": "+{n} další",
+      "s.sc.addTile": "Přidat zkratku",
+      "s.sc.tapHint": "Klepnutím na zkratku ji přesunete, přizpůsobíte nebo odeberete. Přetažením ji umístíte jinam."
     },
     "catalog": {
       "Open windows": "Otevřená okna",
@@ -2205,7 +2381,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "إضافة اختصار…",
       "s.sc.addAll": "إضافة الكل",
       "s.sc.all": "تظهر كل الاختصارات بترتيب قسم الاختصارات. أضف اختصارات هنا لتختار ما يظهر وبأي ترتيب.",
-      "s.sc.showAll": "إظهار الكل"
+      "s.sc.showAll": "إظهار الكل",
+      "s.sc.view": "العرض",
+      "s.sc.grid": "شبكة",
+      "s.sc.list": "قائمة",
+      "s.sc.collapse": "تصغير",
+      "s.sc.expand": "توسيع",
+      "s.sc.more": "+{n} أخرى",
+      "s.sc.addTile": "إضافة اختصار",
+      "s.sc.tapHint": "انقر على اختصار لنقله أو تخصيصه أو إزالته. اسحبه لوضعه في مكان آخر."
     },
     "catalog": {
       "Open windows": "النوافذ المفتوحة",
@@ -2302,7 +2486,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "新增快速鍵…",
       "s.sc.addAll": "全部新增",
       "s.sc.all": "正依「快速鍵」區段的順序顯示所有快速鍵。在這裡新增快速鍵，可選擇要顯示哪些以及順序。",
-      "s.sc.showAll": "全部顯示"
+      "s.sc.showAll": "全部顯示",
+      "s.sc.view": "檢視",
+      "s.sc.grid": "格狀",
+      "s.sc.list": "清單",
+      "s.sc.collapse": "最小化",
+      "s.sc.expand": "展開",
+      "s.sc.more": "還有 {n} 個",
+      "s.sc.addTile": "新增快速鍵",
+      "s.sc.tapHint": "點一下快速鍵可移動、自訂或移除它。拖曳它可放到其他位置。"
     },
     "catalog": {
       "Open windows": "開啟的視窗",
@@ -2399,7 +2591,15 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.sc.add": "افزودن میان‌بر…",
       "s.sc.addAll": "افزودن همه",
       "s.sc.all": "همه‌ی میان‌برها به ترتیب بخش میان‌برها نمایش داده می‌شوند. برای انتخاب این‌که کدام‌ها و به چه ترتیبی بیایند، اینجا میان‌بر اضافه کنید.",
-      "s.sc.showAll": "نمایش همه"
+      "s.sc.showAll": "نمایش همه",
+      "s.sc.view": "نما",
+      "s.sc.grid": "شبکه",
+      "s.sc.list": "فهرست",
+      "s.sc.collapse": "کوچک کردن",
+      "s.sc.expand": "باز کردن",
+      "s.sc.more": "+{n} مورد دیگر",
+      "s.sc.addTile": "افزودن میان‌بر",
+      "s.sc.tapHint": "روی یک میان‌بر کلیک کنید تا جابه‌جا، سفارشی یا حذفش کنید. آن را بکشید تا جای دیگری بگذارید."
     },
     "catalog": {
       "Open windows": "پنجره‌های باز",
