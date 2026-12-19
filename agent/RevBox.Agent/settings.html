@@ -1564,9 +1564,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 
       <div class="card" data-area="device" id="computerNotificationsCard" style="display:none">
         <h3 data-i18n="s.computerNotifications.title">Computer system notifications</h3>
-        <p class="hint" style="margin:0 0 12px" data-i18n="s.computerNotifications.hint">Mirror the Linux desktop notifications from the applications you choose. The notifications are sent only to your paired phone over the RevBox link, shown for the session, and never stored on the phone. Turn on the switch below, then add the applications you want in the allow-list (one app name per line, exact match, case-insensitive).</p>
+        <p class="hint" id="cnHintLinux" style="margin:0 0 12px" data-i18n="s.computerNotifications.hint">Mirror the Linux desktop notifications from the applications you choose. The notifications are sent only to your paired phone over the RevBox link, shown for the session, and never stored on the phone. Turn on the switch below, then add the applications you want in the allow-list (one app name per line, exact match, case-insensitive).</p>
+        <p class="hint" style="margin:0 0 12px" id="cnHintWin" hidden data-i18n="s.cn.hintWin">Mirror the Windows notifications (the ones in the notification centre) from the apps you choose, such as Teams, Outlook, WhatsApp or Discord. They go only to your paired phone over the RevBox link, are shown for the session and never stored on the phone. Turn on the switch, then add the apps below or type their names, one per line.</p>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="computerNotifications.enabled" aria-labelledby="computerNotificationsLabel"><span></span></label> <span id="computerNotificationsLabel" data-i18n="s.computerNotifications.enable">Mirror notifications from this computer</span></div>
         <div class="field" style="margin-bottom:12px"><label data-i18n="s.computerNotifications.apps" for="computerNotificationsApps">Allow-list (app names, one per line)</label><textarea id="computerNotificationsApps" data-bind="computerNotifications.apps" data-type="lines" placeholder="Firefox&#10;Thunderbird" spellcheck="false"></textarea></div>
+        <div class="field" id="cnKnownRow" hidden style="margin-bottom:12px"><label data-i18n="s.cn.known">Apps that sent notifications on this computer (click to add)</label><div class="row" id="cnKnown" style="gap:6px"></div></div>
         <div class="row" style="margin-bottom:8px"><label class="check"><input type="checkbox" id="computerNotificationsTitleOnly" data-bind="computerNotifications.titleOnly"> <span data-i18n="s.computerNotifications.titleOnly">Title only (no message body)</span></label></div>
       </div>
 
@@ -7152,6 +7154,33 @@ function renderComputerNotifications() {
   const on = !!(cfg.computerNotifications && cfg.computerNotifications.enabled);
   $('computerNotificationsApps').disabled = !on;
   $('computerNotificationsTitleOnly').disabled = !on;
+  renderKnownNotificationApps();
+}
+// Windows: the apps that have sent notifications here, as chips that add a name to the allow-list
+let cnKnown = null;
+async function renderKnownNotificationApps() {
+  if (osName !== 'windows') return;
+  if (cnKnown === null) {
+    cnKnown = [];
+    try { cnKnown = (await (await fetch('/api/computer-notifications/apps')).json()).apps || []; } catch (_) {}
+  }
+  const box = $('cnKnown'), list = cfg.computerNotifications?.apps || [];
+  $('cnKnownRow').hidden = cnKnown.length === 0;
+  box.replaceChildren(...cnKnown.map((name) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pal-chip'; b.textContent = name;
+    const added = list.some((a) => a.toLowerCase() === name.toLowerCase());
+    b.setAttribute('aria-pressed', String(added));
+    b.disabled = !(cfg.computerNotifications && cfg.computerNotifications.enabled);
+    b.onclick = () => {
+      const now = cfg.computerNotifications.apps || [];
+      cfg.computerNotifications.apps = now.some((a) => a.toLowerCase() === name.toLowerCase()) ? now.filter((a) => a.toLowerCase() !== name.toLowerCase()) : [...now, name];
+      $('computerNotificationsApps').value = cfg.computerNotifications.apps.join('\n');
+      changed();
+      renderKnownNotificationApps();
+    };
+    return b;
+  }));
 }
 // the agent reads the saved settings, so a test of unsaved ones would test the old ones
 async function bridgeTest() {
@@ -8523,7 +8552,9 @@ async function loadInfo() {
     $('followWindowsLockOption').style.display = osName === 'windows' ? '' : 'none';
     $('bridgeCard').style.display = osName === 'macos' ? '' : 'none';
     $('calAddMac').style.display = $('calMacHint').style.display = osName === 'macos' ? '' : 'none';
-    $('computerNotificationsCard').style.display = osName === 'linux' ? '' : 'none';
+    $('computerNotificationsCard').style.display = osName === 'linux' || osName === 'windows' ? '' : 'none';
+    $('cnHintLinux').hidden = osName !== 'linux'; $('cnHintWin').hidden = osName !== 'windows';
+    if (osName === 'windows') renderKnownNotificationApps();
     refreshIndexStatus(); // the index offers only the settings this system has, so it follows those three lines
     // Platform detection can hide the open card or make the requested card available.
     const shown = document.body.classList.contains('solo') ? document.querySelector('#general .card:not(.solo-off)') : null;

@@ -216,6 +216,11 @@ AddMonitor<PhoneMic>(builder.Services);
 builder.Services.AddHostedService<Tray>();
 // the Games widget's data on Windows (Settings › General › Games Hub)
 builder.Services.AddHostedService<GamesHubService>();
+#if WINDOWS
+// Windows: notifications from the notification centre, for the apps on the allow-list (Settings › Computer notifications)
+builder.Services.AddSingleton<WindowsNotifications>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<WindowsNotifications>());
+#endif
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
 builder.Services.AddHostedService(sp => sp.GetRequiredService<HostFailure>());
@@ -524,6 +529,15 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
 }));
 
 // Settings › General › Games Hub: whether it runs and why FPS is missing; the button adds this user to Performance Log Users
+// the computer-notifications card: how they are read now and the apps that have sent notifications here (names only)
+app.MapGet("/api/computer-notifications/apps", (IServiceProvider sp) =>
+{
+#if WINDOWS
+    return Results.Json(new { route = sp.GetRequiredService<WindowsNotifications>().Route, apps = WindowsNotifications.KnownApps() });
+#else
+    return Results.Json(new { route = "", apps = Array.Empty<string>() });
+#endif
+});
 app.MapGet("/api/gameshub", () => Results.Json(new { windows = OperatingSystem.IsWindows(), running = GamesHubService.Running, fpsProblem = GamesHubService.FpsProblem }));
 app.MapPost("/api/gameshub/allow-fps", async () => Results.Json(new { result = await GamesHubService.AllowFpsAsync(app.Logger) }));
 // Settings › Wi-Fi: allow the Wi-Fi port through Windows Firewall on public and private networks (one UAC prompt; local only)
