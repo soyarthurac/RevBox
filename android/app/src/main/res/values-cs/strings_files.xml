@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">Poslat do počítače</string>
+    <string name="files_share_title">Poslat do počítače?</string>
+    <string name="files_share_send">Poslat</string>
+    <string name="files_share_sending">Odesílání…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d %%</string>
+    <string name="files_share_done" formatted="true">Posláno do počítače: %1$d soubor(ů)</string>
+    <string name="files_share_more" formatted="true">a ještě %1$d</string>
+    <string name="files_nothing">Nic k odeslání</string>
+    <string name="files_no_app">Žádná aplikace v telefonu to neumí</string>
+    <string name="files_failed">Soubor se nepodařilo odeslat</string>
+    <string name="files_unreachable">Počítač neodpovídá. Zkontrolujte kabel nebo Wi-Fi</string>
+    <string name="files_unreadable">Soubor se nepodařilo přečíst</string>
+    <string name="files_gone">Počítač už tento soubor nenabízí</string>
+    <string name="files_save_failed">Soubor se nepodařilo uložit</string>
+</resources>

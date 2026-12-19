@@ -18,6 +18,13 @@ class ClipboardPasteTest {
     }
 
     @Test
+    fun theFilesWidgetSendsTheClipboardToItsOwnRouteOnly() {
+        assertTrue(ClipboardPaste.accepted(2, "/api/files/text?from=files", "x"))
+        assertFalse(ClipboardPaste.accepted(2, "/api/files/upload?id=1", "x"))
+        assertFalse(ClipboardPaste.accepted(2, "/api/files/text", "x"))
+    }
+
+    @Test
     fun theTextReachesTheAgentAsItIs() {
         val text = "line one\nline \"two\" \uD83D\uDE00"
         assertEquals(text, JSONObject(String(ClipboardPaste.requestBody(text), Charsets.UTF_8)).getString("text"))

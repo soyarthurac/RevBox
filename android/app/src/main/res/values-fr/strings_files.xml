@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">Envoyer à l’ordinateur</string>
+    <string name="files_share_title">Envoyer à l’ordinateur ?</string>
+    <string name="files_share_send">Envoyer</string>
+    <string name="files_share_sending">Envoi…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d %%</string>
+    <string name="files_share_done" formatted="true">Envoyé à l’ordinateur : %1$d fichier(s)</string>
+    <string name="files_share_more" formatted="true">et %1$d de plus</string>
+    <string name="files_nothing">Rien à envoyer</string>
+    <string name="files_no_app">Aucune app du téléphone ne peut le faire</string>
+    <string name="files_failed">Le fichier n’a pas pu être envoyé</string>
+    <string name="files_unreachable">L’ordinateur ne répond pas. Vérifiez le câble ou le Wi-Fi</string>
+    <string name="files_unreadable">Le fichier n’a pas pu être lu</string>
+    <string name="files_gone">L’ordinateur ne propose plus ce fichier</string>
+    <string name="files_save_failed">Le fichier n’a pas pu être enregistré</string>
+</resources>

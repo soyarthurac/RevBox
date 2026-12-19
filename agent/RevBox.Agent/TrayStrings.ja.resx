@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} が USB で接続され、あなたの信頼を待っています。クリックすると設定が開きます。</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>ファイルをスマホに送る…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>スマホから受信：{0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>スマホに送りました：{0} 件。ダウンロード › RevBox に保存されます。</value>
+  </data>
 </root>

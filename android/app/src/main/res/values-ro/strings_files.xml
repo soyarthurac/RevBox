@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">Trimite la calculator</string>
+    <string name="files_share_title">Trimiți la calculator?</string>
+    <string name="files_share_send">Trimite</string>
+    <string name="files_share_sending">Se trimite…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d %%</string>
+    <string name="files_share_done" formatted="true">Trimis la calculator: %1$d fișier(e)</string>
+    <string name="files_share_more" formatted="true">și încă %1$d</string>
+    <string name="files_nothing">Nimic de trimis</string>
+    <string name="files_no_app">Nicio aplicație de pe telefon nu poate face asta</string>
+    <string name="files_failed">Fișierul nu a putut fi trimis</string>
+    <string name="files_unreachable">Calculatorul nu răspunde. Verifică cablul sau Wi-Fi-ul</string>
+    <string name="files_unreadable">Fișierul nu a putut fi citit</string>
+    <string name="files_gone">Calculatorul nu mai oferă acest fișier</string>
+    <string name="files_save_failed">Fișierul nu a putut fi salvat</string>
+</resources>

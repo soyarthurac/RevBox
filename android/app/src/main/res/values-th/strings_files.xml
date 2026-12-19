@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">ส่งไปยังคอมพิวเตอร์</string>
+    <string name="files_share_title">ส่งไปยังคอมพิวเตอร์ไหม</string>
+    <string name="files_share_send">ส่ง</string>
+    <string name="files_share_sending">กำลังส่ง…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d%%</string>
+    <string name="files_share_done" formatted="true">ส่งไปยังคอมพิวเตอร์แล้ว: %1$d ไฟล์</string>
+    <string name="files_share_more" formatted="true">และอีก %1$d</string>
+    <string name="files_nothing">ไม่มีอะไรให้ส่ง</string>
+    <string name="files_no_app">ไม่มีแอปในโทรศัพท์ที่ทำได้</string>
+    <string name="files_failed">ส่งไฟล์ไม่สำเร็จ</string>
+    <string name="files_unreachable">คอมพิวเตอร์ไม่ตอบสนอง ตรวจสอบสายหรือ Wi-Fi</string>
+    <string name="files_unreadable">อ่านไฟล์ไม่ได้</string>
+    <string name="files_gone">คอมพิวเตอร์ไม่ได้เสนอไฟล์นี้แล้ว</string>
+    <string name="files_save_failed">บันทึกไฟล์ไม่สำเร็จ</string>
+</resources>

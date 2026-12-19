@@ -45,6 +45,12 @@ if (!firstInstance)
     // the installed agent listens on the port it started on: a port saved since then waits for its restart (#682)
     var running = endpoint.FromArgument ? endpoint
         : endpoint with { Port = HookPorts.ReadPort(Path.Combine(configDir, HookPorts.RunningPortFile)) ?? endpoint.Port };
+    // Explorer's Send to › RevBox: the files go to the running agent, which offers them to the phone (no settings page)
+    if (args.Contains(SendToMenu.Argument))
+    {
+        if (SendToMenu.PathsIn(args) is { Count: > 0 } sent) SendToMenu.HandOver(running.Port, sent);
+        return;
+    }
     try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(running.SettingsUrl) { UseShellExecute = true }); } catch { }
     return;
 }
@@ -230,6 +236,8 @@ AddMonitor<RuleEngine>(builder.Services);
 AddMonitor<ChargeGuard>(builder.Services);
 // the phone's microphone into a virtual cable (off by default)
 AddMonitor<PhoneMic>(builder.Services);
+// the Files widget: files, a text or a link from the phone, and files of this computer for the phone
+builder.Services.AddSingleton<FileTransfer>();
 builder.Services.AddHostedService<Tray>();
 // the Games widget's data on Windows (Settings › General › Games Hub)
 builder.Services.AddHostedService<GamesHubService>();
@@ -1290,6 +1298,69 @@ app.MapPost("/api/teams/action", (string? @do, string? link, ConfigStore cfg, Ca
         : TeamsWidget.Act(c, @do);
     return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
 });
+// My day widget: the day's next events, the newest unread Outlook mail (sender and subject) and the Teams status; the tasks
+// come from /api/mstodo. A tap opens a message in Outlook on the web here, adds a task, or changes the Teams status.
+app.MapGet("/api/myday", (ConfigStore cfg, Microsoft365 m365, CalendarMonitor cal, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(MyDay.View(cfg.Get(), m365, cal));
+});
+app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, string? list, string? title, string? status,
+    ConfigStore cfg, Microsoft365 m365, CalendarMonitor cal, MsTodoService todo, CancellationToken ct) =>
+{
+    var c = cfg.Get();
+    var error = !MyDay.Wanted(c) ? "Add the My day widget to a page first" : @do switch
+    {
+        "join" => cal.OpenJoin(link),
+        "mail" => m365.OpenMessage(id),
+        "task" => await todo.Add(list, title, ct),
+        "status" => await m365.SetPresence(status, ct),
+        _ => "Unknown action",
+    };
+    return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
+});
+// Files widget: what was sent either way (names and sizes), a file from the phone in pieces, the phone's text for the
+// clipboard, a link to open here, showing a received file in its folder, and the files this computer offers to the phone.
+app.MapGet("/api/files", (FileTransfer files, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(files.View());
+});
+app.MapPost("/api/files/upload", async (HttpRequest req, string? id, string? name, long? offset, long? total, FileTransfer files, CancellationToken ct) =>
+{
+    if (req.HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit)
+        limit.MaxRequestBodySize = FileTransfer.MaxChunk + 1;
+    var (status, body) = await files.Upload(id, name, offset ?? -1, total ?? -1, req.Body, ct);
+    return Results.Json(body, statusCode: status);
+});
+app.MapPost("/api/files/text", async (HttpRequest req, FileTransfer files, CancellationToken ct) =>
+{
+    string? text = null;
+    try { text = (await JsonNode.ParseAsync(req.Body, cancellationToken: ct))?["text"]?.GetValue<string>(); }
+    catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException) { }
+    return files.Text(text) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true });
+});
+app.MapPost("/api/files/link", (string? url, FileTransfer files) =>
+    files.Link(url) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true }));
+app.MapPost("/api/files/reveal", (string? id, FileTransfer files) =>
+    files.Reveal(id) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true }));
+app.MapGet("/api/files/get", (string? id, FileTransfer files) =>
+    files.Open(id) is { } f ? Results.Stream(f.Stream, "application/octet-stream", f.Name) : Results.Json(new { error = "That file is no longer offered" }, statusCode: 404));
+app.MapPost("/api/files/got", (string? id, FileTransfer files) => Results.Json(new { ok = files.Got(id) }));
+// local only (every /api/settings path): Explorer's Send to and the settings page offer files of this computer by path
+app.MapPost("/api/settings/files/send", async (HttpRequest req, FileTransfer files, CancellationToken ct) =>
+{
+    var paths = new List<string>();
+    try
+    {
+        if ((await JsonNode.ParseAsync(req.Body, cancellationToken: ct))?["paths"] is JsonArray list)
+            paths.AddRange(list.Select(p => p?.GetValue<string>()).OfType<string>());
+    }
+    catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException) { }
+    var (offered, error) = files.Offer(paths);
+    return Results.Json(new { offered, error });
+});
+app.MapGet("/api/settings/files", (FileTransfer files) => Results.Json(new { folder = files.Folder() }));
 app.MapPost("/api/mail/test", async (MailAccount body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await MailMonitor.TestAsync(MailConfig.ForTest(body, cfg.Get().Mail), ct)));
 app.MapPost("/api/websites/test", async (WebsiteSite body, CancellationToken ct) =>
@@ -2385,6 +2456,22 @@ if (args.Contains("--open-settings"))
         try { FeedMonitor.OpenInBrowser(new Uri(endpoint.SettingsUrl)); }
         catch (Exception e) { app.Logger.LogWarning("could not open the settings page: {Message}", e.Message); }
     });
+// Explorer's Send to › RevBox (Settings › General › Files), kept by the installed agent only; the files of a first start
+// with --send-to-phone are offered once it listens
+if (!endpoint.FromArgument)
+{
+    var sendToWanted = configStore.Get().Files.SendToMenu;
+    app.Lifetime.ApplicationStarted.Register(() => _ = Task.Run(() => SendToMenu.Sync(sendToWanted, app.Logger)));
+    configStore.Replaced += c =>
+    {
+        if (c.Files.SendToMenu == sendToWanted) return;
+        sendToWanted = c.Files.SendToMenu;
+        var wanted = sendToWanted;
+        _ = Task.Run(() => SendToMenu.Sync(wanted, app.Logger));
+    };
+}
+if (SendToMenu.PathsIn(args) is { Count: > 0 } firstSent)
+    app.Lifetime.ApplicationStarted.Register(() => app.Services.GetRequiredService<FileTransfer>().Offer(firstSent));
 // a second launch opens the installed agent's port; after a port change the AI agents' hooks still post to the old one:
 // move them (#682). A development agent does neither.
 if (!endpoint.FromArgument)

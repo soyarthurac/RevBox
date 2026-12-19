@@ -51,10 +51,13 @@ public sealed class MsTodoService : BackgroundService
 
     internal const string OutlookScope = "Mail.Read Calendars.Read";
     internal const string PresenceScope = "Presence.Read";
+    /// <summary>Changing the Teams status from the My day widget (Settings › General › Microsoft 365, off by default).</summary>
+    internal const string PresenceWriteScope = "Presence.ReadWrite";
 
     /// <summary>What a sign-in asks for: To Do always, Outlook and Teams presence when they are on.</summary>
     internal static string ScopeFor(MsTodoConfig c) =>
-        "Tasks.ReadWrite" + (c.Outlook ? " " + OutlookScope : "") + (c.Presence ? " " + PresenceScope : "") + " offline_access";
+        "Tasks.ReadWrite" + (c.Outlook ? " " + OutlookScope : "") + (c.Presence ? " " + PresenceScope : "")
+        + (c.Presence && c.PresenceWrite ? " " + PresenceWriteScope : "") + " offline_access";
 
     /// <summary>Whether <paramref name="granted"/> holds every permission of <paramref name="wanted"/> (letter case and Graph's URL prefix aside).</summary>
     internal static bool Covers(string? granted, string wanted)
@@ -108,8 +111,8 @@ public sealed class MsTodoService : BackgroundService
 
     internal static MsTodoSnapshot Empty(string? error) => new(false, error, null, []);
 
-    /// <summary>A To Do widget on an enabled page.</summary>
-    internal static bool Wanted(AgentConfig c) => c.Widgets(enabledPagesOnly: true).Any(w => w.Type == WidgetType);
+    /// <summary>A To Do widget on an enabled page, or a My day widget that shows tasks.</summary>
+    internal static bool Wanted(AgentConfig c) => c.Widgets(enabledPagesOnly: true).Any(w => w.Type == WidgetType || MyDay.ShowsTasks(w));
 
     // ------------------------------------------------------------------ what the phone and the settings page read
 
@@ -449,6 +452,14 @@ public sealed class MsTodoService : BackgroundService
         return await Send(HttpMethod.Get, url, null, clientId!, ct, prefer);
     }
 
+    /// <summary>A Graph write for the My day widget (the Teams status), with the sign-in of the settings.</summary>
+    internal async Task<JsonNode?> GraphPost(string url, JsonNode body, CancellationToken ct)
+    {
+        var clientId = _config.Get().MsTodo.ClientId;
+        if (!MsTodoConfig.ValidClientId(clientId) || !SignedInAs(clientId)) throw new MsTodoException(SignInFirst, auth: true);
+        return await Send(HttpMethod.Post, url, body, clientId!, ct);
+    }
+
     private async Task<JsonNode?> Send(HttpMethod method, string url, JsonNode? body, string clientId, CancellationToken ct, string? prefer = null)
     {
         for (var attempt = 0; attempt < 2; attempt++)
@@ -524,6 +535,47 @@ public sealed class MsTodoService : BackgroundService
                     Tasks = l.Tasks.Select(t => t.Id == taskId ? t with { Done = done } : t).ToList(),
                 }).ToList(),
             };
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Adds a task with <paramref name="title"/> to a list the phone was given (the My day widget's "+ Add"), while a widget
+    /// shows To Do. Returns an error message, or null when it worked; the new task is in the lists at once.
+    /// </summary>
+    public async Task<string?> Add(string? listId, string? title, CancellationToken ct)
+    {
+        var c = _config.Get();
+        var clientId = c.MsTodo.ClientId;
+        if (!c.MsTodo.Enabled || !Wanted(c)) return "Microsoft To Do is off";
+        if (!MsTodoConfig.ValidClientId(clientId) || !SignedInAs(clientId)) return SignInFirst;
+        var name = Clean(title);
+        if (name is null) return "Write the task first";
+        var snapshot = _snapshot;
+        if (_snapshotClient != clientId || string.IsNullOrEmpty(listId) || snapshot.Lists.All(l => l.Id != listId))
+            return "That list is no longer in Microsoft To Do";
+        JsonNode? created;
+        try
+        {
+            created = await Send(HttpMethod.Post, $"{Graph}lists/{Uri.EscapeDataString(listId)}/tasks", new JsonObject { ["title"] = name }, clientId!, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (Exception ex)
+        {
+            _log.LogInformation("mstodo: a task could not be added: {Msg}", UserError(ex));
+            return UserError(ex);
+        }
+        lock (_gate)
+        {
+            if (Text(created?["id"]) is { } id && IsId(id))
+            {
+                var current = _snapshot;
+                _snapshot = current with
+                {
+                    Lists = current.Lists.Select(l => l.Id != listId ? l : l with { Tasks = [.. l.Tasks, new MsTodoTask(id, name, false, false, null)] }).ToList(),
+                };
+            }
+            _nextPoll = DateTimeOffset.MinValue; // and read again soon, in Microsoft's own order
         }
         return null;
     }

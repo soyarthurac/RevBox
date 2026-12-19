@@ -52,7 +52,7 @@ Windows, Linux and macOS. No root, RevBox account or cloud service required.</p>
 <sub>Example layouts with demo data, in the macOS, Windows 11 and Liquid Glass themes.</sub></p>
 
 RevBox pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
-visual editor: **170 widgets**, **36 templates**, multiple pages and a live preview. Connect several phones with
+visual editor: **172 widgets**, **37 templates**, multiple pages and a live preview. Connect several phones with
 their own layouts, or switch one phone between paired computers.
 
 ## ✨ What you can do

@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} dicolokkan lewat USB dan menunggu Anda memercayainya. Klik untuk membuka Pengaturan.</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Kirim file ke ponsel…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Diterima dari ponsel: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Terkirim ke ponsel: {0} file. Disimpan di Unduhan › RevBox.</value>
+  </data>
 </root>

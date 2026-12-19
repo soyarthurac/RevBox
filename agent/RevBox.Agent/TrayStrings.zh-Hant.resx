@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} 已透過 USB 連接，正在等待你的信任。點一下即可開啟設定。</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>傳送檔案到手機…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>已從手機收到：{0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>已傳送到手機：{0} 個檔案。手機會存到 下載 › RevBox。</value>
+  </data>
 </root>

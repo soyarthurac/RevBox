@@ -57,7 +57,7 @@ Windows, Linux e macOS. Sem root, sem conta RevBox e sem serviço na nuvem.</p>
 <tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
 </table>
 
-O RevBox combina uma **aplicação Android** em ecrã inteiro com um pequeno **agente de ambiente de trabalho**. Crie o seu painel no editor visual no navegador: **170 widgets**, **36 modelos**, várias páginas e pré-visualização ao vivo.
+O RevBox combina uma **aplicação Android** em ecrã inteiro com um pequeno **agente de ambiente de trabalho**. Crie o seu painel no editor visual no navegador: **172 widgets**, **37 modelos**, várias páginas e pré-visualização ao vivo.
 
 ## O que pode fazer
 

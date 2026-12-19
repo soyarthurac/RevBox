@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} USB से लगा है और आपके भरोसे का इंतज़ार कर रहा है। सेटिंग खोलने के लिए क्लिक करें।</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>फ़ोन पर फ़ाइल भेजें…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>फ़ोन से मिली: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>फ़ोन पर भेजी गईं: {0} फ़ाइल। वह इन्हें डाउनलोड › RevBox में सहेजता है।</value>
+  </data>
 </root>

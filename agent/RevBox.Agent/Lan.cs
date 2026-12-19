@@ -251,6 +251,12 @@ public static class Lan
         // the Teams widget: presence, whether Teams uses the microphone and the next online meetings' titles, times and links,
         // and pressing Teams' own call shortcuts or opening one of those meeting links (only while a Teams widget is on a page)
         || path == "/api/teams" || path == "/api/teams/action"
+        // the My day widget: the day's event titles, times and links, unread mail senders and subjects (never the text), the
+        // Teams status; opening one of those messages or meetings here, adding a To Do task, changing the status (its switch)
+        || path == "/api/myday" || path == "/api/myday/action"
+        // the Files widget: the names and sizes of the files sent either way, a file sent in pieces into the chosen folder, a
+        // text for this computer's clipboard, a web link to open here, and a file the computer offered (by its id only)
+        || path.StartsWithSegments("/api/files")
         // the Gitea widget: the pull requests' repository, number, title, author and CI state (read-only; never the address
         // or the token)
         || path == "/api/gitea"

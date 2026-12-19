@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">Naar de computer sturen</string>
+    <string name="files_share_title">Naar de computer sturen?</string>
+    <string name="files_share_send">Sturen</string>
+    <string name="files_share_sending">Bezig met sturen…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d %%</string>
+    <string name="files_share_done" formatted="true">Naar de computer gestuurd: %1$d bestand(en)</string>
+    <string name="files_share_more" formatted="true">en nog %1$d</string>
+    <string name="files_nothing">Niets om te sturen</string>
+    <string name="files_no_app">Geen app op de telefoon kan dit</string>
+    <string name="files_failed">Het bestand kon niet worden verstuurd</string>
+    <string name="files_unreachable">De computer antwoordt niet. Controleer de kabel of de wifi</string>
+    <string name="files_unreadable">Het bestand kon niet worden gelezen</string>
+    <string name="files_gone">De computer biedt dit bestand niet meer aan</string>
+    <string name="files_save_failed">Het bestand kon niet worden opgeslagen</string>
+</resources>

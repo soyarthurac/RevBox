@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} está conectado por USB y espera a que confíes en él. Haz clic para abrir los ajustes.</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Enviar un archivo al teléfono…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Recibido del teléfono: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Enviado al teléfono: {0} archivo(s). Los guarda en Descargas › RevBox.</value>
+  </data>
 </root>

@@ -70,7 +70,7 @@ In **Application mixer**, turn on **Let the phone choose each app's output**, th
 
 ## Pages & templates
 
-Every page is a 12 × 6 grid. Start a page from one of the 36 templates (or from scratch) and change anything.
+Every page is a 12 × 6 grid. Start a page from one of the 37 templates (or from scratch) and change anything.
 
 | | |
 |---|---|

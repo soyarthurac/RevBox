@@ -737,6 +737,50 @@ class MainActivity : Activity(), SensorEventListener {
         loadPanel()
     }
 
+    // ---- the Files widget: the picker or the camera, and what they answer
+    private val filesId = Regex("^[0-9a-f]{32}$")
+    private var captureTarget: java.io.File? = null
+
+    private fun startFilesPicker(kind: String) {
+        try {
+            if (kind == "photo") {
+                val target = PhoneFilesProvider.captureFile(this, fresh = true)
+                captureTarget = target
+                @Suppress("DEPRECATION")
+                startActivityForResult(PhoneFiles.cameraIntent(target), REQUEST_FILES_CAMERA)
+            } else {
+                @Suppress("DEPRECATION")
+                startActivityForResult(Intent.createChooser(PhoneFiles.pickIntent(kind), null), REQUEST_FILES_PICK)
+            }
+        } catch (_: android.content.ActivityNotFoundException) {
+            android.widget.Toast.makeText(this, R.string.files_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        } catch (_: SecurityException) {
+            android.widget.Toast.makeText(this, R.string.files_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun reportFiles(json: String) =
+        runOnUiThread { if (!destroyed && hasWeb) web.evaluateJavascript("window.onFilesProgress && window.onFilesProgress(${JSONObject.quote(json)})", null) }
+
+    @Deprecated("Activity results")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            REQUEST_FILES_PICK -> if (resultCode == RESULT_OK) {
+                val uris = PhoneFiles.urisOf(data)
+                if (uris.isNotEmpty()) PhoneFiles.sendAll(this, link, uris, ::reportFiles)
+            }
+            REQUEST_FILES_CAMERA -> {
+                val target = captureTarget
+                captureTarget = null
+                if (target != null && resultCode == RESULT_OK && target.length() > 0)
+                    PhoneFiles.sendAll(this, link, listOf(PhoneFilesProvider.captureUri(target.name)), ::reportFiles) { target.delete() }
+                else target?.delete()
+            }
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -1603,6 +1647,35 @@ class MainActivity : Activity(), SensorEventListener {
             return try { clipboard.setPrimaryClip(android.content.ClipData.newPlainText("RevBox", text)); true } catch (_: Exception) { false }
         }
 
+        // ---- the Files widget (PhoneFiles): picking files for the computer, saving and opening the computer's files
+
+        /** Opens the camera ("photo"), the gallery ("gallery") or the file picker (anything else); the files go to the computer. */
+        @JavascriptInterface
+        fun filesPick(key: String, kind: String): Boolean {
+            if (!ok(key) || destroyed) return false
+            runOnUiThread { if (!destroyed) startFilesPicker(kind) }
+            return true
+        }
+
+        /** Fetches a file the computer offers (by its id) and saves it in Downloads/RevBox; the answer comes to window.onFilesSaved. */
+        @JavascriptInterface
+        fun filesDownload(key: String, id: String, name: String, size: Double): Boolean {
+            if (!ok(key) || destroyed || !filesId.matches(id)) return false
+            Thread({
+                val json = PhoneFiles.save(applicationContext, link, id, name)
+                runOnUiThread { if (!destroyed && hasWeb) web.evaluateJavascript("window.onFilesSaved && window.onFilesSaved(${JSONObject.quote(json)})", null) }
+            }, "files-save").start()
+            return true
+        }
+
+        /** Opens a saved file with the phone's app for its type. */
+        @JavascriptInterface
+        fun filesOpen(key: String, id: String): Boolean = ok(key) && !destroyed && filesId.matches(id) && PhoneFiles.open(this@MainActivity, id)
+
+        /** The ids of the files from the computer saved on this phone (JSON array). */
+        @JavascriptInterface
+        fun filesSaved(key: String): String = if (ok(key)) PhoneFiles.savedIds(applicationContext) else "[]"
+
         /** The phone's text onto the computer's clipboard, pasted there; the agent's answer comes back by request id. */
         @JavascriptInterface
         fun postClipboard(key: String, requestId: Int, pathAndQuery: String, text: String): Boolean {
@@ -2099,6 +2172,8 @@ class MainActivity : Activity(), SensorEventListener {
         private val NO_STORE = mapOf("Cache-Control" to "no-store")
         private const val PANEL_HEADER = "X-RevBox-Panel"
         private const val TIMEOUT_HEADER = "X-RevBox-Timeout"
+        private const val REQUEST_FILES_PICK = 7301
+        private const val REQUEST_FILES_CAMERA = 7302
         /** Per process, so a recreated activity neither logs the same marks again nor eats the saved count (#1035). */
         private val fdWatch = FdCensus.Watch.forSdk(Build.VERSION.SDK_INT)
         private val lastRunLogged = java.util.concurrent.atomic.AtomicBoolean(false)

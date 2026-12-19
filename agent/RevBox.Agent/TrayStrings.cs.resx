@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} je připojený přes USB a čeká, až mu budete důvěřovat. Kliknutím otevřete nastavení.</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Poslat soubor do telefonu…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Přijato z telefonu: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Posláno do telefonu: {0} soubor(ů). Uloží je do Stažené soubory › RevBox.</value>
+  </data>
 </root>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">Αποστολή στον υπολογιστή</string>
+    <string name="files_share_title">Αποστολή στον υπολογιστή;</string>
+    <string name="files_share_send">Αποστολή</string>
+    <string name="files_share_sending">Αποστολή…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d %%</string>
+    <string name="files_share_done" formatted="true">Στάλθηκαν στον υπολογιστή: %1$d αρχεία</string>
+    <string name="files_share_more" formatted="true">και %1$d ακόμη</string>
+    <string name="files_nothing">Τίποτα για αποστολή</string>
+    <string name="files_no_app">Καμία εφαρμογή του τηλεφώνου δεν μπορεί να το κάνει</string>
+    <string name="files_failed">Το αρχείο δεν στάλθηκε</string>
+    <string name="files_unreachable">Ο υπολογιστής δεν απαντά. Ελέγξτε το καλώδιο ή το Wi-Fi</string>
+    <string name="files_unreadable">Το αρχείο δεν διαβάστηκε</string>
+    <string name="files_gone">Ο υπολογιστής δεν προσφέρει πια αυτό το αρχείο</string>
+    <string name="files_save_failed">Το αρχείο δεν αποθηκεύτηκε</string>
+</resources>

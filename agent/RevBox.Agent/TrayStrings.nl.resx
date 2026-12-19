@@ -81,4 +81,13 @@
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} is via USB aangesloten en wacht tot je hem vertrouwt. Klik om de instellingen te openen.</value>
     </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Een bestand naar de telefoon sturen…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Ontvangen van de telefoon: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Naar de telefoon gestuurd: {0} bestand(en). Hij bewaart ze in Downloads › RevBox.</value>
+  </data>
 </root>

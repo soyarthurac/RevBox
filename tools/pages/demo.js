@@ -27,7 +27,7 @@
     ['screenoff', 'Screen Off', '🌙', '#8b5cf6'], ['lock', 'Lock', '🔒', '#ef4444'], ['settings', 'Settings', '⚙️', '#94a3b8'],
   ].map(([id, label, icon, color]) => ({ id, label, icon, color, cmd: id === 'mute' ? 'builtin:mute' : 'demo', args: null, toggle: false }));
   const PAGES = ['home', 'dashboard', 'ai', 'work', 'system', 'procs', 'deck', 'music', 'status', 'ambient', 'world', 'daily', 'markets', 'feeds', 'focus', 'calm', 'clock', 'automation', 'planner', 'nightstand', 'weekend', 'focuswork',
-    'codexbar', 'devops', 'audio-deck', 'stream-deck', 'meeting-deck', 'development-deck', 'music-deck', 'system-deck', 'desktop', 'music-visualizer', 'hermes', 'second-brain', 'weather', 'truenas'];
+    'codexbar', 'devops', 'audio-deck', 'stream-deck', 'meeting-deck', 'development-deck', 'music-deck', 'system-deck', 'desktop', 'music-visualizer', 'hermes', 'second-brain', 'weather', 'truenas', 'myday'];
 
   let catalog = null;
   async function loadCatalog() {
@@ -1365,6 +1365,31 @@
         { id: 'l3'.repeat(8), name: 'Groceries', kind: 'none', tasks: [task('f', 'Milk'), task('g', 'Bread'), task('h', 'Coffee')] },
       ] } });
     }
+    // My day: made-up meetings and unread mail (never a real address); the buttons only answer ok (the demo has no account)
+    if (path === '/api/myday/action' && method === 'POST') return json({ ok: true });
+    if (path === '/api/myday') {
+      const t0 = now(), m = 60_000;
+      const ev = (title, start, len, location, join) => ({ title, start: t0 + start * m, end: t0 + (start + len) * m, location, calendar: 'Outlook', color: '#2979ff', join });
+      const mail = (id, from, subject, ago, focused = true) => ({ id: id.repeat(16), from, subject, at: t0 - ago * m, focused });
+      return json({ events: [
+        ev('Design review', 25, 30, 'Microsoft Teams', 'https://teams.microsoft.com/l/meetup-join/demo2'),
+        ev('Lunch with Ana', 150, 60, 'Café Central', null),
+        ev('Sprint planning', 240, 45, 'Microsoft Teams', 'https://teams.microsoft.com/l/meetup-join/demo3'),
+      ], mail: { state: 'ok', unread: 5, items: [
+        mail('a', 'Laura Méndez', 'Budget for Q1 approved', 12), mail('b', 'GitHub', 'Your release is ready', 48, false),
+        mail('c', 'Carlos Ruiz', 'Photos from the trip', 95), mail('d', 'Sofía Torres', 'Tomorrow at 10?', 130),
+      ] }, presenceState: 'ok', presence: { availability: 'Available', activity: 'Available' }, canSetPresence: true });
+    }
+    // Files: two made-up transfers; sending only answers ok (the demo has no computer to receive them)
+    if (path === '/api/files') {
+      const t0 = now();
+      return json({ computer: 'DESKTOP', maxMb: 2048, items: [
+        { id: 'a1'.repeat(16), name: 'IMG_20261219_101500.jpg', size: 3_412_118, dir: 'in', at: t0 - 300_000, state: 'done', done: 3_412_118 },
+        { id: 'b2'.repeat(16), name: 'Invoice December.pdf', size: 248_301, dir: 'out', at: t0 - 1_800_000, state: 'sent', done: 248_301 },
+        { id: 'c3'.repeat(16), name: 'github.com', size: 0, dir: 'in', at: t0 - 3_600_000, state: 'link', done: 0 },
+      ] });
+    }
+    if (path.startsWith('/api/files/') && method === 'POST') return json({ ok: true, complete: true });
     // Teams: a made-up presence, a call on and two meetings; the buttons only answer ok (the demo has no computer)
     if (path === '/api/teams/action' && method === 'POST') return json({ ok: true });
     if (path === '/api/teams') {
