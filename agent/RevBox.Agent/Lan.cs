@@ -143,6 +143,11 @@ public static class Lan
         return extras.Concat(detected).ToList();
     }
 
+    /// <summary>An IPv4 address in Tailscale's range, 100.64.0.0/10.</summary>
+    public static bool IsTailscaleAddress(string address) =>
+        System.Net.IPAddress.TryParse(address, out var ip) && ip.AddressFamily == AddressFamily.InterNetwork
+        && ip.GetAddressBytes() is [100, >= 64 and <= 127, _, _];
+
     /// <summary>Addresses the phone can try: configured extras, then private LAN IPv4 addresses, then Tailscale (100.64.0.0/10).</summary>
     public static IReadOnlyList<string> Addresses(IEnumerable<string>? extraHosts = null)
     {
@@ -240,6 +245,9 @@ public static class Lan
         // the To Do widget: Microsoft To Do list names and open task titles, and ticking a task the phone was given (the
         // sign-in, /api/settings/mstodo, stays local and never reaches the phone)
         || path == "/api/mstodo" || path == "/api/mstodo/toggle"
+        // the Teams widget: presence, whether Teams uses the microphone and the next online meetings' titles, times and links,
+        // and pressing Teams' own call shortcuts or opening one of those meeting links (only while a Teams widget is on a page)
+        || path == "/api/teams" || path == "/api/teams/action"
         // the Gitea widget: the pull requests' repository, number, title, author and CI state (read-only; never the address
         // or the token)
         || path == "/api/gitea"

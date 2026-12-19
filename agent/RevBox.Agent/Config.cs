@@ -184,6 +184,10 @@ public sealed class AgentConfig
     public TrelloConfig Trello { get; set; } = new();
     /// <summary>Microsoft To Do for the To Do widget (off by default). The sign-in is kept in a file of its own, never in these settings, and never reaches the phone.</summary>
     public MsTodoConfig MsTodo { get; set; } = new();
+    /// <summary>Automatic pages for games, calls and music (off by default), made into page-switch rules by <see cref="AutoPages"/>.</summary>
+    public AutoPagesConfig AutoPages { get; set; } = new();
+    /// <summary>Alerts on the phone for a hot CPU or GPU and a nearly full disk (<see cref="PcAlerts"/>).</summary>
+    public PcAlertsConfig PcAlerts { get; set; } = new();
     /// <summary>The user's own Gitea server for the Gitea widget (off by default). The address and the access token stay on this computer.</summary>
     public GiteaConfig Gitea { get; set; } = new();
 
@@ -2497,6 +2501,8 @@ public sealed partial class ConfigStore(string path)
         c.Websites = WebsiteConfig.Normalized(c.Websites);
         c.Trello = TrelloConfig.Normalized(c.Trello);
         c.MsTodo = MsTodoConfig.Normalized(c.MsTodo);
+        c.AutoPages = AutoPagesConfig.Normalized(c.AutoPages);
+        c.PcAlerts = PcAlertsConfig.Normalized(c.PcAlerts);
         c.Gitea = GiteaConfig.Normalized(c.Gitea);
         c.Mail = MailConfig.Normalized(c.Mail);
         c.Jellyfin = JellyfinConfig.Normalized(c.Jellyfin);

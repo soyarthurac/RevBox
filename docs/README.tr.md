@@ -51,7 +51,7 @@ Windows, Linux ve macOS. Root, RevBox hesabı veya bulut hizmeti gerekmez.</p>
 <p align="center"><img src="hero-1.0.png" width="900" alt="Otomasyon, ana sayfa ve planlayıcı sayfalarını gösteren üç telefonda RevBox"><br>
 <sub>Demo verileriyle örnek düzenler.</sub></p>
 
-RevBox, tam ekran bir **Android uygulamasını** küçük bir **masaüstü ajanıyla** eşleştirir. Tarayıcı tabanlı görsel düzenleyicide panelinizi oluşturun: **167 widget**, **35 şablon**, çoklu sayfalar ve canlı önizleme. Birden fazla telefonu kendi düzenleriyle bağlayın veya tek bir telefonu eşleştirilmiş bilgisayarlar arasında değiştirin.
+RevBox, tam ekran bir **Android uygulamasını** küçük bir **masaüstü ajanıyla** eşleştirir. Tarayıcı tabanlı görsel düzenleyicide panelinizi oluşturun: **168 widget**, **35 şablon**, çoklu sayfalar ve canlı önizleme. Birden fazla telefonu kendi düzenleriyle bağlayın veya tek bir telefonu eşleştirilmiş bilgisayarlar arasında değiştirin.
 
 ## Neler yapabilirsiniz?
 

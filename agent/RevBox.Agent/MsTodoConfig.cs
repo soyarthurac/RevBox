@@ -13,6 +13,10 @@ public sealed partial class MsTodoConfig
     public bool Enabled { get; set; }
     /// <summary>The Application (client) ID of the user's own app registration: a GUID.</summary>
     public string? ClientId { get; set; }
+    /// <summary>Outlook through the same sign-in: the inbox's unread count and the calendar (Mail.Read, Calendars.Read). Off by default.</summary>
+    public bool Outlook { get; set; }
+    /// <summary>Teams presence for the Teams widget (Presence.Read). Off by default.</summary>
+    public bool Presence { get; set; }
 
     [GeneratedRegex("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", RegexOptions.CultureInvariant)]
     private static partial Regex ClientIdShape();

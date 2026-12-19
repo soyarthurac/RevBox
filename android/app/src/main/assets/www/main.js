@@ -31,6 +31,7 @@ import './widgets/slack.js';
 import './widgets/trello.js';
 import './widgets/mstodo.js';
 import './widgets/windows.js';
+import './widgets/teams.js';
 import './widgets/gitea.js';
 import './widgets/mail.js';
 import './widgets/klipper.js';
@@ -2393,6 +2394,9 @@ export function handleNotify(d) {
   // the computer's summary of notifications held back by its burst limit, in this phone's language
   if (d.source === 'computer' && Number.isInteger(d.more) && d.more > 0 && typeof d.app === 'string')
     d = { ...d, title: t('computerNotifications.more', { n: d.more, app: d.app }) };
+  // the computer's health alerts (a hot CPU or GPU, a nearly full disk), in this phone's language
+  if (d.alert === 'cpuTemp' || d.alert === 'gpuTemp' || d.alert === 'disk')
+    d = { ...d, title: t(`alert.${d.alert}.title`), text: t(`alert.${d.alert}`, { name: String(d.name ?? ''), v: Number(d.value) || 0 }) };
   // only the computer's own notifications carry a picture; a webhook's is not kept, so saved notes stay small
   const picture = d.source === 'computer' ? d.icon : null;
   toast(d.text || '', level, d.title || '', d.seconds || 5, null, notePic(picture, 'n-pic toast-pic'));
@@ -2874,7 +2878,7 @@ export function handleEvent(e) {
 }
 
 export const WIDGET_ICONS = { equalizer: '🎚️', phoneapps: '📱', camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', discord: '💬', 'discord-bar': '🔊', 'discord-chat': '🗨️', 'discord-pings': '📣', steam: '👥', 'steam-activity': '🔔', slack: '💼', bambu: '🖨️', klipper: '🖨️', octoprint: '🖨️', websites: '🌐', trello: '🗂️', mail: '✉️', jellyfin: '🎬', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', 'audio-devices': '🎧', clipboard: '📋', 'computer-time': '⌛', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', games: '🕹️', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙', 'hermes-office': '☿',
-  github: '🐙', gitea: '🍵', mstodo: '✅', windows: '🪟', 'github-stars': '⭐', processes: '⚙️', shortcuts: '🎛️', button: '🔘', worldclock: '🌍', calendar: '📅', pomodoro: '🍅', focushistory: '📈', countdown: '⏳', note: '📝', command: '💻', 'ha-voice': '🎙️',
+  github: '🐙', gitea: '🍵', mstodo: '✅', teams: '👥', windows: '🪟', 'github-stars': '⭐', processes: '⚙️', shortcuts: '🎛️', button: '🔘', worldclock: '🌍', calendar: '📅', pomodoro: '🍅', focushistory: '📈', countdown: '⏳', note: '📝', command: '💻', 'ha-voice': '🎙️',
   push: '📡', mqtt: '🛰️', inbox: '📬', label: '🔤', analog: '🕰️', progress: '📆', stopwatch: '⏱️', timer: '⏲️', alarm: '⏰', counter: '🔢', pet: '💧', breathe: '🫁', quote: '💬',
   checklist: '✅', battery: '🔋', topprocs: '🔥', quotaring: '🎯', volume: '🔊', sun: '🌅', air: '🍃', 'prayer-times': '🕌', hackernews: '📰', hadash: '🏡', feeds: '🗞️', photos: '🖼️', exchange: '💱', crypto: '🪙', image: '🖼️', pcswitch: '🖥️', pagebuttons: '🧭', 'plex-queue': '🎛️', 'phone-queue': '🎛️', 'plex-playlists': '🎶', 'spotify-library': '🎶' };
 

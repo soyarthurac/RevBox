@@ -48,3 +48,27 @@ There is no client secret: the agent signs in with the device code flow, like a 
   app's access at <https://account.live.com/consent/Manage> (personal accounts) or
   <https://myapps.microsoft.com> (work or school).
 - Work or school accounts may need an administrator to allow the app.
+
+## Outlook and Teams (same sign-in)
+
+The same app registration and sign-in can also bring Outlook and Teams to the panel. Both are off by default.
+
+1. In the app registration › **API permissions** › **Add a permission** › **Microsoft Graph** › **Delegated
+   permissions**, also tick **Mail.Read** and **Calendars.Read** (for Outlook) and **Presence.Read** (for Teams), and
+   click **Add permissions**.
+2. A work or school account whose organization does not let users allow apps themselves needs an administrator once:
+   **Enterprise applications** › your app › **Permissions** › **Grant admin consent for …** (or the same button on the
+   **API permissions** page). The sign-in otherwise ends with "Need admin approval".
+3. In RevBox (Settings › General › Microsoft To Do) turn on **Outlook** and/or **Teams presence**, click **Save**, then
+   **Sign in** again: the status says *Sign in again* until Microsoft has granted the new permissions.
+
+What you get:
+
+- **Mail widget**: an account named **Outlook** with the inbox's unread count. Only the count is read, never a message.
+- **Calendar widgets** (Agenda, Next event…): a calendar named **Outlook** with the next two weeks, each Teams meeting
+  with its **Join** button. Read every 2 minutes.
+- **Teams widget** (Web & data): your presence (every 30 seconds while the widget is on a page), whether a call is on,
+  buttons for the call and the next online meetings. The buttons press Teams' own shortcuts on the computer (Windows):
+  Ctrl+Shift+M microphone, Ctrl+Shift+O camera, Ctrl+Shift+K raise hand, Ctrl+Shift+H leave. Teams is brought to the
+  front for a moment and the window you were using gets the front back. Microsoft retired Teams' local third-party API in
+  2026, so the buttons cannot show whether the microphone is muted.

@@ -713,6 +713,14 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   .grid2 { grid-template-columns: 1fr; }
   .deck { --cols: 3 !important; }
 }
+
+/* Shortcut grid picker: the chosen keys in order */
+.sc-pick .sc-list { display: flex; flex-direction: column; gap: 4px; }
+.sc-pick .sc-row { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: grab; }
+.sc-pick .sc-row.dragging { opacity: .5; } .sc-pick .sc-row.over { border-color: var(--accent); }
+.sc-pick .sc-grip { color: var(--muted); letter-spacing: -2px; user-select: none; }
+.sc-pick .sc-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-pick select { flex: 1; min-width: 160px; }
 /* ---------------------------------------------------------------- RevBox look: admin dashboard */
 /* A soft canvas, a floating top bar and side menu as cards, cards with a light shadow, RevBox's blue accent with a
    blue-to-cyan gradient on the open item (the logo's colours) and tonal (tinted) secondary buttons. Dark mode keeps the same layers on a slate background. */
@@ -740,6 +748,11 @@ header h1 { font-weight: 700; }
 .pill.on i { box-shadow: none; }
 /* side menu: a white column */
 .layout { padding-top: 0; }
+/* the side menu sits against the left edge, lined up with the top bar's left end (its inset), as a full-height column */
+@media (min-width: 801px) {
+  .layout { max-width: none; margin: 0; padding-left: 12px; padding-right: 28px; }
+  #nav { height: calc(100vh - var(--hdr-h, 61px) - 12px); max-height: none; }
+}
 #nav { background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 12px; }
 nav a, .idx-rest a { color: var(--text); border: 0; border-radius: var(--r-md); }
 nav a:hover, .idx-rest a:hover { background: color-mix(in srgb, var(--muted) 12%, transparent); }
@@ -876,6 +889,25 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
       <div class="card">
         <h3 data-i18n="s.rules.add">Add a rule</h3>
         <div class="presets" id="rulePresets"></div>
+      </div>
+      <div class="card" id="autoPagesCard">
+        <h3 data-i18n="s.autoPages.title">Automatic pages</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" id="autoPagesOn" aria-labelledby="autoPagesOnLabel"><span></span></label> <span id="autoPagesOnLabel" data-i18n="s.autoPages.enable">Turn to a page by what you are doing on the computer</span></div>
+        <p class="hint" style="margin:0 0 10px" data-i18n="s.autoPages.hint">Off by default. While a game is played (Games Hub), during a Teams or Zoom call, or while Spotify plays, the phone shows the page you choose here, and goes back when it ends. A call wins over a game, a game over music.</p>
+        <div class="row" style="gap:12px;flex-wrap:wrap">
+          <div class="field" style="flex:1;min-width:160px"><label for="autoPagesGames" data-i18n="s.autoPages.games">Game page</label><select id="autoPagesGames"></select></div>
+          <div class="field" style="flex:1;min-width:160px"><label for="autoPagesMeetings" data-i18n="s.autoPages.meetings">Call page (Teams, Zoom)</label><select id="autoPagesMeetings"></select></div>
+          <div class="field" style="flex:1;min-width:160px"><label for="autoPagesMusic" data-i18n="s.autoPages.music">Music page (Spotify)</label><select id="autoPagesMusic"></select></div>
+        </div>
+      </div>
+      <div class="card" id="pcAlertsCard">
+        <h3 data-i18n="s.pcAlerts.title">Computer alerts</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="pcAlerts.enabled" aria-labelledby="pcAlertsOnLabel"><span></span></label> <span id="pcAlertsOnLabel" data-i18n="s.pcAlerts.enable">Warn on the phone (it vibrates) when the computer runs hot or a disk is nearly full</span></div>
+        <div class="row" style="gap:12px;flex-wrap:wrap">
+          <div class="field" style="flex:1;min-width:140px"><label for="pcAlertsCpu" data-i18n="s.pcAlerts.cpu">CPU at or above (°C)</label><input id="pcAlertsCpu" type="number" min="50" max="110" step="1" data-bind="pcAlerts.cpuTemp" data-type="num"></div>
+          <div class="field" style="flex:1;min-width:140px"><label for="pcAlertsGpu" data-i18n="s.pcAlerts.gpu">GPU at or above (°C)</label><input id="pcAlertsGpu" type="number" min="50" max="110" step="1" data-bind="pcAlerts.gpuTemp" data-type="num"></div>
+          <div class="field" style="flex:1;min-width:140px"><label for="pcAlertsDisk" data-i18n="s.pcAlerts.disk">Disk full at or above (%)</label><input id="pcAlertsDisk" type="number" min="50" max="100" step="1" data-bind="pcAlerts.diskPercent" data-type="num"></div>
+        </div>
       </div>
       <div class="card row" style="gap:10px;align-items:center">
         <span id="rulesPausedState" class="hint" style="flex:1" data-i18n="s.rules.countdown">Page switches count down on the phone and wait while you use it (General › Page switching).</span>
@@ -1147,6 +1179,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="msTodo.enabled" aria-labelledby="msTodoEnabledLabel"><span></span></label> <span id="msTodoEnabledLabel" data-i18n="s.mstodo.enable">Connect Microsoft To Do (for the To Do widget)</span></div>
         <p class="hint" style="margin:0 0 12px" data-i18n="s.mstodo.hint">The agent reads your lists and their open tasks every 2 minutes, only while a To Do widget is on a page, and marks a task completed when you tap it on the phone. Register a free app of your own in Microsoft Entra, paste its Application (client) ID here, click Save, then Sign in. The sign-in stays on this computer: it never reaches the phone, this page or the log. Step by step: docs/MSTODO.md.</p>
         <div class="field"><label for="msTodoClientId" data-i18n="s.mstodo.clientId">Application (client) ID</label><input id="msTodoClientId" type="text" data-bind="msTodo.clientId" placeholder="00000000-0000-0000-0000-000000000000" spellcheck="false" autocomplete="off"></div>
+        <div class="row" style="margin:12px 0 4px"><label class="switch"><input type="checkbox" data-bind="msTodo.outlook" aria-labelledby="msTodoOutlookLabel"><span></span></label> <span id="msTodoOutlookLabel" data-i18n="s.m365.outlook">Outlook: unread mail and calendar, with the same sign-in</span></div>
+        <div class="row" style="margin:4px 0"><label class="switch"><input type="checkbox" data-bind="msTodo.presence" aria-labelledby="msTodoPresenceLabel"><span></span></label> <span id="msTodoPresenceLabel" data-i18n="s.m365.presence">Teams presence (for the Teams widget)</span></div>
+        <p class="hint" style="margin:4px 0 0" data-i18n="s.m365.hint">Outlook adds an "Outlook" account to the Mail widget (the inbox's unread count, never a message) and an "Outlook" calendar to the calendar widgets, with a Join button for Teams meetings. After turning one on, click Save and Sign in again so Microsoft asks for the new permission. A work account may need an administrator to allow it once (docs/MSTODO.md).</p>
         <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" type="button" id="msTodoSignIn" data-i18n="s.mstodo.signIn">Sign in</button><button class="btn" type="button" id="msTodoSignOut" data-i18n="s.mstodo.signOut" hidden>Sign out</button><span id="msTodoStatus" class="hint" aria-live="polite"></span></div>
         <p id="msTodoCode" class="hint" style="margin:8px 0 0" hidden></p>
       </div>
@@ -1813,6 +1848,8 @@ codex</pre>
           <span style="color:var(--warn);font-size:13px;flex:1 1 20em" data-i18n="s.wifi.fwBlocked">Windows Firewall may block the phone on public networks. Allow RevBox on public and private networks (Windows asks once for permission).</span>
           <button class="btn" id="lanFirewallAllow" data-i18n="s.wifi.fwAllow">Allow in Windows Firewall</button>
         </div>
+        <!-- Tailscale: the phone reaches this computer away from home through this computer's Tailscale address -->
+        <p class="hint" id="lanTailscale" style="margin:10px 0 0"></p>
         <!-- the browser panel (#41): the panel in any browser on the Wi-Fi port, paired with a code (see BrowserPanel.cs) -->
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
           <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" id="lanBrowserPanel" data-bind="lan.browserPanel"><span></span></label> <span data-i18n="s.browser.enable">Browser panel: open this panel in a browser on another device</span></div>
@@ -4176,16 +4213,61 @@ function optionField(w, o, onValChange, stack) {
     }
     case 'steam-games': return steamGamesEditor(w, o, set);
     case 'plex-playlists': return plexPlaylistsEditor(w, o, set);
-    case 'shortcuts': {
-      const cur = () => { const x = optVal(w, o); return Array.isArray(x) ? x : []; };
-      return field(h('div', { class: 'opts' }, ...cfg.shortcuts.map((s) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: cur().includes(s.id), onchange: (e) => {
-        set(o.key, cfg.shortcuts.map((x) => x.id).filter((id) => (id === s.id ? e.target.checked : cur().includes(id))));
-      } }), rich(`${s.icon} ${s.label || s.id}`)))));
-    }
+    case 'shortcuts': return shortcutsPicker(w, o, set, field);
     default:
       return field(h('input', { type: 'text', value: v ?? '', oninput: (e) => set(o.key, e.target.value) }),
         w.type === 'push' && o.key === 'key' ? h('span', { class: 'hint' }, t('s.js.pushHint')) : null);
   }
+}
+
+// Shortcut grid: the chosen keys in the order the phone shows them. Drag a row (or use the arrows) to reorder, pick more
+// from the list, remove one, or open it in Shortcuts to change its icon, label, colour and command. None chosen = every key.
+function shortcutsPicker(w, o, set, field) {
+  const cur = () => { const x = optVal(w, o); return Array.isArray(x) ? x.filter((id) => cfg.shortcuts.some((s) => s.id === id)) : []; };
+  const byId = (id) => cfg.shortcuts.find((s) => s.id === id);
+  const box = h('div', { class: 'sc-pick' });
+  const edit = (id) => {
+    const i = cfg.shortcuts.findIndex((s) => s.id === id);
+    if (i < 0) return;
+    selKey = i;
+    location.hash = '#shortcuts';
+    renderDeck();
+  };
+  const draw = () => {
+    const ids = cur();
+    const save = (next) => { set(o.key, next); draw(); };
+    const rows = ids.map((id, i) => {
+      const s = byId(id);
+      const row = h('div', { class: 'sc-row', draggable: 'true', 'data-i': i, title: t('s.sc.drag') },
+        h('span', { class: 'sc-grip', 'aria-hidden': 'true' }, '⋮⋮'),
+        h('span', { class: 'sc-name' }, rich(`${s.icon || '🔘'} ${s.label || s.id}`)),
+        h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.js.earlier'), title: t('s.js.earlier'), disabled: i === 0,
+          onclick: () => { const n = [...ids]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; save(n); } }, '↑'),
+        h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.js.later'), title: t('s.js.later'), disabled: i === ids.length - 1,
+          onclick: () => { const n = [...ids]; [n[i + 1], n[i]] = [n[i], n[i + 1]]; save(n); } }, '↓'),
+        h('button', { type: 'button', class: 'btn sm', onclick: () => edit(id) }, t('s.sc.edit')),
+        h('button', { type: 'button', class: 'btn sm danger', 'aria-label': t('s.sc.remove'), title: t('s.sc.remove'),
+          onclick: () => save(ids.filter((x) => x !== id)) }, '✕'));
+      const order = [...ids];
+      dragSort(row, order, () => save(order));
+      return row;
+    });
+    const rest = cfg.shortcuts.filter((s) => !ids.includes(s.id));
+    const pick = h('select', { 'aria-label': t('s.sc.add'), onchange: (e) => {
+      const v = e.target.value;
+      if (v === '*') save([...ids, ...rest.map((s) => s.id)]);
+      else if (v) save([...ids, v]);
+    } }, h('option', { value: '' }, t('s.sc.add')),
+      ...rest.map((s) => h('option', { value: s.id }, `${s.icon || ''} ${s.label || s.id}`.trim())),
+      rest.length > 1 ? h('option', { value: '*' }, t('s.sc.addAll')) : null);
+    pick.disabled = !rest.length;
+    box.replaceChildren(
+      ids.length ? h('div', { class: 'sc-list' }, ...rows) : h('p', { class: 'hint', style: { margin: '0 0 6px' } }, t('s.sc.all')),
+      h('div', { class: 'row', style: { gap: '8px', marginTop: '6px', flexWrap: 'wrap' } }, pick,
+        ids.length ? h('button', { type: 'button', class: 'btn sm', onclick: () => save([]) }, t('s.sc.showAll')) : null));
+  };
+  draw();
+  return field(box);
 }
 
 // Steam library: tick the favorite games, read from Steam's files on this computer when the editor opens. They come
@@ -5500,10 +5582,25 @@ async function msTodoRequest(path = '', method = 'GET') {
   if (!r.ok) throw new Error(j.error || t('s.couldNotSave'));
   return j;
 }
+// Automatic pages: the switch and a page for games, calls and music (empty = none), saved as page ids
+function renderAutoPages() {
+  const a = cfg.autoPages;
+  $('autoPagesOn').checked = !!a.enabled;
+  $('autoPagesOn').onchange = (e) => { a.enabled = e.target.checked; renderAutoPages(); changed(); };
+  for (const [id, key] of [['autoPagesGames', 'games'], ['autoPagesMeetings', 'meetings'], ['autoPagesMusic', 'music']]) {
+    const sel = $(id);
+    sel.replaceChildren(h('option', { value: '' }, t('s.autoPages.none')),
+      ...cfg.pages.filter((p) => p.id && !p.subPage).map((p) => h('option', { value: p.id }, p.title || '(untitled)')));
+    sel.value = cfg.pages.some((p) => p.id === a[key]) ? a[key] : '';
+    sel.disabled = !a.enabled;
+    sel.onchange = () => { a[key] = sel.value || null; changed(); };
+  }
+}
 function renderMsTodo(state) {
   const s = state && typeof state.state === 'string' ? state : { state: 'signedOut' };
-  $('msTodoSignOut').hidden = s.state !== 'signedIn';
-  $('msTodoStatus').textContent = s.state === 'signedIn' ? t('s.mstodo.signedIn') : s.state === 'waiting' ? t('s.mstodo.waiting')
+  $('msTodoSignOut').hidden = s.state !== 'signedIn' && s.state !== 'moreAccess';
+  $('msTodoStatus').textContent = s.state === 'signedIn' ? t('s.mstodo.signedIn') : s.state === 'moreAccess' ? t('s.m365.moreAccess')
+    : s.state === 'waiting' ? t('s.mstodo.waiting')
     : s.state === 'error' ? (s.error || '') : t('s.mstodo.signedOut');
   const code = $('msTodoCode');
   code.hidden = !(s.state === 'waiting' && s.userCode);
@@ -8372,6 +8469,7 @@ function bindForm() {
   renderSlack();
   renderTrello();
   refreshMsTodo();
+  renderAutoPages();
   renderGitea();
   renderOllamaKey();
   renderZaiKey();
@@ -8445,6 +8543,12 @@ function renderLanStatus() {
     : lanInfo.active ? t('s.wifi.listening', { port: lanInfo.port }) : t('s.wifi.restartToListen');
   const fw = $('lanFirewall');
   if (fw) fw.hidden = !(want && lanInfo.active && lanInfo.firewall === false);
+  const ts = $('lanTailscale');
+  if (ts) {
+    ts.replaceChildren();
+    if (lanInfo.tailscale) ts.append(t('s.wifi.tsOn', { address: lanInfo.tailscale }));
+    else ts.append(t('s.wifi.tsOff') + ' ', h('a', { href: 'https://tailscale.com/download', target: '_blank', rel: 'noopener' }, 'tailscale.com/download'));
+  }
 }
 
 // Settings › General › Games Hub: the FPS row shows while Windows refuses the frame events
@@ -8659,7 +8763,9 @@ function fillDefaults() {
   cfg.steam ??= { enabled: false };
   cfg.slack ??= { enabled: false };
   cfg.trello ??= { enabled: false };
-  cfg.msTodo ??= { enabled: false, clientId: null };
+  cfg.msTodo ??= { enabled: false, clientId: null, outlook: false, presence: false };
+  cfg.autoPages ??= { enabled: false, games: null, meetings: null, music: null };
+  cfg.pcAlerts ??= { enabled: true, cpuTemp: 90, gpuTemp: 85, diskPercent: 95 };
   cfg.gitea ??= { enabled: false };
   cfg.ollama ??= {};
   cfg.zai ??= {};

@@ -7,12 +7,12 @@
 <meta name="description" content="Turn an old Android phone into a desk panel for your computer. Try the panel and the layout editor in your browser.">
 <link rel="icon" href="favicon.ico">
 <style>
-:root { --bg: #07090d; --panel: #10141b; --line: #232a35; --text: #eef2f6; --muted: #8a94a3; --accent: #2dd4bf; color-scheme: dark; }
+:root { --bg: #07090d; --panel: #10141b; --line: #232a35; --text: #eef2f6; --muted: #8a94a3; --accent: #2979ff; --accent-2: #00b8f0; color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 body {
   background:
-    radial-gradient(45% 50% at 50% 28%, rgba(45, 212, 191, .14), transparent 70%),
-    radial-gradient(40% 50% at 12% 70%, rgba(167, 139, 250, .12), transparent 70%),
+    radial-gradient(45% 50% at 50% 28%, rgba(41, 121, 255, .18), transparent 70%),
+    radial-gradient(40% 50% at 12% 70%, rgba(0, 184, 240, .12), transparent 70%),
     radial-gradient(40% 50% at 88% 60%, rgba(244, 114, 182, .09), transparent 70%), var(--bg);
   color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh;
 }
@@ -38,7 +38,10 @@ header .gh:hover { border-color: var(--accent); }
   padding: 9px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
 }
 .controls button:hover, .controls a:hover { border-color: var(--accent); }
-.controls .primary { background: var(--accent); color: #062b26; border-color: transparent; font-weight: 600; }
+.controls .primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; font-weight: 600; }
+.themes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.themes button { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.themes button.on, .themes button:hover { border-color: var(--accent); background: rgba(41, 121, 255, .16); }
 .hint { text-align: center; color: var(--muted); font-size: 13px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 40px; }
@@ -65,7 +68,7 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
   </header>
   <p class="lead">Turn an old Android phone into a <b>desk panel for your computer</b> (Windows, Linux or macOS): {{widgets}} widgets, a visual layout editor,
     AI coding sessions and quotas, music, a Control Deck, webhooks and rules. This is the real panel of RevBox {{version}} running in your browser
-    with made-up data — swipe it, tap it.</p>
+    with made-up data — swipe it, tap it, and try the themes below it.</p>
 
   <div class="stage"><div class="phone"><div class="screen"><iframe id="panel" src="panel/" title="RevBox panel"></iframe></div></div></div>
 
@@ -76,6 +79,11 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
     <button id="notify">🔔 Send a notification</button>
     <button id="approval">✳ Claude asks for permission</button>
     <a class="primary" href="settings/#pages" target="_blank" rel="noopener">✎ Open the layout editor ↗</a>
+  </div>
+  <div class="themes" id="themes" aria-label="Theme">
+    <button data-theme="revbox" class="on">RevBox</button><button data-theme="win11">Windows 11</button><button data-theme="macos">macOS</button>
+    <button data-theme="liquidglass">Liquid Glass</button><button data-theme="oneui">One UI</button><button data-theme="harmonyos">HarmonyOS</button>
+    <button data-theme="hyperos">HyperOS</button><button data-theme="amoled">AMOLED</button><button data-theme="white">White</button>
   </div>
   <p class="hint">Changes you make in the layout editor show up here right away. Everything stays in your browser.</p>
 
@@ -95,16 +103,7 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
       <a href="https://github.com/soyarthurac/RevBox/releases/latest">release</a>.</p>
   </div>
 
-  <section class="policy" id="code-signing-policy">
-    <h2>Code signing policy</h2>
-    <p>Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
-    <ul>
-      <li>The Windows agent (<code>RevBoxAgent.exe</code>) is built from the <a href="https://github.com/soyarthurac/RevBox">source repository</a> on GitHub Actions and every signing request is approved by hand. SignPath Foundation accepted the project and test signing works; releases stay unsigned until its release certificate is issued.</li>
-      <li>Committers and reviewers: <a href="https://github.com/soyarthurac">soyarthurac</a>. Approvers: <a href="https://github.com/soyarthurac">soyarthurac</a>.</li>
-      <li>Privacy: RevBox has no accounts and no telemetry. The <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">privacy policy</a> lists every connection it makes.</li>
-    </ul>
-  </section>
-  <footer>RevBox {{version}} · MIT licensed · <a href="https://github.com/soyarthurac/RevBox">github.com/soyarthurac/RevBox</a> · <a href="https://github.com/soyarthurac/RevBox/blob/main/CHANGELOG.md">changelog</a> · <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">privacy</a> · <a href="#code-signing-policy">code signing policy</a></footer>
+  <footer>RevBox {{version}} · MIT licensed · <a href="https://github.com/soyarthurac/RevBox">github.com/soyarthurac/RevBox</a> · <a href="https://github.com/soyarthurac/RevBox/blob/main/CHANGELOG.md">changelog</a> · <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">privacy</a></footer>
 </div>
 
 <script>
@@ -114,6 +113,10 @@ const fit = () => { frame.style.transform = `scale(${screen.clientWidth / 780})`
 new ResizeObserver(fit).observe(screen);
 fit();
 const panel = () => frame.contentWindow;
+for (const b of document.querySelectorAll('#themes button')) b.onclick = () => {
+  document.querySelectorAll('#themes button').forEach((x) => x.classList.toggle('on', x === b));
+  frame.src = 'panel/?theme=' + encodeURIComponent(b.dataset.theme);
+};
 document.getElementById('prev').onclick = () => panel().onAndroidKey?.('prev');
 document.getElementById('next').onclick = () => panel().onAndroidKey?.('next');
 document.getElementById('overview').onclick = () => panel().openOverview?.();

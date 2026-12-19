@@ -41,7 +41,17 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
   };
 
+  // the landing page's theme buttons open the panel as panel/?theme=win11 (one of the panel's themes)
+  const THEME_PARAM = (() => { try { return new URLSearchParams(location.search).get('theme'); } catch (_) { return null; } })();
+  const DEMO_THEMES = ['revbox', 'win11', 'macos', 'liquidglass', 'oneui', 'harmonyos', 'hyperos', 'amoled', 'midnight', 'white', 'nord', 'ocean', 'neon'];
+
   async function loadConfig() {
+    const c = await loadStoredConfig();
+    if (THEME_PARAM && DEMO_THEMES.includes(THEME_PARAM) && c.display) c.display.theme = THEME_PARAM;
+    return c;
+  }
+
+  async function loadStoredConfig() {
     let c = store.get('pb-demo-config', null);
     if (c) return c;
     const { templates, widgets } = await loadCatalog();
@@ -68,7 +78,7 @@
       deviceSerial: null, adbPath: null,
       weather: { city: 'Tallinn', lat: 59.437, lon: 24.745, unit: 'celsius', model: '' },
       night: { enabled: false, start: '00:30', end: '07:30', brightness: 0.02 },
-      display: { appearance: null, showSeconds: true, hour12: false, idleReturnSec: 0, vibrate: true, confirmHighRiskSecondTap: true, volumeKeys: true, orientation: 'landscape', theme: 'default', eInk: false, accent: '#2dd4bf',
+      display: { appearance: null, showSeconds: true, hour12: false, idleReturnSec: 0, vibrate: true, confirmHighRiskSecondTap: true, volumeKeys: true, orientation: 'landscape', theme: 'revbox', eInk: false, accent: '#2979ff',
         pixelShift: false, idleDimMin: 0,
         artTint: true, autoBrightness: false, nightWhenDark: false, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, pin: false, homeScreen: false, keepAwake: true, openOnConnect: true, followComputerLock: false,
         homePage: null, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30 },
@@ -1287,6 +1297,15 @@
         { id: 'l2'.repeat(8), name: 'Work', kind: 'none', tasks: [task('d', 'Review the release notes', d(1), true), task('e', 'Update the roadmap')] },
         { id: 'l3'.repeat(8), name: 'Groceries', kind: 'none', tasks: [task('f', 'Milk'), task('g', 'Bread'), task('h', 'Coffee')] },
       ] } });
+    }
+    // Teams: a made-up presence, a call on and two meetings; the buttons only answer ok (the demo has no computer)
+    if (path === '/api/teams/action' && method === 'POST') return json({ ok: true });
+    if (path === '/api/teams') {
+      const t0 = now();
+      return json({ supported: true, running: true, inCall: true, presenceState: 'ok', presence: { availability: 'Busy', activity: 'InACall' }, meetings: [
+        { title: 'Weekly sync', start: t0 - 600_000, end: t0 + 1_200_000, join: 'https://teams.microsoft.com/l/meetup-join/demo1', now: true },
+        { title: 'Design review', start: t0 + 2_700_000, end: t0 + 4_500_000, join: 'https://teams.microsoft.com/l/meetup-join/demo2', now: false },
+      ] });
     }
     // Gitea: made-up pull requests (two waiting for a review, two of the user's own with a CI state)
     if (path === '/api/gitea') {

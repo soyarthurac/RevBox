@@ -88,7 +88,8 @@ public sealed class RuleEngine(ConfigStore config, PushStore push, SessionMonito
 
     internal void Evaluate() // internal: the tests drive it directly
     {
-        var all = config.Get().Rules;
+        var cfg = config.Get();
+        var all = cfg.Rules.Concat(AutoPages.Rules(cfg)).ToList(); // the user's rules and the automatic pages
         foreach (var r in all)
             if (r.LoadProblem is { } problem && _reported.Add(problem)) log.LogWarning("rules: {Problem}; the rule is turned off", problem);
         var rules = all.Where(r => r.Enabled).ToList();

@@ -31,14 +31,20 @@ public sealed record CalendarSnapshot(IReadOnlyList<CalendarEvent> Events, long 
 /// Recurring events are expanded for the usual rules (daily / weekly / monthly / yearly, INTERVAL, COUNT, UNTIL,
 /// BYDAY, EXDATE, moved occurrences via RECURRENCE-ID).
 /// </summary>
-public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor> log, IMacCalendars? mac = null) : BackgroundService
+public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor> log, IMacCalendars? mac = null, Microsoft365? outlook = null) : BackgroundService
 {
     private const int DaysAhead = 14;
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
     private volatile CalendarSnapshot _snap = new([], 0, []);
     private string _sourcesKey = "";
 
-    public CalendarSnapshot Snapshot() => _snap;
+    /// <summary>The feeds' events, with the Outlook calendar of the Microsoft sign-in (<see cref="Microsoft365"/>) when it is on.</summary>
+    public CalendarSnapshot Snapshot()
+    {
+        var snap = _snap;
+        if (outlook?.Events is not { Count: > 0 } extra) return snap;
+        return snap with { Events = snap.Events.Concat(extra).OrderBy(e => e.Start).ThenBy(e => e.Title).ToList() };
+    }
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -129,7 +135,7 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
     /// </summary>
     public string? OpenJoin(string? link)
     {
-        if (string.IsNullOrEmpty(link) || !_snap.Events.Any(e => e.Join == link) || !Uri.TryCreate(link, UriKind.Absolute, out var uri))
+        if (string.IsNullOrEmpty(link) || !Snapshot().Events.Any(e => e.Join == link) || !Uri.TryCreate(link, UriKind.Absolute, out var uri))
             return "That meeting is no longer in the calendar";
         try { Opener(uri); }
         catch (Exception ex) { log.LogWarning("calendar: could not open a meeting link: {Msg}", ex.GetType().Name); return "Could not open the meeting on the computer"; }
@@ -149,7 +155,7 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
     public CalendarEvent? Current(string[] names)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        return _snap.Events.FirstOrDefault(e => !e.AllDay && e.Start <= now && e.End > now
+        return Snapshot().Events.FirstOrDefault(e => !e.AllDay && e.Start <= now && e.End > now
             && (names.Length == 0 || names.Any(n => e.Title.Contains(n, StringComparison.OrdinalIgnoreCase))));
     }
 
@@ -158,7 +164,7 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
     /// and any other starting at the same time. Empty when none.
     /// </summary>
     public IReadOnlyList<CalendarEvent> StartingSoon(string[] names, int minutes) =>
-        StartingNext(_snap.Events, names, minutes, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        StartingNext(Snapshot().Events, names, minutes, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
 
     /// <summary>
     /// From <paramref name="minutes"/> before an event's start until the start itself, so a rule acts when the window
