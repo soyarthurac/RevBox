@@ -537,7 +537,20 @@ Last updated: 2026-11-26 (RevBox 0.9.30).
   including a password manager that doesn't, is **not** recognised, so its passwords show too. A tap puts a text back
   on the computer's clipboard, and also pastes it into the window in front (Ctrl+V) only when that widget's own
   **paste** option is on, also off by default. Turning the option off, or removing or disabling the widget or its page,
-  stops recording and clears the list; **Clear** on the widget clears it at once.
+  stops recording and clears the list; **Clear** on the widget clears it at once. Since 1.0.1 copied pictures
+  (screenshots, images) are kept the same way: the last 5, as PNG in memory only (at most 8 MB each), sent only to a
+  phone whose pages show such a widget, which fetches each picture by its number.
+- **Recording a macro** (Windows; Settings › Shortcuts › a macro › **Record**, 1.0.1): only between Record and Stop
+  (two minutes at most), the agent watches this computer's keyboard and mouse through Windows' low-level hooks and
+  turns the keys and click positions into macro steps shown in the editor. Keys typed meanwhile, passwords included,
+  become steps. Nothing is kept outside the steps you save, nothing is logged, and only the settings page on this
+  computer can start a recording (it is not reachable over the LAN).
+- **Wi-Fi network rule** (1.0.1): only while a rule uses *the computer is on the Wi-Fi network*, or the Rules page
+  shows its hint, the agent reads the name of the computer's Wi-Fi network with the system's own tool (`netsh`,
+  `nmcli` or `ipconfig`) at most every 15 seconds. The name stays in memory and is never sent to the phone or elsewhere.
+- **Share a page by QR** (1.0.1): the code is the page itself (its widgets and their options, deflated); nothing is
+  uploaded. Whoever gets the code gets the page, so check widgets that hold addresses or keys before sharing.
+- **OpenRGB** (1.0.1): the *RGB lights* shortcut talks only to OpenRGB's SDK server on 127.0.0.1.
 - **Computer time** (Windows only, off by default; **Settings › General › Computer time**): while it is on, the agent
   looks every 5 seconds at which program's window is in front and adds up the time, unless the computer is idle,
   locked or was asleep. It keeps each program's process name, its display name and its seconds per day in

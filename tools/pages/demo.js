@@ -1678,10 +1678,16 @@
       { name: 'Wi-Fi', description: 'Intel(R) Wi-Fi 6E AX211 160MHz', auto: true }, { name: 'WireGuard', description: 'WireGuard Tunnel', auto: false }]);
     // ClipboardHistory: the demo plays a widget whose "Remember" option is on, with a few copies
     // (kept between calls, so Clear empties it until the page is loaded again)
+    // a copied picture of the list (1.0.1): a made-up screenshot
+    if (path.startsWith('/api/clipboard/image/')) {
+      return new Response('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#1e293b"/><rect x="8" y="8" width="60" height="74" rx="4" fill="#2979ff"/><rect x="76" y="8" width="76" height="34" rx="4" fill="#22c55e"/><rect x="76" y="48" width="76" height="34" rx="4" fill="#f59e0b"/></svg>',
+        { headers: { 'Content-Type': 'image/svg+xml' } });
+    }
     if (path === '/api/clipboard' && method === 'GET') {
       if (!demoClipboard) {
         const n = Date.now();
         demoClipboard = [
+          { id: 4, text: '', chars: 0, at: n - 15e3, image: true, width: 1280, height: 720 },
           { id: 3, text: 'git push origin feature/login', chars: 29, at: n - 40e3 },
           { id: 2, text: 'https://example.com/docs/getting-started', chars: 40, at: n - 6 * 60e3 },
           { id: 1, text: 'Meeting moved to 15:30, same room.', chars: 34, at: n - 52 * 60e3 }];
@@ -1848,6 +1854,8 @@
       return json({ ok: true });
     }
     if (path === '/api/work') return json(work());
+    // App in front: the demo's editor, with a CPU that moves a little on each poll
+    if (path === '/api/procs/front') return json({ supported: true, name: 'Code', title: 'Visual Studio Code', count: 9, cpu: +(4 + Math.random() * 6).toFixed(1), memMb: 1180 + Math.round(Math.random() * 40), ioKbps: +(30 + Math.random() * 90).toFixed(1), hasIcon: false });
     if (path === '/api/procs') return json(procs(q.get('group') === 'app'));
     if (path === '/api/procs/detail') return json(procDetail(q.get('name'), q.get('group') === 'app'));
     if (path.startsWith('/api/widget/')) return json({ output: String(3 + Math.floor(Math.random() * 3)), at: now() - 8000, ok: true, running: false, durationMs: 412 });

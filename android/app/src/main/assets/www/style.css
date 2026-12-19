@@ -4027,6 +4027,7 @@ body[data-theme="white"] .md-due, body[data-theme="white"] .fl-error .fl-meta { 
 body[data-theme="white"] .fl-up { color: var(--info); }
 
 /* App in front (1.0.1) */
+.w-frontapp { padding: 10px 12px; display: flex; flex-direction: column; min-height: 0; }
 .fa-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .fa-icon { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 9px; background: rgba(255, 255, 255, .07); overflow: hidden; }
 .fa-icon img { width: 26px; height: 26px; object-fit: contain; }
@@ -4038,6 +4039,6 @@ body[data-theme="white"] .fl-up { color: var(--info); }
 .fa-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, .05); }
 .fa-cell small { color: var(--muted); font-size: 10.5px; }
 .fa-cell b { font-size: 15px; white-space: nowrap; }
-.fa-chart { flex: 1; min-height: 18px; display: flex; align-items: flex-end; gap: 2px; margin-top: 8px; }
-.fa-chart i { flex: 1; background: var(--accent, #4c8dff); border-radius: 2px 2px 0 0; opacity: .75; }
+.fa-chart { flex: 1 1 auto; min-height: 18px; max-height: 120px; display: flex; align-items: flex-end; gap: 2px; margin-top: 8px; }
+.fa-chart i { flex: 0 0 calc(100% / 30 - 2px); background: var(--accent, #4c8dff); border-radius: 2px 2px 0 0; opacity: .75; }
 body[data-theme="white"] .fa-cell small, body[data-theme="white"] .fa-sub { color: var(--muted); }

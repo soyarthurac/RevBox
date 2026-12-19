@@ -5437,8 +5437,7 @@ async function sharePage(p) {
     h('div', { class: 'field' }, h('label', {}, t('s.share.code')), code,
       h('span', { class: 'hint' }, t('s.share.how')), ...(withCommands ? [h('span', { class: 'hint warn' }, tc('Exported — it includes command / custom HTML widgets: check them before sharing'))] : [])),
     h('div', { class: 'row', style: { gap: '8px', justifyContent: 'flex-end' } },
-      h('button', { class: 'btn', onclick: async () => { try { await navigator.clipboard.writeText(r.code); toast(t('s.share.copied')); } catch (_) { code.select(); document.execCommand('copy'); toast(t('s.share.copied')); } } }, t('s.share.copy')),
-      h('button', { class: 'btn primary', onclick: closeModal }, t('s.share.close'))));
+      h('button', { class: 'btn', onclick: async () => { try { await navigator.clipboard.writeText(r.code); toast(t('s.share.copied')); } catch (_) { code.select(); document.execCommand('copy'); toast(t('s.share.copied')); } } }, t('s.share.copy'))));
   $('modal').hidden = false;
 }
 async function importCode() {
