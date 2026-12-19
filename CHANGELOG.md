@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.10 — 2026-12-19
+
+- **Shortcut picker as a grid**: in the Shortcut grid widget's settings, the chosen shortcuts are now small coloured tiles, eight to a row, with their number and a ⠿ mark to drag them. A click on a tile shows its buttons under it: ← → to move it, ✎ to customize it and ✕ to remove it (another click, Esc or a click elsewhere hides them). The last tile, **Add shortcut**, opens the list of shortcuts, where the ones already added are marked with ✓.
+- **Grid or List**: a toggle switches to the list, now compact with icon buttons. The section can be minimized to one row of small icons and expanded again. Both choices are remembered in the browser.
+
 ## 1.0.9 — 2026-12-19
 
 - **Windows notifications on the phone**: the notifications of the apps you choose (Teams, Outlook, WhatsApp, Discord…) now reach the phone from Windows' notification centre too, like on Linux. Settings › Device › Computer notifications lists the apps that sent notifications on this computer, one click adds one. Only the allow-listed apps, at most 10 notifications in 10 seconds, nothing stored on the phone.

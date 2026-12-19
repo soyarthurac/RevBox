@@ -721,6 +721,40 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 .sc-pick .sc-grip { color: var(--muted); letter-spacing: -2px; user-select: none; }
 .sc-pick .sc-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-pick select { flex: 1; min-width: 160px; }
+.sc-pick .sc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sc-pick .sc-fold { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.sc-pick .sc-fold .ico { width: 16px; height: 16px; }
+.sc-pick .sc-count { min-width: 22px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; font-size: 12px; text-align: center; }
+.sc-pick .sc-spacer { flex: 1; }
+.sc-pick .sc-views { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sc-pick .sc-views button { border: 0; background: none; color: var(--accent); font: inherit; font-size: 12.5px; padding: 4px 10px; cursor: pointer; }
+.sc-pick .sc-views button.on { background: var(--accent); color: #fff; }
+.sc-pick .sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px 6px; }
+.sc-pick .sc-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sc-pick .sc-tile { position: relative; height: 62px; border-radius: 9px; cursor: grab; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 4px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 28%, #11151b), #11151b); color: #eef2f6; border: 1.5px solid color-mix(in srgb, var(--k) 45%, transparent); user-select: none; }
+.sc-pick .sc-tile.k-tile { background: linear-gradient(160deg, #1f252e, #11151b); border-color: rgba(255, 255, 255, .1); }
+.sc-pick .sc-tile .ki { font-size: 17px; line-height: 1; }
+.sc-pick .sc-tile .ki img { width: 1em; height: 1em; object-fit: contain; display: block; }
+.sc-pick .sc-tile .kl { font-size: 10.5px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-pick .sc-tile .sc-num { position: absolute; top: 3px; left: 6px; font-size: 9px; opacity: .65; }
+.sc-pick .sc-tile .sc-grip { position: absolute; top: 2px; right: 5px; font-size: 11px; opacity: .6; letter-spacing: 0; color: inherit; }
+.sc-pick .sc-tile.sel { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.sc-pick .sc-tile.dragging { opacity: .35; } .sc-pick .sc-tile.over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.sc-pick .sc-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-pick .sc-acts { display: flex; gap: 3px; visibility: hidden; }
+.sc-pick .sc-acts.on { visibility: visible; }
+.sc-pick .sc-acts .btn { flex: 1; min-width: 0; padding: 2px 0; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.sc-pick .sc-acts .btn .ico, .sc-pick .sc-row .btn .ico { width: 13px; height: 13px; margin: 0; }
+.sc-pick .sc-add { background: transparent; color: var(--muted); border: 1.5px dashed var(--line); cursor: pointer; overflow: hidden; }
+.sc-pick .sc-add:hover { color: var(--text); border-color: var(--accent); }
+.sc-pick .sc-add .ico { width: 16px; height: 16px; }
+.sc-pick .sc-add select.sc-addsel { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; opacity: 0; cursor: pointer; }
+.sc-pick .sc-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; background: var(--panel); cursor: pointer; font: inherit; color: var(--muted); text-align: left; }
+.sc-pick .sc-mini { width: 28px; height: 28px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; color: #eef2f6;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 45%, #11151b), #11151b); }
+.sc-pick .sc-mini .ki { font-size: 15px; line-height: 1; } .sc-pick .sc-mini .ki img { width: 1em; height: 1em; display: block; }
+.sc-pick .sc-more { font-size: 12px; margin-left: 2px; }
 /* ---------------------------------------------------------------- RevBox look: admin dashboard */
 /* A soft canvas, a floating top bar and side menu as cards, cards with a light shadow, RevBox's blue accent with a
    blue-to-cyan gradient on the open item (the logo's colours) and tonal (tinted) secondary buttons. Dark mode keeps the same layers on a slate background. */
@@ -4222,10 +4256,17 @@ function optionField(w, o, onValChange, stack) {
 
 // Shortcut grid: the chosen keys in the order the phone shows them. Drag a row (or use the arrows) to reorder, pick more
 // from the list, remove one, or open it in Shortcuts to change its icon, label, colour and command. None chosen = every key.
+// The Shortcut grid's own list of keys: a grid of small coloured tiles (the default) or a compact list, chosen with a
+// toggle and remembered in this browser, like whether the section is minimized to one row of small icons. A click on a
+// tile shows its buttons under it (earlier, later, customize, remove); the tile itself is dragged to a new place.
+const SC_VIEW_KEY = 'rb-sc-view', SC_FOLD_KEY = 'rb-sc-folded';
+const scPref = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (_) { return d; } };
+const scSetPref = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 function shortcutsPicker(w, o, set, field) {
   const cur = () => { const x = optVal(w, o); return Array.isArray(x) ? x.filter((id) => cfg.shortcuts.some((s) => s.id === id)) : []; };
   const byId = (id) => cfg.shortcuts.find((s) => s.id === id);
   const box = h('div', { class: 'sc-pick' });
+  let picked = null; // the id whose buttons show in the grid
   const edit = (id) => {
     const i = cfg.shortcuts.findIndex((s) => s.id === id);
     if (i < 0) return;
@@ -4233,38 +4274,98 @@ function shortcutsPicker(w, o, set, field) {
     location.hash = '#shortcuts';
     renderDeck();
   };
+  const glyph = (s) => { const ki = h('span', { class: 'ki' }); paintDeckIcon(ki, s); return ki; };
+  // a click outside the grid, or Esc, hides the buttons again; the listeners go away with the editor
+  const away = (e) => {
+    if (!box.isConnected) { document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', away, true); return; }
+    if (picked == null) return;
+    if (e.type === 'keydown' ? e.key === 'Escape' : !e.target.closest?.('.sc-cell')) { picked = null; draw(); }
+  };
+  document.addEventListener('pointerdown', away, true);
+  document.addEventListener('keydown', away, true);
   const draw = () => {
     const ids = cur();
+    const view = scPref(SC_VIEW_KEY, 'grid') === 'list' ? 'list' : 'grid';
+    const folded = scPref(SC_FOLD_KEY, '0') === '1';
+    if (picked != null && !ids.includes(picked)) picked = null;
     const save = (next) => { set(o.key, next); draw(); };
-    const rows = ids.map((id, i) => {
-      const s = byId(id);
-      const row = h('div', { class: 'sc-row', draggable: 'true', 'data-i': i, title: t('s.sc.drag') },
-        h('span', { class: 'sc-grip', 'aria-hidden': 'true' }, '⋮⋮'),
-        h('span', { class: 'sc-name' }, rich(`${s.icon || '🔘'} ${s.label || s.id}`)),
-        h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.js.earlier'), title: t('s.js.earlier'), disabled: i === 0,
-          onclick: () => { const n = [...ids]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; save(n); } }, '↑'),
-        h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.js.later'), title: t('s.js.later'), disabled: i === ids.length - 1,
-          onclick: () => { const n = [...ids]; [n[i + 1], n[i]] = [n[i], n[i + 1]]; save(n); } }, '↓'),
-        h('button', { type: 'button', class: 'btn sm', onclick: () => edit(id) }, t('s.sc.edit')),
-        h('button', { type: 'button', class: 'btn sm danger', 'aria-label': t('s.sc.remove'), title: t('s.sc.remove'),
-          onclick: () => save(ids.filter((x) => x !== id)) }, '✕'));
+    const move = (i, d) => { const n = [...ids]; [n[i + d], n[i]] = [n[i], n[i + d]]; save(n); };
+    const shown = ids.length ? ids.map(byId) : cfg.shortcuts;
+    // the add menu lists every shortcut; the ones already in the list are marked and cannot be added twice
+    const addMenu = (cls) => {
+      const rest = cfg.shortcuts.filter((s) => !ids.includes(s.id));
+      const sel = h('select', { class: cls, 'aria-label': t('s.sc.add'), title: t('s.sc.add'), onchange: (e) => {
+        const v = e.target.value;
+        if (v === '*') save([...ids, ...rest.map((s) => s.id)]);
+        else if (v) save([...ids, v]);
+      } }, h('option', { value: '' }, t('s.sc.add')),
+        ...cfg.shortcuts.map((s) => h('option', { value: s.id, disabled: ids.includes(s.id) },
+          `${ids.includes(s.id) ? '✓ ' : ''}${s.icon || ''} ${s.label || s.id}`.trim())),
+        rest.length > 1 ? h('option', { value: '*' }, t('s.sc.addAll')) : null);
+      sel.disabled = !rest.length;
+      return sel;
+    };
+    const head = h('div', { class: 'sc-head' },
+      h('button', { type: 'button', class: 'sc-fold', 'aria-expanded': String(!folded), title: t(folded ? 's.sc.expand' : 's.sc.collapse'),
+        onclick: () => { scSetPref(SC_FOLD_KEY, folded ? '0' : '1'); draw(); } },
+        icon(folded ? 'chevron-right' : 'chevron-down'), h('span', { class: 'sc-count' }, String(shown.length))),
+      h('span', { class: 'sc-spacer' }),
+      ids.length ? h('button', { type: 'button', class: 'btn sm', onclick: () => save([]) }, t('s.sc.showAll')) : null,
+      h('div', { class: 'sc-views', role: 'group', 'aria-label': t('s.sc.view') },
+        ...[['grid', '▦', 's.sc.grid'], ['list', '☰', 's.sc.list']].map(([v, g, k]) =>
+          h('button', { type: 'button', class: v === view ? 'on' : '', 'aria-pressed': String(v === view),
+            onclick: () => { scSetPref(SC_VIEW_KEY, v); draw(); } }, h('span', { 'aria-hidden': 'true' }, g), ' ', t(k)))));
+    let body;
+    if (folded) {
+      const MAX = 12;
+      body = h('button', { type: 'button', class: 'sc-strip', title: t('s.sc.expand'), onclick: () => { scSetPref(SC_FOLD_KEY, '0'); draw(); } },
+        ...shown.slice(0, MAX).map((s) => { const m = h('span', { class: 'sc-mini', title: s.label || s.id }, glyph(s)); m.style.setProperty('--k', s.color || '#6b7280'); return m; }),
+        shown.length > MAX ? h('span', { class: 'sc-more' }, t('s.sc.more', { n: shown.length - MAX })) : null);
+    } else if (view === 'grid') {
       const order = [...ids];
-      dragSort(row, order, () => save(order));
-      return row;
-    });
-    const rest = cfg.shortcuts.filter((s) => !ids.includes(s.id));
-    const pick = h('select', { 'aria-label': t('s.sc.add'), onchange: (e) => {
-      const v = e.target.value;
-      if (v === '*') save([...ids, ...rest.map((s) => s.id)]);
-      else if (v) save([...ids, v]);
-    } }, h('option', { value: '' }, t('s.sc.add')),
-      ...rest.map((s) => h('option', { value: s.id }, `${s.icon || ''} ${s.label || s.id}`.trim())),
-      rest.length > 1 ? h('option', { value: '*' }, t('s.sc.addAll')) : null);
-    pick.disabled = !rest.length;
-    box.replaceChildren(
-      ids.length ? h('div', { class: 'sc-list' }, ...rows) : h('p', { class: 'hint', style: { margin: '0 0 6px' } }, t('s.sc.all')),
-      h('div', { class: 'row', style: { gap: '8px', marginTop: '6px', flexWrap: 'wrap' } }, pick,
-        ids.length ? h('button', { type: 'button', class: 'btn sm', onclick: () => save([]) }, t('s.sc.showAll')) : null));
+      const cells = ids.map((id, i) => {
+        const s = byId(id), on = picked === id;
+        const tile = h('div', { class: 'sc-tile' + (on ? ' sel' : ''), draggable: 'true', 'data-i': i, tabindex: '0', role: 'button',
+          'aria-expanded': String(on), title: `${s.label || s.id} · ${t('s.sc.drag')}`,
+          onclick: () => { picked = on ? null : id; draw(); },
+          onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picked = on ? null : id; draw(); } } },
+          h('span', { class: 'sc-num' }, String(i + 1)),
+          h('span', { class: 'sc-grip', 'aria-hidden': 'true' }, '⠿'),
+          glyph(s), h('span', { class: 'kl' }, s.label || s.id));
+        tile.style.setProperty('--k', s.color || '#6b7280');
+        tile.classList.toggle('k-tile', !!tile.querySelector('.k-tilebg'));
+        dragSort(tile, order, (from, to) => { picked = null; save(order); });
+        const btn = (label, glyphKid, onclick, extra = {}) =>
+          h('button', { type: 'button', class: 'btn sm' + (extra.danger ? ' danger' : ''), 'aria-label': label, title: label, disabled: !!extra.disabled, tabindex: on ? '0' : '-1', onclick }, glyphKid);
+        const acts = h('div', { class: 'sc-acts' + (on ? ' on' : ''), 'aria-hidden': String(!on) },
+          btn(t('s.js.earlier'), '←', () => move(i, -1), { disabled: i === 0 }),
+          btn(t('s.js.later'), '→', () => move(i, 1), { disabled: i === ids.length - 1 }),
+          btn(t('s.sc.edit'), icon('pen'), () => edit(id)),
+          btn(t('s.sc.remove'), icon('x'), () => { picked = null; save(ids.filter((x) => x !== id)); }, { danger: true }));
+        return h('div', { class: 'sc-cell' }, tile, acts);
+      });
+      const add = h('div', { class: 'sc-cell' }, h('label', { class: 'sc-tile sc-add' }, icon('plus'), h('span', { class: 'kl' }, t('s.sc.addTile')), addMenu('sc-addsel')));
+      body = h('div', {}, ids.length ? null : h('p', { class: 'hint', style: { margin: '0 0 6px' } }, t('s.sc.all')),
+        h('div', { class: 'sc-grid' }, ...cells, add),
+        ids.length ? h('p', { class: 'hint', style: { margin: '2px 0 0' } }, t('s.sc.tapHint')) : null);
+    } else {
+      const order = [...ids];
+      const rows = ids.map((id, i) => {
+        const s = byId(id);
+        const row = h('div', { class: 'sc-row', draggable: 'true', 'data-i': i, title: t('s.sc.drag') },
+          h('span', { class: 'sc-grip', 'aria-hidden': 'true' }, '⠿'),
+          h('span', { class: 'sc-name' }, rich(`${s.icon || '🔘'} ${s.label || s.id}`)),
+          h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.js.earlier'), title: t('s.js.earlier'), disabled: i === 0, onclick: () => move(i, -1) }, '↑'),
+          h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.js.later'), title: t('s.js.later'), disabled: i === ids.length - 1, onclick: () => move(i, 1) }, '↓'),
+          h('button', { type: 'button', class: 'btn sm', 'aria-label': t('s.sc.edit'), title: t('s.sc.edit'), onclick: () => edit(id) }, icon('pen')),
+          h('button', { type: 'button', class: 'btn sm danger', 'aria-label': t('s.sc.remove'), title: t('s.sc.remove'), onclick: () => save(ids.filter((x) => x !== id)) }, icon('x')));
+        dragSort(row, order, () => save(order));
+        return row;
+      });
+      body = h('div', {}, ids.length ? h('div', { class: 'sc-list' }, ...rows) : h('p', { class: 'hint', style: { margin: '0 0 6px' } }, t('s.sc.all')),
+        h('div', { class: 'row', style: { gap: '8px', marginTop: '6px', flexWrap: 'wrap' } }, addMenu('')));
+    }
+    box.replaceChildren(head, body);
   };
   draw();
   return field(box);
