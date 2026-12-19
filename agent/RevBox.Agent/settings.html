@@ -4439,7 +4439,7 @@ function shortcutsPicker(w, o, set, field) {
     const save = (next) => { set(o.key, next); draw(); };
     const move = (i, d) => { const n = [...ids]; [n[i + d], n[i]] = [n[i], n[i + d]]; save(n); };
     const shown = ids.length ? ids.map(byId) : cfg.shortcuts;
-    // the add menu lists every shortcut; the ones already in the list are marked and cannot be added twice
+    // the add menu lists only the shortcuts not in the list yet: one already added cannot be added twice
     const addMenu = (cls) => {
       const rest = cfg.shortcuts.filter((s) => !ids.includes(s.id));
       const sel = h('select', { class: cls, 'aria-label': t('s.sc.add'), title: t('s.sc.add'), onchange: (e) => {
@@ -4447,8 +4447,7 @@ function shortcutsPicker(w, o, set, field) {
         if (v === '*') save([...ids, ...rest.map((s) => s.id)]);
         else if (v) save([...ids, v]);
       } }, h('option', { value: '' }, t('s.sc.add')),
-        ...cfg.shortcuts.map((s) => h('option', { value: s.id, disabled: ids.includes(s.id) },
-          `${ids.includes(s.id) ? '✓ ' : ''}${s.icon || ''} ${s.label || s.id}`.trim())),
+        ...rest.map((s) => h('option', { value: s.id }, `${s.icon || ''} ${s.label || s.id}`.trim())),
         rest.length > 1 ? h('option', { value: '*' }, t('s.sc.addAll')) : null);
       sel.disabled = !rest.length;
       return sel;
