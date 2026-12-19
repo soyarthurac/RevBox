@@ -78,4 +78,7 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows nu a dat permisiunea; nu s-a schimbat nimic</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} este conectat prin USB și așteaptă să îi acorzi încredere. Dă clic pentru a deschide setările.</value>
+    </data>
 </root>

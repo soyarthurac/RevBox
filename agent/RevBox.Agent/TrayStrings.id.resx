@@ -78,4 +78,7 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows tidak memberi izin; tidak ada yang diubah</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} dicolokkan lewat USB dan menunggu Anda memercayainya. Klik untuk membuka Pengaturan.</value>
+    </data>
 </root>

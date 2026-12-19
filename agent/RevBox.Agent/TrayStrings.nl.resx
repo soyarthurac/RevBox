@@ -78,4 +78,7 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows gaf geen toestemming; er is niets gewijzigd</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} is via USB aangesloten en wacht tot je hem vertrouwt. Klik om de instellingen te openen.</value>
+    </data>
 </root>

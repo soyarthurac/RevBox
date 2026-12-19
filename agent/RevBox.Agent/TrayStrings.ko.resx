@@ -78,4 +78,7 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows가 권한을 주지 않아 아무것도 바뀌지 않았습니다</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0}이(가) USB로 연결되어 신뢰를 기다리고 있습니다. 설정을 열려면 클릭하세요.</value>
+    </data>
 </root>
