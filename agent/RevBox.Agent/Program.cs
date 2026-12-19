@@ -296,6 +296,17 @@ if (portProblem is "in-use" or "reserved")
     PhoneDevices.Mic = app.Services.GetRequiredService<PhoneMic>();
 }
 
+{
+    // conditions of macro steps (if:incall, if:meeting, if:presence:) and the Teams status shortcut
+    var privacyNow = app.Services.GetRequiredService<PrivacyMonitor>();
+    var calendarNow = app.Services.GetRequiredService<CalendarMonitor>();
+    var m365Now = app.Services.GetRequiredService<Microsoft365>();
+    MacroFlow.MicAppsNow = () => privacyNow.Snapshot()?.MicApps ?? [];
+    MacroFlow.InMeeting = () => calendarNow.Current([]) is not null;
+    MacroFlow.Presence = () => m365Now.PresenceView().Presence?.Availability;
+    Shortcuts.TeamsStatus = status => m365Now.SetPresence(status, CancellationToken.None, fromShortcut: true).GetAwaiter().GetResult();
+}
+
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
 Shortcuts.OnLocked = cfgNow =>
 {
@@ -1251,6 +1262,25 @@ app.MapGet("/api/windows", (ConfigStore cfg, HttpResponse res) =>
 });
 // Brings a listed window to the front, minimizes, maximizes or closes it (only with the asking widget's own option on).
 // Notifications widget: a tap on a Windows notification opens the app that sent it, by the id the phone was given only
+// Settings › Shortcuts › a macro › Record: the keys and clicks of this computer become steps (Windows; settings page only)
+app.MapPost("/api/settings/macro/record", () =>
+{
+#if WINDOWS
+    return MacroRecorder.Start() is { } error ? Results.Json(new { ok = false, error }) : Results.Json(new { ok = true });
+#else
+    return Results.Json(new { ok = false, error = "Recording a macro needs Windows" });
+#endif
+});
+app.MapPost("/api/settings/macro/stop", () =>
+{
+#if WINDOWS
+    return Results.Json(new { ok = true, steps = MacroRecorder.Stop() });
+#else
+    return Results.Json(new { ok = true, steps = Array.Empty<string>() });
+#endif
+});
+// the profiles saved in OpenRGB, for the RGB lights shortcut's list (null: OpenRGB's SDK server does not answer)
+app.MapGet("/api/settings/openrgb/profiles", async () => Results.Json(new { profiles = await Task.Run(OpenRgb.ListProfiles) }));
 app.MapPost("/api/computer-notifications/open", (string? key, IServiceProvider sp) =>
 {
 #if WINDOWS

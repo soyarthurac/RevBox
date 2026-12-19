@@ -2445,6 +2445,8 @@ const PRESETS_LINUX = [
   ['builtin:monitor-off', 'Built-in: turn monitors off (X11)'],
   ['builtin:lock', 'Built-in: lock the session'],
   ['builtin:wake', 'Built-in: wake a computer (Wake-on-LAN; args: MAC)'],
+  ['builtin:teams-status', 'Built-in: Teams status (args: Available, Busy, DoNotDisturb, BeRightBack, Away or reset)'],
+  ['builtin:openrgb', 'Built-in: RGB lights, an OpenRGB profile (args: profile name)'],
 ];
 const PRESETS_MACOS = [
   ['', 'Pick a preset…'],
@@ -2456,6 +2458,8 @@ const PRESETS_MACOS = [
   ['builtin:monitor-off', 'Built-in: sleep the display'],
   ['builtin:lock', 'Built-in: lock (sleeps the display)'],
   ['builtin:wake', 'Built-in: wake a computer (Wake-on-LAN; args: MAC)'],
+  ['builtin:teams-status', 'Built-in: Teams status (args: Available, Busy, DoNotDisturb, BeRightBack, Away or reset)'],
+  ['builtin:openrgb', 'Built-in: RGB lights, an OpenRGB profile (args: profile name)'],
 ];
 const presets = () => (osName === 'linux' ? PRESETS_LINUX : osName === 'macos' ? PRESETS_MACOS : PRESETS);
 // keys that read their on / off state from the computer (Shortcuts.HasOwnState)
@@ -2476,6 +2480,8 @@ const PRESETS = [
   ['builtin:lock', 'Built-in: lock the PC'],
   ['builtin:wake', 'Built-in: wake a computer (Wake-on-LAN; args: MAC)'],
   ['builtin:phone-mic', 'Built-in: phone mic mute / unmute (args: mute or unmute to set it)'],
+  ['builtin:teams-status', 'Built-in: Teams status (args: Available, Busy, DoNotDisturb, BeRightBack, Away or reset)'],
+  ['builtin:openrgb', 'Built-in: RGB lights, an OpenRGB profile (args: profile name)'],
 ];
 
 let cfg = null;        // settings being edited
@@ -7070,6 +7076,18 @@ const RULE_PRESETS = [
   ['🌅 Workday mornings → daily page', () => ({ name: 'Morning', when: 'always', during: '08:30-09:30', days: 'mon,tue,wed,thu,fri', then: 'goto', page: pageId('daily', 'home'), whileActive: true, priority: 2 })],
   ['🔋 Mouse battery low', () => ({ name: 'Battery low', when: 'battery-low', value: 15, then: 'notify', text: '{detail} — time to charge', level: 'warn', whileActive: false, cooldownMin: 240 })],
   ['🌡️ Too warm (webhook value)', () => ({ name: 'Too warm', when: 'push', match: 'temperature', op: '>', arg: '28', then: 'notify', text: 'It is {detail} °C', level: 'warn', whileActive: false, cooldownMin: 60 })],
+  // meeting mode: one toggle key (Teams status Do not disturb, back to automatic when it is switched off) and two rules
+  // that hold while a calendar event is on: the key on, and the phone on a page with the Teams widget
+  ['🎧 Meeting mode (Teams page + Do not disturb)', () => {
+    const teamsPage = cfg.pages.find((p) => (p.widgets || []).some((w) => w.type === 'teams'))?.id || pageId('meeting', 'teams', 'work', 'home');
+    if (!cfg.shortcuts.some((x) => x.id === 'meeting-dnd')) {
+      cfg.shortcuts.push({ id: 'meeting-dnd', label: tl('Meeting mode'), icon: '🎧', color: '#6366f1', cmd: 'builtin:teams-status', args: 'DoNotDisturb', toggle: true, offArgs: 'reset' });
+    }
+    return [
+      { name: tl('Meeting mode'), when: 'calendar-event', then: 'goto', page: teamsPage, whileActive: true, priority: 8 },
+      { name: tl('Meeting mode: Do not disturb'), when: 'calendar-event', then: 'shortcut', shortcut: 'meeting-dnd', whileActive: true },
+    ];
+  }],
   ['➕ Empty rule', () => ({ name: '', when: 'session-waiting', then: 'goto', page: pageId('home'), whileActive: true })],
 ];
 let activeRules = [];
@@ -7077,7 +7095,7 @@ let activeRules = [];
 function renderRules() {
   cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false, bluetooth: false }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
   $('rulePresets').replaceChildren(...RULE_PRESETS.map(([label, make]) => h('button', { class: 'btn', onclick: () => {
-    cfg.rules.push({ id: '', enabled: true, ...make() });
+    for (const rule of [].concat(make())) cfg.rules.push({ id: '', enabled: true, ...rule });
     renderRules(); changed();
   } }, rich(tl(label)))));
   const list = $('ruleList');
@@ -8033,6 +8051,42 @@ function customIconField(s) {
 
 // What a key does: run a program, press keys, type text or run a macro; plus the on / off (toggle) options.
 const KINDS = () => ({ run: t('s.k.runProgram'), keys: t('s.k.pressKeys'), text: t('s.k.typeText'), macro: t('s.k.runMacro'), cycle: t('s.k.cycle') });
+// Settings › Shortcuts › a macro: Record turns the keys and clicks of this computer into steps (Windows; the agent hooks
+// the keyboard and mouse only until Stop, or two minutes). The steps replace the macro's, and Revert brings them back.
+let macroRecording = false;
+function macroRecordField(s) {
+  const status = h('span', { class: 'hint', role: 'status' }, macroRecording ? t('s.k.recording') : '');
+  const btn = h('button', { class: 'btn sm' + (macroRecording ? ' danger' : ''), type: 'button', onclick: async () => {
+    btn.disabled = true;
+    try {
+      if (!macroRecording) {
+        const r = await fetch('/api/settings/macro/record', { method: 'POST' }).then((x) => x.json());
+        if (!r.ok) { toast(r.error || t('s.k.recordFailed'), true); return; }
+        macroRecording = true;
+      } else {
+        const r = await fetch('/api/settings/macro/stop', { method: 'POST' }).then((x) => x.json());
+        macroRecording = false;
+        if (r.steps && r.steps.length) { s.steps = r.steps; changed(); }
+        else toast(t('s.k.recordNothing'), true);
+      }
+    } catch (_) { macroRecording = false; toast(t('s.k.recordFailed'), true); }
+    finally { btn.disabled = false; renderEditor(); }
+  } }, macroRecording ? '■ ' + t('s.k.recordStop') : '● ' + t('s.k.record'));
+  return h('div', { class: 'field macro-record' }, h('div', { class: 'row', style: { alignItems: 'center', gap: '8px' } }, btn, status),
+    h('span', { class: 'hint' }, t('s.k.recordHint')));
+}
+
+// the profiles saved in OpenRGB, read when the RGB lights shortcut is open in the editor
+function openRgbProfilesHint() {
+  const el = h('p', { class: 'hint' }, t('s.k.openrgbHint'));
+  fetch('/api/settings/openrgb/profiles', { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+    el.textContent = Array.isArray(j.profiles)
+      ? (j.profiles.length ? t('s.k.openrgbProfiles').replace('{list}', j.profiles.join(', ')) : t('s.k.openrgbEmpty'))
+      : t('s.k.openrgbOff');
+  }).catch(() => {});
+  return el;
+}
+
 const kindOf = (s) => (s.cmd === 'builtin:keys' ? 'keys' : s.cmd === 'builtin:text' ? 'text' : s.cmd === 'builtin:macro' ? 'macro' : s.cmd === 'builtin:cycle' ? 'cycle' : 'run');
 function actionFields(s, upd, text, cmdIn, preset) {
   const kind = kindOf(s);
@@ -8054,6 +8108,8 @@ function actionFields(s, upd, text, cmdIn, preset) {
         h('span', { class: 'hint' }, osName === 'windows' ? t('s.js.commandHintWindows') : t('s.js.commandHint'))),
       text('args', t('s.k.arguments'), osName === 'windows' ? t('s.k.argsPlaceholderWindows') : t('s.k.argsPlaceholderUnix')),
       text('cwd', t('s.k.workingFolder'), t('s.k.optional')));
+    if ((s.cmd || '').trim() === 'builtin:teams-status') fields.push(h('p', { class: 'hint' }, t('s.k.teamsStatusHint')));
+    if ((s.cmd || '').trim() === 'builtin:openrgb') fields.push(openRgbProfilesHint());
   } else if (kind === 'keys') {
     fields.push(text('args', t('s.k.keys'), 'e.g. ctrl+shift+m', tc('Combine with +, several in a row with commas. Ctrl, Shift, Alt, Win (Cmd on a Mac), letters, digits, F1–F24, enter, tab, esc, space, arrows, home, end, pageup, pagedown, delete, numpad0–numpad9, numpadenter, numpadadd, numpadsubtract, numpadmultiply, numpaddivide, numpaddecimal, playpause, next, prev, mute, volumeup, volumedown.')));
   } else if (kind === 'text') {
@@ -8074,7 +8130,9 @@ function actionFields(s, upd, text, cmdIn, preset) {
   } else {
     fields.push(h('div', { class: 'field' }, h('label', {}, t('s.k.steps')),
       area((s.steps || []).join('\n'), 'keys:ctrl+c\nwait:200\ntext:Hello\nshortcut:terminal', 6, (e) => upd('steps', e.target.value.split('\n').map((x) => x.trim()).filter(Boolean), false)),
-      h('span', { class: 'hint macro-help' }, t('s.k.macroHint')), h('span', { class: 'hint' }, t('s.k.clipboardWarn'))));
+      h('span', { class: 'hint macro-help' }, t('s.k.macroHint')), h('span', { class: 'hint macro-help' }, t('s.k.macroCallHint')),
+      h('span', { class: 'hint' }, t('s.k.clipboardWarn'))));
+    if (osName === 'windows') fields.push(macroRecordField(s));
   }
   if (osName === 'macos' && kind !== 'run' && kind !== 'cycle') fields.push(h('p', { class: 'hint' }, t('s.k.macosPermission')));
   if (osName === 'linux' && kind !== 'run' && kind !== 'cycle') fields.push(h('p', { class: 'hint' }, t('s.k.linuxNeedsXdotool')));
