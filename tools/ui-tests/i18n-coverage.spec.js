@@ -26,7 +26,7 @@ const DEMO_NAMES = [
   '0.9.16 (up to date)',
   // deck controls, radio slots and shortcut sample data the demo config carries
   'AI quotas', 'Deep work', 'Audio deck', 'Streaming deck', 'Meeting deck', 'Development deck',
-  'Music deck', 'Music visualizer', 'Computer controls', 'Hacker News', 'Smart Stack', 'Workflow GitHub', '🧠 Second brain', 'Second brain',
+  'Music deck', 'Music visualizer', 'Computer controls', 'Hacker News', 'Smart Stack', 'Workflow GitHub', '🧠 Second brain', 'Second brain', 'My day',
   'Radio internet', 'Mixer OBS', 'Screen Off', 'Run tests', 'Web dev server', 'API dev server',
   'Mute in meeting', 'Raise hand',
   // placeholder paths shown as example values inside inputs

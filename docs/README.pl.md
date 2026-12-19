@@ -57,7 +57,7 @@ Windows, Linux i macOS. Bez roota, bez konta RevBox i bez chmury.</p>
 <tr><td align="center"><img src="screenshots/theme-harmonyos.png" alt="HarmonyOS"><br><b>HarmonyOS</b></td><td align="center"><img src="screenshots/theme-hyperos.png" alt="HyperOS"><br><b>HyperOS</b></td></tr>
 </table>
 
-RevBox łączy pełnoekranową **aplikację Android** z lekkim **agentem na komputer**. Zaprojektuj panel w edytorze wizualnym w przeglądarce: **168 widżetów**, **35 szablonów**, wiele stron i podgląd na żywo.
+RevBox łączy pełnoekranową **aplikację Android** z lekkim **agentem na komputer**. Zaprojektuj panel w edytorze wizualnym w przeglądarce: **172 widżetów**, **37 szablonów**, wiele stron i podgląd na żywo.
 
 ## Możliwości
 

@@ -1,9 +1,8 @@
-<p align="center"><img src="docs/brand/revbox-logo.png" width="180" alt="RevBox logo"></p>
+<p align="center"><a href="https://soyarthurac.github.io/RevBox/"><img src="docs/brand/revbox-banner.jpg" width="100%" alt="RevBox: your old Android phone, your new desk panel"></a></p>
 
 <h1 align="center">RevBox</h1>
 
-<p align="center">
-  <b>English</b> ·
+<p align="center"><sub>🌐 <b>English</b> ·
   <a href="docs/README.tr.md">Türkçe</a> ·
   <a href="docs/README.de.md">Deutsch</a> ·
   <a href="docs/README.fr.md">Français</a> ·
@@ -27,45 +26,79 @@
   <a href="docs/README.cs.md">Čeština</a> ·
   <a href="docs/README.ar.md">العربية</a> ·
   <a href="docs/README.fa.md">فارسی</a> ·
-  <a href="docs/README.zh-Hant.md">中文（繁體）</a>
+  <a href="docs/README.zh-Hant.md">中文（繁體）</a></sub></p>
+
+<p align="center">
+  <a href="https://soyarthurac.github.io/RevBox/"><img src="https://img.shields.io/badge/▶_Live_demo-2979ff?style=for-the-badge" alt="Live demo"></a>
+  <a href="https://github.com/soyarthurac/RevBox/releases/latest"><img src="https://img.shields.io/badge/⬇_Download-00b8f0?style=for-the-badge" alt="Download"></a>
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/⚡_Quick_start-0f172a?style=for-the-badge" alt="Quick start"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/soyarthurac/RevBox/releases/latest"><img src="https://img.shields.io/github/v/release/soyarthurac/RevBox?style=flat-square&label=release&color=2979ff" alt="Latest release"></a>
+  <a href="https://github.com/soyarthurac/RevBox/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/soyarthurac/RevBox/build.yml?style=flat-square&label=build" alt="Build status"></a>
+  <img src="https://img.shields.io/badge/Windows_·_Linux_·_macOS-.NET_10-00b8f0?style=flat-square" alt="Windows, Linux, macOS; .NET 10">
+  <img src="https://img.shields.io/badge/Android-5%2B-2979ff?style=flat-square" alt="Android 5+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f172a?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center"><b>Turn an old Android phone into a desk panel for your computer.</b><br>
 PC stats, AI coding sessions, music and touch controls over USB or Wi-Fi.<br>
 Windows, Linux and macOS. No root, RevBox account or cloud service required.</p>
 
-<p align="center"><sub>Based on <a href="https://github.com/ersinkoc/phonebox">PhoneBox</a> by <a href="https://github.com/ersinkoc">Ersin KOÇ</a> · RevBox by <a href="https://github.com/soyarthurac">Arthur (@soyarthurac)</a> · MIT License (see <a href="#credits">Credits</a>)</sub></p>
-
-<p align="center">
-  <a href="https://soyarthurac.github.io/RevBox/"><b>Try the live demo</b></a> ·
-  <a href="https://github.com/soyarthurac/RevBox/releases/latest"><b>Download</b></a> ·
-  <a href="#quick-start"><b>Quick start</b></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/soyarthurac/RevBox/actions/workflows/build.yml"><img src="https://github.com/soyarthurac/RevBox/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/soyarthurac/RevBox/releases/latest"><img src="https://img.shields.io/github/v/release/soyarthurac/RevBox?label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-</p>
+<p align="center"><sub>Based on <a href="https://github.com/ersinkoc/phonebox">PhoneBox</a> by <a href="https://github.com/ersinkoc">Ersin KOÇ</a> · RevBox by <a href="https://github.com/soyarthurac">Arthur (@soyarthurac)</a> · MIT License (see <a href="#-credits">Credits</a>)</sub></p>
 
 <p align="center"><img src="docs/hero-1.0.png" width="900" alt="RevBox on three phones in the macOS, Windows 11 and Liquid Glass themes"><br>
 <sub>Example layouts with demo data, in the macOS, Windows 11 and Liquid Glass themes.</sub></p>
 
 RevBox pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
-visual editor: **168 widgets**, **35 templates**, multiple pages and a live preview. Connect several phones with
+visual editor: **172 widgets**, **37 templates**, multiple pages and a live preview. Connect several phones with
 their own layouts, or switch one phone between paired computers.
 
-## What you can do
+## ✨ What you can do
 
-| Use it for | What appears on the phone |
-|---|---|
-| **PC monitoring** | CPU, GPU, RAM, disks, network and ping; charts, GPU details and process controls |
-| **AI coding** | Claude, Codex, Grok, Antigravity and Mistral Vibe quotas, reset times and burn-rate forecasts; local Claude Code, Codex, OpenCode and Cursor sessions (native and inside WSL), plus Grok, Antigravity, Pi, Gentle Shell, WorkBuddy, Vibe, Cline and Hermes sessions; GitHub reviews and CI status; a local LLM router (llama-swap) |
-| **Touch controls** | App and URL shortcuts, key combinations and macros; application audio, microphone, media, OBS and system controls through [Control Deck](docs/CONTROL-DECK.md) |
-| **Everyday use** | Now Playing, internet radio, clocks, weather, calendars, Slack mentions, prayer times, notes, checklists, pomodoro and timers |
-| **Automation** | Webhook values and notifications, MQTT, Home Assistant controls and dashboards, and rules that react to activity on the computer |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 📊 PC monitoring
+CPU, GPU, RAM, disks, network and ping; charts, GPU details and process controls.
+
+</td>
+<td width="33%" valign="top">
+
+### 🤖 AI coding
+Claude, Codex, GitHub Copilot, Grok, Antigravity, Mistral Vibe and other quotas, reset times and burn-rate forecasts; local Claude Code, Codex, OpenCode and Cursor sessions (native and inside WSL), plus Grok, Antigravity, Pi, Gentle Shell, WorkBuddy, Vibe, Cline and Hermes sessions; GitHub reviews and CI status; a local LLM router (llama-swap).
+
+</td>
+<td width="33%" valign="top">
+
+### 🎛️ Touch controls
+App and URL shortcuts, key combinations and macros; application audio, microphone, media, OBS and system controls through [Control Deck](docs/CONTROL-DECK.md).
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ☀️ Everyday use
+Now Playing, internet radio, clocks, weather, calendars, Slack mentions, prayer times, notes, checklists, pomodoro and timers.
+
+</td>
+<td valign="top">
+
+### ⚡ Automation
+Webhook values and notifications, MQTT, Home Assistant controls and dashboards, and rules that react to activity on the computer.
+
+</td>
+<td valign="top">
+
+### 💼 Microsoft 365
+Microsoft To Do, Outlook mail and calendar with a **Join** button, Teams presence and call controls, and Windows notifications forwarded to the phone.
+
+</td>
+</tr>
+</table>
 
 No Android phone at hand? Turn on the **browser panel** and open the panel in Safari on an iPhone or iPad, an old
 tablet or any computer's browser over Wi-Fi or Tailscale, then add it to the home screen
@@ -77,7 +110,7 @@ answer Claude Code's and OpenCode's questions, or reply to Claude Code when a tu
 [CodexBar integration](docs/GUIDE.md#widgets) adds quota providers and a cost overview.
 
 
-## Themes
+## 🎨 Themes
 
 Pick a look in **Settings › Display › Theme**: six system-style themes and the colour themes, each with
 your own wallpaper if you like.
@@ -93,7 +126,7 @@ your own wallpaper if you like.
 | ![RevBox blue theme: AI coding sessions and GitHub](docs/screenshots/theme-revbox.png) | ![The settings page and visual layout editor](docs/screenshots/settings-editor.png) |
 | **RevBox blue** | **Settings and layout editor** |
 
-## Quick start
+## 🚀 Quick start
 
 You need an **Android 5+ phone** (Android 6 or later recommended) and a supported computer. USB uses a data cable and USB debugging; Wi-Fi pairing
 works without either. Release agents include .NET, so you do not need to install the runtime.
@@ -148,7 +181,7 @@ Swipe, tap the page dots or use the phone's volume keys to move between pages.
 
 </details>
 
-## Pages & templates
+## 🗂️ Pages & templates
 
 Start with Home, System, AI quotas, Sessions, Music, Planner, Automation or a Control Deck template, then adapt the
 12 × 6 grid to your phone. Portrait and landscape layouts are supported. Smart Stack puts up to 12 widgets in one slot.
@@ -162,7 +195,7 @@ Start with Home, System, AI quotas, Sessions, Music, Planner, Automation or a Co
 Screenshots use demo data. [Browse the template gallery and widgets](docs/GUIDE.md#pages--templates).
 Change fonts, size, spacing, corners and surfaces globally or for one page or widget with the [appearance guide](docs/APPEARANCE.md).
 
-## Platform support
+## 💻 Platform support
 
 | | Windows | Linux | macOS |
 |---|---|---|---|
@@ -177,7 +210,7 @@ Widgets depend on the host's hardware, installed tools and permissions. Advanced
 [their own platform requirements](docs/CONTROL-DECK.md). Windows on ARM requires Windows 11.
 Musl Linux (such as Alpine) has no release build. See the [full compatibility table](docs/SETUP.md#what-works-where).
 
-## Documentation
+## 📚 Documentation
 
 | Guide | Contents |
 |---|---|
@@ -192,19 +225,29 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 | [Klipper printers](docs/KLIPPER.md) | Snapmaker U1 and other Klipper printers with Moonraker, and the Klipper printer widget |
 | [Bambu Lab printers](docs/BAMBU.md) | Connecting Bambu Lab printers on your network and the Bambu Lab printer widget |
 | [OctoPrint printers](docs/OCTOPRINT.md) | OctoPi and other OctoPrint servers, and the OctoPrint printer widget |
+| [TrueNAS](docs/TRUENAS.md) | Reading a TrueNAS server with a read-only API key, and the TrueNAS widget |
 | [Website status](docs/WEBSITES.md) | Checking your websites from the computer, the Website status widget and the "a website is down" rule |
 | [Jellyfin](docs/JELLYFIN.md) | Connecting a Jellyfin server and the Jellyfin widget: now playing, continue watching and latest additions |
 | [Steam widgets](docs/STEAM.md) | Steam friends and friend activity, and the Steam Web API key |
+| [Gitea](docs/GITEA.md) | Pull requests on your own Gitea server: waiting for your review, your own with their CI state, and unread notifications; read-only |
+| [Mail](docs/MAIL.md) | Unread counts of your IMAP accounts (counts only) |
+| [Task board (Trello)](docs/TRELLO.md) | Your open Trello cards by due date, read-only |
+| [WorkBuddy](docs/WORKBUDDY.md) | How far each WorkBuddy chat's task list has got and what its last turn changed, read from its own files |
+| [Watch-style notifications](docs/WATCH-NOTIFICATIONS.md) | A full-screen page that shows a notification the way a smartwatch does |
+| [Pet characters](docs/PET-CHARACTERS.md) | Drawing your own character for the Pet widget from PNG frames |
+| [Community add-ons](docs/COMMUNITY-ADDONS.md) | Programs, extensions and characters other people made, with what each one sends outside your computer |
 | [GitHub Copilot CLI](docs/COPILOT-CLI.md) | A Copilot CLI session's state on the panel, through its hooks and the webhook API |
 | [QNAP NAS](docs/QNAP.md) | Running the agent in Container Station |
 | [Development](docs/DEVELOPMENT.md) | Architecture, local demo, builds, tests, widget sources and isolated agent runs |
 | [Contributing](CONTRIBUTING.md) | Contribution scope, review expectations, privacy and required checks |
+| [Where a feature goes](docs/INTEGRATION-GUIDE.md) | For contributors: which widget, setting or file a new feature belongs in |
+| [Roadmap](docs/ROADMAP.md) | What is planned, being built, open for a contributor or waiting |
 | [Changelog](CHANGELOG.md) | Release history and unreleased changes |
 | [Release checklist](docs/RELEASING.md) | Maintainer build, signing and publication workflow |
 
 The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root tune-up used on the original development phone.
 
-## Security & privacy
+## 🔒 Security & privacy
 
 The desktop settings server listens on `127.0.0.1:27765`, or on the port saved under **System → Local port**. USB
 reaches the agent through `adb reverse` on a loopback port of its own, over TLS pinned like Wi-Fi, with a key the
@@ -219,7 +262,7 @@ Supported public feeds can fall back through the agent over USB when the phone h
 The [privacy policy](PRIVACY.md) lists outbound connections and how to disable them.
 Read the [security details](docs/GUIDE.md#security--privacy). To report a vulnerability, follow [SECURITY.md](SECURITY.md).
 
-## Development
+## 🛠️ Development
 
 The agent uses **.NET 10**; the Android app uses **Kotlin and a WebView** with plain JavaScript widgets. The
 optional iOS app is SwiftUI + `WKWebView` and reuses the Android panel assets; see
@@ -236,7 +279,7 @@ Open <http://127.0.0.1:27770/panel/> or <http://127.0.0.1:27770/settings/>.
 See [development commands](docs/DEVELOPMENT.md#development) for running the agent, building the APK and testing changes.
 Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Star History
+## ⭐ Star History
 
 <a href="https://www.star-history.com/#soyarthurac/RevBox&Date">
   <picture>
@@ -246,7 +289,7 @@ Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
   </picture>
 </a>
 
-## Credits
+## 🙌 Credits
 
 RevBox is built on **[PhoneBox](https://github.com/ersinkoc/phonebox)**, created by
 **[Ersin KOÇ](https://github.com/ersinkoc)** together with the PhoneBox contributors. RevBox would not exist without
@@ -259,6 +302,6 @@ their work: most of what it does comes from PhoneBox.
 
 Both are free software under the [MIT License](LICENSE). The original copyright notice is kept in it.
 
-## License
+## 📄 License
 
 [MIT](LICENSE)

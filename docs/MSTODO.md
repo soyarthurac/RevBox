@@ -72,3 +72,21 @@ What you get:
   Ctrl+Shift+M microphone, Ctrl+Shift+O camera, Ctrl+Shift+K raise hand, Ctrl+Shift+H leave. Teams is brought to the
   front for a moment and the window you were using gets the front back. Microsoft retired Teams' local third-party API in
   2026, so the buttons cannot show whether the microphone is muted.
+
+## My day (same sign-in)
+
+The **My day** widget (Web & data, and the *My day* page template) puts the morning on one card: a greeting, your next
+meeting with a big **Join** button, the rest of today and tomorrow, unread Outlook mail, your To Do tasks and your
+Teams status. It uses what you already turned on above: calendars for the meetings, **Outlook** for the mail,
+**Teams presence** for the status, and the To Do lists for the tasks. Each part can be hidden in the widget's options.
+
+- **Mail**: with the widget's *Mail* option on, the agent also reads the sender, subject and time of up to 15 unread
+  inbox messages (never the body), every 2 minutes. *Focused only* hides the Other inbox. A tap opens the message in
+  Outlook on the web on the computer.
+- **Tasks**: tick a task to complete it, or **+ Add** one to the list chosen in the widget (by default your Tasks list).
+- **Changing your Teams status**: turn on *Change my Teams status from the panel* under Settings › General ›
+  Microsoft To Do, add the delegated permission **Presence.ReadWrite** to the app registration (and grant admin consent
+  again on a work account that needs it), then **Sign in** again. A tap on the status pill then offers Available,
+  Busy, Do not disturb, Be right back, Appear away or Reset; the status you pick holds for 8 hours or
+  until you reset it.
+

@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>O Windows não deu autorização; nada foi alterado</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} está ligado por USB e à espera que confie nele. Clique para abrir as definições.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Enviar um ficheiro para o telemóvel…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Recebido do telemóvel: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Enviado para o telemóvel: {0} ficheiro(s). Ficam em Transferências › RevBox.</value>
+  </data>
 </root>

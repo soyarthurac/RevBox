@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Τα Windows δεν έδωσαν άδεια· δεν άλλαξε τίποτα</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>Το {0} είναι συνδεδεμένο μέσω USB και περιμένει να το εμπιστευτείτε. Κάντε κλικ για να ανοίξουν οι ρυθμίσεις.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Αποστολή αρχείου στο τηλέφωνο…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Λήφθηκε από το τηλέφωνο: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Στάλθηκαν στο τηλέφωνο: {0} αρχεία. Τα αποθηκεύει στις Λήψεις › RevBox.</value>
+  </data>
 </root>

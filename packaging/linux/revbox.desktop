@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=RevBox
+GenericName=Phone desk panel
+Comment=Open the RevBox settings in the browser
+Exec=/usr/bin/revbox-agent --open-settings
+Icon=revbox
+Terminal=false
+Categories=Utility;
+Keywords=Android;phone;panel;adb;

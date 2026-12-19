@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">إرسال إلى الكمبيوتر</string>
+    <string name="files_share_title">هل تريد الإرسال إلى الكمبيوتر؟</string>
+    <string name="files_share_send">إرسال</string>
+    <string name="files_share_sending">جارٍ الإرسال…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d%%</string>
+    <string name="files_share_done" formatted="true">أُرسل إلى الكمبيوتر: %1$d ملف</string>
+    <string name="files_share_more" formatted="true">و%1$d أخرى</string>
+    <string name="files_nothing">لا شيء لإرساله</string>
+    <string name="files_no_app">لا يوجد تطبيق على الهاتف يمكنه ذلك</string>
+    <string name="files_failed">تعذّر إرسال الملف</string>
+    <string name="files_unreachable">الكمبيوتر لا يستجيب. تحقق من الكابل أو Wi-Fi</string>
+    <string name="files_unreadable">تعذّرت قراءة الملف</string>
+    <string name="files_gone">لم يعد الكمبيوتر يعرض هذا الملف</string>
+    <string name="files_save_failed">تعذّر حفظ الملف</string>
+</resources>

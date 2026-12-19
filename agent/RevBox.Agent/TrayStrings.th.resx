@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows ไม่ให้สิทธิ์ จึงไม่มีการเปลี่ยนแปลง</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} เสียบผ่าน USB และกำลังรอให้คุณเชื่อถือ คลิกเพื่อเปิดการตั้งค่า</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>ส่งไฟล์ไปยังโทรศัพท์…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>ได้รับจากโทรศัพท์: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์แล้ว: {0} ไฟล์ บันทึกไว้ใน ดาวน์โหลด › RevBox</value>
+  </data>
 </root>

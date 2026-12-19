@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">कंप्यूटर पर भेजें</string>
+    <string name="files_share_title">कंप्यूटर पर भेजें?</string>
+    <string name="files_share_send">भेजें</string>
+    <string name="files_share_sending">भेजा जा रहा है…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d%%</string>
+    <string name="files_share_done" formatted="true">कंप्यूटर पर भेजी गईं: %1$d फ़ाइल</string>
+    <string name="files_share_more" formatted="true">और %1$d</string>
+    <string name="files_nothing">भेजने को कुछ नहीं</string>
+    <string name="files_no_app">फ़ोन का कोई ऐप यह नहीं कर सकता</string>
+    <string name="files_failed">फ़ाइल नहीं भेजी जा सकी</string>
+    <string name="files_unreachable">कंप्यूटर जवाब नहीं दे रहा। केबल या Wi-Fi जाँचें</string>
+    <string name="files_unreadable">फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="files_gone">कंप्यूटर अब यह फ़ाइल नहीं दे रहा</string>
+    <string name="files_save_failed">फ़ाइल सहेजी नहीं जा सकी</string>
+</resources>

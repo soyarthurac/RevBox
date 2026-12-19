@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Files widget: the Share sheet's "Send to the computer" and its messages (PhoneFiles.kt, ShareToPcActivity.kt). -->
+<resources>
+    <string name="files_share_label">パソコンに送る</string>
+    <string name="files_share_title">パソコンに送りますか？</string>
+    <string name="files_share_send">送る</string>
+    <string name="files_share_sending">送信中…</string>
+    <string name="files_share_progress" formatted="true">%1$s · %2$d%%</string>
+    <string name="files_share_done" formatted="true">パソコンに送りました：%1$d 件</string>
+    <string name="files_share_more" formatted="true">ほか %1$d 件</string>
+    <string name="files_nothing">送るものがありません</string>
+    <string name="files_no_app">これを行えるアプリがスマホにありません</string>
+    <string name="files_failed">ファイルを送れませんでした</string>
+    <string name="files_unreachable">パソコンが応答しません。ケーブルか Wi-Fi を確認してください</string>
+    <string name="files_unreadable">ファイルを読み取れませんでした</string>
+    <string name="files_gone">パソコンはこのファイルをもう提供していません</string>
+    <string name="files_save_failed">ファイルを保存できませんでした</string>
+</resources>

@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows hat keine Berechtigung erteilt; nichts wurde geändert</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} ist per USB angeschlossen und wartet darauf, dass du ihm vertraust. Klicke, um die Einstellungen zu öffnen.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Datei an das Handy senden…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Vom Handy erhalten: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>An das Handy gesendet: {0} Datei(en). Es speichert sie unter Downloads › RevBox.</value>
+  </data>
 </root>

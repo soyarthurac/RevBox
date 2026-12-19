@@ -3,6 +3,13 @@ using System.Text.Json.Nodes;
 
 namespace RevBox.Agent;
 
+/// <summary>An unread message for the My day widget: who sent it, its subject and when (never its text).</summary>
+public sealed record MyDayMail(string Id, string From, string Subject, long At, bool Focused)
+{
+    /// <summary>Outlook on the web's link to the message, opened on this computer by a tap; never sent to the phone.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string? Link { get; init; }
+}
+
 /// <summary>Teams presence as Microsoft Graph gives it: availability (Available, Busy, DoNotDisturb, Away…) and activity (InACall, Presenting…).</summary>
 public sealed record TeamsPresence(string Availability, string Activity);
 
@@ -12,7 +19,9 @@ public sealed record TeamsPresence(string Availability, string Activity);
 ///  - Outlook: the inbox's unread count (a "Outlook" account in the Mail widget) and the next two weeks of the calendar (a
 ///    calendar named "Outlook" in the calendar widgets, with each online meeting's Join link). Read every 2 minutes.
 ///  - Teams presence: the user's availability, every 30 seconds while a Teams widget is on an enabled page.
-/// Only counts, event titles, times, places and meeting links are read: never a message's subject, sender or text.
+/// Only counts, event titles, times, places and meeting links are read. A My day widget that shows the mail list also reads
+/// the newest unread messages' sender and subject (never their text); the Teams status is changed only from that widget,
+/// with its own switch (<see cref="MsTodoConfig.PresenceWrite"/>).
 /// </summary>
 public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger<Microsoft365> log) : BackgroundService
 {
@@ -26,6 +35,8 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
     private volatile IReadOnlyList<CalendarEvent> _events = [];
     private volatile MailAccountStatus? _mail;
     private volatile TeamsPresence? _presence;
+    private volatile IReadOnlyList<MyDayMail> _messages = [];
+    internal const int MaxMessages = 15;
     private DateTimeOffset _nextOutlook = DateTimeOffset.MinValue, _nextPresence = DateTimeOffset.MinValue;
     private int _outlookFailures, _presenceFailures;
 
@@ -34,6 +45,61 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
 
     /// <summary>The Outlook inbox as a Mail widget account; null while Outlook is off.</summary>
     public MailAccountStatus? Mail => config.Get().MsTodo.Outlook ? _mail : null;
+
+    /// <summary>The newest unread inbox messages for the My day widget; empty while Outlook is off or no widget lists them.</summary>
+    public IReadOnlyList<MyDayMail> Messages => config.Get().MsTodo.Outlook ? _messages : [];
+
+    /// <summary>Opens a message the phone was given in Outlook on the web on this computer; null when done, else why not.</summary>
+    public string? OpenMessage(string? id, Action<Uri>? opener = null)
+    {
+        if (string.IsNullOrEmpty(id) || Messages.FirstOrDefault(m => m.Id == id) is not { Link: { } link }
+            || !Uri.TryCreate(link, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+            return "That message is no longer in the list";
+        try { (opener ?? FeedMonitor.OpenInBrowser)(uri); }
+        catch (Exception ex) { log.LogWarning("microsoft365: could not open a message: {Msg}", ex.GetType().Name); return "Could not open Outlook on the computer"; }
+        return null;
+    }
+
+    /// <summary>The availabilities the My day widget may set, with the activity Graph wants beside each.</summary>
+    internal static readonly Dictionary<string, string> SettableStatus = new(StringComparer.Ordinal)
+    {
+        ["Available"] = "Available", ["Busy"] = "Busy", ["DoNotDisturb"] = "DoNotDisturb",
+        ["BeRightBack"] = "BeRightBack", ["Away"] = "Away", ["Offline"] = "OffWork",
+    };
+
+    /// <summary>Whether the My day widget may change the Teams status: its switch is on and Microsoft granted it.</summary>
+    public bool CanSetPresence()
+    {
+        var c = config.Get().MsTodo;
+        return c.Presence && c.PresenceWrite && todo.Allows(MsTodoService.PresenceWriteScope);
+    }
+
+    /// <summary>
+    /// Sets the Teams status for 8 hours (<paramref name="availability"/> one of <see cref="SettableStatus"/>), or "reset"
+    /// gives it back to Teams. Only while a My day widget is on a page. Null when done, else why not.
+    /// </summary>
+    public async Task<string?> SetPresence(string? availability, CancellationToken ct)
+    {
+        if (!MyDay.Wanted(config.Get())) return "Add the My day widget to a page first";
+        if (!CanSetPresence()) return "Turn on \"Change my Teams status from the panel\" in Settings › General › Microsoft 365 and sign in again";
+        try
+        {
+            if (availability == "reset")
+                await todo.GraphPost(MsTodoService.GraphRoot + "v1.0/me/presence/clearUserPreferredPresence", new JsonObject(), ct);
+            else if (availability is not null && SettableStatus.TryGetValue(availability, out var activity))
+                await todo.GraphPost(MsTodoService.GraphRoot + "v1.0/me/presence/setUserPreferredPresence",
+                    new JsonObject { ["availability"] = availability, ["activity"] = activity, ["expirationDuration"] = "PT8H" }, ct);
+            else return "Unknown status";
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (Exception ex)
+        {
+            log.LogInformation("microsoft365: presence not changed: {Msg}", MsTodoService.UserError(ex));
+            return MsTodoService.UserError(ex);
+        }
+        _nextPresence = DateTimeOffset.MinValue; // read it back at the next turn (5 s)
+        return null;
+    }
 
     /// <summary>The Teams presence, and why there is none: "off", "signIn", "moreAccess" or "ok".</summary>
     public (string State, TeamsPresence? Presence) PresenceView()
@@ -64,6 +130,7 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
         {
             _events = [];
             _mail = c.Outlook ? new MailAccountStatus(Name, MailMonitor.Error, "auth", 0, [], null) : null;
+            _messages = [];
             _nextOutlook = DateTimeOffset.MinValue;
         }
         else if (now >= _nextOutlook)
@@ -83,7 +150,7 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
             }
         }
 
-        if (!c.Presence || !TeamsWidget.Wanted(cfg) || !todo.Allows(MsTodoService.PresenceScope))
+        if (!c.Presence || !(TeamsWidget.Wanted(cfg) || MyDay.Wanted(cfg)) || !todo.Allows(MsTodoService.PresenceScope))
         {
             _presence = null;
             _nextPresence = DateTimeOffset.MinValue;
@@ -113,6 +180,16 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
         var unread = (int)Math.Clamp(inbox?["unreadItemCount"] is JsonValue v && v.TryGetValue<long>(out var n) ? n : 0, 0, 1_000_000);
         _mail = new MailAccountStatus(Name, MailMonitor.Ok, null, unread, [new MailFolderCount("Inbox", unread)], now.ToUnixTimeMilliseconds());
 
+        // the My day widget's list: the newest unread messages' sender and subject, only while such a widget shows them
+        if (unread > 0 && MyDay.ListsMail(config.Get()))
+        {
+            var list = await todo.GraphGet(MsTodoService.GraphRoot + "v1.0/me/mailFolders/inbox/messages?$filter=" + Uri.EscapeDataString("isRead eq false")
+                + "&$top=" + MaxMessages + "&$select=id,subject,from,receivedDateTime,webLink,inferenceClassification", ct);
+            _messages = (list?["value"] as JsonArray ?? []).OfType<JsonObject>().Select(Message).OfType<MyDayMail>()
+                .OrderByDescending(m => m.At).ToList();
+        }
+        else _messages = [];
+
         var from = now.UtcDateTime.Date.AddDays(-1);
         var to = from.AddDays(DaysAhead + 1);
         var url = MsTodoService.GraphRoot + "v1.0/me/calendarView?startDateTime=" + Uri.EscapeDataString(from.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture))
@@ -139,6 +216,17 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
         var location = MsTodoService.Clean(Word(item["location"]?["displayName"]));
         var join = Word(item["onlineMeeting"]?["joinUrl"]) is { } link ? Ics.MeetingLink([link]) : null;
         return new CalendarEvent(title, start, end, allDay, location, Name, Color) { Source = Source, Join = join };
+    }
+
+    /// <summary>One inbox message as the My day widget shows it; null without an id.</summary>
+    internal static MyDayMail? Message(JsonObject item)
+    {
+        if (Word(item["id"]) is not { } id || !MsTodoService.IsId(id)) return null;
+        var from = MsTodoService.Clean(Word(item["from"]?["emailAddress"]?["name"])) ?? MsTodoService.Clean(Word(item["from"]?["emailAddress"]?["address"])) ?? "…";
+        var subject = MsTodoService.Clean(Word(item["subject"])) ?? "";
+        var at = DateTimeOffset.TryParse(Word(item["receivedDateTime"]), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var t) ? t.ToUnixTimeMilliseconds() : 0;
+        var link = Word(item["webLink"]) is { } l && l.StartsWith("https://", StringComparison.Ordinal) ? l : null;
+        return new MyDayMail(id, from, subject, at, Word(item["inferenceClassification"]) != "other") { Link = link };
     }
 
     /// <summary>A dateTimeTimeZone in UTC as Unix milliseconds; an all-day event's day as UTC midnight, as the ICS reader has it.</summary>

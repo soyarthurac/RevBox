@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows nu a dat permisiunea; nu s-a schimbat nimic</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} este conectat prin USB și așteaptă să îi acorzi încredere. Dă clic pentru a deschide setările.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Trimite un fișier la telefon…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Primit de pe telefon: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Trimis la telefon: {0} fișier(e). Le salvează în Descărcări › RevBox.</value>
+  </data>
 </root>

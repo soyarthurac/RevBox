@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows không cấp quyền; không có gì thay đổi</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} đang cắm qua USB và chờ bạn tin cậy. Nhấp để mở phần cài đặt.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Gửi tệp tới điện thoại…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Đã nhận từ điện thoại: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Đã gửi tới điện thoại: {0} tệp. Điện thoại lưu vào Tải xuống › RevBox.</value>
+  </data>
 </root>

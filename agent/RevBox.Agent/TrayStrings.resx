@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows did not give permission; nothing was changed</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} is plugged in over USB and waits for you to trust it. Click to open Settings.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Send a file to the phone…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Received from the phone: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Sent to the phone: {0} file(s). It saves them in Downloads › RevBox.</value>
+  </data>
 </root>

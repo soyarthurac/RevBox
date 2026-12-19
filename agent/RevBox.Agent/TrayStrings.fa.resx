@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows اجازه نداد؛ چیزی تغییر نکرد</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} با USB وصل است و منتظر است به آن اعتماد کنید. برای باز کردن تنظیمات کلیک کنید.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>ارسال فایل به تلفن…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>از تلفن دریافت شد: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>به تلفن ارسال شد: {0} فایل. آن‌ها را در بارگیری‌ها › RevBox ذخیره می‌کند.</value>
+  </data>
 </root>

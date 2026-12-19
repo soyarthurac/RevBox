@@ -16,20 +16,24 @@ public sealed class Tray : IHostedService
     private readonly ConfigStore _config;
     private readonly UpdateService _updates;
     private readonly ILogger<Tray> _log;
+    private readonly UsbTrust? _trust;
+    private readonly FileTransfer? _files;
     private static readonly ResourceManager Strings = new("RevBox.Agent.TrayStrings", typeof(Tray).Assembly);
     private Thread? _thread;
     private ApplicationContext? _ctx;
     private Control? _invoker;
     private NotifyIcon? _icon;
 
-    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, UpdateService updates, ILogger<Tray> log)
+    public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config, UpdateService updates, ILogger<Tray> log, UsbTrust? trust = null, FileTransfer? files = null)
     {
+        _files = files;
         _log = log;
         _updates = updates;
         SettingsUrl = endpoint.SettingsUrl;
         _life = life;
         _adb = adb;
         _config = config;
+        _trust = trust;
     }
 
     public Task StartAsync(CancellationToken ct)
@@ -96,6 +100,18 @@ public sealed class Tray : IHostedService
         else if (result == "cancelled") Balloon(Text("fwCancelled", culture), ToolTipIcon.Warning);
     }
 
+    /// <summary>The tray's "Send a file to the phone…": an Open dialog (several files at once), then the Files widget's offer.</summary>
+    private void PickAndSend()
+    {
+        if (_files is null) return;
+        var culture = UiCulture();
+        using var dialog = new OpenFileDialog { Multiselect = true, Title = Text("sendFile", culture).TrimEnd('…', '.'), CheckFileExists = true };
+        if (dialog.ShowDialog() != DialogResult.OK || dialog.FileNames.Length == 0) return;
+        var (offered, error) = _files.Offer(dialog.FileNames);
+        if (error is not null) Balloon(error, ToolTipIcon.Warning);
+        else if (offered > 0) Balloon(string.Format(culture, Text("fileOffered", culture), offered), ToolTipIcon.Info);
+    }
+
     private void Balloon(string text, ToolTipIcon icon)
     {
         try { _invoker?.BeginInvoke(() => _icon?.ShowBalloonTip(6000, "RevBox", text.Length > 250 ? text[..250] : text, icon)); } catch { }
@@ -142,6 +158,8 @@ public sealed class Tray : IHostedService
         // cancelled while Windows is ending the session (no adb is started then, for at most a minute): nothing to show
         var openPanel = menu.Items.Add("", null, async (_, _) => { try { await _adb.OpenPanelAsync(); } catch (OperationCanceledException) { } });
         menu.Items.Add(update);
+        // the Files widget: files of this computer for the phone, as Explorer's Send to › RevBox does
+        var sendFile = menu.Items.Add("", null, (_, _) => PickAndSend());
         menu.Items.Add(new ToolStripSeparator());
         var editConfig = menu.Items.Add("", null, (_, _) => OpenInEditor(AppPaths.ConfigPath));
         var openLog = menu.Items.Add("", null, (_, _) => OpenInEditor(AppPaths.LogPath));
@@ -155,6 +173,8 @@ public sealed class Tray : IHostedService
             menu.RightToLeft = culture.TextInfo.IsRightToLeft ? RightToLeft.Yes : RightToLeft.No;
             settings.Text = Text("settings", culture);
             openPanel.Text = Text("openPanel", culture);
+            sendFile.Text = Text("sendFile", culture);
+            sendFile.Visible = _files is not null;
             editConfig.Text = Text("editConfig", culture);
             openLog.Text = Text("openLog", culture);
             autostart.Text = Text("autostart", culture);
@@ -181,6 +201,28 @@ public sealed class Tray : IHostedService
         {
             try { host.BeginInvoke(() => _icon.Text = Tooltip(UiCulture())); } catch { }
         };
+        if (_files is not null)
+            _files.Received += name => Balloon(string.Format(UiCulture(), Text("fileReceived", UiCulture()), name), ToolTipIcon.Info);
+        // a USB phone that waits for Trust (UsbTrust): said once each time it is plugged in; a click opens the settings
+        _icon.BalloonTipClicked += (_, _) => OpenUrl(SettingsUrl);
+        void Waiting(string serial)
+        {
+            try
+            {
+                host.BeginInvoke(() =>
+                {
+                    var culture = UiCulture();
+                    _icon.ShowBalloonTip(10_000, "RevBox", string.Format(culture, Text("usbWaiting", culture), serial), ToolTipIcon.Warning);
+                });
+            }
+            catch { }
+        }
+        if (_trust is not null)
+        {
+            _trust.Waiting += Waiting;
+            // one that started waiting before this thread was up
+            if (_trust.Pending.FirstOrDefault() is { } early) Waiting(early);
+        }
         // a Wi-Fi phone coming or going raises no adb event: look again every few seconds (#1161)
         using var linkTimer = new System.Windows.Forms.Timer { Interval = 3000 };
         linkTimer.Tick += (_, _) =>

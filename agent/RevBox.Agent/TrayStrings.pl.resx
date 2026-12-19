@@ -78,4 +78,16 @@
   <data name="fwCancelled" xml:space="preserve">
     <value>Windows nie udzielił zgody; nic nie zmieniono</value>
   </data>
+    <data xml:space="preserve" name="usbWaiting">
+        <value>{0} jest podłączony przez USB i czeka, aż mu zaufasz. Kliknij, aby otworzyć ustawienia.</value>
+    </data>
+  <data name="sendFile" xml:space="preserve">
+    <value>Wyślij plik na telefon…</value>
+  </data>
+  <data name="fileReceived" xml:space="preserve">
+    <value>Odebrano z telefonu: {0}</value>
+  </data>
+  <data name="fileOffered" xml:space="preserve">
+    <value>Wysłano na telefon: {0} plik(ów). Zapisuje je w Pobrane › RevBox.</value>
+  </data>
 </root>

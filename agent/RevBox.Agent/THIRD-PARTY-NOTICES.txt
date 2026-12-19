@@ -293,6 +293,13 @@ SQLite is in the public domain: https://sqlite.org/copyright.html
 
 --------------------------------------------------------------------------------
 
+backlit (the looks of the Synced lyrics widget's Lyric style are adapted from it, rebuilt for the panel)
+https://github.com/VedSoni-dev/backlit
+MIT License, Copyright (c) 2026 VedSoni-dev
+(the same MIT terms as in the NAudio entry above)
+
+--------------------------------------------------------------------------------
+
 PhoneBox Games Tab (the Games Hub's collector, GamesHub.cs, is based on its code)
 https://github.com/lucasaz/phonebox-games-tab
 
