@@ -3511,3 +3511,25 @@ body.card-edit .grid > .w { overflow: visible; }
 }
 #cardEditBar .ce-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #cardEditBar .ce-done { pointer-events: auto; flex: none; border: 0; border-radius: 999px; padding: 8px 18px; font: inherit; font-weight: 700; color: #04121a; background: rgb(var(--ambient)); }
+
+/* Teams widget */
+.w-teams { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; --c: #5b5fc7; }
+.tm-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.tm-presence { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.tm-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: #8a94a6; box-shadow: 0 0 0 3px rgba(255, 255, 255, .06); }
+.tm-dot.tm-green { background: #22c55e; } .tm-dot.tm-red { background: #ef4444; } .tm-dot.tm-amber { background: #f59e0b; }
+.tm-dot.tm-dnd { background: #ef4444; box-shadow: inset 0 0 0 4px #ef4444, inset 0 0 0 6px #fff; }
+.tm-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tm-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--line, rgba(255,255,255,.08)); background: rgba(255, 255, 255, .05); color: inherit; font: inherit; font-size: 11px; cursor: pointer; min-width: 0; }
+.tm-btn:active { transform: scale(.96); }
+.tm-btn .tm-glyph { font-size: 20px; line-height: 1.1; }
+.tm-btn .tm-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tm-btn.tm-leave { background: rgba(239, 68, 68, .16); border-color: rgba(239, 68, 68, .45); }
+.tm-note { font-size: 12px; opacity: .7; }
+.tm-meeting { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; background: rgba(255, 255, 255, .035); min-width: 0; }
+.tm-meeting.now { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.tm-mtext { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tm-mtitle { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-mwhen { font-size: 11px; opacity: .7; }
+.tm-join { flex: none; padding: 5px 12px; border-radius: 8px; border: 0; background: #5b5fc7; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.tm-live .w-sub { color: #ef4444; }

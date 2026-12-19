@@ -33,9 +33,10 @@ async function open(page, cfg, os) {
   }, os);
 }
 
-test('the card is shown on Linux and hidden elsewhere', async ({ page }) => {
+test('the card is shown on Linux and Windows and hidden on macOS', async ({ page }) => {
   await open(page, config({}), 'windows');
-  await expect(page.locator('#computerNotificationsCard')).toBeHidden();
+  await expect(page.locator('#computerNotificationsCard')).toBeVisible();
+  await expect(page.locator('#cnHintWin')).toBeVisible();
   await open(page, config({}), 'macos');
   await expect(page.locator('#computerNotificationsCard')).toBeHidden();
   await open(page, config({}), 'linux');

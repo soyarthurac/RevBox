@@ -54,6 +54,8 @@ public sealed class PrivacyMonitor(ILogger<PrivacyMonitor> log, ConfigStore? con
         bool mic = false, camera = false;
         foreach (var w in cfg.Widgets(enabledPagesOnly: true))
         {
+            // the Teams widget tells a call by Teams using the microphone
+            if (w.Type == TeamsWidget.WidgetType) { mic = true; continue; }
             // the Meeting status widget is drawn by the On air code and has no source option: both
             if (w.Type is not ("onair" or "meeting-status")) continue;
             var source = w.Str("source") is { Length: > 0 } set ? set : "both"; // as the phone reads it: empty is both
@@ -66,6 +68,7 @@ public sealed class PrivacyMonitor(ILogger<PrivacyMonitor> log, ConfigStore? con
             mic |= r.Uses("mic-in-use");
             camera |= r.Uses("camera-in-use");
         }
+        mic |= AutoPages.WantsMic(cfg);
         return (mic, camera);
     }
 

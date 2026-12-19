@@ -83,7 +83,7 @@ curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | 
 
 <details><summary><b>Before you run it: warnings</b></summary>
 
-- **The Windows agent is not code-signed yet.** [SignPath Foundation](../README.md#code-signing-policy) accepted the project; releases are signed once its release certificate is issued.
+- **The Windows agent is not code-signed yet.** The release workflow can sign it once a certificate is set up ([SIGNING.md](SIGNING.md)); until then SmartScreen may warn on the first run.
   Windows SmartScreen or an antivirus may warn about a new, unsigned program, and some antivirus engines have flagged
   it ([#69](https://github.com/ersinkoc/phonebox/issues/69)). Setup only installs a file that matches the release
   checksum. If your antivirus removes `RevBoxAgent.exe`, setup says so; restore it from quarantine or report it.

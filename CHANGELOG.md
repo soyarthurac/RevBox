@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.9 — 2026-12-19
+
+- **Windows notifications on the phone**: the notifications of the apps you choose (Teams, Outlook, WhatsApp, Discord…) now reach the phone from Windows' notification centre too, like on Linux. Settings › Device › Computer notifications lists the apps that sent notifications on this computer, one click adds one. Only the allow-listed apps, at most 10 notifications in 10 seconds, nothing stored on the phone.
+- **Outlook through your Microsoft sign-in**: with *Outlook* on under Settings › General › Microsoft To Do (off by default), the Mail widget gets an **Outlook** account with the inbox's unread count and the calendar widgets an **Outlook** calendar with the next two weeks and a **Join** button for Teams meetings. Same app registration and sign-in as To Do; RevBox asks you to sign in again for the new permissions (docs/MSTODO.md).
+- **Teams widget** (Web & data): your Teams presence, a red *In a call* while Teams uses the microphone, buttons for **Mic**, **Camera**, **Hand** and **Leave** (they press Teams' own shortcuts on the computer and give the front back to your window; Windows) and the next online meetings with **Join**. Presence needs *Teams presence* on in the same Microsoft card.
+- **Automatic pages** (Settings › Rules, off by default): choose a page for games (Games Hub), for Teams or Zoom calls and for Spotify; the phone turns to it while that happens and goes back afterwards. A call wins over a game, a game over music, and your own rules keep their priorities.
+- **Computer alerts** (Settings › Rules, on): the phone wakes and vibrates when the CPU (90 °C) or the GPU (85 °C) stays hot for 15 seconds or a disk is 95 % full. Each alert comes once until the reading drops again, at most every 15 minutes; the limits can be changed. Worded in the phone's language.
+- **Away from home with Tailscale**: Settings › Wi-Fi shows this computer's Tailscale address when Tailscale runs, or how to set it up. Pair once with Tailscale on and the phone reaches RevBox from anywhere.
+- **Signed releases, ready**: the release workflow signs `RevBoxAgent.exe` and the installer with Microsoft Artifact Signing as soon as an account is set up (docs/SIGNING.md); until then releases stay as they are.
+- **Web demo**: RevBox's colours, RevBox as the panel's theme and buttons to try the Windows 11, macOS, Liquid Glass, One UI, HarmonyOS, HyperOS, AMOLED and White themes.
+- **Settings menu against the left edge**: on a computer screen the side menu now sits at the left, lined up with the top bar, as a full-height column, and the settings use the rest of the width.
+- **Shortcut grid: choose, order and customize the keys**: the widget's settings list the chosen shortcuts in the order the phone shows them. Drag a row (or use the arrows) to reorder, add more from a drop-down (or all at once), remove one, or press **Customize** to open it in Shortcuts and change its icon, label, colour or command. With none chosen every shortcut shows, as before.
+- Translated into all 25 languages.
+- **Fix**: a phone opened for the first time between 00:30 and 07:30 no longer shows the night screen for a moment over the page before its settings arrive (new settings now take the night screen down at once).
+
 ## 1.0.8 — 2026-12-18
 
 - **New look for the settings page**: RevBox's colours (the logo's blue and cyan), a floating top bar and side menu, cards with a soft shadow and the open item in a blue-to-cyan gradient, in light and dark.

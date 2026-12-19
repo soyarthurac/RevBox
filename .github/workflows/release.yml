@@ -127,6 +127,25 @@ jobs:
           artifact-suffix: ${{ matrix.rid }}
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           trusted: ${{ vars.SIGNPATH_SIGNING_POLICY == 'release-signing' }}
+      # Authenticode signing with Microsoft's Artifact Signing (formerly Trusted Signing), RevBox's own option. Off until the
+      # repository variable AZURE_SIGNING_ACCOUNT is set, with AZURE_SIGNING_ENDPOINT and AZURE_SIGNING_PROFILE, and the
+      # secrets AZURE_TENANT_ID, AZURE_CLIENT_ID and AZURE_CLIENT_SECRET of an app allowed to sign (docs/SIGNING.md).
+      - name: Sign RevBoxAgent.exe (Artifact Signing)
+        if: runner.os == 'Windows' && vars.AZURE_SIGNING_ACCOUNT != ''
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.AZURE_SIGNING_PROFILE }}
+          files: ${{ github.workspace }}/out/RevBoxAgent.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: RevBox
+          description-url: https://github.com/soyarthurac/RevBox
       - name: Smoke-test the published agent on its native architecture
         shell: pwsh
         run: |
@@ -149,6 +168,24 @@ jobs:
           $v = '${{ needs.version.outputs.version }}'
           ./tools/make-windows-installer.ps1 -Exe out/RevBoxAgent.exe -Version $v -OutDir dist
           ./tools/test-windows-installer.ps1 -Setup "dist/RevBox-$v-win-x64-setup.exe" -Version $v
+      # The installer itself, signed with the same certificate when Artifact Signing is set up (see above)
+      - name: Sign the Windows installer (Artifact Signing)
+        if: matrix.rid == 'win-x64' && vars.AZURE_SIGNING_ACCOUNT != ''
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.AZURE_SIGNING_PROFILE }}
+          files-folder: ${{ github.workspace }}/dist
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: RevBox setup
+          description-url: https://github.com/soyarthurac/RevBox
       # The same signed agent as in the zip, in RevBox.app inside a disk image. The app is signed with the same
       # certificate and identifier, so its designated requirement equals the zip's (checked below) and every release of
       # the app satisfies the same requirement. Not notarized: a downloaded copy is blocked the first time and needs

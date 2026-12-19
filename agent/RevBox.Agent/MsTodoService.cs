@@ -28,7 +28,8 @@ public sealed record MsTodoSignIn(string State, string? UserCode = null, string?
 /// not) from the phone. The sign-in is the OAuth device code flow with the user's own app registration (a public client,
 /// no secret; docs/MSTODO.md): the settings page shows a code, the user enters it at microsoft.com/devicelogin, and the
 /// agent keeps the refresh token in a file only its owner can read. Only Tasks.ReadWrite (and offline_access) is asked
-/// for. Tokens go only to login.microsoftonline.com and graph.microsoft.com, in a header or a form body.
+/// for, plus Mail.Read and Calendars.Read when Outlook is on and Presence.Read when Teams presence is on (read by
+/// <see cref="Microsoft365"/> through the same sign-in). Tokens go only to login.microsoftonline.com and graph.microsoft.com, in a header or a form body.
 /// </summary>
 public sealed class MsTodoService : BackgroundService
 {
@@ -45,7 +46,32 @@ public sealed class MsTodoService : BackgroundService
     /// <summary>How long a task ticked on the phone keeps its new state in the list, whatever a reading that was already under way says.</summary>
     internal static readonly TimeSpan TickHold = TimeSpan.FromMinutes(3);
 
-    internal sealed record Credential(string ClientId, string Refresh, string? Access, long Expires);
+    /// <param name="Scope">The permissions Microsoft granted (null: a sign-in from before 1.0.9, To Do only).</param>
+    internal sealed record Credential(string ClientId, string Refresh, string? Access, long Expires, string? Scope = null);
+
+    internal const string OutlookScope = "Mail.Read Calendars.Read";
+    internal const string PresenceScope = "Presence.Read";
+
+    /// <summary>What a sign-in asks for: To Do always, Outlook and Teams presence when they are on.</summary>
+    internal static string ScopeFor(MsTodoConfig c) =>
+        "Tasks.ReadWrite" + (c.Outlook ? " " + OutlookScope : "") + (c.Presence ? " " + PresenceScope : "") + " offline_access";
+
+    /// <summary>Whether <paramref name="granted"/> holds every permission of <paramref name="wanted"/> (letter case and Graph's URL prefix aside).</summary>
+    internal static bool Covers(string? granted, string wanted)
+    {
+        static HashSet<string> Split(string s) => s.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(x => x[(x.LastIndexOf('/') + 1)..]).Where(x => !x.Equals("offline_access", StringComparison.OrdinalIgnoreCase))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var have = Split(granted ?? Scope);
+        return Split(wanted).All(have.Contains);
+    }
+
+    /// <summary>Signed in with the client ID of the settings and allowed <paramref name="wanted"/>.</summary>
+    internal bool Allows(string wanted)
+    {
+        var clientId = _config.Get().MsTodo.ClientId;
+        return SignedInAs(clientId) && LoadCredential() is { } cred && Covers(cred.Scope, wanted);
+    }
 
     private readonly ConfigStore _config;
     private readonly ILogger<MsTodoService> _log;
@@ -100,7 +126,10 @@ public sealed class MsTodoService : BackgroundService
     {
         var current = _signIn;
         if (current.State is "waiting" or "error") return current;
-        return SignedInAs(_config.Get().MsTodo.ClientId) ? new("signedIn") : new("signedOut");
+        var c = _config.Get().MsTodo;
+        if (!SignedInAs(c.ClientId)) return new("signedOut");
+        // Outlook or Teams presence turned on after the sign-in: Microsoft has to be asked again for them
+        return Covers(LoadCredential()?.Scope, ScopeFor(c)) ? new("signedIn") : new("moreAccess");
     }
 
     private bool SignedInAs(string? clientId) => clientId is not null && LoadCredential() is { } cred && cred.ClientId == clientId;
@@ -114,6 +143,7 @@ public sealed class MsTodoService : BackgroundService
         if (!MsTodoConfig.ValidClientId(c.ClientId))
             return _signIn = new("error", Error: "Paste the Application (client) ID of your app registration first, then Save. See docs/MSTODO.md.");
         var clientId = c.ClientId!;
+        var scope = ScopeFor(c);
         CancellationTokenSource stop;
         lock (_gate)
         {
@@ -122,7 +152,7 @@ public sealed class MsTodoService : BackgroundService
         }
         try
         {
-            var (status, body) = await PostForm(Authority + "devicecode", new() { ["client_id"] = clientId, ["scope"] = Scope }, ct);
+            var (status, body) = await PostForm(Authority + "devicecode", new() { ["client_id"] = clientId, ["scope"] = scope }, ct);
             if (status != 200 || body is null || Text(body["device_code"]) is not { } deviceCode || Text(body["user_code"]) is not { } userCode)
                 return _signIn = new("error", Error: SignInError(body));
             var verification = Text(body["verification_uri"]) is { } v && IsMicrosoftPage(v) ? v : "https://microsoft.com/devicelogin";
@@ -130,7 +160,7 @@ public sealed class MsTodoService : BackgroundService
             var interval = Math.Clamp(Number(body["interval"]) ?? 5, 1, 60);
             var waiting = new MsTodoSignIn("waiting", userCode, verification, expiresAt);
             _signIn = waiting;
-            _ = Task.Run(() => WaitForSignIn(clientId, deviceCode, interval, expiresAt, waiting, stop.Token));
+            _ = Task.Run(() => WaitForSignIn(clientId, scope, deviceCode, interval, expiresAt, waiting, stop.Token));
             return waiting;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
@@ -139,7 +169,7 @@ public sealed class MsTodoService : BackgroundService
         }
     }
 
-    private async Task WaitForSignIn(string clientId, string deviceCode, long interval, long expiresAt, MsTodoSignIn waiting, CancellationToken ct)
+    private async Task WaitForSignIn(string clientId, string scope, string deviceCode, long interval, long expiresAt, MsTodoSignIn waiting, CancellationToken ct)
     {
         try
         {
@@ -155,7 +185,8 @@ public sealed class MsTodoService : BackgroundService
                 if (ct.IsCancellationRequested) return;
                 if (status == 200 && body is not null && Text(body["refresh_token"]) is { Length: > 0 } refresh)
                 {
-                    SaveCredential(new(clientId, refresh, Text(body["access_token"]), Now + (Number(body["expires_in"]) ?? 3600) * 1000));
+                    SaveCredential(new(clientId, refresh, Text(body["access_token"]), Now + (Number(body["expires_in"]) ?? 3600) * 1000,
+                        Text(body["scope"]) is { Length: > 0 } granted ? granted + " offline_access" : scope));
                     lock (_gate) _nextPoll = DateTimeOffset.MinValue;
                     if (ReferenceEquals(_signIn, waiting)) _signIn = new("signedIn");
                     _log.LogInformation("mstodo: signed in");
@@ -224,6 +255,10 @@ public sealed class MsTodoService : BackgroundService
             return "Turn on \"Allow public client flows\" in your app registration's Authentication page (docs/MSTODO.md).";
         if (description.Contains("AADSTS50194", StringComparison.Ordinal) || description.Contains("AADSTS50020", StringComparison.Ordinal))
             return "Your app registration must accept personal Microsoft accounts: choose \"Accounts in any organizational directory and personal Microsoft accounts\" (docs/MSTODO.md).";
+        // AADSTS65001 / 90094 / 90095: the organization lets only an administrator allow these permissions
+        if (description.Contains("AADSTS65001", StringComparison.Ordinal) || description.Contains("AADSTS90094", StringComparison.Ordinal)
+            || description.Contains("AADSTS90095", StringComparison.Ordinal))
+            return "Your organization asks an administrator to allow these permissions once (Enterprise applications › your app › Permissions › Grant admin consent). See docs/MSTODO.md.";
         return code is null ? "Microsoft refused the sign-in. See docs/MSTODO.md." : $"Microsoft refused the sign-in ({code}). See docs/MSTODO.md.";
     }
 
@@ -271,12 +306,12 @@ public sealed class MsTodoService : BackgroundService
                 ["grant_type"] = "refresh_token",
                 ["client_id"] = clientId,
                 ["refresh_token"] = cred.Refresh,
-                ["scope"] = Scope,
+                ["scope"] = cred.Scope ?? Scope,
             }, ct);
             if (status == 200 && body is not null && Text(body["access_token"]) is { Length: > 0 } fresh)
             {
                 SaveCredential(new(clientId, Text(body["refresh_token"]) is { Length: > 0 } rotated ? rotated : cred.Refresh, fresh,
-                    Now + (Number(body["expires_in"]) ?? 3600) * 1000));
+                    Now + (Number(body["expires_in"]) ?? 3600) * 1000, cred.Scope));
                 return fresh;
             }
             if (Text(body?["error"]) is "invalid_grant" or "interaction_required" or "invalid_client" or "unauthorized_client")
@@ -406,13 +441,22 @@ public sealed class MsTodoService : BackgroundService
         }
     }
 
-    private async Task<JsonNode?> Send(HttpMethod method, string url, JsonNode? body, string clientId, CancellationToken ct)
+    /// <summary>A Graph read for Outlook and Teams presence (<see cref="Microsoft365"/>), with the sign-in of the settings.</summary>
+    internal async Task<JsonNode?> GraphGet(string url, CancellationToken ct, string? prefer = null)
+    {
+        var clientId = _config.Get().MsTodo.ClientId;
+        if (!MsTodoConfig.ValidClientId(clientId) || !SignedInAs(clientId)) throw new MsTodoException(SignInFirst, auth: true);
+        return await Send(HttpMethod.Get, url, null, clientId!, ct, prefer);
+    }
+
+    private async Task<JsonNode?> Send(HttpMethod method, string url, JsonNode? body, string clientId, CancellationToken ct, string? prefer = null)
     {
         for (var attempt = 0; attempt < 2; attempt++)
         {
             var access = await Access(clientId, attempt > 0, ct);
             using var request = new HttpRequestMessage(method, url);
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", access);
+            if (prefer is not null) request.Headers.TryAddWithoutValidation("Prefer", prefer);
             if (body is not null) request.Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
             using var response = await _http.SendAsync(request, ct);
             if (response.StatusCode == HttpStatusCode.Unauthorized && attempt == 0) continue;

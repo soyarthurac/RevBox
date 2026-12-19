@@ -199,6 +199,8 @@ AddMonitor<OctoPrintMonitor>(builder.Services);
 AddMonitor<WebsiteMonitor>(builder.Services);
 AddMonitor<TrelloMonitor>(builder.Services);
 AddMonitor<MsTodoService>(builder.Services);
+AddMonitor<Microsoft365>(builder.Services);
+AddMonitor<PcAlerts>(builder.Services);
 AddMonitor<GiteaMonitor>(builder.Services);
 AddMonitor<MailMonitor>(builder.Services);
 AddMonitor<ComputerTime>(builder.Services);
@@ -216,6 +218,11 @@ AddMonitor<PhoneMic>(builder.Services);
 builder.Services.AddHostedService<Tray>();
 // the Games widget's data on Windows (Settings › General › Games Hub)
 builder.Services.AddHostedService<GamesHubService>();
+#if WINDOWS
+// Windows: notifications from the notification centre, for the apps on the allow-list (Settings › Computer notifications)
+builder.Services.AddSingleton<WindowsNotifications>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<WindowsNotifications>());
+#endif
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
 builder.Services.AddHostedService(sp => sp.GetRequiredService<HostFailure>());
@@ -517,6 +524,8 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
     // Windows: is the Wi-Fi port allowed through the firewall on every network type (null elsewhere or when off)
     firewall = lanCert is null ? null : WindowsFirewall.Allowed(lanCfg.Port),
     hosts = Lan.Addresses(cfg.Get().Lan.ExtraHosts),
+    // this computer's Tailscale address, for "use the panel away from home" (null without Tailscale)
+    tailscale = Lan.Addresses().FirstOrDefault(Lan.IsTailscaleAddress),
     fingerprint = lanCert is null ? null : Lan.Fingerprint(lanCert),
     // a new saved local port applies at the next start too (the page then waits for it there); a development agent
     // keeps its --port
@@ -524,6 +533,15 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
 }));
 
 // Settings › General › Games Hub: whether it runs and why FPS is missing; the button adds this user to Performance Log Users
+// the computer-notifications card: how they are read now and the apps that have sent notifications here (names only)
+app.MapGet("/api/computer-notifications/apps", (IServiceProvider sp) =>
+{
+#if WINDOWS
+    return Results.Json(new { route = sp.GetRequiredService<WindowsNotifications>().Route, apps = WindowsNotifications.KnownApps() });
+#else
+    return Results.Json(new { route = "", apps = Array.Empty<string>() });
+#endif
+});
 app.MapGet("/api/gameshub", () => Results.Json(new { windows = OperatingSystem.IsWindows(), running = GamesHubService.Running, fpsProblem = GamesHubService.FpsProblem }));
 app.MapPost("/api/gameshub/allow-fps", async () => Results.Json(new { result = await GamesHubService.AllowFpsAsync(app.Logger) }));
 // Settings › Wi-Fi: allow the Wi-Fi port through Windows Firewall on public and private networks (one UAC prompt; local only)
@@ -1161,11 +1179,28 @@ app.MapPost("/api/settings/mstodo/signout", (MsTodoService todo) =>
 });
 // Mail: each account's name and unread counts, for the Mail widget (never the server, the user name or the password). The
 // test, which signs in with the account typed in Settings (or its stored password), stays local.
-app.MapGet("/api/mail", (MailMonitor mail, ConfigStore cfg, HttpResponse res) =>
+app.MapGet("/api/mail", (MailMonitor mail, Microsoft365 m365, ConfigStore cfg, HttpResponse res) =>
 {
     res.Headers.CacheControl = "no-store";
     var m = cfg.Get().Mail; // one read: the switch and the accounts come from the same save
-    return Results.Json(new { enabled = m.Enabled, accounts = mail.Snapshot(m) });
+    var accounts = mail.Snapshot(m);
+    // Outlook through the Microsoft sign-in (Settings › General › Microsoft 365) is one more account
+    if (m365.Mail is { } outlook) accounts = [.. accounts, outlook];
+    return Results.Json(new { enabled = m.Enabled || m365.Mail is not null, accounts });
+});
+// Teams widget: presence, whether a call is on, the next online meetings, and its call buttons (Teams' own shortcuts).
+app.MapGet("/api/teams", (Microsoft365 m365, CalendarMonitor cal, PrivacyMonitor privacy, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(TeamsWidget.View(m365, cal, privacy));
+});
+app.MapPost("/api/teams/action", (string? @do, string? link, ConfigStore cfg, CalendarMonitor cal) =>
+{
+    var c = cfg.Get();
+    var error = @do == "join"
+        ? TeamsWidget.Wanted(c) ? cal.OpenJoin(link) : "Add the Teams widget to a page first"
+        : TeamsWidget.Act(c, @do);
+    return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
 });
 app.MapPost("/api/mail/test", async (MailAccount body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await MailMonitor.TestAsync(MailConfig.ForTest(body, cfg.Get().Mail), ct)));
