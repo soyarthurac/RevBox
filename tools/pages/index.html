@@ -7,103 +7,165 @@
 <meta name="description" content="Turn an old Android phone into a desk panel for your computer. Try the panel and the layout editor in your browser.">
 <link rel="icon" href="favicon.ico">
 <style>
-:root { --bg: #07090d; --panel: #10141b; --line: #232a35; --text: #eef2f6; --muted: #8a94a3; --accent: #2979ff; --accent-2: #00b8f0; color-scheme: dark; }
-* { box-sizing: border-box; margin: 0; }
-body {
-  background:
-    radial-gradient(45% 50% at 50% 28%, rgba(41, 121, 255, .18), transparent 70%),
-    radial-gradient(40% 50% at 12% 70%, rgba(0, 184, 240, .12), transparent 70%),
-    radial-gradient(40% 50% at 88% 60%, rgba(244, 114, 182, .09), transparent 70%), var(--bg);
-  color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh;
+/* The same look as RevBox's settings page: a soft canvas, a floating top bar and side menu as cards, cards with a light
+   shadow, RevBox's blue accent with a blue-to-cyan gradient on the open item, tonal buttons. Dark mode follows the system. */
+:root { --bg: #f4f7fc; --panel: #ffffff; --panel-2: #f1f5fb; --line: #e2e8f2; --text: #2b3552; --muted: #7d879e;
+  --accent: #2979ff; --accent-2: #00b8f0; --shadow: 0 3px 12px rgba(20, 40, 90, .12); --shadow-sm: 0 2px 6px rgba(20, 40, 90, .09);
+  --r-md: 6px; --r-lg: 8px; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #070c18; --panel: #0f172a; --panel-2: #141f38; --line: #1f2c4a; --text: #e3ebff; --muted: #8e9bb8;
+    --shadow: 0 3px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(80, 140, 255, .08); --shadow-sm: 0 2px 6px rgba(0, 0, 0, .35); }
 }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; }
 a { color: var(--accent); }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 32px 16px 56px; }
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-header img { width: 44px; height: 44px; object-fit: contain; }
-header h1 { font-size: 22px; font-weight: 700; }
-header .gh { margin-left: auto; color: var(--text); text-decoration: none; border: 1px solid var(--line); padding: 7px 14px; border-radius: 10px; font-size: 14px; }
-header .gh:hover { border-color: var(--accent); }
-.lead { color: var(--muted); max-width: 720px; margin: 6px 0 26px; font-size: 16px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+
+/* top bar: a floating card */
+header { position: sticky; top: 0; z-index: 5; padding: 12px 28px 12px 12px; background: linear-gradient(var(--bg) 50%, transparent); }
+.bar { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--panel) 92%, transparent);
+  box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+.bar img { width: 36px; height: 36px; object-fit: contain; }
+.bar h1 { font-size: 20px; font-weight: 700; }
+.pill { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.bar .sp { flex: 1; }
+.btn { font: inherit; font-size: 14px; font-weight: 500; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 0;
+  border-radius: var(--r-md); padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.btn:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.btn.primary { background: linear-gradient(72deg, var(--accent) 22%, var(--accent-2) 100%); color: #fff; box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 45%, transparent); }
+.btn.primary:hover { filter: brightness(1.05); }
+
+/* the side menu against the left edge, lined up with the top bar, and the content beside it */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 0 28px 48px 12px; }
+nav { position: sticky; top: 86px; align-self: start; background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 12px; }
+nav .t { color: color-mix(in srgb, var(--muted) 80%, transparent); font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; padding: 6px 12px; }
+nav a { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; padding: 9px 12px; border-radius: var(--r-md); font-size: 14.5px; }
+nav a:hover { background: color-mix(in srgb, var(--muted) 12%, transparent); }
+nav a.on { background: linear-gradient(72deg, var(--accent) 22%, var(--accent-2) 100%); color: #fff; font-weight: 500; box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 48%, transparent); }
+nav hr { border: 0; border-top: 1px solid var(--line); margin: 10px 4px; }
+main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+.card { background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 22px 24px; }
+.card > h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.lead { color: var(--muted); max-width: 820px; margin-bottom: 20px; }
 .lead b { color: var(--text); font-weight: 600; }
 
-.stage { display: flex; justify-content: center; }
+.stage { display: flex; justify-content: center; padding: 8px 0 4px; }
 .phone { position: relative; width: 100%; max-width: 900px; padding: 2.2% 3%; border-radius: 6.5% / 14%;
-  background: linear-gradient(160deg, #262a33, #0c0d11 55%, #1a1d24); box-shadow: 0 40px 80px rgba(0, 0, 0, .6), inset 0 0 0 1.5px #3a3f4b; }
+  background: linear-gradient(160deg, #262a33, #0c0d11 55%, #1a1d24); box-shadow: 0 24px 48px rgba(20, 40, 90, .28), inset 0 0 0 1.5px #3a3f4b; }
 .screen { position: relative; width: 100%; aspect-ratio: 780 / 360; border-radius: 2.4% / 5.2%; overflow: hidden; background: #000; }
 .screen iframe { position: absolute; left: 0; top: 0; width: 780px; height: 360px; border: 0; transform-origin: 0 0; }
 
-.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 8px; }
-.controls button, .controls a {
-  font: inherit; font-size: 14px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
-  padding: 9px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
-}
-.controls button:hover, .controls a:hover { border-color: var(--accent); }
-.controls .primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; font-weight: 600; }
-.themes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
-.themes button { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-.themes button.on, .themes button:hover { border-color: var(--accent); background: rgba(41, 121, 255, .16); }
-.hint { text-align: center; color: var(--muted); font-size: 13px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 14px; }
+.themes-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.themes-row > span { color: var(--muted); font-size: 13px; }
+.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 3px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.seg button { font: inherit; font-size: 13px; color: var(--text); background: none; border: 0; border-radius: var(--r-md); padding: 5px 12px; cursor: pointer; }
+.seg button:hover { color: var(--accent); }
+.seg button.on { background: var(--accent); color: #fff; box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 40%, transparent); }
+.hint { text-align: center; color: var(--muted); font-size: 13px; margin-top: 12px; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 40px; }
-.card { background: rgba(16, 20, 27, .8); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-.card h3 { font-size: 15px; margin-bottom: 4px; }
-.card p { color: var(--muted); font-size: 14px; }
-.cta { margin-top: 36px; text-align: center; }
-.cta code { overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; font-size: 13px; }
-.policy { margin-top: 36px; background: rgba(16, 20, 27, .8); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; color: var(--muted); font-size: 14px; }
-.policy h2 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
-.policy ul { margin-top: 6px; padding-left: 18px; }
-.policy li { margin-top: 4px; }
-.policy code { font-size: 13px; }
-footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
-@media (max-width: 600px) { header .gh span { display: none; } .lead { font-size: 15px; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+.feat { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; background: var(--panel); }
+.feat .ic { width: 38px; height: 38px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-size: 19px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); margin-bottom: 10px; }
+.feat h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.feat p { color: var(--muted); font-size: 14px; }
+
+.steps { display: grid; gap: 14px; margin-top: 14px; }
+.step b { display: block; font-weight: 600; margin-bottom: 6px; }
+.step code { display: block; overflow-wrap: anywhere; background: var(--panel-2); border: 1px solid var(--line); padding: 10px 12px; border-radius: var(--r-md); color: var(--text); }
+.note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 0 0; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 0 12px 40px; }
+  nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; }
+  nav .t, nav hr { display: none; }
+  header { padding: 8px 12px; }
+  .bar .hide-sm { display: none; }
+  .card { padding: 18px 16px; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header>
+  <div class="bar">
     <img src="logo.png" alt="">
     <h1>RevBox</h1>
-    <a class="gh" href="https://github.com/soyarthurac/RevBox">★ <span>GitHub</span></a>
-  </header>
-  <p class="lead">Turn an old Android phone into a <b>desk panel for your computer</b> (Windows, Linux or macOS): {{widgets}} widgets, a visual layout editor,
-    AI coding sessions and quotas, music, a Control Deck, webhooks and rules. This is the real panel of RevBox {{version}} running in your browser
-    with made-up data — swipe it, tap it, and try the themes below it.</p>
-
-  <div class="stage"><div class="phone"><div class="screen"><iframe id="panel" src="panel/?theme=revbox" title="RevBox panel"></iframe></div></div></div>
-
-  <div class="controls">
-    <button id="prev">◀ Previous page</button>
-    <button id="next">Next page ▶</button>
-    <button id="overview">▦ All pages</button>
-    <button id="notify">🔔 Send a notification</button>
-    <button id="approval">✳ Claude asks for permission</button>
-    <a class="primary" href="settings/#pages" target="_blank" rel="noopener">✎ Open the layout editor ↗</a>
+    <span class="pill">{{version}}</span>
+    <span class="sp"></span>
+    <a class="btn" href="https://github.com/soyarthurac/RevBox/releases/latest">⬇ <span class="hide-sm">Download</span></a>
+    <a class="btn" href="https://github.com/soyarthurac/RevBox">★ <span class="hide-sm">GitHub</span></a>
   </div>
-  <div class="themes" id="themes" aria-label="Theme">
-    <button data-theme="revbox" class="on">RevBox</button><button data-theme="win11">Windows 11</button><button data-theme="macos">macOS</button>
-    <button data-theme="liquidglass">Liquid Glass</button><button data-theme="oneui">One UI</button><button data-theme="harmonyos">HarmonyOS</button>
-    <button data-theme="hyperos">HyperOS</button><button data-theme="amoled">AMOLED</button><button data-theme="white">White</button>
-  </div>
-  <p class="hint">Changes you make in the layout editor show up here right away. Everything stays in your browser.</p>
+</header>
 
-  <div class="grid">
-    <div class="card"><h3>{{widgets}} widgets, {{templates}} templates</h3><p>Smart Stack, clocks, weather, calendars, media, gauges, charts, processes, Docker / Podman, OBS, Home Assistant, timers, checklists, markets… on a 12 × 6 grid, as many pages as you like. Every template is a page in this demo.</p></div>
-    <div class="card"><h3>AI coding at a glance</h3><p>Claude, Codex and Antigravity quotas with a burn-rate forecast, Claude Code, Codex and OpenCode sessions, GitHub reviews, and Allow / Deny for permission prompts from Claude Code and OpenCode right on the phone.</p></div>
-    <div class="card"><h3>Control Deck</h3><p>App and device volume, microphone, media, OBS, tasks, dev servers and display brightness as touch controls. The phone sends IDs only; commands stay on the computer. The native audio and display controls are Windows-only.</p></div>
-    <div class="card"><h3>Webhooks and rules</h3><p>Scripts, CI and Home Assistant push values and notifications with one <code>curl</code>; rules switch pages calmly when a call, music or a waiting AI session needs the screen.</p></div>
-    <div class="card"><h3>USB or Wi-Fi, no cloud</h3><p>Over the USB cable, or over Wi-Fi / Tailscale with a pinned certificate and a key. No accounts, no telemetry: see the <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">privacy policy</a>.</p></div>
-  </div>
+<div class="layout">
+  <nav aria-label="Sections">
+    <div class="t">Menu</div>
+    <a href="#demo" class="on">▶ Live demo</a>
+    <a href="#features">▦ Features</a>
+    <a href="#install">⬇ Install</a>
+    <hr>
+    <div class="t">Links</div>
+    <a href="https://github.com/soyarthurac/RevBox/releases/latest">📦 Releases</a>
+    <a href="https://github.com/soyarthurac/RevBox/blob/main/CHANGELOG.md">📝 Changelog</a>
+    <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">🔒 Privacy</a>
+    <a href="https://github.com/soyarthurac/RevBox">★ GitHub</a>
+  </nav>
 
-  <div class="cta">
-    <p>Install on Windows (PowerShell, not as administrator):<br><code>irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex</code></p>
-    <p>On Linux and macOS:<br><code>curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash</code></p>
-    <p>Setup checks the download, installs adb if it is missing and can put the app on the phone. See the
-      <a href="https://github.com/soyarthurac/RevBox#quick-start">quick start</a> for what it does and its warnings, or download a
-      <a href="https://github.com/soyarthurac/RevBox/releases/latest">release</a>.</p>
-  </div>
+  <main>
+    <section class="card" id="demo">
+      <h2>Live demo</h2>
+      <p class="lead">Turn an old Android phone into a <b>desk panel for your computer</b> (Windows, Linux or macOS): {{widgets}} widgets, a visual layout editor,
+        AI coding sessions and quotas, music, a Control Deck, webhooks and rules. This is the real panel of RevBox {{version}} running in your browser
+        with made-up data — swipe it, tap it, and try the themes below it.</p>
 
-  <footer>RevBox {{version}} · MIT licensed · <a href="https://github.com/soyarthurac/RevBox">github.com/soyarthurac/RevBox</a> · <a href="https://github.com/soyarthurac/RevBox/blob/main/CHANGELOG.md">changelog</a> · <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">privacy</a></footer>
+      <div class="stage"><div class="phone"><div class="screen"><iframe id="panel" src="panel/?theme=win11" title="RevBox panel"></iframe></div></div></div>
+
+      <div class="controls">
+        <button class="btn" id="prev">◀ Previous page</button>
+        <button class="btn" id="next">Next page ▶</button>
+        <button class="btn" id="overview">▦ All pages</button>
+        <button class="btn" id="notify">🔔 Send a notification</button>
+        <button class="btn" id="approval">✳ Claude asks for permission</button>
+        <a class="btn primary" href="settings/#pages" target="_blank" rel="noopener">✎ Open the layout editor ↗</a>
+      </div>
+      <div class="themes-row"><span>Theme</span>
+        <div class="seg" id="themes" role="group" aria-label="Theme">
+          <button data-theme="win11" class="on">Windows 11</button><button data-theme="revbox">RevBox</button><button data-theme="macos">macOS</button>
+          <button data-theme="liquidglass">Liquid Glass</button><button data-theme="oneui">One UI</button><button data-theme="harmonyos">HarmonyOS</button>
+          <button data-theme="hyperos">HyperOS</button><button data-theme="amoled">AMOLED</button><button data-theme="white">White</button>
+        </div>
+      </div>
+      <p class="hint">Changes you make in the layout editor show up here right away. Everything stays in your browser.</p>
+    </section>
+
+    <section class="card" id="features">
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="feat"><div class="ic">▦</div><h3>{{widgets}} widgets, {{templates}} templates</h3><p>Smart Stack, clocks, weather, calendars, media, gauges, charts, processes, Docker / Podman, OBS, Home Assistant, timers, checklists, markets… on a 12 × 6 grid, as many pages as you like. Every template is a page in this demo.</p></div>
+        <div class="feat"><div class="ic">✳</div><h3>AI coding at a glance</h3><p>Claude, Codex and Antigravity quotas with a burn-rate forecast, Claude Code, Codex and OpenCode sessions, GitHub reviews, and Allow / Deny for permission prompts from Claude Code and OpenCode right on the phone.</p></div>
+        <div class="feat"><div class="ic">🎛</div><h3>Control Deck</h3><p>App and device volume, microphone, media, OBS, tasks, dev servers and display brightness as touch controls. The phone sends IDs only; commands stay on the computer. The native audio and display controls are Windows-only.</p></div>
+        <div class="feat"><div class="ic">⚡</div><h3>Webhooks and rules</h3><p>Scripts, CI and Home Assistant push values and notifications with one <code>curl</code>; rules switch pages calmly when a call, music or a waiting AI session needs the screen.</p></div>
+        <div class="feat"><div class="ic">🔒</div><h3>USB or Wi-Fi, no cloud</h3><p>Over the USB cable, or over Wi-Fi / Tailscale with a pinned certificate and a key. No accounts, no telemetry: see the <a href="https://github.com/soyarthurac/RevBox/blob/main/PRIVACY.md">privacy policy</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="install">
+      <h2>Install</h2>
+      <div class="steps">
+        <div class="step"><b>Windows (PowerShell, not as administrator)</b><code>irm https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.ps1 | iex</code></div>
+        <div class="step"><b>Linux and macOS</b><code>curl -fsSL https://raw.githubusercontent.com/soyarthurac/RevBox/main/setup.sh | bash</code></div>
+      </div>
+      <p class="note">Setup checks the download, installs adb if it is missing and can put the app on the phone. See the
+        <a href="https://github.com/soyarthurac/RevBox#quick-start">quick start</a> for what it does and its warnings, or download a
+        <a href="https://github.com/soyarthurac/RevBox/releases/latest">release</a>.</p>
+    </section>
+
+    <footer>RevBox {{version}} · MIT licensed · based on PhoneBox by Ersin KOÇ · <a href="https://github.com/soyarthurac/RevBox">github.com/soyarthurac/RevBox</a></footer>
+  </main>
 </div>
 
 <script>
@@ -129,6 +191,12 @@ const notes = [
 let n = 0;
 document.getElementById('notify').onclick = () => panel().RevBoxDemo?.emit('notify', notes[n++ % notes.length]);
 document.getElementById('approval').onclick = () => panel().RevBoxDemo?.ask();
+// the side menu marks the section in view, as the settings page does
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section[id]').forEach((x) => seen.observe(x));
 </script>
 </body>
 </html>
