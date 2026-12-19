@@ -258,8 +258,12 @@ jobs:
       - name: Checksums
         working-directory: dist
         run: |
-          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 7
+          # 4 agent zips, 2 Linux tarballs, 2 .deb, 2 .rpm, the Windows installer, the APK and the provenance bundle
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 13
           test "$(find . -maxdepth 1 -type f -name '*.zip' | wc -l)" -eq 4
+          test "$(find . -maxdepth 1 -type f -name '*.tar.gz' | wc -l)" -eq 2
+          test "$(find . -maxdepth 1 -type f -name '*.deb' | wc -l)" -eq 2
+          test "$(find . -maxdepth 1 -type f -name '*.rpm' | wc -l)" -eq 2
           test -f "RevBoxAgent-${{ needs.version.outputs.version }}-win-x64.zip"
           test "$(find . -maxdepth 1 -type f -name '*-setup.exe' | wc -l)" -eq 1
           test "$(find . -maxdepth 1 -type f -name '*.apk' | wc -l)" -eq 1
