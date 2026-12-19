@@ -2525,7 +2525,12 @@ export function handleNotify(d) {
   if (d.vibrate !== false) buzz(level === 'err' ? '0,90,90,90,90,160' : '0,70,110,70');
   const isComputer = d.source === 'computer';
   const note = { title: d.title || '', text: d.text || '', level: d.level || 'info', at: Date.now() };
-  if (isComputer) { note.transient = true; if (notePic(picture)) note.icon = picture; }
+  if (isComputer) {
+    note.transient = true;
+    if (notePic(picture)) note.icon = picture;
+    // a Windows notification can open the app that sent it (the Notifications widget's Open), by the agent's own id
+    if (typeof d.key === 'string' && /^win-[a-z0-9]{1,40}$/i.test(d.key)) note.openKey = d.key;
+  }
   D.notes.unshift(note);
   // up to 30 saved notes and, apart from them, up to 30 of the computer's session-only ones
   const result = [];

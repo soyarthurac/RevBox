@@ -3339,7 +3339,24 @@ W.inbox = {
       const pic = n.icon ? notePic(n.icon) : null;
       // with a title the text is in a line of its own; without one, the text is the heading
       const body = n.title && n.text ? h('div', 'ib-t', n.text) : null;
-      const e = h('div', 'ib-i', h('div', 'ib-h', h('b', null, ...(pic ? [pic] : []), n.title || n.text), h('span', null, ago(n.at))), body);
+      // a Windows notification: Open brings up the app that sent it on the computer (Windows does not let RevBox press the toast)
+      const open = n.openKey && !PREVIEW ? h('button', 'ib-open', '↗') : null;
+      if (open) {
+        open.type = 'button';
+        open.title = t('w.notify.open');
+        open.setAttribute('aria-label', t('w.notify.open'));
+        open.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        open.addEventListener('click', async (ev) => {
+          ev.stopPropagation();
+          haptic();
+          try {
+            const r = await fetch(`${API}/computer-notifications/open?key=${encodeURIComponent(n.openKey)}`, { method: 'POST', cache: 'no-store', headers: PANEL_HEADERS });
+            const j = await r.json().catch(() => ({}));
+            if (r.ok) toast(t('w.notify.opened'), 'ok'); else toast(j.error || t('w.notify.openFailed'), 'err');
+          } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
+        });
+      }
+      const e = h('div', 'ib-i', h('div', 'ib-h', h('b', null, ...(pic ? [pic] : []), n.title || n.text), h('span', null, ago(n.at)), open || ''), body);
       e.style.setProperty('--lc', shade(n));
       if (!body) e.classList.add('ib-only');
       if (PREVIEW) return e; // the settings preview is not interactive

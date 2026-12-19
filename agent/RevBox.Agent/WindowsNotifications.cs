@@ -19,6 +19,12 @@ public sealed class WindowsNotifications(ConfigStore config, PushStore push, ILo
     private static readonly TimeSpan PollEvery = TimeSpan.FromSeconds(2);
 
     private readonly HashSet<string> _seen = [];
+    // which app sent each notification the phone was given ("win-" + id -> the app's AppUserModelId), so a tap on it in
+    // the panel can open that app: only ids sent by this agent, the newest MaxOpenable, in memory only
+    private const int MaxOpenable = 200;
+    private readonly Dictionary<string, string> _openable = new(StringComparer.Ordinal);
+    private readonly Queue<string> _openOrder = new();
+    private readonly object _openGate = new();
     private readonly Dictionary<string, Queue<long>> _bursts = new(StringComparer.OrdinalIgnoreCase);
     private bool _primed;
     private volatile string _route = "off";
@@ -130,6 +136,7 @@ public sealed class WindowsNotifications(ConfigStore config, PushStore push, ILo
             if (!_seen.Add(item.Id) || first) continue;
             if (!Allows(c, item) || item.Title.Length == 0 && item.Text.Length == 0) continue;
             if (!Burst(item.App)) continue;
+            Remember("win-" + item.Id, item.AppId);
             push.Emit("notify", JsonSerializer.SerializeToElement(new
             {
                 title = Cut(item.Title.Length > 0 ? item.Title : item.App, MaxTitle),
@@ -141,6 +148,45 @@ public sealed class WindowsNotifications(ConfigStore config, PushStore push, ILo
         }
         if (_seen.Count > 2000) _seen.Clear(); // the ids still in the centre are learnt again on the next pass without sending
         if (_seen.Count == 0) _primed = false;
+    }
+
+    private void Remember(string key, string appId)
+    {
+        if (!AppIdShape(appId)) return;
+        lock (_openGate)
+        {
+            if (_openable.TryAdd(key, appId)) _openOrder.Enqueue(key);
+            while (_openOrder.Count > MaxOpenable) _openable.Remove(_openOrder.Dequeue());
+        }
+    }
+
+    /// <summary>An AppUserModelId as Windows writes them (Microsoft.Teams, MSTeams_8wekyb3d8bbwe!MSTeams, a path-like id):
+    /// letters, digits and . _ - ! \ : { } only, so it can never add arguments to the command that opens it.</summary>
+    internal static bool AppIdShape(string? appId) =>
+        appId is { Length: > 0 and <= 300 } && appId.All(ch => char.IsLetterOrDigit(ch) || ch is '.' or '_' or '-' or '!' or '\\' or ':' or '{' or '}' or ' ');
+
+    /// <summary>
+    /// Opens on this computer the app that sent a notification the phone was given (the panel's Open on the tap of one).
+    /// Windows does not let another program press a toast, so the app itself is opened (or brought to the front) through
+    /// its AppUserModelId, as the Start menu does. Null when done, else why not.
+    /// </summary>
+    public string? Open(string? key)
+    {
+        string? appId;
+        lock (_openGate) appId = key is not null && _openable.TryGetValue(key, out var a) ? a : null;
+        if (appId is null) return "That notification can no longer be opened";
+        try
+        {
+            var start = new System.Diagnostics.ProcessStartInfo("explorer.exe") { UseShellExecute = false };
+            start.ArgumentList.Add(@"shell:AppsFolder\" + appId);
+            System.Diagnostics.Process.Start(start)?.Dispose();
+            return null;
+        }
+        catch (Exception ex)
+        {
+            log.LogInformation("notifications: an app could not be opened ({Type})", ex.GetType().Name);
+            return "The app could not be opened on the computer";
+        }
     }
 
     private bool Burst(string app)

@@ -163,7 +163,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Folder for the files from the phone (empty = Downloads › RevBox)",
       "s.files.open": "Open the folder when a file arrives",
       "s.files.sendTo": "Add \"Send to › RevBox (phone)\" to the right-click menu of File Explorer (Windows)",
-      "s.files.max": "Largest file (MB)"
+      "s.files.max": "Largest file (MB)",
+      "w.notify.open": "Open on the computer",
+      "w.notify.opened": "Opened on the computer",
+      "w.notify.openFailed": "Could not open it on the computer",
+      "w.windows.restore": "Restore",
+      "w.windows.minimized": "Minimized",
+      "s.saveConflict": "The settings changed after this page loaded them (in another tab, or by RevBox itself). Reload the page (F5) and make your change again: nothing was saved."
     }
   },
   "tr": {
@@ -326,7 +332,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Telefondan gelen dosyaların klasörü (boş = İndirilenler › RevBox)",
       "s.files.open": "Bir dosya gelince klasörü aç",
       "s.files.sendTo": "Dosya Gezgini'nin sağ tık menüsüne \"Gönder › RevBox (telefon)\" ekle (Windows)",
-      "s.files.max": "En büyük dosya (MB)"
+      "s.files.max": "En büyük dosya (MB)",
+      "w.notify.open": "Bilgisayarda aç",
+      "w.notify.opened": "Bilgisayarda açıldı",
+      "w.notify.openFailed": "Bilgisayarda açılamadı",
+      "w.windows.restore": "Geri yükle",
+      "w.windows.minimized": "Simge durumunda",
+      "s.saveConflict": "Ayarlar bu sayfa yüklendikten sonra değişti (başka bir sekmede ya da RevBox tarafından). Sayfayı yenileyin (F5) ve değişikliğinizi yeniden yapın: hiçbir şey kaydedilmedi."
     },
     "catalog": {
       "Open windows": "Açık pencereler",
@@ -517,7 +529,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Ordner für die Dateien vom Handy (leer = Downloads › RevBox)",
       "s.files.open": "Ordner öffnen, wenn eine Datei ankommt",
       "s.files.sendTo": "„Senden an › RevBox (Handy)“ zum Rechtsklickmenü des Datei-Explorers hinzufügen (Windows)",
-      "s.files.max": "Größte Datei (MB)"
+      "s.files.max": "Größte Datei (MB)",
+      "w.notify.open": "Auf dem Computer öffnen",
+      "w.notify.opened": "Auf dem Computer geöffnet",
+      "w.notify.openFailed": "Konnte auf dem Computer nicht geöffnet werden",
+      "w.windows.restore": "Wiederherstellen",
+      "w.windows.minimized": "Minimiert",
+      "s.saveConflict": "Die Einstellungen haben sich geändert, nachdem diese Seite sie geladen hat (in einem anderen Tab oder durch RevBox selbst). Lade die Seite neu (F5) und nimm deine Änderung erneut vor: Es wurde nichts gespeichert."
     },
     "catalog": {
       "Open windows": "Offene Fenster",
@@ -708,7 +726,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Dossier des fichiers du téléphone (vide = Téléchargements › RevBox)",
       "s.files.open": "Ouvrir le dossier à l’arrivée d’un fichier",
       "s.files.sendTo": "Ajouter « Envoyer vers › RevBox (téléphone) » au menu du clic droit de l’Explorateur de fichiers (Windows)",
-      "s.files.max": "Fichier le plus grand (Mo)"
+      "s.files.max": "Fichier le plus grand (Mo)",
+      "w.notify.open": "Ouvrir sur l’ordinateur",
+      "w.notify.opened": "Ouvert sur l’ordinateur",
+      "w.notify.openFailed": "Impossible de l’ouvrir sur l’ordinateur",
+      "w.windows.restore": "Restaurer",
+      "w.windows.minimized": "Réduite",
+      "s.saveConflict": "Les réglages ont changé après le chargement de cette page (dans un autre onglet ou par RevBox lui-même). Rechargez la page (F5) et refaites votre modification : rien n’a été enregistré."
     },
     "catalog": {
       "Open windows": "Fenêtres ouvertes",
@@ -899,7 +923,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Carpeta para los archivos del teléfono (vacío = Descargas › RevBox)",
       "s.files.open": "Abrir la carpeta cuando llegue un archivo",
       "s.files.sendTo": "Agregar «Enviar a › RevBox (teléfono)» al menú del clic derecho del Explorador de archivos (Windows)",
-      "s.files.max": "Archivo más grande (MB)"
+      "s.files.max": "Archivo más grande (MB)",
+      "w.notify.open": "Abrir en la PC",
+      "w.notify.opened": "Abierto en la PC",
+      "w.notify.openFailed": "No se pudo abrir en la PC",
+      "w.windows.restore": "Restaurar",
+      "w.windows.minimized": "Minimizada",
+      "s.saveConflict": "La configuración cambió después de abrir esta página (en otra pestaña o por el propio RevBox). Recarga la página (F5) y vuelve a hacer tu cambio: no se guardó nada."
     },
     "catalog": {
       "Open windows": "Ventanas abiertas",
@@ -1090,7 +1120,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Cartella per i file dal telefono (vuoto = Download › RevBox)",
       "s.files.open": "Apri la cartella quando arriva un file",
       "s.files.sendTo": "Aggiungi «Invia a › RevBox (telefono)» al menu del clic destro di Esplora file (Windows)",
-      "s.files.max": "File più grande (MB)"
+      "s.files.max": "File più grande (MB)",
+      "w.notify.open": "Apri sul computer",
+      "w.notify.opened": "Aperto sul computer",
+      "w.notify.openFailed": "Impossibile aprirlo sul computer",
+      "w.windows.restore": "Ripristina",
+      "w.windows.minimized": "Ridotta a icona",
+      "s.saveConflict": "Le impostazioni sono cambiate dopo il caricamento di questa pagina (in un'altra scheda o da RevBox stesso). Ricarica la pagina (F5) e ripeti la modifica: non è stato salvato nulla."
     },
     "catalog": {
       "Open windows": "Finestre aperte",
@@ -1281,7 +1317,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Pasta para os ficheiros do telemóvel (vazio = Transferências › RevBox)",
       "s.files.open": "Abrir a pasta quando chega um ficheiro",
       "s.files.sendTo": "Adicionar «Enviar para › RevBox (telemóvel)» ao menu do clique direito do Explorador de Ficheiros (Windows)",
-      "s.files.max": "Ficheiro maior (MB)"
+      "s.files.max": "Ficheiro maior (MB)",
+      "w.notify.open": "Abrir no computador",
+      "w.notify.opened": "Aberto no computador",
+      "w.notify.openFailed": "Não foi possível abrir no computador",
+      "w.windows.restore": "Restaurar",
+      "w.windows.minimized": "Minimizada",
+      "s.saveConflict": "As definições mudaram depois de esta página as carregar (noutro separador ou pelo próprio RevBox). Recarregue a página (F5) e volte a fazer a alteração: nada foi guardado."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -1472,7 +1514,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Pasta para os arquivos do celular (vazio = Downloads › RevBox)",
       "s.files.open": "Abrir a pasta quando chegar um arquivo",
       "s.files.sendTo": "Adicionar \"Enviar para › RevBox (celular)\" ao menu do clique direito do Explorador de Arquivos (Windows)",
-      "s.files.max": "Maior arquivo (MB)"
+      "s.files.max": "Maior arquivo (MB)",
+      "w.notify.open": "Abrir no computador",
+      "w.notify.opened": "Aberto no computador",
+      "w.notify.openFailed": "Não foi possível abrir no computador",
+      "w.windows.restore": "Restaurar",
+      "w.windows.minimized": "Minimizada",
+      "s.saveConflict": "As configurações mudaram depois que esta página as carregou (em outra aba ou pelo próprio RevBox). Recarregue a página (F5) e faça a alteração de novo: nada foi salvo."
     },
     "catalog": {
       "Open windows": "Janelas abertas",
@@ -1663,7 +1711,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Folderul pentru fișierele de pe telefon (gol = Descărcări › RevBox)",
       "s.files.open": "Deschide folderul când sosește un fișier",
       "s.files.sendTo": "Adaugă „Trimitere către › RevBox (telefon)” în meniul clicului dreapta din Explorer (Windows)",
-      "s.files.max": "Cel mai mare fișier (MB)"
+      "s.files.max": "Cel mai mare fișier (MB)",
+      "w.notify.open": "Deschide pe computer",
+      "w.notify.opened": "Deschis pe computer",
+      "w.notify.openFailed": "Nu s-a putut deschide pe computer",
+      "w.windows.restore": "Restabilește",
+      "w.windows.minimized": "Minimizată",
+      "s.saveConflict": "Setările s-au schimbat după ce această pagină le-a încărcat (în altă filă sau de către RevBox). Reîncarcă pagina (F5) și refă modificarea: nu s-a salvat nimic."
     },
     "catalog": {
       "Open windows": "Ferestre deschise",
@@ -1854,7 +1908,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Map voor de bestanden van de telefoon (leeg = Downloads › RevBox)",
       "s.files.open": "Map openen als er een bestand binnenkomt",
       "s.files.sendTo": "\"Kopiëren naar › RevBox (telefoon)\" toevoegen aan het rechtsklikmenu van Verkenner (Windows)",
-      "s.files.max": "Grootste bestand (MB)"
+      "s.files.max": "Grootste bestand (MB)",
+      "w.notify.open": "Openen op de computer",
+      "w.notify.opened": "Geopend op de computer",
+      "w.notify.openFailed": "Kon niet worden geopend op de computer",
+      "w.windows.restore": "Herstellen",
+      "w.windows.minimized": "Geminimaliseerd",
+      "s.saveConflict": "De instellingen zijn gewijzigd nadat deze pagina ze laadde (in een ander tabblad of door RevBox zelf). Laad de pagina opnieuw (F5) en maak je wijziging opnieuw: er is niets opgeslagen."
     },
     "catalog": {
       "Open windows": "Open vensters",
@@ -2045,7 +2105,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Folder na pliki z telefonu (puste = Pobrane › RevBox)",
       "s.files.open": "Otwórz folder, gdy przyjdzie plik",
       "s.files.sendTo": "Dodaj „Wyślij do › RevBox (telefon)” do menu prawego przycisku Eksploratora plików (Windows)",
-      "s.files.max": "Największy plik (MB)"
+      "s.files.max": "Największy plik (MB)",
+      "w.notify.open": "Otwórz na komputerze",
+      "w.notify.opened": "Otwarto na komputerze",
+      "w.notify.openFailed": "Nie udało się otworzyć na komputerze",
+      "w.windows.restore": "Przywróć",
+      "w.windows.minimized": "Zminimalizowane",
+      "s.saveConflict": "Ustawienia zmieniły się po wczytaniu tej strony (w innej karcie lub przez sam RevBox). Odśwież stronę (F5) i wprowadź zmianę ponownie: nic nie zostało zapisane."
     },
     "catalog": {
       "Open windows": "Otwarte okna",
@@ -2236,7 +2302,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Папка для файлов с телефона (пусто = Загрузки › RevBox)",
       "s.files.open": "Открывать папку, когда приходит файл",
       "s.files.sendTo": "Добавить «Отправить › RevBox (телефон)» в меню правого щелчка Проводника (Windows)",
-      "s.files.max": "Самый большой файл (МБ)"
+      "s.files.max": "Самый большой файл (МБ)",
+      "w.notify.open": "Открыть на компьютере",
+      "w.notify.opened": "Открыто на компьютере",
+      "w.notify.openFailed": "Не удалось открыть на компьютере",
+      "w.windows.restore": "Восстановить",
+      "w.windows.minimized": "Свёрнуто",
+      "s.saveConflict": "Настройки изменились после загрузки этой страницы (в другой вкладке или самим RevBox). Обновите страницу (F5) и внесите изменение снова: ничего не сохранено."
     },
     "catalog": {
       "Open windows": "Открытые окна",
@@ -2427,7 +2499,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Φάκελος για τα αρχεία από το τηλέφωνο (κενό = Λήψεις › RevBox)",
       "s.files.open": "Άνοιγμα του φακέλου όταν φτάνει αρχείο",
       "s.files.sendTo": "Προσθήκη «Αποστολή προς › RevBox (τηλέφωνο)» στο μενού δεξιού κλικ της Εξερεύνησης αρχείων (Windows)",
-      "s.files.max": "Μεγαλύτερο αρχείο (MB)"
+      "s.files.max": "Μεγαλύτερο αρχείο (MB)",
+      "w.notify.open": "Άνοιγμα στον υπολογιστή",
+      "w.notify.opened": "Άνοιξε στον υπολογιστή",
+      "w.notify.openFailed": "Δεν ήταν δυνατό το άνοιγμα στον υπολογιστή",
+      "w.windows.restore": "Επαναφορά",
+      "w.windows.minimized": "Ελαχιστοποιημένο",
+      "s.saveConflict": "Οι ρυθμίσεις άλλαξαν αφού φορτώθηκε αυτή η σελίδα (σε άλλη καρτέλα ή από το ίδιο το RevBox). Φορτώστε ξανά τη σελίδα (F5) και κάντε ξανά την αλλαγή: δεν αποθηκεύτηκε τίποτα."
     },
     "catalog": {
       "Open windows": "Ανοιχτά παράθυρα",
@@ -2618,7 +2696,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Thư mục cho tệp từ điện thoại (để trống = Tải xuống › RevBox)",
       "s.files.open": "Mở thư mục khi có tệp đến",
       "s.files.sendTo": "Thêm \"Gửi tới › RevBox (điện thoại)\" vào menu chuột phải của File Explorer (Windows)",
-      "s.files.max": "Tệp lớn nhất (MB)"
+      "s.files.max": "Tệp lớn nhất (MB)",
+      "w.notify.open": "Mở trên máy tính",
+      "w.notify.opened": "Đã mở trên máy tính",
+      "w.notify.openFailed": "Không mở được trên máy tính",
+      "w.windows.restore": "Khôi phục",
+      "w.windows.minimized": "Đã thu nhỏ",
+      "s.saveConflict": "Cài đặt đã thay đổi sau khi trang này tải chúng (ở thẻ khác hoặc do chính RevBox). Hãy tải lại trang (F5) và thực hiện lại thay đổi: chưa có gì được lưu."
     },
     "catalog": {
       "Open windows": "Cửa sổ đang mở",
@@ -2809,7 +2893,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "来自手机的文件所在文件夹（留空 = 下载 › RevBox）",
       "s.files.open": "有文件到达时打开文件夹",
       "s.files.sendTo": "在文件资源管理器的右键菜单中添加“发送到 › RevBox (手机)”（Windows）",
-      "s.files.max": "最大文件 (MB)"
+      "s.files.max": "最大文件 (MB)",
+      "w.notify.open": "在电脑上打开",
+      "w.notify.opened": "已在电脑上打开",
+      "w.notify.openFailed": "无法在电脑上打开",
+      "w.windows.restore": "还原",
+      "w.windows.minimized": "已最小化",
+      "s.saveConflict": "此页面加载后设置已被更改（在其他标签页中或由 RevBox 本身）。请刷新页面（F5）并重新进行更改：未保存任何内容。"
     },
     "catalog": {
       "Open windows": "打开的窗口",
@@ -3000,7 +3090,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "スマホからのファイルの保存先フォルダー（空欄 = ダウンロード › RevBox）",
       "s.files.open": "ファイルが届いたらフォルダーを開く",
       "s.files.sendTo": "エクスプローラーの右クリックメニューに「送る › RevBox (スマホ)」を追加（Windows）",
-      "s.files.max": "最大ファイルサイズ (MB)"
+      "s.files.max": "最大ファイルサイズ (MB)",
+      "w.notify.open": "パソコンで開く",
+      "w.notify.opened": "パソコンで開きました",
+      "w.notify.openFailed": "パソコンで開けませんでした",
+      "w.windows.restore": "元に戻す",
+      "w.windows.minimized": "最小化",
+      "s.saveConflict": "このページを読み込んだ後に設定が変更されました（別のタブ、または RevBox 自体による）。ページを再読み込み（F5）して、もう一度変更してください。何も保存されていません。"
     },
     "catalog": {
       "Open windows": "開いているウィンドウ",
@@ -3191,7 +3287,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "휴대폰에서 온 파일을 저장할 폴더(비우면 다운로드 › RevBox)",
       "s.files.open": "파일이 도착하면 폴더 열기",
       "s.files.sendTo": "파일 탐색기 오른쪽 클릭 메뉴에 \"보내기 › RevBox (휴대폰)\" 추가(Windows)",
-      "s.files.max": "최대 파일 크기(MB)"
+      "s.files.max": "최대 파일 크기(MB)",
+      "w.notify.open": "컴퓨터에서 열기",
+      "w.notify.opened": "컴퓨터에서 열었습니다",
+      "w.notify.openFailed": "컴퓨터에서 열 수 없습니다",
+      "w.windows.restore": "복원",
+      "w.windows.minimized": "최소화됨",
+      "s.saveConflict": "이 페이지를 불러온 뒤 설정이 바뀌었습니다(다른 탭 또는 RevBox 자체에 의해). 페이지를 새로 고침(F5)하고 다시 변경하세요. 아무것도 저장되지 않았습니다."
     },
     "catalog": {
       "Open windows": "열린 창",
@@ -3382,7 +3484,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Folder untuk file dari ponsel (kosong = Unduhan › RevBox)",
       "s.files.open": "Buka folder saat file tiba",
       "s.files.sendTo": "Tambahkan \"Kirim ke › RevBox (ponsel)\" ke menu klik kanan File Explorer (Windows)",
-      "s.files.max": "File terbesar (MB)"
+      "s.files.max": "File terbesar (MB)",
+      "w.notify.open": "Buka di komputer",
+      "w.notify.opened": "Dibuka di komputer",
+      "w.notify.openFailed": "Tidak dapat dibuka di komputer",
+      "w.windows.restore": "Pulihkan",
+      "w.windows.minimized": "Diminimalkan",
+      "s.saveConflict": "Pengaturan berubah setelah halaman ini memuatnya (di tab lain atau oleh RevBox sendiri). Muat ulang halaman (F5) dan ulangi perubahan Anda: tidak ada yang disimpan."
     },
     "catalog": {
       "Open windows": "Jendela terbuka",
@@ -3573,7 +3681,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "โฟลเดอร์สำหรับไฟล์จากโทรศัพท์ (ว่าง = ดาวน์โหลด › RevBox)",
       "s.files.open": "เปิดโฟลเดอร์เมื่อมีไฟล์มาถึง",
       "s.files.sendTo": "เพิ่ม \"ส่งไปยัง › RevBox (โทรศัพท์)\" ในเมนูคลิกขวาของ File Explorer (Windows)",
-      "s.files.max": "ไฟล์ใหญ่สุด (MB)"
+      "s.files.max": "ไฟล์ใหญ่สุด (MB)",
+      "w.notify.open": "เปิดบนคอมพิวเตอร์",
+      "w.notify.opened": "เปิดบนคอมพิวเตอร์แล้ว",
+      "w.notify.openFailed": "เปิดบนคอมพิวเตอร์ไม่ได้",
+      "w.windows.restore": "คืนค่า",
+      "w.windows.minimized": "ย่อเล็กสุด",
+      "s.saveConflict": "การตั้งค่าเปลี่ยนไปหลังจากหน้านี้โหลด (ในแท็บอื่นหรือโดย RevBox เอง) โปรดโหลดหน้าใหม่ (F5) แล้วทำการเปลี่ยนแปลงอีกครั้ง: ยังไม่มีการบันทึกใดๆ"
     },
     "catalog": {
       "Open windows": "หน้าต่างที่เปิดอยู่",
@@ -3764,7 +3878,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Тека для файлів з телефона (порожньо = Завантаження › RevBox)",
       "s.files.open": "Відкривати теку, коли надходить файл",
       "s.files.sendTo": "Додати «Надіслати › RevBox (телефон)» у меню правого кліку Провідника (Windows)",
-      "s.files.max": "Найбільший файл (МБ)"
+      "s.files.max": "Найбільший файл (МБ)",
+      "w.notify.open": "Відкрити на комп’ютері",
+      "w.notify.opened": "Відкрито на комп’ютері",
+      "w.notify.openFailed": "Не вдалося відкрити на комп’ютері",
+      "w.windows.restore": "Відновити",
+      "w.windows.minimized": "Згорнуто",
+      "s.saveConflict": "Налаштування змінилися після завантаження цієї сторінки (в іншій вкладці або самим RevBox). Оновіть сторінку (F5) і внесіть зміну знову: нічого не збережено."
     },
     "catalog": {
       "Open windows": "Відкриті вікна",
@@ -3955,7 +4075,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "फ़ोन से आई फ़ाइलों का फ़ोल्डर (खाली = डाउनलोड › RevBox)",
       "s.files.open": "फ़ाइल आने पर फ़ोल्डर खोलें",
       "s.files.sendTo": "फ़ाइल एक्सप्लोरर के राइट-क्लिक मेनू में \"इसे भेजें › RevBox (फ़ोन)\" जोड़ें (Windows)",
-      "s.files.max": "सबसे बड़ी फ़ाइल (MB)"
+      "s.files.max": "सबसे बड़ी फ़ाइल (MB)",
+      "w.notify.open": "कंप्यूटर पर खोलें",
+      "w.notify.opened": "कंप्यूटर पर खोला गया",
+      "w.notify.openFailed": "कंप्यूटर पर नहीं खुल सका",
+      "w.windows.restore": "पुनर्स्थापित करें",
+      "w.windows.minimized": "छोटा किया गया",
+      "s.saveConflict": "यह पेज लोड होने के बाद सेटिंग बदल गईं (किसी दूसरे टैब में या खुद RevBox द्वारा)। पेज फिर से लोड करें (F5) और अपना बदलाव दोबारा करें: कुछ भी सहेजा नहीं गया।"
     },
     "catalog": {
       "Open windows": "खुली विंडो",
@@ -4146,7 +4272,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "Složka pro soubory z telefonu (prázdné = Stažené soubory › RevBox)",
       "s.files.open": "Otevřít složku, když přijde soubor",
       "s.files.sendTo": "Přidat „Odeslat › RevBox (telefon)“ do nabídky pravého tlačítka Průzkumníka souborů (Windows)",
-      "s.files.max": "Největší soubor (MB)"
+      "s.files.max": "Největší soubor (MB)",
+      "w.notify.open": "Otevřít na počítači",
+      "w.notify.opened": "Otevřeno na počítači",
+      "w.notify.openFailed": "Na počítači to nešlo otevřít",
+      "w.windows.restore": "Obnovit",
+      "w.windows.minimized": "Minimalizováno",
+      "s.saveConflict": "Nastavení se změnilo po načtení této stránky (v jiné kartě nebo samotným RevBoxem). Obnovte stránku (F5) a proveďte změnu znovu: nic se neuložilo."
     },
     "catalog": {
       "Open windows": "Otevřená okna",
@@ -4337,7 +4469,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "مجلد ملفات الهاتف (فارغ = التنزيلات › RevBox)",
       "s.files.open": "فتح المجلد عند وصول ملف",
       "s.files.sendTo": "إضافة \"إرسال إلى › RevBox (الهاتف)\" إلى قائمة الزر الأيمن في مستكشف الملفات (Windows)",
-      "s.files.max": "أكبر ملف (ميغابايت)"
+      "s.files.max": "أكبر ملف (ميغابايت)",
+      "w.notify.open": "فتح على الكمبيوتر",
+      "w.notify.opened": "تم الفتح على الكمبيوتر",
+      "w.notify.openFailed": "تعذّر الفتح على الكمبيوتر",
+      "w.windows.restore": "استعادة",
+      "w.windows.minimized": "مصغّرة",
+      "s.saveConflict": "تغيّرت الإعدادات بعد تحميل هذه الصفحة لها (في علامة تبويب أخرى أو من RevBox نفسه). أعد تحميل الصفحة (F5) وأعد إجراء التغيير: لم يُحفظ شيء."
     },
     "catalog": {
       "Open windows": "النوافذ المفتوحة",
@@ -4528,7 +4666,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "來自手機的檔案資料夾（留空 = 下載 › RevBox）",
       "s.files.open": "有檔案送達時開啟資料夾",
       "s.files.sendTo": "在檔案總管的右鍵選單加入「傳送到 › RevBox (手機)」（Windows）",
-      "s.files.max": "最大檔案 (MB)"
+      "s.files.max": "最大檔案 (MB)",
+      "w.notify.open": "在電腦上開啟",
+      "w.notify.opened": "已在電腦上開啟",
+      "w.notify.openFailed": "無法在電腦上開啟",
+      "w.windows.restore": "還原",
+      "w.windows.minimized": "已最小化",
+      "s.saveConflict": "此頁面載入後設定已被變更（在其他分頁中或由 RevBox 本身）。請重新整理頁面（F5）並重新進行變更：未儲存任何內容。"
     },
     "catalog": {
       "Open windows": "開啟的視窗",
@@ -4719,7 +4863,13 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.files.folder": "پوشه برای فایل‌های تلفن (خالی = بارگیری‌ها › RevBox)",
       "s.files.open": "باز کردن پوشه وقتی فایلی می‌رسد",
       "s.files.sendTo": "افزودن «ارسال به › RevBox (تلفن)» به منوی کلیک راست File Explorer (Windows)",
-      "s.files.max": "بزرگ‌ترین فایل (MB)"
+      "s.files.max": "بزرگ‌ترین فایل (MB)",
+      "w.notify.open": "باز کردن روی رایانه",
+      "w.notify.opened": "روی رایانه باز شد",
+      "w.notify.openFailed": "روی رایانه باز نشد",
+      "w.windows.restore": "بازگردانی",
+      "w.windows.minimized": "کوچک‌شده",
+      "s.saveConflict": "تنظیمات پس از بارگذاری این صفحه تغییر کرد (در زبانهٔ دیگر یا توسط خود RevBox). صفحه را دوباره بارگذاری کنید (F5) و تغییر را دوباره انجام دهید: چیزی ذخیره نشد."
     },
     "catalog": {
       "Open windows": "پنجره‌های باز",

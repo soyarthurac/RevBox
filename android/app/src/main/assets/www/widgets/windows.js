@@ -66,8 +66,8 @@ W.windows = {
       return letter;
     };
 
-    const small = (label, glyph, fn) => {
-      const b = h('button', 'ow-btn', glyph);
+    const small = (label, glyph, fn, cls = '') => {
+      const b = h('button', `ow-btn${cls ? ' ' + cls : ''}`, glyph);
       b.type = 'button';
       b.title = label;
       b.setAttribute('aria-label', label);
@@ -78,9 +78,13 @@ W.windows = {
     const row = (win) => {
       const el = h('div', `ow-row${win.front ? ' front' : ''}${win.minimized ? ' min' : ''}`,
         icon(win.process),
-        h('span', 'ow-text', h('span', 'ow-name', win.title || win.app), win.title && win.title !== win.app ? h('span', 'ow-app', win.app) : ''),
+        h('span', 'ow-text', h('span', 'ow-name', win.title || win.app),
+          win.minimized || (win.title && win.title !== win.app)
+            ? h('span', 'ow-app', win.minimized ? h('span', 'ow-min', t('w.windows.minimized')) : '', win.title && win.title !== win.app ? win.app : '') : ''),
         control ? h('span', 'ow-btns',
-          small(t('w.windows.minimize'), '–', () => act(win, 'minimize')),
+          // a minimized window gets Restore in place of Minimize (the same as a tap on its row: it comes back to the front)
+          win.minimized ? small(t('w.windows.restore'), '❐', () => act(win, 'focus'), 'ow-restore')
+            : small(t('w.windows.minimize'), '–', () => act(win, 'minimize')),
           small(t('w.windows.maximize'), '▢', () => act(win, 'maximize')),
           small(t('w.windows.close'), '✕', () => act(win, 'close'))) : '');
       el.tabIndex = 0;

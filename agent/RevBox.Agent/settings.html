@@ -9403,6 +9403,8 @@ async function doSave() {
     return false;
   }
   const j = await r.json().catch(() => ({}));
+  // the settings changed since this page read them (another tab, or the agent itself): said in the page's language
+  if (r.status === 409) { toast(t('s.saveConflict'), true); return false; }
   if (!r.ok) { toast(j.error || t('s.couldNotSave'), true); return false; }
   picsBefore.clear(); // only a save keeps the new pictures: Phone mic's Set up reads the settings again too
   try { await load({ keepView: true, submitted }); } // the settings were just read again: the same field stays under the pointer

@@ -1250,6 +1250,15 @@ app.MapGet("/api/windows", (ConfigStore cfg, HttpResponse res) =>
     return Results.Json(OpenWindows.View(cfg.Get()));
 });
 // Brings a listed window to the front, minimizes, maximizes or closes it (only with the asking widget's own option on).
+// Notifications widget: a tap on a Windows notification opens the app that sent it, by the id the phone was given only
+app.MapPost("/api/computer-notifications/open", (string? key, IServiceProvider sp) =>
+{
+#if WINDOWS
+    return sp.GetRequiredService<WindowsNotifications>().Open(key) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true });
+#else
+    return Results.BadRequest(new { error = "Only on Windows" });
+#endif
+});
 app.MapPost("/api/windows/action", (long? id, string? action, string? page, string? widget, ConfigStore cfg) =>
     OpenWindows.Act(cfg.Get(), id ?? 0, action, page, widget) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 // To Do widget: the cached Microsoft To Do lists and their open tasks (a phone request never calls Microsoft to read).
