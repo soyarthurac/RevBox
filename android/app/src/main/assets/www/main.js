@@ -5343,6 +5343,9 @@ export async function loadConfig() {
         nightBeforeBuild();
         buildLayout();
         applyDisplay();
+        // new settings take the night screen down at once too (the schedule moved or was turned off), not a tick later:
+        // a fresh panel starts on the default schedule, and between 00:30 and 07:30 its night screen covered the page
+        reconcileUnreachableNight();
       }
       loadWeather();
     }

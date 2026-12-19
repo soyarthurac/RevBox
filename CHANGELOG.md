@@ -13,6 +13,7 @@
 - **Settings menu against the left edge**: on a computer screen the side menu now sits at the left, lined up with the top bar, as a full-height column, and the settings use the rest of the width.
 - **Shortcut grid: choose, order and customize the keys**: the widget's settings list the chosen shortcuts in the order the phone shows them. Drag a row (or use the arrows) to reorder, add more from a drop-down (or all at once), remove one, or press **Customize** to open it in Shortcuts and change its icon, label, colour or command. With none chosen every shortcut shows, as before.
 - Translated into all 25 languages.
+- **Fix**: a phone opened for the first time between 00:30 and 07:30 no longer shows the night screen for a moment over the page before its settings arrive (new settings now take the night screen down at once).
 
 ## 1.0.8 — 2026-12-18
 
