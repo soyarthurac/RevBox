@@ -226,6 +226,12 @@ AddMonitor<PcAlerts>(builder.Services);
 AddMonitor<GiteaMonitor>(builder.Services);
 AddMonitor<MailMonitor>(builder.Services);
 AddMonitor<ComputerTime>(builder.Services);
+AddMonitor<BreakReminders>(builder.Services);
+AddMonitor<PhoneAwayLock>(builder.Services);
+AddMonitor<ConfigBackups>(builder.Services);
+AddMonitor<SensorHistory>(builder.Services);
+builder.Services.AddSingleton<KeyUsage>();
+builder.Services.AddSingleton<TimeTracking>();
 builder.Services.AddSingleton<SteamLibrary>();
 // covers from the Steam store for the games found outside Steam: asked only while a widget's option is on (checked per request)
 builder.Services.AddSingleton(sp => new GameCovers(sp.GetRequiredService<ILogger<GameCovers>>(),
@@ -307,6 +313,60 @@ if (portProblem is "in-use" or "reserved")
     MacroFlow.Presence = () => m365Now.PresenceView().Presence?.Availability;
     Shortcuts.TeamsStatus = status => m365Now.SetPresence(status, CancellationToken.None, fromShortcut: true).GetAwaiter().GetResult();
 }
+
+{
+    // 1.0.2: the keys "For you" learns from, the screenshot key's offer to the phone
+    var keyUsage = app.Services.GetRequiredService<KeyUsage>();
+    Shortcuts.Used = id => { try { keyUsage.Used(id); } catch (Exception) { } };
+    var filesNow = app.Services.GetRequiredService<FileTransfer>();
+    ScreenCapture.OfferToPhone = path => filesNow.Offer([path]).Error;
+}
+
+// the Pomodoro's focus switch: Teams Do not disturb while a focus step runs, given back to Teams when it ends
+app.MapPost("/api/focus", async (bool? on, Microsoft365 m365, CancellationToken ct) =>
+{
+    var error = await m365.SetPresence(on == true ? "DoNotDisturb" : "reset", ct, fromShortcut: true);
+    return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
+});
+
+// the Sensor chart widget: one reading over the last minutes (up to a day)
+app.MapGet("/api/history", (string? sensor, int? minutes, SensorHistory history) =>
+    history.Range(sensor, minutes ?? 60) is { } range ? Results.Json(range) : Results.NotFound());
+
+// the Scanner widget: the pages the phone took, as one PDF in the Files folder (body: JSON { pages: [base64 JPEG] })
+app.MapPost("/api/scan", async (HttpRequest req, FileTransfer files, CancellationToken ct) =>
+{
+    if (req.HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit)
+        limit.MaxRequestBodySize = ScanToPdf.MaxBytes * 4 / 3 + 4096;
+    ScanBody? body;
+    try { body = await req.ReadFromJsonAsync<ScanBody>(ct); } catch (System.Text.Json.JsonException) { body = null; }
+    if (body?.Pages is not { Count: > 0 } pages) return Results.BadRequest(new { error = "No pages" });
+    List<byte[]> jpegs = [];
+    foreach (var p in pages)
+    {
+        try { jpegs.Add(Convert.FromBase64String(p)); } catch (FormatException) { return Results.BadRequest(new { error = "A page is not a picture" }); }
+    }
+    var (path, error) = ScanToPdf.Save(files.Folder(), jpegs, DateTime.Now);
+    return error is null ? Results.Json(new { saved = Path.GetFileName(path) }) : Results.BadRequest(new { error });
+});
+
+// "For you": the keys most likely wanted now (the hour and the app in front)
+app.MapGet("/api/foryou", (int? count, ConfigStore cfg, KeyUsage usage) =>
+    Results.Json(new { ids = usage.Suggest(cfg.Get().Shortcuts.Select(s => s.Id), Math.Clamp(count ?? 8, 1, 24)) }));
+
+// the project timer widget and its CSV for Excel
+app.MapGet("/api/timetrack", (TimeTracking tt) => Results.Json(tt.View()));
+app.MapPost("/api/timetrack/toggle", (string? project, TimeTracking tt) => Results.Json(tt.Toggle(project)));
+app.MapGet("/api/timetrack.csv", (TimeTracking tt) =>
+    Results.File(System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(tt.Csv())).ToArray(), "text/csv", $"RevBox-hours-{DateTime.Now:yyyy-MM-dd}.csv"));
+
+// voice commands: "meeting mode" said to the phone runs the key with that name
+app.MapPost("/api/voice-command", (VoiceCommandBody body, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
+{
+    var config = cfg.Get();
+    if (VoiceCommands.Match(body.Text, config.Shortcuts) is not { } sc) return Results.NotFound(new { error = "No key has that name" });
+    return Shortcuts.Run(config, sc.Id, log, push, audio) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Json(new { ran = sc.Label });
+});
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
 Shortcuts.OnLocked = cfgNow =>
@@ -1365,7 +1425,7 @@ app.MapGet("/api/myday", (ConfigStore cfg, Microsoft365 m365, CalendarMonitor ca
     res.Headers.CacheControl = "no-store";
     return Results.Json(MyDay.View(cfg.Get(), m365, cal));
 });
-app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, string? list, string? title, string? status,
+app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, string? list, string? title, string? status, long? start, string? text,
     ConfigStore cfg, Microsoft365 m365, CalendarMonitor cal, MsTodoService todo, CancellationToken ct) =>
 {
     var c = cfg.Get();
@@ -1375,6 +1435,7 @@ app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, s
         "mail" => m365.OpenMessage(id),
         "task" => await todo.Add(list, title, ct),
         "status" => await m365.SetPresence(status, ct),
+        "late" => await m365.SendLate(start ?? 0, title, text, ct),
         _ => "Unknown action",
     };
     return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
@@ -2442,8 +2503,8 @@ app.MapPost("/api/procs/kill", (string? name, int? pid, ProcessMonitor procs, Co
 });
 
 // ?value=37: a number for a key that takes one (its settings give a range); see ShortcutValues
-app.MapPost("/api/run/{id}", (string id, bool? hold, string? value, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
-    RunShortcutForPhone(cfg.Get(), id, log, push, audio, hold == true, value));
+app.MapPost("/api/run/{id}", (string id, bool? hold, bool? twice, string? value, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
+    RunShortcutForPhone(cfg.Get(), id, log, push, audio, hold == true, value, twice: twice == true));
 
 // Real icon for a shortcut: an image the user uploaded (settings page) takes priority; otherwise its program's own
 // icon, when its command is an actual file on disk. 404 when neither exists (shell addresses, protocol handlers,
@@ -2592,6 +2653,12 @@ static void AddMonitor<T>(IServiceCollection s) where T : class, IHostedService
     s.AddSingleton<T>();
     s.AddHostedService(sp => sp.GetRequiredService<T>());
 }
+
+/// <summary>Body of POST /api/scan: the pages as base64 JPEG.</summary>
+public sealed record ScanBody(List<string>? Pages);
+
+/// <summary>Body of POST /api/voice-command.</summary>
+public sealed record VoiceCommandBody(string? Text);
 
 /// <summary>Body of POST /api/pair/claim.</summary>
 internal sealed record PairClaim(string? Code);
@@ -2962,7 +3029,7 @@ public partial class Program
     /// one key in a second answer 429.
     /// </summary>
     internal static IResult RunShortcutForPhone(AgentConfig cfg, string id, ILogger log, PushStore push, AudioControl audio, bool hold = false,
-        string? value = null, ValueRateGate? gate = null)
+        string? value = null, ValueRateGate? gate = null, bool twice = false)
     {
         CheckedValue? number = null;
         if (value is not null && cfg.Shortcuts.FirstOrDefault(s => s.Id == id) is { } sc)
@@ -2972,7 +3039,7 @@ public partial class Program
             if (!(gate ?? ValueRateGate.Shared).TryTake(id))
                 return Results.Json(new { error = $"At most {ValueRateGate.PerSecond} values a second for one shortcut." }, statusCode: StatusCodes.Status429TooManyRequests);
         }
-        return Shortcuts.Run(cfg, id, log, push, audio, hold, number) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Ok();
+        return Shortcuts.Run(cfg, id, log, push, audio, hold, number, twice) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Ok();
     }
 
     /// <summary>

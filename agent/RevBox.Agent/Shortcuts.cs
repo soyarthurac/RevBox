@@ -41,10 +41,18 @@ public static class Shortcuts
 
     /// <returns>An error message, or null on success.</returns>
     /// <param name="number">A number for a key that takes one (see <see cref="ShortcutValues"/>); only a checked value gets here.</param>
-    public static string? Run(AgentConfig cfg, string id, ILogger log, PushStore? push = null, AudioControl? audio = null, bool hold = false, CheckedValue? number = null)
+    public static string? Run(AgentConfig cfg, string id, ILogger log, PushStore? push = null, AudioControl? audio = null, bool hold = false, CheckedValue? number = null, bool twice = false)
     {
         var sc = cfg.Shortcuts.FirstOrDefault(s => s.Id == id);
         if (sc is null) return $"no such shortcut: {id}";
+        // a double tap runs the key's own DoubleTap target, one hop, like the long press below
+        if (twice)
+        {
+            if (sc.DoubleTap is null || cfg.Shortcuts.FirstOrDefault(s => s.Id == sc.DoubleTap) is not { } other) return $"shortcut {id} has no double tap";
+            if (number is not null || hold) return "a double tap takes no value";
+            sc = other;
+        }
+        Used?.Invoke(sc.Id);
         // a long press runs the key's own LongPress target (one hop: that key's own long press is not followed)
         if (hold)
         {
@@ -54,6 +62,9 @@ public static class Shortcuts
         }
         return RunCore(cfg, sc, log, push, audio, 0, number);
     }
+
+    /// <summary>Told the id of every key a phone (or a rule) runs: the "For you" widget learns from it.</summary>
+    internal static Action<string>? Used;
 
     private static string? RunCore(AgentConfig? cfg, Shortcut sc, ILogger log, PushStore? push, AudioControl? audio, int depth, CheckedValue? number = null)
     {
@@ -206,6 +217,7 @@ public static class Shortcuts
     internal static Action<string>? TestKeys, TestType;
 
     private static void PressKeys(string spec) { if (TestKeys is { } t) t(spec); else KeySender.SendKeys(spec); }
+    internal static void PressKeysNow(string spec) => PressKeys(spec);
     private static void TypeOut(string text) { if (TestType is { } t) t(text); else KeySender.TypeText(text); }
 
     private const string ClipboardTag = "{clipboard}";
@@ -356,6 +368,23 @@ public static class Shortcuts
                     // the Teams status (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline or reset), through Microsoft 365
                     if (TeamsStatus is not { } setStatus) throw new InvalidOperationException("the Teams status cannot be changed here");
                     if (setStatus((sc.Args ?? "").Trim()) is { } statusError) throw new InvalidOperationException(statusError);
+                    break;
+                case "builtin:ai":
+                    // the clipboard's text summarized, corrected, translated... by Claude with the user's own key, pasted in front
+                    PasteThroughClipboard(AiAssist.Transform(cfg?.Ai.ApiKey, sc.Args, Clipboard.GetText()));
+                    break;
+                case "builtin:monitor":
+                    // the monitor's own brightness, contrast, volume or input over DDC/CI
+                    if (MonitorControl.Run(sc.Args) is { } monitorError) throw new InvalidOperationException(monitorError);
+                    break;
+                case "builtin:screenshot":
+                    // a picture of the screen, saved in Pictures › RevBox and offered to the phone in the Files widget
+                    if (ScreenCapture.Take(sc.Args) is { } shotError) throw new InvalidOperationException(shotError);
+                    break;
+                case "builtin:to-phone":
+                    // "Continue on the phone": the web page in front (or the link in args) opens in the phone's browser
+                    var link = ContinueOnPhone.Link(sc.Args) ?? throw new InvalidOperationException("no web page in front: open it in a browser first, or give the key a link");
+                    push?.Emit("open-link", JsonSerializer.SerializeToElement(new { url = link }));
                     break;
                 case "builtin:openrgb":
                     // an OpenRGB profile by its name, loaded through OpenRGB's SDK server on this computer

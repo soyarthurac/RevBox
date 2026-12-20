@@ -256,6 +256,11 @@ public static class Lan
         // the My day widget: the day's event titles, times and links, unread mail senders and subjects (never the text), the
         // Teams status; opening one of those messages or meetings here, adding a To Do task, changing the status (its switch)
         || path == "/api/myday" || path == "/api/myday/action"
+        // 1.0.2: the For you widget's key ids, the project timer (project names and minutes, starting and stopping it),
+        // a voice command matched to a key by its name, the sensor history chart's numbers, a scanned page for the
+        // chosen folder as a PDF, and the Pomodoro's focus switch (Teams Do not disturb while focusing)
+        || path == "/api/foryou" || path == "/api/timetrack" || path == "/api/timetrack/toggle" || path == "/api/voice-command"
+        || path == "/api/history" || path == "/api/scan" || path == "/api/focus"
         // the Files widget: the names and sizes of the files sent either way, a file sent in pieces into the chosen folder, a
         // text for this computer's clipboard, a web link to open here, and a file the computer offered (by its id only)
         || path.StartsWithSegments("/api/files")

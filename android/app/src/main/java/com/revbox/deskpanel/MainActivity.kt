@@ -1888,6 +1888,20 @@ class MainActivity : Activity(), SensorEventListener {
         }
 
         /**
+         * A web page the computer sent ("Continue on the phone"): opened in the phone's browser. Only http and https,
+         * so a page can never start another app's own scheme from here.
+         */
+        @JavascriptInterface
+        fun openLink(key: String, url: String): Boolean {
+            if (!ok(key) || url.length > 4096) return false
+            val uri = try { android.net.Uri.parse(url) } catch (_: Exception) { return false }
+            if (uri.scheme != "https" && uri.scheme != "http") return false
+            val intent = Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)
+            runOnUiThread { try { startActivity(intent) } catch (_: android.content.ActivityNotFoundException) { } }
+            return true
+        }
+
+        /**
          * The phone's next alarm clock as {"at": epoch ms}, or "null" when none is set. This is the alarm the Clock app
          * (or any app using AlarmManager.setAlarmClock) shows in the status bar; Android gives it to every app without a
          * permission. It stays on the phone: the agent never sees it.

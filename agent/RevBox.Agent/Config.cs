@@ -151,6 +151,12 @@ public sealed class AgentConfig
     public CameraConfig Cameras { get; set; } = new();
     /// <summary>Home Assistant address and long-lived access token (the token never goes to the phone).</summary>
     public HomeAssistantConfig HomeAssistant { get; set; } = new();
+    /// <summary>The AI key and the other AI helpers: the user's own Anthropic API key (write-only for the phone).</summary>
+    public AiConfig Ai { get; set; } = new();
+    /// <summary>Active breaks: water, stretch and eye reminders while the computer is in use.</summary>
+    public BreaksConfig Breaks { get; set; } = new();
+    /// <summary>Lock the computer when the phone goes away (its panel stops calling in).</summary>
+    public PhoneAwayConfig PhoneAway { get; set; } = new();
     /// <summary>OBS Studio's WebSocket server (obs-websocket 5).</summary>
     public ObsConfig Obs { get; set; } = new();
     /// <summary>Discord desktop app (local IPC): the developer application's client id and secret (the secret never goes to the phone).</summary>
@@ -310,7 +316,7 @@ public sealed class AgentConfig
         shortcuts = Shortcuts.Select(s =>
         {
             var pic = shortcutIcon?.Invoke(s);
-            return new { s.Id, s.Label, s.Icon, s.Color, iconSize = s.IconSize, iconStyle = s.IconStyle, toggle = s.Toggle || RevBox.Agent.Shortcuts.HasOwnState(s.Cmd), hold = s.LongPress is not null,
+            return new { s.Id, s.Label, s.Icon, s.Color, iconSize = s.IconSize, iconStyle = s.IconStyle, toggle = s.Toggle || RevBox.Agent.Shortcuts.HasOwnState(s.Cmd), hold = s.LongPress is not null, dbl = s.DoubleTap is not null,
                 // the sub page the key opens, only while this phone has it: otherwise the key is an ordinary one
                 subPage = s.SubPage is not null && PagesFor(deviceId).Any(p => p.Id == s.SubPage && p.Enabled) ? s.SubPage : null, s.SubPageHold,
                 cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true,
@@ -1868,6 +1874,29 @@ public sealed class QuotaAccountsConfig
     }
 }
 
+public sealed class AiConfig
+{
+    /// <summary>An Anthropic API key (console.anthropic.com); null = the AI features are off.</summary>
+    public string? ApiKey { get; set; }
+}
+
+public sealed class BreaksConfig
+{
+    public bool Enabled { get; set; }
+    /// <summary>Minutes of use between reminders; 0 turns that reminder off.</summary>
+    public int WaterMin { get; set; } = 60;
+    public int StretchMin { get; set; } = 50;
+    /// <summary>The 20-20-20 rule: every 20 minutes, look 20 feet (6 m) away for 20 seconds.</summary>
+    public int EyesMin { get; set; } = 20;
+}
+
+public sealed class PhoneAwayConfig
+{
+    public bool Lock { get; set; }
+    /// <summary>How long the phone may be silent before the computer locks.</summary>
+    public int AfterSec { get; set; } = 60;
+}
+
 public sealed class HomeAssistantConfig
 {
     public string? Url { get; set; }
@@ -1938,6 +1967,9 @@ public sealed class Shortcut
     public string? OffArgs { get; set; }
     /// <summary>Id of another shortcut that a long press on this key runs instead (the phone only says "held"; the id is looked up here).</summary>
     public string? LongPress { get; set; }
+    /// <summary>The id of another shortcut that a double tap on this key runs (Stream Deck's "Key Logic": tap, double tap
+    /// and hold, each with its own action). A key with one waits a moment after a tap to tell the two apart.</summary>
+    public string? DoubleTap { get; set; }
     /// <summary>Id of the page this key opens on the phone: a tap runs the key and opens the page, a long press only opens
     /// the page (so it takes the place of <see cref="LongPress"/>). The phone switches by itself; no other phone does.</summary>
     public string? SubPage { get; set; }
@@ -2387,6 +2419,14 @@ public sealed partial class ConfigStore(string path)
         c.Display.NetworkSpeedUnit = c.Display.NetworkSpeedUnit is "bits" ? "bits" : "bytes";
         c.Display.PageBar = c.Display.PageBar is "dots" or "auto" or "bar" or "hidden" ? c.Display.PageBar : "dots";
         c.Display.PageBarSide = c.Display.PageBarSide is "bottom" or "left" or "right" ? c.Display.PageBarSide : "bottom";
+        c.Ai ??= new();
+        c.Ai.ApiKey = string.IsNullOrWhiteSpace(c.Ai.ApiKey) ? null : c.Ai.ApiKey.Trim();
+        c.Breaks ??= new();
+        c.Breaks.WaterMin = Math.Clamp(c.Breaks.WaterMin, 0, 480);
+        c.Breaks.StretchMin = Math.Clamp(c.Breaks.StretchMin, 0, 480);
+        c.Breaks.EyesMin = Math.Clamp(c.Breaks.EyesMin, 0, 480);
+        c.PhoneAway ??= new();
+        c.PhoneAway.AfterSec = Math.Clamp(c.PhoneAway.AfterSec, 20, 3600);
         c.Display.PageAnimation = Array.IndexOf(DisplayConfig.PageAnimationNames, c.Display.PageAnimation) >= 0 ? c.Display.PageAnimation : "slide";
         c.Display.PageDirection = c.Display.PageDirection is "vertical" ? "vertical" : "horizontal";
         c.Display.PageSwipe = c.Display.PageSwipe is "off" or "short" or "long" ? c.Display.PageSwipe : "normal";
@@ -2598,6 +2638,8 @@ public sealed partial class ConfigStore(string path)
         {
             s.LongPress = s.LongPress?.Trim();
             if (string.IsNullOrEmpty(s.LongPress) || s.LongPress == s.Id || !c.Shortcuts.Any(o => o.Id == s.LongPress)) s.LongPress = null;
+            s.DoubleTap = s.DoubleTap?.Trim();
+            if (string.IsNullOrEmpty(s.DoubleTap) || s.DoubleTap == s.Id || !c.Shortcuts.Any(o => o.Id == s.DoubleTap)) s.DoubleTap = null;
         }
         // a cycle key: the keys it runs must exist (a deleted or renamed one drops out), and none of them is the cycle itself
         foreach (var s in c.Shortcuts)

@@ -19,6 +19,8 @@ public sealed partial class MsTodoConfig
     public bool Presence { get; set; }
     /// <summary>Let the My day widget change the Teams status (Presence.ReadWrite). Off by default; needs <see cref="Presence"/>.</summary>
     public bool PresenceWrite { get; set; }
+    /// <summary>Let the My day widget send "I'm running late" to a meeting's organizer (Mail.Send). Off by default; needs <see cref="Outlook"/>.</summary>
+    public bool MailSend { get; set; }
 
     [GeneratedRegex("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", RegexOptions.CultureInvariant)]
     private static partial Regex ClientIdShape();

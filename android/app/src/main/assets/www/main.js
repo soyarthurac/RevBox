@@ -101,7 +101,7 @@ export const $ = (id) => document.getElementById(id);
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'buzzAtStrength', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setPcLook', 'setBrightness', 'setHomeScreen', 'setOrientation',
   'setPinned', 'setVolumeKeys', 'graphics', 'setGraphics', 'setStandby', 'setHostLocked', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'setBluetoothMic', 'trackpad', 'trackpadDrop', 'screenVideo', 'screenVideoPlace', 'screenVideoStop', 'clipboardText', 'setClipboardText', 'postClipboard', 'canWake', 'wakePc', 'openBridge', 'openPhoneMedia', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneMediaPlayers', 'phoneMediaPlayerIcon', 'selectPhoneMediaPlayer', 'openPhoneMediaPlayer', 'setPhoneMediaPlayerOrder', 'phoneQueue', 'phoneQueuePlay', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'setTorch',
-  'phoneApps', 'launchApp', 'updateApp', 'filesPick', 'filesDownload', 'filesOpen', 'filesSaved', 'postHaVoice', 'cancelHaVoice', 'speakHaVoice', 'stopHaVoice', 'systemTheme', 'pluginRecovery'];
+  'phoneApps', 'launchApp', 'updateApp', 'filesPick', 'filesDownload', 'filesOpen', 'filesSaved', 'postHaVoice', 'cancelHaVoice', 'speakHaVoice', 'stopHaVoice', 'systemTheme', 'pluginRecovery', 'openLink'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__revboxKey || '', ...args)]));
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
@@ -1317,13 +1317,13 @@ export function renderStatus(el, o = {}) {
 }
 
 // ---------------------------------------------------------------- shortcuts
-export async function runShortcut(btn, id, hold = false) {
+export async function runShortcut(btn, id, hold = false, twice = false) {
   haptic();
   btn.classList.remove('ok', 'err');
   btn.classList.add('busy');
   let ok = false;
   // hold: the agent runs the key's own long-press shortcut; the phone still sends only this key's id
-  try { await api('/run/' + encodeURIComponent(id) + (hold ? '?hold=true' : ''), 'POST', 5000); ok = true; } catch (_) {}
+  try { await api('/run/' + encodeURIComponent(id) + (hold ? '?hold=true' : twice ? '?twice=true' : ''), 'POST', 5000); ok = true; } catch (_) {}
   btn.classList.remove('busy');
   btn.classList.add(ok ? 'ok' : 'err');
   setTimeout(() => btn.classList.remove('ok', 'err'), 900);
@@ -1342,6 +1342,8 @@ export function keyGlyph(s) {
 }
 const isTile = (g) => g instanceof Element && g.classList.contains('k-tilebg');
 
+/** How long a key with a double tap waits after a tap for the second one. */
+export const DOUBLE_TAP_MS = 280;
 const ICON_SIZES = new Set(['m', 'l', 'max']); // the agent only sends these; anything else is ignored, never a bad class token
 const ICON_SIZE_CLASSES = [...ICON_SIZES].map((z) => 'k-isz-' + z);
 
@@ -1362,7 +1364,16 @@ export function keyButton(s, { cover = false, label = true } = {}) {
   // a key with a sub page: a tap runs it and opens the page, a long press only opens the page
   const run = () => runShortcut(b, s.id);
   const open = () => openSubPage(s.subPage);
-  const tap = s.subPage && !s.subPageHold ? () => { run(); open(); } : run;
+  let tap = s.subPage && !s.subPageHold ? () => { run(); open(); } : run;
+  // a key with a double tap (s.dbl): a single tap waits a moment for a second one, which runs the other key instead
+  if (s.dbl && !s.subPage) {
+    const single = tap;
+    let pending = 0;
+    tap = () => {
+      if (pending) { clearTimeout(pending); pending = 0; runShortcut(b, s.id, false, true); return; }
+      pending = setTimeout(() => { pending = 0; single(); }, DOUBLE_TAP_MS);
+    };
+  }
   if (s.subPage) holdToRun(b, tap, () => { haptic(); open(); });
   else if (s.hold) holdToRun(b, tap, () => runShortcut(b, s.id, true));
   else b.addEventListener('click', tap);
@@ -3042,6 +3053,18 @@ export function handleEvent(e) {
   else if (e.kind === 'back' && e.data) requestBack(e.data.rule);
   else if (e.kind === 'refresh') { loadConfig(); loadQuotas(); loadLlamaSwap(); loadWork(); loadPush(); loadWeather(true); loadCalendar(); }
   else if (e.kind === 'reload') location.reload();
+  else if (e.kind === 'open-link' && e.data?.url) openLinkFromPc(e.data);
+}
+
+/** "Continue on the phone" (builtin:to-phone): the page the computer had in front, opened in the phone's browser:
+ *  every phone that shows the panel opens it; a toast says what came. */
+function openLinkFromPc(d) {
+  if (PREVIEW) return;
+  const url = String(d.url || '');
+  if (!/^https?:\/\//i.test(url)) return;
+  if (bridge?.openLink) bridge.openLink(url);
+  else window.open(url, '_blank', 'noopener');
+  toast(tp('Opened on the phone'), 'ok');
 }
 
 export const WIDGET_ICONS = { equalizer: '🎚️', phoneapps: '📱', camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', numpad: '🔢', discord: '💬', 'discord-bar': '🔊', 'discord-chat': '🗨️', 'discord-pings': '📣', steam: '👥', 'steam-activity': '🔔', slack: '💼', bambu: '🖨️', klipper: '🖨️', octoprint: '🖨️', truenas: '🗄️', websites: '🌐', trello: '🗂️', mail: '✉️', jellyfin: '🎬', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', 'audio-devices': '🎧', clipboard: '📋', 'computer-time': '⌛', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', games: '🕹️', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙', 'hermes-office': '☿',
@@ -4187,6 +4210,20 @@ export function onScroll() {
   watchMedia(true);
 }
 pager.addEventListener('scroll', onScroll, { passive: true });
+
+// A list that has more to show than fits (Notifications, Open windows, the queue...) keeps sideways moves out of the
+// page turn: a quick flick up or down that slants a little was read as a page swipe by the browser, which picks the
+// direction from the first few pixels. While the list scrolls, it allows only up-and-down pans (.list-scrolls); a
+// list that fits keeps turning the page as before, and so do the widget's title and everything around the list.
+export const SCROLL_LISTS = '.ow-list, .inbox, .push-list, .mq-list, .q-list, .cl-list, .bt-list, .tb-list, .ps-list';
+let listScan = 0;
+export function markScrollingLists(root = pager) {
+  listScan = 0;
+  root.querySelectorAll(SCROLL_LISTS).forEach((el) => el.classList.toggle('list-scrolls', el.scrollHeight > el.clientHeight + 2));
+}
+const scanListsSoon = () => { if (!listScan) listScan = setTimeout(() => markScrollingLists(), 250); };
+if (typeof MutationObserver === 'function') new MutationObserver(scanListsSoon).observe(pager, { childList: true, subtree: true });
+window.addEventListener('resize', scanListsSoon);
 
 export function openOverview() {
   haptic();

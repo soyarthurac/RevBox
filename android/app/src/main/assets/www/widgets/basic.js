@@ -3475,6 +3475,16 @@ W.inbox = {
     let shown = '';
     return {
       update(kind) {
+        // "Delete after": notifications older than the chosen time leave the list on their own (0 = keep them)
+        const keepMin = Math.max(0, Number(ctx.o?.autoClearMin) || 0);
+        if (keepMin && !PREVIEW && D.notes.length) {
+          const cutoff = Date.now() - keepMin * 60000;
+          if (D.notes.some((n) => (n.at || 0) < cutoff)) {
+            D.notes = D.notes.filter((n) => (n.at || 0) >= cutoff);
+            store.set('notes', D.notes.filter((x) => !x.transient));
+            emit('notes');
+          }
+        }
         const key = D.notes.length + ':' + (D.notes[0]?.at || 0) + ':' + Math.floor(Date.now() / 60000);
         if (key === shown && kind === 'tick') return;
         shown = key;

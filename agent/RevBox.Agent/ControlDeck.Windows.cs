@@ -54,6 +54,17 @@ internal sealed partial class WindowsDeckNative
     internal static bool[] Power(Screen screen, bool on) =>
         Physicals(screen, items => items.Select(item => Vcp(item.Handle, 0xD6, on ? 1u : 4u)).ToArray()) ?? [];
 
+    /// <summary>A VCP code on one display (1-based) or on every one (0); true when at least one monitor took it.</summary>
+    internal static bool SetVcp(int display, byte code, uint value)
+    {
+        var screens = Screen.AllScreens;
+        var chosen = display > 0 ? screens.Skip(display - 1).Take(1) : screens;
+        var ok = false;
+        foreach (var screen in chosen)
+            ok |= (Physicals(screen, items => items.Select(item => Vcp(item.Handle, code, value)).ToArray()) ?? []).Any(x => x);
+        return ok;
+    }
+
     private static bool Vcp(nint handle, byte code, uint value)
     {
         // DDC/CI on a busy bus can drop a write

@@ -53,11 +53,13 @@ public sealed class MsTodoService : BackgroundService
     internal const string PresenceScope = "Presence.Read";
     /// <summary>Changing the Teams status from the My day widget (Settings › General › Microsoft 365, off by default).</summary>
     internal const string PresenceWriteScope = "Presence.ReadWrite";
+    /// <summary>"I'm running late" from the My day widget: a short mail to the meeting's organizer (off by default).</summary>
+    internal const string MailSendScope = "Mail.Send";
 
     /// <summary>What a sign-in asks for: To Do always, Outlook and Teams presence when they are on.</summary>
     internal static string ScopeFor(MsTodoConfig c) =>
         "Tasks.ReadWrite" + (c.Outlook ? " " + OutlookScope : "") + (c.Presence ? " " + PresenceScope : "")
-        + (c.Presence && c.PresenceWrite ? " " + PresenceWriteScope : "") + " offline_access";
+        + (c.Presence && c.PresenceWrite ? " " + PresenceWriteScope : "") + (c.Outlook && c.MailSend ? " " + MailSendScope : "") + " offline_access";
 
     /// <summary>Whether <paramref name="granted"/> holds every permission of <paramref name="wanted"/> (letter case and Graph's URL prefix aside).</summary>
     internal static bool Covers(string? granted, string wanted)

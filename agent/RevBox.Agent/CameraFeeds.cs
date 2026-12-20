@@ -70,6 +70,23 @@ public sealed partial class CameraFeeds : IDisposable
     /// switch), and the panel marks both with the "Screen" sign.</summary>
     public static bool ShowsComputer(string? kind) => kind is DesktopKind or TabKind;
 
+    /// <summary>A box of the screen typed as "x,y,width,height" (pixels from the top left corner of <paramref name="of"/>),
+    /// clipped to it; null when the text is empty or not four whole numbers, or the box is smaller than 16 pixels.</summary>
+    internal static DisplayRect? ScreenPart(string? typed, DisplayRect? of)
+    {
+        if (string.IsNullOrWhiteSpace(typed) || of is not { } d) return null;
+        var parts = typed.Split([',', ' ', 'x', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (parts.Length != 4) return null;
+        var n = new int[4];
+        for (var i = 0; i < 4; i++)
+            if (!int.TryParse(parts[i], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out n[i]) || n[i] < 0) return null;
+        int x = Math.Min(n[0], d.Width), y = Math.Min(n[1], d.Height);
+        int w = Math.Min(n[2], d.Width - x), h = Math.Min(n[3], d.Height - y);
+        // even sizes: the JPEG encoder and the scaler want them
+        w -= w % 2; h -= h % 2;
+        return w < 16 || h < 16 ? null : new DisplayRect(d.X + x, d.Y + y, w, h);
+    }
+
     /// <summary>A Camera widget on this computer's screen whose "control" option lets the phone use its mouse and keys, under
     /// the screen's own switches: over Wi-Fi only when the screen may be shown there, and only where it can be shown.</summary>
     public static bool Controls(AgentConfig cfg, WidgetConfig? w, CameraRoute route) =>
@@ -223,7 +240,11 @@ public sealed partial class CameraFeeds : IDisposable
                 if (_disposed) return (503, null, "starting");
                 // each display of the screen is a feed of its own; one that was unplugged shows the whole desktop
                 var area = source.Kind == DesktopKind && display > 0 ? DisplayLayout.Area(display) : null;
-                var key = area is null ? id : id + "\n" + display;
+                // the widget's "Part of the screen" (x,y,width,height from the display's top left corner): only that box is
+                // captured, so a chat, a chart or OBS's preview fills the widget; a tap still lands where it shows
+                var part = source.Kind == DesktopKind ? ScreenPart(widget.Str("region"), area ?? DisplayLayout.Area(0)) : null;
+                if (part is not null) area = part;
+                var key = area is null ? id : id + "\n" + display + (part is { } pr ? $"\n{pr.X},{pr.Y},{pr.Width},{pr.Height}" : "");
                 // a feed started for other capture settings (the config file edited by hand, before SettingsSaved ran, or the
                 // displays rearranged) is never served under this source's rules: it starts over
                 if (_feeds.TryGetValue(key, out var old) && (!SameCapture(old.Source, source) || old.Area != area))
