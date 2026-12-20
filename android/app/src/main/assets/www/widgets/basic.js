@@ -2733,6 +2733,16 @@ W.pomodoro = {
       if (st.count && !custom.bad) count.append(h('span', 'sr-only', ' ' + t('w.a.sessionsToday', { n: st.count })));
       play.replaceChildren(icon(st.endsAt ? 'pause' : 'play'));
       labelled(play, t(st.endsAt ? 'w.a.pause' : 'w.a.start'));
+      syncDnd(!!st.endsAt && kind === 'focus');
+    };
+    // "Teams: Do not disturb while focusing": tells the computer when a running focus step starts and stops
+    let dndOn = null;
+    const syncDnd = (on) => {
+      if (o.teamsDnd !== true || PREVIEW || on === dndOn) return;
+      const first = dndOn === null;
+      dndOn = on;
+      if (first && !on) return;
+      fetch(`${API}/api/focus?on=${on}`, { method: 'POST', headers: PANEL_HEADERS }).catch(() => {});
     };
     play.addEventListener('click', () => {
       haptic();
@@ -3372,7 +3382,34 @@ W.inbox = {
           } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
         });
       }
-      const e = h('div', 'ib-i', h('div', 'ib-h', h('b', null, ...(pic ? [pic] : []), n.title || n.text), h('span', null, ago(n.at)), open || ''), body);
+      // quick reply: the saved phrases (widget option); a phrase opens the app on the computer and types it there
+      const phrases = (Array.isArray(ctx.o.replies) ? ctx.o.replies : String(ctx.o.replies || '').split('\n')).map((x) => String(x).trim()).filter(Boolean).slice(0, 8);
+      const replyBtn = open && phrases.length ? h('button', 'ib-open', '💬') : null;
+      let chips = null;
+      if (replyBtn) {
+        replyBtn.type = 'button';
+        replyBtn.title = tp('Quick reply');
+        replyBtn.setAttribute('aria-label', tp('Quick reply'));
+        replyBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        chips = h('div', 'ib-replies', ...phrases.map((phrase) => {
+          const c = h('button', 'ib-chip', phrase);
+          c.type = 'button';
+          c.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+          c.addEventListener('click', async (ev) => {
+            ev.stopPropagation(); haptic();
+            try {
+              const q = `key=${encodeURIComponent(n.openKey)}&text=${encodeURIComponent(phrase)}${ctx.o.replyEnter === true ? '&enter=true' : ''}`;
+              const r = await fetch(`${API}/computer-notifications/reply?${q}`, { method: 'POST', cache: 'no-store', headers: PANEL_HEADERS });
+              const j = await r.json().catch(() => ({}));
+              if (r.ok) { toast(tp('Reply typed on the computer'), 'ok'); chips.hidden = true; } else toast(j.error || t('w.notify.openFailed'), 'err');
+            } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
+          });
+          return c;
+        }));
+        chips.hidden = true;
+        replyBtn.addEventListener('click', (ev) => { ev.stopPropagation(); haptic(); chips.hidden = !chips.hidden; });
+      }
+      const e = h('div', 'ib-i', h('div', 'ib-h', h('b', null, ...(pic ? [pic] : []), n.title || n.text), h('span', null, ago(n.at)), replyBtn || '', open || ''), body, chips || '');
       e.style.setProperty('--lc', shade(n));
       if (!body) e.classList.add('ib-only');
       if (PREVIEW) return e; // the settings preview is not interactive

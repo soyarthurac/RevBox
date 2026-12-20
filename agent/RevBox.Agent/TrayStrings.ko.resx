@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>휴대폰으로 보냄: 파일 {0}개. 다운로드 › RevBox에 저장됩니다.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>이 컴퓨터의 패널</value>
+  </data>
 </root>

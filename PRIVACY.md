@@ -551,6 +551,31 @@ Last updated: 2026-11-26 (RevBox 0.9.30).
 - **Share a page by QR** (1.0.1): the code is the page itself (its widgets and their options, deflated); nothing is
   uploaded. Whoever gets the code gets the page, so check widgets that hold addresses or keys before sharing.
 - **OpenRGB** (1.0.1): the *RGB lights* shortcut talks only to OpenRGB's SDK server on 127.0.0.1.
+- **AI with your own key** (1.0.2, off until you add a key in **Settings › General › AI**): your Anthropic API key is
+  kept in `config.json` on this computer like the other keys and tokens: only the settings page here gets it back, it
+  is left out of every other settings read and never sent to the phone. Only when you use the *AI* command,
+  **Create with AI** or the Meeting copilot, the agent sends that text (the copied text, your description of a page or
+  the meeting transcript) straight to Anthropic (`api.anthropic.com`) and nothing else. Nothing of it is logged.
+- **Meeting copilot** (1.0.2): while **Listen** is on, the phone's own speech recognition turns the meeting into text,
+  the same way as the Dictate widget; the text stays on the widget until you summarize or clear it. A task goes to
+  Microsoft To Do only when you tap **+ To Do**.
+- **Phone gestures** (1.0.2, off until you choose a key for one): the app reads the phone's motion sensors only while
+  the panel is open and a gesture has a key; the readings never leave the phone, only the key runs.
+- **Phone away lock** and **Active breaks** (1.0.2, both off by default): the agent only watches when the phone last
+  answered, and the reminders are shown on the phone; nothing is stored.
+- **Daily backups** (1.0.2): a copy of `config.json` each day in a `backups` folder next to it (the last 30 days),
+  on this computer only.
+- **For you** (1.0.2): `key-usage.json` next to `config.json` counts which key you tap, at which hour and with which
+  app in front (its process name). It stays on this computer and is only used to sort the For you widget.
+- **Project timer** (1.0.2): `time-tracking.json` next to `config.json` keeps each project's starts and stops; the CSV
+  is downloaded only by you, from the settings page on this computer.
+- **Sensor chart** (1.0.2): the last 24 hours of the computer's readings, in memory only; a restart starts over.
+- **Scan to PDF** (1.0.2): the pictures go from the phone to this computer over your own link and are written as one
+  PDF in the Files widget's folder; nothing else is kept.
+- **Notification quick reply** (1.0.2, Windows): only when you tap a saved phrase, the agent opens that notification's
+  app and types the phrase there.
+- **Panel on the computer** (1.0.2, Windows): Edge, Chrome or Brave opens the local panel in an app window with its
+  own profile folder (`deskpanel`) next to `config.json`.
 - **Computer time** (Windows only, off by default; **Settings › General › Computer time**): while it is on, the agent
   looks every 5 seconds at which program's window is in front and adds up the time, unless the computer is idle,
   locked or was asleep. It keeps each program's process name, its display name and its seconds per day in
@@ -925,6 +950,7 @@ only while a page shows it.
 | Webhooks | Inbound only: scripts and services you set up post to the agent | Nothing is sent out |
 | Claude Code on other machines (off by default) | Inbound only: the machines you add under **Settings › General › Claude Code on other machines** post their Claude Code hooks to the agent's Wi-Fi port (TLS, this computer's certificate key pinned by their `curl`), each with its own key, every time Claude Code there runs those hooks. Turning the switch off, removing a machine or giving it a new key makes the agent refuse its requests, but does not stop the machine from sending them: the hooks there keep sending the key and what they carry until you delete the RevBox hook entries from `~/.claude/settings.json` on that machine, and `~/.claude/revbox-hook.key` with them | Nothing is sent out. The other machine sends what the local hooks send: the session id, the folder, the tool request (for a Write, the file's content), and at the end of a turn Claude's last reply. The phone gets the same card as for this computer, with the name you gave the machine (taken from the key that matched, never from the request) and a Remote mark; Claude's last reply goes to the phone only while "Show the conversation on the phone" is on. Your answer goes back to that machine over the same connection. Nothing is stored; `agent.log` has the same line as for a card from this computer (the tool's title and the project), plus the machine's name, and never the key, the command or your answer. The key stays in `config.json` here and in `~/.claude/revbox-hook.key` there |
 | Microsoft 365 (To Do, Outlook, Teams, My day; off by default) | `login.microsoftonline.com` (sign-in and token refresh) and `graph.microsoft.com`, only while a To Do, Mail (Outlook account), calendar, Teams or My day widget is on a page and you have signed in under **Settings › General › Microsoft To Do**. To Do every minute, Outlook's unread count and calendar every 2 minutes, presence every 30 seconds. Sign out there to stop the requests | Your own app registration's id and the refresh token (kept in `config.json.mstodo.json` on this computer). Microsoft returns your task lists, the inbox's unread count, the next two weeks of your calendar and your presence; with My day's **Mail** option on, also the sender, subject and time of up to 15 unread messages (never the body). A status you choose in My day (with **Change my Teams status from the panel** on) is sent to Microsoft for 8 hours. Nothing of it is logged |
+| AI with your own key (off until you add one) | `api.anthropic.com`, only when you use the *AI* command, **Create with AI** or the Meeting copilot | Your Anthropic API key and the text of that request (the copied text, your description or the meeting transcript). With My day's **I'm late** button, Microsoft 365 also sends a short mail to the meeting's people (Mail.Send) |
 | Setup scripts (`setup.ps1`, `setup.sh`), when you run them | `raw.githubusercontent.com` (the script), `api.github.com` and `github.com` (release info and downloads); only for what is missing and after asking: winget, Homebrew or your distribution's package servers, or `dl.google.com` (adb) | The requests themselves; nothing about you or the computer. With `gh` 2.93.0 or later signed in, the GitHub CLI checks the build provenance with its own sign-in, which also contacts `tuf-repo.github.com` and Sigstore's servers (`tuf-repo-cdn.sigstore.dev`) |
 
 When the phone has no internet connection of its own, the agent can fetch the public widget feeds above (Open-Meteo,

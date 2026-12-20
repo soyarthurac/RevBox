@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Đã gửi tới điện thoại: {0} tệp. Điện thoại lưu vào Tải xuống › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Bảng điều khiển trên máy tính này</value>
+  </data>
 </root>

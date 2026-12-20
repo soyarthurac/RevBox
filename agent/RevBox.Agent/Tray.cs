@@ -101,6 +101,40 @@ public sealed class Tray : IHostedService
     }
 
     /// <summary>The tray's "Send a file to the phone…": an Open dialog (several files at once), then the Files widget's offer.</summary>
+    private void OpenDeskPanel()
+    {
+        var cfg = _config.Get().DeskPanel;
+        var mouse = Cursor.Position;
+        var area = Screen.FromPoint(mouse).WorkingArea;
+        var (x, y) = DeskPanel.Place(mouse.X, mouse.Y, cfg.Width, cfg.Height, area.Left, area.Top, area.Right, area.Bottom);
+        DeskPanel.Toggle(SettingsUrl, cfg, x, y);
+    }
+
+    /// <summary>A hidden window that owns the panel's global hotkey (RegisterHotKey) and hears WM_HOTKEY.</summary>
+    private sealed class HotkeyWindow : NativeWindow
+    {
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint mods, uint vk);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
+        private const int Id = 0x5242, WmHotkey = 0x0312;
+        private readonly Action _pressed;
+        private string _current = "";
+        public HotkeyWindow(Action pressed) { _pressed = pressed; CreateHandle(new CreateParams()); }
+        public void Set(string? hotkey)
+        {
+            hotkey ??= "";
+            if (hotkey == _current) return;
+            UnregisterHotKey(Handle, Id);
+            _current = hotkey;
+            // 0x4000 MOD_NOREPEAT: holding the keys down opens it once
+            if (DeskPanel.ParseHotkey(hotkey) is { } k) RegisterHotKey(Handle, Id, k.Mods | 0x4000, k.Key);
+        }
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WmHotkey && (int)m.WParam == Id) { try { _pressed(); } catch { } }
+            base.WndProc(ref m);
+        }
+    }
+
     private void PickAndSend()
     {
         if (_files is null) return;
@@ -160,6 +194,8 @@ public sealed class Tray : IHostedService
         menu.Items.Add(update);
         // the Files widget: files of this computer for the phone, as Explorer's Send to › RevBox does
         var sendFile = menu.Items.Add("", null, (_, _) => PickAndSend());
+        // the panel on this computer: a small window next to the mouse (also its hotkey, General › Panel on this computer)
+        var deskPanel = menu.Items.Add("", null, (_, _) => OpenDeskPanel());
         menu.Items.Add(new ToolStripSeparator());
         var editConfig = menu.Items.Add("", null, (_, _) => OpenInEditor(AppPaths.ConfigPath));
         var openLog = menu.Items.Add("", null, (_, _) => OpenInEditor(AppPaths.LogPath));
@@ -175,6 +211,7 @@ public sealed class Tray : IHostedService
             openPanel.Text = Text("openPanel", culture);
             sendFile.Text = Text("sendFile", culture);
             sendFile.Visible = _files is not null;
+            deskPanel.Text = Text("deskPanel", culture);
             editConfig.Text = Text("editConfig", culture);
             openLog.Text = Text("openLog", culture);
             autostart.Text = Text("autostart", culture);
@@ -225,10 +262,13 @@ public sealed class Tray : IHostedService
         }
         // a Wi-Fi phone coming or going raises no adb event: look again every few seconds (#1161)
         using var linkTimer = new System.Windows.Forms.Timer { Interval = 3000 };
+        var hotkeys = new HotkeyWindow(OpenDeskPanel);
+        hotkeys.Set(_config.Get().DeskPanel.Hotkey);
         linkTimer.Tick += (_, _) =>
         {
             var text = Tooltip(UiCulture());
             if (_icon.Text != text) _icon.Text = text;
+            hotkeys.Set(_config.Get().DeskPanel.Hotkey);
         };
         linkTimer.Start();
 

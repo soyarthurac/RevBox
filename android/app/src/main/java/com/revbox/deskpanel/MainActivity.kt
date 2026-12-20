@@ -771,6 +771,29 @@ class MainActivity : Activity(), SensorEventListener {
                 val uris = PhoneFiles.urisOf(data)
                 if (uris.isNotEmpty()) PhoneFiles.sendAll(this, link, uris, ::reportFiles)
             }
+            REQUEST_SCAN_CAMERA -> {
+                // the Scanner widget: the photo comes back to the panel as a JPEG (at most 2000 px on its long side), which
+                // straightens and crops it before it goes to the computer as a PDF; the photo file itself is deleted
+                val target = captureTarget
+                captureTarget = null
+                if (target != null && resultCode == RESULT_OK && target.length() > 0) Thread({
+                    val json = try {
+                        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                        android.graphics.BitmapFactory.decodeFile(target.path, bounds)
+                        var sample = 1
+                        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 2000) sample *= 2
+                        val raw = android.graphics.BitmapFactory.decodeFile(target.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+                        val turn = when (android.media.ExifInterface(target.path).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1)) {
+                            6 -> 90f; 3 -> 180f; 8 -> 270f; else -> 0f
+                        }
+                        val bmp = if (turn == 0f) raw else android.graphics.Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, android.graphics.Matrix().apply { postRotate(turn) }, true)
+                        val out = java.io.ByteArrayOutputStream()
+                        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, out)
+                        JSONObject().put("jpeg", android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)).toString()
+                    } catch (e: Exception) { JSONObject().put("error", e.javaClass.simpleName).toString() } finally { target.delete() }
+                    runOnUiThread { if (!destroyed && hasWeb) web.evaluateJavascript("window.onScanPhoto && window.onScanPhoto(${JSONObject.quote(json)})", null) }
+                }, "scan-photo").start() else target?.delete()
+            }
             REQUEST_FILES_CAMERA -> {
                 val target = captureTarget
                 captureTarget = null
@@ -1657,6 +1680,24 @@ class MainActivity : Activity(), SensorEventListener {
             return true
         }
 
+        /** The Scanner widget: takes a photo with the camera app; the picture comes back to window.onScanPhoto. */
+        @JavascriptInterface
+        fun scanPhoto(key: String): Boolean {
+            if (!ok(key) || destroyed) return false
+            runOnUiThread {
+                if (destroyed) return@runOnUiThread
+                try {
+                    val target = PhoneFilesProvider.captureFile(this@MainActivity, fresh = true)
+                    captureTarget = target
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(PhoneFiles.cameraIntent(target), REQUEST_SCAN_CAMERA)
+                } catch (_: android.content.ActivityNotFoundException) {
+                    android.widget.Toast.makeText(this@MainActivity, R.string.files_no_app, android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+            return true
+        }
+
         /** Fetches a file the computer offers (by its id) and saves it in Downloads/RevBox; the answer comes to window.onFilesSaved. */
         @JavascriptInterface
         fun filesDownload(key: String, id: String, name: String, size: Double): Boolean {
@@ -1690,6 +1731,28 @@ class MainActivity : Activity(), SensorEventListener {
                     if (!destroyed && hasWeb) web.evaluateJavascript(ClipboardPaste.resultScript(requestId, status, body), null)
                 }
             }, "screen-paste").start()
+            return true
+        }
+
+        /**
+         * Sends a JSON body to one of a few agent paths (a WebView keeps a request's body to itself): the Scanner's pages
+         * and spoken commands. The answer comes back to window.onPostJson(requestId, status, body).
+         */
+        @JavascriptInterface
+        fun postJson(key: String, requestId: Int, path: String, json: String): Boolean {
+            val allowed = path == "/api/scan" || path == "/api/voice-command" || path == "/api/copilot/summary"
+            if (!ok(key) || destroyed || !allowed || json.length > 40_000_000) return false
+            val computer = link.activePc()?.id
+            Thread({
+                val (status, body) = if (computer != link.activePc()?.id) 503 to "" else try {
+                    val reply = link.request("POST", path, json.toByteArray(Charsets.UTF_8), "application/json", 60_000)
+                    reply.code to reply.body.bufferedReader(Charsets.UTF_8).use { it.readText().take(4096) }
+                } catch (_: Exception) { 502 to "" }
+                runOnUiThread {
+                    if (!destroyed && hasWeb) web.evaluateJavascript(
+                        "window.onPostJson && window.onPostJson($requestId, $status, ${JSONObject.quote(body)})", null)
+                }
+            }, "post-json").start()
             return true
         }
 
@@ -1992,6 +2055,25 @@ class MainActivity : Activity(), SensorEventListener {
             ClipboardService.sync(applicationContext) // restarts the stream with a new link when the clipboard switch is on
         }
 
+        /** The Computers widget: whether each paired computer answers; the result comes to window.onPcsOnline. */
+        @JavascriptInterface
+        fun checkPcs(key: String): Boolean {
+            if (!ok(key) || destroyed) return false
+            Thread({
+                val out = JSONObject()
+                try {
+                    val list = org.json.JSONArray(link.pcsJson())
+                    for (i in 0 until list.length()) {
+                        val pc = list.getJSONObject(i)
+                        val id = pc.optString("id")
+                        if (id.isNotEmpty()) out.put(id, pc.optBoolean("active") || link.reachable(id))
+                    }
+                } catch (_: Exception) { }
+                runOnUiThread { if (!destroyed && hasWeb) web.evaluateJavascript("window.onPcsOnline && window.onPcsOnline(${JSONObject.quote(out.toString())})", null) }
+            }, "check-pcs").start()
+            return true
+        }
+
         /** True when the Wake button can work: the active computer's MACs are known and the phone is on a local network. */
         @JavascriptInterface
         fun canWake(key: String): Boolean = ok(key) && link.canWake()
@@ -2188,6 +2270,7 @@ class MainActivity : Activity(), SensorEventListener {
         private const val TIMEOUT_HEADER = "X-RevBox-Timeout"
         private const val REQUEST_FILES_PICK = 7301
         private const val REQUEST_FILES_CAMERA = 7302
+        private const val REQUEST_SCAN_CAMERA = 7303
         /** Per process, so a recreated activity neither logs the same marks again nor eats the saved count (#1035). */
         private val fdWatch = FdCensus.Watch.forSdk(Build.VERSION.SDK_INT)
         private val lastRunLogged = java.util.concurrent.atomic.AtomicBoolean(false)

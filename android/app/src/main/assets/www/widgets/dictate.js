@@ -1,4 +1,4 @@
-import { API, PANEL_HEADERS, bridge, curPage, h, haptic, icon, pages, t, toast } from '../main.js';
+import { API, PANEL_HEADERS, bridge, curPage, h, haptic, icon, pages, postJson, t, toast, tp, tpv } from '../main.js';
 import { W } from '../registry.js';
 import { dictationErrors, dictationSessions } from './dictation-session.js';
 
@@ -128,6 +128,18 @@ W.dictate = {
       return ok;
     }
 
+    /** Command mode: runs the key whose name was said ("RevBox, meeting mode"); without one, the text is typed if allowed. */
+    async function command(text) {
+      try {
+        const j = await postJson('/voice-command', { text }, 15000);
+        if (alive) { note.textContent = tpv('Ran {name}', { name: j.ran || '' }); }
+      } catch (e) {
+        if (!alive) return;
+        if (o.control === true && /no key/i.test(e?.message || '')) send(text);
+        else note.textContent = /no key/i.test(e?.message || '') ? tp('No key has that name') : e?.message || t('w.offline');
+      }
+    }
+
     async function request(query) {
       // the agent may take up to 25 s for the longest text (typing plus the queue); the app's transport waits 30 s
       const ctl = new AbortController();
@@ -154,7 +166,9 @@ W.dictate = {
       else if (kind === 'final') {
         done(utteranceId);
         said.textContent = text;
-        if (text.trim()) send(text); else say('w.dictate.noMatch');
+        if (!text.trim()) say('w.dictate.noMatch');
+        else if (o.commands === true) command(text);
+        else send(text);
       } else if (kind === 'error') {
         done();
         say(text === 'cancelled' ? 'w.dictate.tap' : ERRORS[text] || 'w.dictate.noMatch');
@@ -178,7 +192,7 @@ W.dictate = {
 
     // with the text field the widget works without the speech recognizer: it just has no microphone then
     if (!can && !keyboard) say('w.dictate.update');
-    else if (o.control !== true) say('w.dictate.controlOff');
+    else if (o.control !== true && o.commands !== true) say('w.dictate.controlOff');
 
     return {
       update() {

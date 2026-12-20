@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>फ़ोन पर भेजी गईं: {0} फ़ाइल। वह इन्हें डाउनलोड › RevBox में सहेजता है।</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>इस कंप्यूटर पर पैनल</value>
+  </data>
 </root>

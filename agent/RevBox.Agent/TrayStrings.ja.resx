@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>スマホに送りました：{0} 件。ダウンロード › RevBox に保存されます。</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>このコンピューターのパネル</value>
+  </data>
 </root>

@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Terkirim ke ponsel: {0} file. Disimpan di Unduhan › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Panel di komputer ini</value>
+  </data>
 </root>

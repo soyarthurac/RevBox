@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Отправлено на телефон файлов: {0}. Он сохранит их в Загрузки › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Панель на этом компьютере</value>
+  </data>
 </root>

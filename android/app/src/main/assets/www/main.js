@@ -34,6 +34,7 @@ import './widgets/trello.js';
 import './widgets/mstodo.js';
 import './widgets/windows.js';
 import './widgets/frontapp.js';
+import './widgets/assist.js';
 import './widgets/teams.js';
 import './widgets/myday.js';
 import './widgets/files.js';
@@ -101,7 +102,7 @@ export const $ = (id) => document.getElementById(id);
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'buzzAtStrength', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setPcLook', 'setBrightness', 'setHomeScreen', 'setOrientation',
   'setPinned', 'setVolumeKeys', 'graphics', 'setGraphics', 'setStandby', 'setHostLocked', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'setBluetoothMic', 'trackpad', 'trackpadDrop', 'screenVideo', 'screenVideoPlace', 'screenVideoStop', 'clipboardText', 'setClipboardText', 'postClipboard', 'canWake', 'wakePc', 'openBridge', 'openPhoneMedia', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneMediaPlayers', 'phoneMediaPlayerIcon', 'selectPhoneMediaPlayer', 'openPhoneMediaPlayer', 'setPhoneMediaPlayerOrder', 'phoneQueue', 'phoneQueuePlay', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'setTorch',
-  'phoneApps', 'launchApp', 'updateApp', 'filesPick', 'filesDownload', 'filesOpen', 'filesSaved', 'postHaVoice', 'cancelHaVoice', 'speakHaVoice', 'stopHaVoice', 'systemTheme', 'pluginRecovery', 'openLink'];
+  'phoneApps', 'launchApp', 'updateApp', 'filesPick', 'filesDownload', 'filesOpen', 'filesSaved', 'postHaVoice', 'cancelHaVoice', 'speakHaVoice', 'stopHaVoice', 'systemTheme', 'pluginRecovery', 'openLink', 'scanPhoto', 'postJson', 'checkPcs'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__revboxKey || '', ...args)]));
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
@@ -111,6 +112,42 @@ export const PREVIEW = new URLSearchParams(location.search).has('preview') && wi
 // (tools/pages/demo.js). See browser.js.
 export const BROWSER = !bridge && window.__revboxIOS !== true && !PREVIEW && !window.RevBoxDemo;
 
+/**
+ * POSTs a JSON body to the agent and gives back its JSON answer. In the app a WebView keeps a request's body to itself,
+ * so the app sends it (bridge.postJson, a few paths only); the browser panel sends it with fetch.
+ */
+let postJsonSeq = 0;
+const postJsonWaits = new Map();
+window.onPostJson = (id, status, raw) => {
+  const done = postJsonWaits.get(id);
+  if (!done) return;
+  postJsonWaits.delete(id);
+  done(status, raw);
+};
+export function postJson(path, body, timeout = 15000) {
+  const read = (status, raw) => {
+    let j = {};
+    try { j = JSON.parse(raw || '{}'); } catch (_) { /* not JSON */ }
+    if (status < 200 || status >= 300) throw new Error(j.error || 'HTTP ' + status);
+    return j;
+  };
+  if (bridge?.postJson) {
+    return new Promise((resolve, reject) => {
+      const id = ++postJsonSeq;
+      const timer = setTimeout(() => { postJsonWaits.delete(id); reject(new Error('timeout')); }, timeout + 5000);
+      postJsonWaits.set(id, (status, raw) => { clearTimeout(timer); try { resolve(read(status, raw)); } catch (e) { reject(e); } });
+      if (bridge.postJson(id, '/api' + path, JSON.stringify(body)) !== true) {
+        clearTimeout(timer); postJsonWaits.delete(id); reject(new Error('bridge'));
+      }
+    });
+  }
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  return fetch(API + path, { method: 'POST', signal: ctl.signal, cache: 'no-store',
+    headers: { ...PANEL_HEADERS, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(async (r) => read(r.status, await r.text()))
+    .finally(() => clearTimeout(timer));
+}
 /** Used until the agent has sent its settings once (first start without a connection). */
 export const FALLBACK_PAGES = [{
   id: 'home', title: 'Home', icon: '🏠', enabled: true, widgets: [
@@ -1317,6 +1354,52 @@ export function renderStatus(el, o = {}) {
 }
 
 // ---------------------------------------------------------------- shortcuts
+// ---------------------------------------------------------------- phone gestures (Display › Phone gestures)
+// Turned face down (for a second), shaken, or flicked to the left or right like a steering wheel, the phone presses the
+// key picked for that gesture. Only in the app (a browser tab moves with the person), never in a preview or edit mode.
+const gestures = { faceDown: '', shake: '', flickLeft: '', flickRight: '' };
+let gestureListening = false, gestureQuietUntil = 0, faceDownSince = 0, faceDownDone = false, shakes = [];
+function gesturePress(which) {
+  const id = gestures[which];
+  const now = Date.now();
+  if (!id || now < gestureQuietUntil || document.body.classList.contains('editing')) return;
+  gestureQuietUntil = now + 1200;
+  haptic();
+  api('/run/' + encodeURIComponent(id), 'POST', 5000).catch(() => toast(tp('The computer did not answer'), 'err'));
+}
+function onGestureMotion(e) {
+  const g = e.accelerationIncludingGravity, a = e.acceleration, r = e.rotationRate, now = Date.now();
+  if (g && typeof g.z === 'number') {
+    // face down: gravity pulls through the back of the screen
+    if (g.z < -8.2 && Math.abs(g.x || 0) < 3 && Math.abs(g.y || 0) < 3) {
+      if (!faceDownSince) faceDownSince = now;
+      else if (!faceDownDone && now - faceDownSince > 1000) { faceDownDone = true; gesturePress('faceDown'); }
+    } else if (g.z > -5) { faceDownSince = 0; faceDownDone = false; }
+  }
+  if (a && typeof a.x === 'number') {
+    const force = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+    if (force > 17) {
+      shakes = shakes.filter((t0) => now - t0 < 900);
+      if (!shakes.length || now - shakes[shakes.length - 1] > 120) shakes.push(now);
+      if (shakes.length >= 3) { shakes = []; gesturePress('shake'); }
+    }
+  }
+  // a flick turns the phone around the axis through its screen, quickly and on its own (not while shaking)
+  if (r && typeof r.alpha === 'number' && Math.abs(r.alpha) > 260 && Math.abs(r.beta || 0) < 120 && Math.abs(r.gamma || 0) < 120 && !shakes.length)
+    gesturePress(r.alpha > 0 ? 'flickLeft' : 'flickRight');
+}
+function applyGestures(d) {
+  gestures.faceDown = d.gestureFaceDown || '';
+  gestures.shake = d.gestureShake || '';
+  gestures.flickLeft = d.gestureFlickLeft || '';
+  gestures.flickRight = d.gestureFlickRight || '';
+  const want = !!bridge && !PREVIEW && Object.values(gestures).some(Boolean);
+  if (want === gestureListening) return;
+  gestureListening = want;
+  if (want) window.addEventListener('devicemotion', onGestureMotion);
+  else window.removeEventListener('devicemotion', onGestureMotion);
+}
+
 export async function runShortcut(btn, id, hold = false, twice = false) {
   haptic();
   btn.classList.remove('ok', 'err');
@@ -3068,7 +3151,7 @@ function openLinkFromPc(d) {
 }
 
 export const WIDGET_ICONS = { equalizer: '🎚️', phoneapps: '📱', camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', numpad: '🔢', discord: '💬', 'discord-bar': '🔊', 'discord-chat': '🗨️', 'discord-pings': '📣', steam: '👥', 'steam-activity': '🔔', slack: '💼', bambu: '🖨️', klipper: '🖨️', octoprint: '🖨️', truenas: '🗄️', websites: '🌐', trello: '🗂️', mail: '✉️', jellyfin: '🎬', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', 'audio-devices': '🎧', clipboard: '📋', 'computer-time': '⌛', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', games: '🕹️', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙', 'hermes-office': '☿',
-  github: '🐙', gitea: '🍵', mstodo: '✅', teams: '👥', windows: '🪟', frontapp: '🎯', myday: '☀️', files: '📁', 'github-stars': '⭐', processes: '⚙️', shortcuts: '🎛️', button: '🔘', worldclock: '🌍', calendar: '📅', pomodoro: '🍅', focushistory: '📈', countdown: '⏳', note: '📝', command: '💻', 'ha-voice': '🎙️',
+  github: '🐙', gitea: '🍵', mstodo: '✅', teams: '👥', windows: '🪟', frontapp: '🎯', foryou: '✨', projtimer: '⏱️', sensorchart: '📉', scanner: '🧾', copilot: '📝', myday: '☀️', files: '📁', 'github-stars': '⭐', processes: '⚙️', shortcuts: '🎛️', button: '🔘', worldclock: '🌍', calendar: '📅', pomodoro: '🍅', focushistory: '📈', countdown: '⏳', note: '📝', command: '💻', 'ha-voice': '🎙️',
   push: '📡', mqtt: '🛰️', inbox: '📬', label: '🔤', analog: '🕰️', progress: '📆', stopwatch: '⏱️', timer: '⏲️', alarm: '⏰', counter: '🔢', pet: '💧', breathe: '🫁', quote: '💬',
   checklist: '✅', battery: '🔋', topprocs: '🔥', quotaring: '🎯', volume: '🔊', sun: '🌅', air: '🍃', 'prayer-times': '🕌', hackernews: '📰', hadash: '🏡', feeds: '🗞️', photos: '🖼️', exchange: '💱', crypto: '🪙', image: '🖼️', pcswitch: '🖥️', pagebuttons: '🧭', 'plex-queue': '🎛️', 'phone-queue': '🎛️', 'plex-playlists': '🎶', 'spotify-library': '🎶' };
 
@@ -5582,6 +5665,7 @@ export function applyDisplay() {
   document.body.style.setProperty('--global-tile-fill', String(Math.max(0, Math.min(100, fill)) / 100));
   document.body.classList.toggle('no-shadows', d.noShadows === true);
   document.body.classList.toggle('page-edges-cutout', d.pageEdgesCutout === true);
+  applyGestures(d);
   // Approval card text size (#1924): the card's text, padding and buttons scale together (fitApproval)
   approvalScale = Number.isInteger(d.approvalTextSize) && d.approvalTextSize > 100 && d.approvalTextSize <= 200 ? d.approvalTextSize / 100 : 1;
   fitApproval();

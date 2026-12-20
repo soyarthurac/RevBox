@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>ส่งไปยังโทรศัพท์แล้ว: {0} ไฟล์ บันทึกไว้ใน ดาวน์โหลด › RevBox</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>แผงบนคอมพิวเตอร์เครื่องนี้</value>
+  </data>
 </root>

@@ -114,7 +114,14 @@ public sealed class MsTodoService : BackgroundService
     internal static MsTodoSnapshot Empty(string? error) => new(false, error, null, []);
 
     /// <summary>A To Do widget on an enabled page, or a My day widget that shows tasks.</summary>
-    internal static bool Wanted(AgentConfig c) => c.Widgets(enabledPagesOnly: true).Any(w => w.Type == WidgetType || MyDay.ShowsTasks(w));
+    internal static bool Wanted(AgentConfig c) => c.Widgets(enabledPagesOnly: true).Any(w => w.Type == WidgetType || w.Type == "copilot" || MyDay.ShowsTasks(w));
+
+    /// <summary>The list new tasks from the meeting copilot go to: the default "Tasks" list, else the first one.</summary>
+    public string? DefaultListId()
+    {
+        var lists = _snapshot.Lists;
+        return (lists.FirstOrDefault(l => l.Kind == "defaultList") ?? lists.FirstOrDefault())?.Id;
+    }
 
     // ------------------------------------------------------------------ what the phone and the settings page read
 

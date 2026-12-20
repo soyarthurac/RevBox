@@ -246,7 +246,7 @@ public static class Lan
         // enabled page), and switching, minimizing, maximizing or closing one, which needs that widget's own option
         || path == "/api/windows" || path == "/api/windows/action"
         // the Notifications widget: opening the app that sent a Windows notification, only by an id this agent sent the phone
-        || path == "/api/computer-notifications/open"
+        || path == "/api/computer-notifications/open" || path == "/api/computer-notifications/reply"
         // the To Do widget: Microsoft To Do list names and open task titles, and ticking a task the phone was given (the
         // sign-in, /api/settings/mstodo, stays local and never reaches the phone)
         || path == "/api/mstodo" || path == "/api/mstodo/toggle"
@@ -261,6 +261,7 @@ public static class Lan
         // chosen folder as a PDF, and the Pomodoro's focus switch (Teams Do not disturb while focusing)
         || path == "/api/foryou" || path == "/api/timetrack" || path == "/api/timetrack/toggle" || path == "/api/voice-command"
         || path == "/api/history" || path == "/api/scan" || path == "/api/focus"
+        || path == "/api/copilot/summary" || path == "/api/copilot/todo"
         // the Files widget: the names and sizes of the files sent either way, a file sent in pieces into the chosen folder, a
         // text for this computer's clipboard, a web link to open here, and a file the computer offered (by its id only)
         || path.StartsWithSegments("/api/files")

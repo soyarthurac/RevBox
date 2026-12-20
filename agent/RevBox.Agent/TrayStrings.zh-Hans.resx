@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>已发送到手机：{0} 个文件。手机会保存到 下载 › RevBox。</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>这台电脑上的面板</value>
+  </data>
 </root>

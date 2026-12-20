@@ -2502,19 +2502,31 @@ W.battery = {
 
 // The computers this phone is paired with, one tap to switch (as in the page overview). A USB cable always wins, so
 // the buttons wait while one is plugged in.
+const PCS_ONLINE = new Set();
+window.onPcsOnline = (raw) => {
+  let map = {};
+  try { map = JSON.parse(raw); } catch (_) { return; }
+  PCS_ONLINE.forEach((f) => f(map));
+};
 W.pcswitch = {
   needs: ['state'],
   create(box, { o }) {
     const row = h('div', 'pcs-row'), sub = h('div', 'pcs-sub');
     box.append(o.title === '' ? '' : h('div', 'w-title', o.title || en('Computers')), row, sub);
     let shown = '';
+    // "Show whether each one is on": the app looks every 30 s; one that doesn't answer gets a Wake button
+    const status = o.status === true && !!bridge?.checkPcs;
+    let online = {};
+    const heard = (map) => { online = map; render(); };
+    if (status) PCS_ONLINE.add(heard);
+    const look = every(30_000, () => { if (status) bridge.checkPcs(); });
     const render = () => {
       const pcs = pairedPcs(), usb = transport() === 'usb';
-      const key = JSON.stringify([pcs, usb, !!bridge]);
+      const key = JSON.stringify([pcs, usb, !!bridge, online]);
       if (key === shown) return;
       shown = key;
       if (!bridge) { row.replaceChildren(h('div', 'empty', tp('Only on the phone'))); sub.textContent = ''; return; }
-      if (pcs.length < 2) {
+      if (pcs.length < 2 && !status) {
         row.replaceChildren(h('div', 'empty', pcs.length ? tp('Pair another computer over Wi-Fi to switch here') : tp('No computer paired over Wi-Fi')));
         sub.textContent = '';
         return;
@@ -2523,12 +2535,25 @@ W.pcswitch = {
         const b = h('button', 'ov-pc' + (pc.active && !usb ? ' on' : ''), icon('monitor', 'm'), pc.name || t('panel.computer'));
         b.disabled = usb;
         b.addEventListener('click', (e) => { e.stopPropagation(); switchPc(pc); });
-        return b;
+        if (!status || !(pc.id in online)) return b;
+        const up = online[pc.id] === true;
+        const dot = h('span', 'pcs-dot' + (up ? ' up' : ''));
+        dot.title = up ? tp('On') : tp('Off or away');
+        b.prepend(dot);
+        if (up) return b;
+        const wake = h('button', 'pcs-wake', tp('Wake'));
+        wake.addEventListener('click', (e) => {
+          e.stopPropagation(); haptic();
+          toast(bridge.wakePc?.(pc.id) ? tpv('Waking {name}…', { name: pc.name || t('panel.computer') }) : tp('This computer cannot be woken from here'), 'ok');
+          setTimeout(() => bridge.checkPcs(), 20_000);
+        });
+        return h('span', 'pcs-item', b, wake);
       }));
       sub.textContent = usb ? tp('USB cable connected: the panel uses that computer') : '';
     };
     render();
-    return { update: render };
+    look();
+    return { update() { render(); look(); }, destroy() { PCS_ONLINE.delete(heard); } };
   },
 };
 

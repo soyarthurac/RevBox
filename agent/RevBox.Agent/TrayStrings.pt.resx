@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Enviado para o telemóvel: {0} ficheiro(s). Ficam em Transferências › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Painel neste computador</value>
+  </data>
 </root>

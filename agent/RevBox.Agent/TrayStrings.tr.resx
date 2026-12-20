@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Telefona gönderildi: {0} dosya. İndirilenler › RevBox içine kaydeder.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Bu bilgisayardaki panel</value>
+  </data>
 </root>

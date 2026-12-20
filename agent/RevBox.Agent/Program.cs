@@ -361,11 +361,20 @@ app.MapGet("/api/timetrack.csv", (TimeTracking tt) =>
     Results.File(System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(tt.Csv())).ToArray(), "text/csv", $"RevBox-hours-{DateTime.Now:yyyy-MM-dd}.csv"));
 
 // voice commands: "meeting mode" said to the phone runs the key with that name
+// Meeting copilot widget: the transcript the phone wrote down → Claude's notes (the user's own key); a task → Microsoft To Do
+app.MapPost("/api/copilot/summary", async (CopilotBody body, ConfigStore cfg) =>
+{
+    try { return Results.Json(await Task.Run(() => AiAssist.Meeting(cfg.Get().Ai.ApiKey, body.Text))); }
+    catch (InvalidOperationException e) { return Results.Json(new { error = e.Message }, statusCode: 400); }
+    catch (Exception) { return Results.Json(new { error = "Claude could not be reached. Check the API key and the internet connection." }, statusCode: 502); }
+});
+app.MapPost("/api/copilot/todo", async (string? title, MsTodoService todo, CancellationToken ct) =>
+    await todo.Add(todo.DefaultListId(), title, ct) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true }));
 app.MapPost("/api/voice-command", (VoiceCommandBody body, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
 {
     var config = cfg.Get();
     if (VoiceCommands.Match(body.Text, config.Shortcuts) is not { } sc) return Results.NotFound(new { error = "No key has that name" });
-    return Shortcuts.Run(config, sc.Id, log, push, audio) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Json(new { ran = sc.Label });
+    return Shortcuts.Run(config, sc.Id, log, push, audio) is { } error ? Results.Json(new { error = HintOrGeneric(error) }, statusCode: 500) : Results.Json(new { ran = sc.Label });
 });
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
@@ -1341,6 +1350,24 @@ app.MapPost("/api/settings/macro/stop", () =>
 #endif
 });
 // the computer's Wi-Fi network now, for the hint under a Wi-Fi rule (settings page only)
+// Settings › General › Backups: the daily copies of the settings, and going back to one
+app.MapGet("/api/settings/backups", (ConfigBackups backups) => Results.Json(new { days = backups.List() }));
+app.MapPost("/api/settings/backups/restore", (string? day, ConfigBackups backups) =>
+    backups.Restore(day) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true }));
+// Settings › General › AI › Create with AI: a page or a key drafted by Claude with the user's own key
+app.MapPost("/api/settings/ai/build", async (HttpRequest req, ConfigStore cfg, ILogger<Program> log, CancellationToken ct) =>
+{
+    AiBuildBody? body;
+    try { body = await req.ReadFromJsonAsync<AiBuildBody>(ct); } catch (System.Text.Json.JsonException) { body = null; }
+    var config = cfg.Get();
+    try
+    {
+        var json = await Task.Run(() => AiBuilder.Build(config.Ai.ApiKey, body?.Text, body?.Kind, config.Shortcuts.Select(s => s.Id)), ct);
+        return Results.Text(json, "application/json");
+    }
+    catch (InvalidOperationException ex) { return Results.Json(new { error = ex.Message }, statusCode: 400); }
+    catch (Exception ex) { log.LogInformation("ai: {Kind}", ex.GetType().Name); return Results.Json(new { error = "Claude could not be reached. Check the API key and the connection." }, statusCode: 502); }
+});
 app.MapGet("/api/settings/wifi", async () =>
 {
     var name = WifiNetwork.Current();
@@ -1367,6 +1394,22 @@ app.MapPost("/api/computer-notifications/open", (string? key, IServiceProvider s
 #if WINDOWS
     return sp.GetRequiredService<WindowsNotifications>().Open(key) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true });
 #else
+    return Results.BadRequest(new { error = "Only on Windows" });
+#endif
+});
+// Notifications widget: a quick reply opens the notification's app, waits for it to come up, then types the saved phrase
+app.MapPost("/api/computer-notifications/reply", async (string? key, string? text, bool? enter, IServiceProvider sp) =>
+{
+#if WINDOWS
+    var phrase = (text ?? "").Trim();
+    if (phrase.Length is 0 or > 500) return Results.BadRequest(new { error = "Write the reply first" });
+    if (sp.GetRequiredService<WindowsNotifications>().Open(key) is { } error) return Results.BadRequest(new { error });
+    await Task.Delay(1500);
+    KeySender.TypeText(phrase);
+    if (enter == true) Shortcuts.PressKeysNow("enter");
+    return Results.Ok(new { ok = true });
+#else
+    await Task.CompletedTask;
     return Results.BadRequest(new { error = "Only on Windows" });
 #endif
 });
@@ -2656,6 +2699,12 @@ static void AddMonitor<T>(IServiceCollection s) where T : class, IHostedService
 
 /// <summary>Body of POST /api/scan: the pages as base64 JPEG.</summary>
 public sealed record ScanBody(List<string>? Pages);
+
+/// <summary>Body of POST /api/settings/ai/build.</summary>
+public sealed record AiBuildBody(string? Text, string? Kind);
+
+/// <summary>Body of POST /api/copilot/summary.</summary>
+public sealed record CopilotBody(string? Text);
 
 /// <summary>Body of POST /api/voice-command.</summary>
 public sealed record VoiceCommandBody(string? Text);

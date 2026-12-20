@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.2 — 2026-12-20
+
+- **Page effects**: Settings › Display › *Page animation* has 14 new ways to turn the page: cube, cube inside, flip, depth, zoom out, zoom in, stack, parallax, rotate, carousel, accordion, tablet, door and blur. They follow your finger while you swipe.
+- **Endless shortcut row**: a one-row Shortcut grid set to loop now glides on without the visible jump when it goes back to the start.
+- **Lists keep your swipe**: a fast flick inside the Notifications or Open windows widget scrolls the list and no longer turns the page.
+- **Notifications delete themselves**: the Notifications widget has a new *Delete notifications after* option (minutes you choose; 0 keeps them, the default).
+- **Notification quick reply**: give the Notifications widget a few saved phrases; the 💬 button on a computer notification opens its app and types the phrase you tap (optionally with Enter) (Windows).
+- **Double tap keys**: a key can run a second shortcut when tapped twice.
+- **New built-in commands**: *AI* (the copied text summarized, corrected or translated by Claude and pasted in front), *Monitor* (brightness, contrast, volume or input of a monitor over DDC/CI), *Screenshot* (saved in Pictures › RevBox and offered to the phone in the Files widget) and *Continue on the phone* (the web page in front opens in the phone's browser).
+- **AI with your own key**: Settings › General › AI holds your own Anthropic API key (kept like a password, never shown again). It powers the *AI* command, **Create with AI** (describe a page in words and RevBox builds it) and the new Meeting copilot. Requests go straight from your computer to Anthropic.
+- **Meeting copilot widget** (Personal): the phone listens to the meeting, or you paste a transcript; Claude writes the summary, the decisions and the tasks, and each task goes to Microsoft To Do with a tap.
+- **Voice commands**: the Dictate widget's new *Commands* option runs the key whose name you say ("mute", "next song").
+- **"I'm late" mail**: the My day widget has a button that tells the people of your next meeting that you are running late (needs the Mail.Send permission, docs/MSTODO.md).
+- **Focus with Teams**: the Pomodoro widget's new option sets your Teams status to Do not disturb while a focus period runs.
+- **New rule presets**: *My day* when the workday starts, Excel / Outlook / Teams pages while that app is in front, and two routines that run on weekdays: *Start of the workday* (Outlook, Teams, Available, My day) and *End of the workday* (close work apps, Away, calm page).
+- **Hotkey library**: in the shortcut editor, pick a ready-made key combination for Windows, Office, Teams or Outlook (45 of them) instead of typing it.
+- **Import and export widgets**: a widget with its settings can be saved as a file and opened on another computer.
+- **For you widget** (Personal): the keys you use most at this time of day.
+- **Sensor chart widget** (Computer): the last hours of a temperature, load or other sensor as a chart.
+- **Project timer widget** (Personal): start and stop timers per project and download the hours as CSV.
+- **Scan to PDF widget** (Personal): take photos of a document with the phone and get one PDF on the computer.
+- **Multi-PC status**: the PC switch widget can show which paired computers are online and wake the ones that are off.
+- **Phone away lock**: the computer locks itself when the phone has been gone for the time you set (off by default).
+- **Active breaks**: reminders to drink water, stretch and rest your eyes, each on its own timer (off by default).
+- **Daily backups of your settings**: the last days are kept and can be restored in Settings › System.
+- **Phone gestures**: run a key when you put the phone face down, shake it or flick it left or right (Settings › Rules; Android app).
+- **Panel on the computer**: the tray's *Panel on the computer* item, or a hotkey you choose, opens your panel in a small window next to the mouse (Windows, with Edge, Chrome or Brave).
+- **Live screen region**: the Camera widget can show a part of the computer's screen.
+- RevBox now has 178 widgets.
+
 ## 1.0.1 — 2026-12-19
 
 - **Shortcut grid**: the *Add shortcut* menu lists only the shortcuts that are not on the grid yet.

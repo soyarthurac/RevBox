@@ -124,3 +124,22 @@ test('the first and last keys of a sliding row are drawn whole', async ({ page }
   });
   expect(inside).toBe(true);
 });
+
+test('a list with more to show scrolls up and down only, so a quick slanted flick does not turn the page', async ({ page }) => {
+  await open(page, {}, { pages: [{ id: 'one', title: 'one', widgets: [{ id: 'n', type: 'note', x: 0, y: 0, w: 12, h: 6, options: { text: 'x' } }] }, { id: 'two', title: 'two', widgets: [] }] });
+  const ta = await page.evaluate(async () => {
+    const make = (rows) => {
+      const list = document.createElement('div');
+      list.className = 'ow-list';
+      list.style.height = '120px';
+      for (let i = 0; i < rows; i++) { const r = document.createElement('div'); r.className = 'ow-row'; r.textContent = 'Row ' + i; list.append(r); }
+      document.querySelector('#pager .page').append(list);
+      return list;
+    };
+    const long = make(30), short = make(1);
+    await new Promise((r) => setTimeout(r, 600));
+    return [getComputedStyle(long).touchAction, getComputedStyle(short).touchAction];
+  });
+  expect(ta[0]).toBe('pan-y');
+  expect(ta[1]).not.toBe('pan-y');
+});

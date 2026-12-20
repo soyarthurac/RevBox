@@ -157,6 +157,8 @@ public sealed class AgentConfig
     public BreaksConfig Breaks { get; set; } = new();
     /// <summary>Lock the computer when the phone goes away (its panel stops calling in).</summary>
     public PhoneAwayConfig PhoneAway { get; set; } = new();
+    /// <summary>The panel on this computer: a small window near the mouse, opened with a hotkey or from the tray.</summary>
+    public DeskPanelConfig DeskPanel { get; set; } = new();
     /// <summary>OBS Studio's WebSocket server (obs-websocket 5).</summary>
     public ObsConfig Obs { get; set; } = new();
     /// <summary>Discord desktop app (local IPC): the developer application's client id and secret (the secret never goes to the phone).</summary>
@@ -770,6 +772,12 @@ public sealed class DisplayConfig
     /// malformed value (null, a string) reads as off.</summary>
     [JsonConverter(typeof(OptInBoolJsonConverter))]
     public bool PageEdgesCutout { get; set; }
+    /// <summary>Phone gestures (Android app): the key pressed when the phone is turned face down, shaken, or flicked to
+    /// the left or right; "" = nothing.</summary>
+    public string GestureFaceDown { get; set; } = "";
+    public string GestureShake { get; set; } = "";
+    public string GestureFlickLeft { get; set; } = "";
+    public string GestureFlickRight { get; set; } = "";
     /// <summary>OLED burn-in protection: dim the panel after this many minutes without a touch; 0 = never.</summary>
     public int IdleDimMin { get; set; }
     /// <summary>Screen pinning: Home and Recents stay on the panel.</summary>
@@ -1897,6 +1905,14 @@ public sealed class PhoneAwayConfig
     public int AfterSec { get; set; } = 60;
 }
 
+public sealed class DeskPanelConfig
+{
+    /// <summary>Hotkey that opens or closes the panel window next to the mouse, e.g. "ctrl+alt+space"; "" = none.</summary>
+    public string Hotkey { get; set; } = "";
+    public int Width { get; set; } = 560;
+    public int Height { get; set; } = 360;
+}
+
 public sealed class HomeAssistantConfig
 {
     public string? Url { get; set; }
@@ -2427,6 +2443,15 @@ public sealed partial class ConfigStore(string path)
         c.Breaks.EyesMin = Math.Clamp(c.Breaks.EyesMin, 0, 480);
         c.PhoneAway ??= new();
         c.PhoneAway.AfterSec = Math.Clamp(c.PhoneAway.AfterSec, 20, 3600);
+        c.DeskPanel ??= new();
+        c.DeskPanel.Hotkey = DeskPanel.ParseHotkey(c.DeskPanel.Hotkey) is null ? "" : c.DeskPanel.Hotkey.Trim().ToLowerInvariant();
+        c.DeskPanel.Width = Math.Clamp(c.DeskPanel.Width, 280, 1600);
+        c.DeskPanel.Height = Math.Clamp(c.DeskPanel.Height, 200, 1200);
+        static string KeyRef(string? v) => (v ?? "").Trim() is { Length: > 0 and <= 80 } k ? k : "";
+        c.Display.GestureFaceDown = KeyRef(c.Display.GestureFaceDown);
+        c.Display.GestureShake = KeyRef(c.Display.GestureShake);
+        c.Display.GestureFlickLeft = KeyRef(c.Display.GestureFlickLeft);
+        c.Display.GestureFlickRight = KeyRef(c.Display.GestureFlickRight);
         c.Display.PageAnimation = Array.IndexOf(DisplayConfig.PageAnimationNames, c.Display.PageAnimation) >= 0 ? c.Display.PageAnimation : "slide";
         c.Display.PageDirection = c.Display.PageDirection is "vertical" ? "vertical" : "horizontal";
         c.Display.PageSwipe = c.Display.PageSwipe is "off" or "short" or "long" ? c.Display.PageSwipe : "normal";
