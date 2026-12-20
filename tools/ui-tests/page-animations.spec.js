@@ -138,3 +138,46 @@ test('the default slide still lands on the jumped-to page', async ({ page }) => 
   await page.locator('#dots .dot').nth(2).click();
   await expect.poll(() => activeDot(page)).toBe(2);
 });
+
+// Page effects (cube, flip, depth...): every scroll frame styles the pages half way through a turn, under a finger as
+// much as for a dot tap, and a settled page carries no style at all.
+const EFFECTS = ['cube', 'cubein', 'flip', 'depth', 'zoomout', 'zoomin', 'stack', 'parallax', 'rotate', 'carousel', 'accordion', 'tablet', 'door', 'blur'];
+const pageStyles = (page) => page.locator('#pager > .page').evaluateAll((s) => s.slice(0, 3).map((e) => e.style.transform + '|' + e.style.opacity + '|' + e.style.filter));
+
+for (const fx of EFFECTS) {
+  test(`page effect ${fx}: half way through a swipe the pages are styled, settled pages are not`, async ({ page }) => {
+    await show(page, fx);
+    await expect.poll(() => pageStyles(page)).toEqual(['||', '||', '||']);
+    // half a page along, as a finger dragging the pager would leave it
+    const styled = await page.locator('#pager').evaluate((p) => {
+      p.style.scrollSnapType = 'none';
+      p.scrollLeft = p.clientWidth * 0.5;
+      p.dispatchEvent(new Event('scroll'));
+      return [...p.children].slice(0, 2).map((e) => e.style.transform + '|' + e.style.opacity);
+    });
+    expect(styled.some((v) => v !== '|')).toBe(true);
+    // and settled on page 2: no style left anywhere
+    await page.locator('#pager').evaluate((p) => { p.scrollLeft = p.clientWidth; p.dispatchEvent(new Event('scroll')); p.style.scrollSnapType = ''; });
+    await expect.poll(() => pageStyles(page)).toEqual(['||', '||', '||']);
+    await expect.poll(() => activeDot(page)).toBe(1);
+  });
+}
+
+test('a page effect follows a dot tap too, and lands on the page', async ({ page }) => {
+  await show(page, 'cube');
+  await page.locator('#dots .dot').nth(2).click();
+  await expect.poll(() => activeDot(page)).toBe(2);
+  await expect.poll(() => pageStyles(page)).toEqual(['||', '||', '||']);
+});
+
+test('reduced motion keeps the plain slide with a page effect chosen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await show(page, 'flip');
+  const styled = await page.locator('#pager').evaluate((p) => {
+    p.style.scrollSnapType = 'none';
+    p.scrollLeft = p.clientWidth * 0.5;
+    p.dispatchEvent(new Event('scroll'));
+    return [...p.children].slice(0, 2).map((e) => e.style.transform);
+  });
+  expect(styled).toEqual(['', '']);
+});

@@ -86,7 +86,9 @@ test('"Endless loop" on a sliding Shortcut grid: past the last key comes the fir
   const shortcuts = Array.from({ length: 6 }, (_, i) => ({ id: 's' + i, label: 'Key ' + i }));
   await open(page, {}, { shortcuts, pages: [{ id: 'one', title: 'one', widgets: [{ id: 'g', type: 'shortcuts', x: 0, y: 0, w: 12, h: 1, options: { columns: 4, scroll: true, loop: true } }] }] });
   const grid = page.locator('.deck-grid.deck-scroll.deck-loop');
-  await expect(grid.locator('.key')).toHaveCount(18);
+  // copies for several screen widths on each side (6 keys, 4 columns: 4 copies each way and the middle one), so a
+  // hard fling glides on instead of stopping at the end of the row
+  await expect(grid.locator('.key')).toHaveCount(54);
   // the first key in view: the row starts on Key 0
   const first = () => grid.evaluate((g) => {
     const r = g.getBoundingClientRect();
@@ -101,7 +103,13 @@ test('"Endless loop" on a sliding Shortcut grid: past the last key comes the fir
   await grid.evaluate((g, s) => { g.scrollLeft -= s * 3; }, step);
   await expect.poll(first).toBe('s5');
   // the row is always back on the middle copy, so there is room to go on either way
-  await expect.poll(() => grid.evaluate((g, s) => g.scrollLeft >= s * 3 && g.scrollLeft < s * 9, step)).toBe(true);
+  await expect.poll(() => grid.evaluate((g, s) => g.scrollLeft >= s * 21 && g.scrollLeft < s * 27, step)).toBe(true);
+  // a long fling (20 keys at once) is not stopped by the end of the row, and lands on Key 1 (5 + 20 = 25 = 4 × 6 + 1)
+  await grid.evaluate((g, s) => { g.scrollLeft += s * 20; }, step);
+  await expect.poll(first).toBe('s1');
+  await expect.poll(() => grid.evaluate((g, s) => g.scrollLeft >= s * 21 && g.scrollLeft < s * 27, step)).toBe(true);
+  // the jump back to the middle copy leaves snapping on afterwards
+  await expect.poll(() => grid.evaluate((g) => g.style.scrollSnapType)).toBe('');
 });
 
 test('the first and last keys of a sliding row are drawn whole', async ({ page }) => {

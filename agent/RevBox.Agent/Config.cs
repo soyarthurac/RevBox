@@ -738,10 +738,14 @@ public sealed class DisplayConfig
     /// <summary>Where the page bar goes: bottom (the top with <see cref="ControlsTop"/>, the edge of <see cref="ControlsSide"/>), left or right.</summary>
     public string PageBarSide { get; set; } = "bottom";
     /// <summary>How a programmatic page change (dots, overview, keys, rules, idle return) moves: "slide" (the
-    /// smooth scroll), "fade" or "zoom". Finger swipes always slide; reduced motion and e-ink always slide too.</summary>
+    /// smooth scroll), "fade" or "zoom", or one of the effects (cube, flip, depth...) that also turn the page under a finger's
+    /// swipe. Fade and zoom leave swipes sliding; reduced motion and e-ink always slide.</summary>
     // a hand-edited number or object reads as "slide" instead of stopping the whole file from loading
     [JsonConverter(typeof(LenientStringJsonConverter))]
     public string PageAnimation { get; set; } = "slide";
+    /// <summary>Every page animation the panel knows: slide, fade and zoom, then the effects that also follow a finger's
+    /// swipe (main.js PAGE_EFFECTS).</summary>
+    public static readonly string[] PageAnimationNames = ["slide", "fade", "zoom", "cube", "cubein", "flip", "depth", "zoomout", "zoomin", "stack", "parallax", "rotate", "carousel", "accordion", "tablet", "door", "blur"];
     /// <summary>How the pages lie and are swiped: "horizontal" (side by side, the default) or "vertical" (one above the other).</summary>
     public string PageDirection { get; set; } = "horizontal";
     /// <summary>How far a finger slides sideways before the page starts to turn (#1875): "normal" (the browser's own pan,
@@ -2383,7 +2387,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.NetworkSpeedUnit = c.Display.NetworkSpeedUnit is "bits" ? "bits" : "bytes";
         c.Display.PageBar = c.Display.PageBar is "dots" or "auto" or "bar" or "hidden" ? c.Display.PageBar : "dots";
         c.Display.PageBarSide = c.Display.PageBarSide is "bottom" or "left" or "right" ? c.Display.PageBarSide : "bottom";
-        c.Display.PageAnimation = c.Display.PageAnimation is "fade" or "zoom" ? c.Display.PageAnimation : "slide";
+        c.Display.PageAnimation = Array.IndexOf(DisplayConfig.PageAnimationNames, c.Display.PageAnimation) >= 0 ? c.Display.PageAnimation : "slide";
         c.Display.PageDirection = c.Display.PageDirection is "vertical" ? "vertical" : "horizontal";
         c.Display.PageSwipe = c.Display.PageSwipe is "off" or "short" or "long" ? c.Display.PageSwipe : "normal";
         c.Display.ControlsSide = c.Display.ControlsSide is "left" or "right" ? c.Display.ControlsSide : "none";

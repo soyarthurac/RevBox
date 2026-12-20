@@ -3697,6 +3697,67 @@ const pageAnimation = () => {
   const mode = cfg.display?.pageAnimation;
   return mode === 'fade' || mode === 'zoom' ? mode : 'slide';
 };
+// ---- Page effects (display.pageAnimation = cube, flip, depth...): the page turn itself, under the finger as much as for
+// a dot tap or /api/goto. Every scroll frame gives each ordinary page its distance from the screen, p (-1 = one page
+// before, 0 = on screen, 1 = one page after), and the effect turns that into a transform on the page's own section,
+// like a phone launcher's page transitions. Nothing moves in the DOM and nothing is copied: settled pages (p 0, or a
+// page or more away) carry no style at all, so fixed and sticky parts inside a page behave as they always did.
+// Reduced motion and e-ink keep the plain slide (scrollBehavior() 'auto'), and so does a sub page.
+export const PAGE_EFFECTS = ['cube', 'cubein', 'flip', 'depth', 'zoomout', 'zoomin', 'stack', 'parallax', 'rotate', 'carousel', 'accordion', 'tablet', 'door', 'blur'];
+const pageEffect = () => {
+  const mode = cfg.display?.pageAnimation;
+  return PAGE_EFFECTS.includes(mode) && scrollBehavior() === 'smooth' ? mode : '';
+};
+/** The look of one page p pages away from the screen for effect fx: transform, origin, opacity, filter. */
+export function pageEffectStyle(fx, p, vertical = false, w = 400) {
+  const T = vertical ? 'translateY' : 'translateX', R = vertical ? 'rotateX' : 'rotateY', sg = vertical ? -1 : 1;
+  const start = vertical ? '50% 0%' : '0% 50%', end = vertical ? '50% 100%' : '100% 50%';
+  const hold = `${T}(${(-p * 100).toFixed(3)}%)`;   // keeps the page where the screen is, instead of sliding with the row
+  const P = `perspective(${Math.round(Math.max(600, w * 2))}px)`;
+  const a = Math.abs(p), deg = (d) => `${(d).toFixed(2)}deg`;
+  switch (fx) {
+    case 'cube': return { t: `${P} ${R}(${deg(sg * 90 * p)})`, o: p > 0 ? start : end };
+    case 'cubein': return { t: `${P} ${R}(${deg(-sg * 90 * p)})`, o: p > 0 ? start : end, a: 1 - a * 0.3 };
+    case 'flip': return { t: `${hold} ${P} ${R}(${deg(sg * 180 * p)})`, a: a < 0.5 ? 1 : 0 };
+    case 'depth': return p < 0 ? { t: `${hold} scale(${(1 + 0.25 * p).toFixed(4)})`, a: 1 + p } : {};
+    case 'zoomout': { const k = Math.max(0.85, 1 - a * 0.3); return { t: `scale(${k.toFixed(4)})`, a: 0.5 + (k - 0.85) / 0.3 }; }
+    case 'zoomin': return p > 0 ? { t: `${hold} scale(${(1 - 0.5 * p).toFixed(4)})`, a: 1 - p } : {};
+    case 'stack': return p < 0 ? { t: `${hold} scale(${(1 + 0.08 * p).toFixed(4)})`, a: 1 + 0.7 * p } : {};
+    case 'parallax': return p < 0 ? { t: `${T}(${(-p * 50).toFixed(3)}%)`, a: 1 + 0.6 * p } : {};
+    case 'rotate': return { t: `rotate(${deg(15 * p)})`, o: vertical ? '100% 50%' : '50% 100%' };
+    case 'carousel': return { t: `${T}(${(-p * 35).toFixed(3)}%) ${P} translateZ(${Math.round(-a * w * 0.35)}px) ${R}(${deg(-sg * 50 * p)})`, a: 1 - a * 0.5 };
+    case 'accordion': return { t: `${hold} ${vertical ? 'scaleY' : 'scaleX'}(${(1 - a).toFixed(4)})`, o: p < 0 ? start : end };
+    case 'tablet': return { t: `${P} ${R}(${deg(-sg * 30 * p)})` };
+    case 'door': return p < 0 ? { t: `${hold} ${P} ${R}(${deg(-sg * 90 * p)})`, o: start, a: 1 + p } : {};
+    case 'blur': return { t: `scale(${(1 - a * 0.06).toFixed(4)})`, a: 1 - a * 0.5, f: `blur(${(a * 10).toFixed(1)}px)` };
+    default: return {};
+  }
+}
+const fxSecs = new Set();   // the sections that carry an effect's style right now
+function clearPageEffect(sec) {
+  const st = sec.style;
+  st.transform = ''; st.transformOrigin = ''; st.opacity = ''; st.filter = ''; st.backfaceVisibility = '';
+  fxSecs.delete(sec);
+}
+export function pageEffectFrame() {
+  const fx = subOpen >= 0 ? '' : pageEffect();
+  if (!fx && !fxSecs.size) return;
+  const w = pageWidth(), at = pagerPos() / (w || 1), vertical = pagerVertical();
+  const secs = pager.children;
+  for (let i = 0; i < secs.length; i++) {
+    const sec = secs[i];
+    const p = fx && i < mainCount ? slotOf(i) - at : 9;
+    if (Math.abs(p) >= 1 || Math.abs(p) < 0.002) { if (fxSecs.has(sec)) clearPageEffect(sec); continue; }
+    const s = pageEffectStyle(fx, p, vertical, w);
+    const st = sec.style;
+    st.transform = s.t || ''; st.transformOrigin = s.o || '';
+    st.opacity = s.a == null ? '' : String(Math.max(0, Math.min(1, s.a)).toFixed(3));
+    st.filter = s.f || '';
+    st.backfaceVisibility = 'hidden';
+    fxSecs.add(sec);
+  }
+}
+
 export function goPage(i, instant = false, raw = false, auto = false) {
   const pausedAtStart = pagePaused;   // for an automatic move: a pause started during its fade drops it (softGo's guard)
   i = Math.max(0, Math.min(pages.length - 1, i));
@@ -4105,6 +4166,7 @@ export function flashTitle() {
 
 export function onScroll() {
   ringSettle();
+  pageEffectFrame();
   const p = subOpen >= 0 ? subOpen : Math.min(mainCount - 1, pageAt(Math.round(pagerPos() / pageWidth())));
   if (p === curPage) return;
   const prev = curPage;

@@ -2351,31 +2351,47 @@ function applyCycles(root) {
   });
 }
 
-// "Endless loop" on a sliding Shortcut grid: three copies of the keys side by side, the view kept on the middle one.
-// When a swipe settles on the first or the last copy, the row jumps by one copy's width to the same keys in the
-// middle one, so the first key always follows the last (and the other way round) and the jump is never seen.
-function endlessRow(grid, keys, n) {
+// "Endless loop" on a sliding Shortcut grid: copies of the keys side by side, the view kept on the middle one. There
+// are enough copies for several screen widths on either side, so even a hard fling glides on instead of hitting the
+// end of the row (that stop was the "cut" seen when coming round to the first key). Once the row has settled, it
+// jumps by whole copies back to the same keys in the middle copy. Snapping is paused for that jump, so the row does not
+// re-snap with an animation, and the keys under the finger stay exactly where they were: the jump is never seen.
+const loopCopies = (n, cols) => {
+  const side = Math.max(1, Math.min(12, Math.ceil((6 * cols) / Math.max(1, n))));
+  return Math.min(side, Math.max(1, Math.floor(240 / Math.max(1, n) / 2)));
+};
+function endlessRow(grid, keys, n, cols) {
   grid.classList.add('deck-loop');
-  grid.prepend(...keys());
-  grid.append(...keys());
+  const side = loopCopies(n, cols);
+  for (let c = 0; c < side; c++) { grid.prepend(...keys()); grid.append(...keys()); }
   const span = () => {
     const k = grid.children;
     return k[n] && k[0] ? k[n].offsetLeft - k[0].offsetLeft : 0;
   };
-  let timer = 0;
+  let timer = 0, fingers = 0;
+  const shiftBy = (dx) => {
+    if (!dx) return;
+    grid.style.scrollSnapType = 'none';
+    grid.scrollLeft += dx;
+    requestAnimationFrame(() => requestAnimationFrame(() => { grid.style.scrollSnapType = ''; }));
+  };
   const recentre = () => {
     const w = span();
-    if (!w) return;
-    const x = grid.scrollLeft;
-    if (x < w * 0.5) grid.scrollLeft = x + w;
-    else if (x >= w * 1.5) grid.scrollLeft = x - w;
+    if (!w || fingers > 0) return;
+    const m = Math.round(grid.scrollLeft / w) - side;   // whole copies away from the middle one
+    if (m) shiftBy(-m * w);
   };
-  grid.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(recentre, 120); }, { passive: true });
+  const later = () => { clearTimeout(timer); timer = setTimeout(recentre, 160); };
+  grid.addEventListener('scroll', later, { passive: true });
   if ('onscrollend' in grid) grid.addEventListener('scrollend', () => { clearTimeout(timer); recentre(); });
+  grid.addEventListener('touchstart', (e) => { fingers = e.touches.length; clearTimeout(timer); }, { passive: true });
+  const up = (e) => { fingers = e.touches ? e.touches.length : 0; later(); };
+  grid.addEventListener('touchend', up, { passive: true });
+  grid.addEventListener('touchcancel', up, { passive: true });
   // start on the middle copy once the row has its size (and again if the widget is resized)
-  const start = () => { const w = span(); if (w && grid.scrollLeft < w * 0.5) grid.scrollLeft = w; };
+  const start = () => { const w = span(); if (w) { grid.style.scrollSnapType = 'none'; grid.scrollLeft = side * w; requestAnimationFrame(() => { grid.style.scrollSnapType = ''; }); } };
   requestAnimationFrame(start);
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const w = span(); if (w) grid.scrollLeft = w + (grid.scrollLeft % w); }).observe(grid);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const w = span(); if (w) shiftBy(side * w + (((grid.scrollLeft % w) + w) % w) - grid.scrollLeft); }).observe(grid);
 }
 
 W.shortcuts = {
@@ -2395,7 +2411,7 @@ W.shortcuts = {
       // one row of keys "columns" wide that slides sideways (a dock): the rest wait to the right, a swipe brings them in
       grid.classList.add('deck-scroll');
       grid.style.setProperty('--deck-cols', String(cols));
-      if (o.loop === true) endlessRow(grid, keys, list.length);
+      if (o.loop === true) endlessRow(grid, keys, list.length, cols);
     } else {
       grid.style.gridTemplateColumns = `repeat(${Math.min(cols, list.length)}, 1fr)`;
       grid.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;
