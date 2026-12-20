@@ -76,12 +76,17 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
 
     /// <summary>
     /// Sets the Teams status for 8 hours (<paramref name="availability"/> one of <see cref="SettableStatus"/>), or "reset"
-    /// gives it back to Teams. Only while a My day widget is on a page. Null when done, else why not.
+    /// gives it back to Teams. From the panel only while a My day widget is on a page; a shortcut (builtin:teams-status,
+    /// which a rule can run) needs only the switch. Null when done, else why not.
     /// </summary>
-    public async Task<string?> SetPresence(string? availability, CancellationToken ct)
+    public async Task<string?> SetPresence(string? availability, CancellationToken ct, bool fromShortcut = false)
     {
-        if (!MyDay.Wanted(config.Get())) return "Add the My day widget to a page first";
-        if (!CanSetPresence()) return "Turn on \"Change my Teams status from the panel\" in Settings › General › Microsoft 365 and sign in again";
+        if (!fromShortcut && !MyDay.Wanted(config.Get())) return "Add the My day widget to a page first";
+        // a shortcut's argument is typed by hand: donotdisturb or Reset count too
+        if (availability is not null && availability != "reset" && !SettableStatus.ContainsKey(availability))
+            availability = availability.Equals("reset", StringComparison.OrdinalIgnoreCase) ? "reset"
+                : SettableStatus.Keys.FirstOrDefault(k => k.Equals(availability, StringComparison.OrdinalIgnoreCase)) ?? availability;
+        if (!CanSetPresence()) return "Turn on \"Change my Teams status from the panel\" in Settings › General › Microsoft To Do and sign in again";
         try
         {
             if (availability == "reset")

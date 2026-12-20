@@ -11,6 +11,9 @@ namespace RevBox.Agent;
 public static class Shortcuts
 {
     /// <summary>Keys that read their on / off state from the computer: always on / off keys, with no state key or off action.</summary>
+    /// <summary>Sets the Teams status (Microsoft365.SetPresence); Program sets it. Null when done, else why not.</summary>
+    internal static Func<string, string?>? TeamsStatus;
+
     public static bool HasOwnState(string? cmd) => cmd is "builtin:mute" or "builtin:screens" or PhoneDevices.MicCmd;
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> Remembered = new();
@@ -310,13 +313,24 @@ public static class Shortcuts
                         }
                         if (!active) continue;
                         var i = step.IndexOf(':');
-                        var (kind, value) = i > 0 ? (step[..i].Trim().ToLowerInvariant(), step[(i + 1)..].Trim()) : ("keys", step.Trim());
+                        var (kind, value) = i > 0 ? (step[..i].Trim().ToLowerInvariant(), step[(i + 1)..].Trim())
+                            : step.Trim().ToLowerInvariant() is "click" or "rightclick" ? (step.Trim().ToLowerInvariant(), "") : ("keys", step.Trim());
                         switch (kind)
                         {
                             case "keys": PressKeys(value); break;
                             case "text": TypeOut(WithClipboard(value)); break;
                             case "clipboard": Clipboard.SetText(WithClipboard(value)); break;
                             case "paste": PasteThroughClipboard(WithClipboard(value)); break;
+                            case "click" or "rightclick":
+                                // click:x,y moves the pointer to that pixel of the desktop first (a recorded macro); click alone clicks where it is
+                                if (value.Length > 0)
+                                {
+                                    var (x, y) = MacroRecording.Point(value) ?? throw new InvalidOperationException($"{kind}: needs x,y (two whole numbers), or nothing to click where the pointer is");
+                                    KeySender.MouseMoveTo(x, y);
+                                    Thread.Sleep(30);
+                                }
+                                if (kind == "click") KeySender.MouseClick(); else KeySender.MouseRightClick();
+                                break;
                             case "wait": Thread.Sleep(Math.Clamp(int.TryParse(value, out var ms) ? ms : 0, 0, 10_000)); break;
                             case "page":
                                 // switches the phone to a page (an id, a 1-based number, next or prev), like POST /api/goto/{page}.
@@ -333,10 +347,19 @@ public static class Shortcuts
                                 var other = cfg?.Shortcuts.FirstOrDefault(s => s.Id == value) ?? throw new InvalidOperationException($"no such shortcut: {value}");
                                 if (RunCore(cfg, other, log, push, audio, depth + 1) is { } err) throw new InvalidOperationException(err);
                                 break;
-                            default: throw new InvalidOperationException($"unknown macro step \"{step}\" (use keys:, text:, clipboard:, paste:, wait:, page:, shortcut: or if: … else … endif)");
+                            default: throw new InvalidOperationException($"unknown macro step \"{step}\" (use keys:, text:, clipboard:, paste:, click:, rightclick:, wait:, page:, shortcut: or if: … else … endif)");
                         }
                         Thread.Sleep(40);
                     }
+                    break;
+                case "builtin:teams-status":
+                    // the Teams status (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline or reset), through Microsoft 365
+                    if (TeamsStatus is not { } setStatus) throw new InvalidOperationException("the Teams status cannot be changed here");
+                    if (setStatus((sc.Args ?? "").Trim()) is { } statusError) throw new InvalidOperationException(statusError);
+                    break;
+                case "builtin:openrgb":
+                    // an OpenRGB profile by its name, loaded through OpenRGB's SDK server on this computer
+                    if (OpenRgb.LoadProfile((sc.Args ?? "").Trim()) is { } rgbError) throw new InvalidOperationException(rgbError);
                     break;
                 case "builtin:wake":
                     // "packets sent", never "the machine is up"

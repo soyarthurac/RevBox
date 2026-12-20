@@ -80,7 +80,7 @@ test('confirm high-risk Allow with a second tap is on by default and saves when 
 test('a settings transport failure reports the error and keeps the draft', async ({ page }) => {
   const draft = await editTheme(page);
   const conflict = await saveWithFailedRequest(page, 409);
-  expect(conflict).toEqual({ result: false, toast: 'Settings changed elsewhere' });
+  expect(conflict).toEqual({ result: false, toast: 'The settings changed after this page loaded them (in another tab, or by RevBox itself). Reload the page (F5) and make your change again: nothing was saved.' });
   await page.locator('#toast').evaluate(element => { element.textContent = ''; });
   const failure = await saveWithFailedRequest(page, null);
   expect(failure, `CONTROL: HTTP conflict displayed. EXPECTED: error toast and false | ACTUAL: ${JSON.stringify(failure)}`)

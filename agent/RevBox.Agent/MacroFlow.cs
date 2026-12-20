@@ -9,6 +9,9 @@ namespace RevBox.Agent;
 ///   muted          the computer's sound is muted
 ///   on:id          the on / off key with that shortcut id is on
 ///   push:key       the value pushed to /api/push/key is on (true, 1, "on"); push:key=value, it holds that value
+///   incall         a call is on: a Teams, Zoom, Discord or other app uses the microphone (micapp:name for one app)
+///   meeting        an event of the calendars (Outlook's too) is on now
+///   presence:state your Teams status is that one (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline)
 /// A leading ! turns a condition around: <c>if:!running:obs64</c>.
 /// </summary>
 internal static class MacroFlow
@@ -77,10 +80,11 @@ internal static class MacroFlow
     private static void CheckCondition(string condition, int step, AgentConfig? cfg)
     {
         var (_, name, arg) = Split(condition);
-        var known = name is "muted" or "running" or "on" or "push";
-        if (!known) throw new InvalidOperationException($"step {step}: unknown condition \"{condition}\" (use running:, muted, on: or push:, with ! in front to turn it around)");
-        if (name == "muted" && arg.Length > 0) throw new InvalidOperationException($"step {step}: \"muted\" takes no value");
-        if (name != "muted" && arg.Length == 0) throw new InvalidOperationException($"step {step}: \"{name}:\" needs a value");
+        var known = name is "muted" or "running" or "on" or "push" or "incall" or "meeting" or "micapp" or "presence";
+        if (!known) throw new InvalidOperationException($"step {step}: unknown condition \"{condition}\" (use running:, muted, incall, meeting, micapp:, presence:, on: or push:, with ! in front to turn it around)");
+        var bare = name is "muted" or "incall" or "meeting";
+        if (bare && arg.Length > 0) throw new InvalidOperationException($"step {step}: \"{name}\" takes no value");
+        if (!bare && arg.Length == 0) throw new InvalidOperationException($"step {step}: \"{name}:\" needs a value");
         // ".exe" alone is no program name: an empty name matches every process on Linux
         if (name == "running" && ProgramName(arg).Length == 0) throw new InvalidOperationException($"step {step}: \"running:\" needs a program name");
         // only that the key exists, not its state; a condition in a block that will be skipped is checked too
@@ -98,10 +102,23 @@ internal static class MacroFlow
                 ? Shortcuts.State(other, push, audio) == true
                 : throw new InvalidOperationException($"no such shortcut: {arg}"),
             "push" => Shortcuts.PushIsOn(push, arg),
+            "incall" => MicApps().Count > 0,
+            "micapp" => MicApps().Any(a => a.Contains(arg, StringComparison.OrdinalIgnoreCase)),
+            "meeting" => InMeeting?.Invoke() == true,
+            "presence" => string.Equals(Presence?.Invoke(), arg, StringComparison.OrdinalIgnoreCase),
             _ => throw new InvalidOperationException($"unknown condition \"{condition}\""),
         };
         return holds != negate;
     }
+
+    /// <summary>The apps using the microphone now (PrivacyMonitor), set by Program; tests set their own.</summary>
+    internal static Func<IReadOnlyCollection<string>>? MicAppsNow;
+    /// <summary>Whether a calendar event is on now (CalendarMonitor), set by Program.</summary>
+    internal static Func<bool>? InMeeting;
+    /// <summary>Your Teams availability now (Microsoft365), or null when it is not known; set by Program.</summary>
+    internal static Func<string?>? Presence;
+
+    private static IReadOnlyCollection<string> MicApps() => MicAppsNow?.Invoke() ?? [];
 
     private static string ProgramName(string program) => program.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? program[..^4].Trim() : program;
 

@@ -39,13 +39,13 @@ test('the grid shows the chosen shortcuts in order, and a click shows the button
   expect(await stored(page)).toEqual(['k2', 'k1']);
 });
 
-test('the add tile marks the shortcuts already in the list and adds another', async ({ page }) => {
+test('the add tile lists only the shortcuts not in the list yet and adds another', async ({ page }) => {
   await open(page, ['k0']);
   const sel = page.locator('.sc-addsel');
-  await expect(sel.locator('option[value="k0"]')).toBeDisabled();
-  await expect(sel.locator('option[value="k0"]')).toHaveText(/^✓/);
+  await expect(sel.locator('option[value="k0"]')).toHaveCount(0);
   await sel.selectOption('k3');
   expect(await stored(page)).toEqual(['k0', 'k3']);
+  await expect(page.locator('.sc-addsel option[value="k3"]')).toHaveCount(0);
 });
 
 test('the section folds to a row of small icons, and the view and the fold are remembered', async ({ page }) => {

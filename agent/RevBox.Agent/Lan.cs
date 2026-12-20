@@ -245,6 +245,8 @@ public static class Lan
         // the Open windows widget: the titles and app names of the windows on the taskbar (only while such a widget is on an
         // enabled page), and switching, minimizing, maximizing or closing one, which needs that widget's own option
         || path == "/api/windows" || path == "/api/windows/action"
+        // the Notifications widget: opening the app that sent a Windows notification, only by an id this agent sent the phone
+        || path == "/api/computer-notifications/open"
         // the To Do widget: Microsoft To Do list names and open task titles, and ticking a task the phone was given (the
         // sign-in, /api/settings/mstodo, stays local and never reaches the phone)
         || path == "/api/mstodo" || path == "/api/mstodo/toggle"

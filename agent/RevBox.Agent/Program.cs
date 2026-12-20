@@ -187,6 +187,7 @@ AddMonitor<MediaMonitor>(builder.Services);
 AddMonitor<QuotaMonitor>(builder.Services);
 AddMonitor<LlamaSwapMonitor>(builder.Services);
 AddMonitor<ProcessMonitor>(builder.Services);
+builder.Services.AddSingleton<FrontAppStats>();
 AddMonitor<SessionMonitor>(builder.Services);
 AddMonitor<OpenCodeApprovals>(builder.Services);
 AddMonitor<VibeApprovals>(builder.Services);
@@ -294,6 +295,17 @@ if (portProblem is "in-use" or "reserved")
 {
     // the phone acts on it through a shortcut command and reads it in /api/state (see PhoneDevices)
     PhoneDevices.Mic = app.Services.GetRequiredService<PhoneMic>();
+}
+
+{
+    // conditions of macro steps (if:incall, if:meeting, if:presence:) and the Teams status shortcut
+    var privacyNow = app.Services.GetRequiredService<PrivacyMonitor>();
+    var calendarNow = app.Services.GetRequiredService<CalendarMonitor>();
+    var m365Now = app.Services.GetRequiredService<Microsoft365>();
+    MacroFlow.MicAppsNow = () => privacyNow.Snapshot()?.MicApps ?? [];
+    MacroFlow.InMeeting = () => calendarNow.Current([]) is not null;
+    MacroFlow.Presence = () => m365Now.PresenceView().Presence?.Availability;
+    Shortcuts.TeamsStatus = status => m365Now.SetPresence(status, CancellationToken.None, fromShortcut: true).GetAwaiter().GetResult();
 }
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
@@ -1250,6 +1262,54 @@ app.MapGet("/api/windows", (ConfigStore cfg, HttpResponse res) =>
     return Results.Json(OpenWindows.View(cfg.Get()));
 });
 // Brings a listed window to the front, minimizes, maximizes or closes it (only with the asking widget's own option on).
+// Notifications widget: a tap on a Windows notification opens the app that sent it, by the id the phone was given only
+// Settings › Shortcuts › a macro › Record: the keys and clicks of this computer become steps (Windows; settings page only)
+app.MapPost("/api/settings/macro/record", () =>
+{
+#if WINDOWS
+    return MacroRecorder.Start() is { } error ? Results.Json(new { ok = false, error }) : Results.Json(new { ok = true });
+#else
+    return Results.Json(new { ok = false, error = "Recording a macro needs Windows" });
+#endif
+});
+app.MapPost("/api/settings/macro/stop", () =>
+{
+#if WINDOWS
+    return Results.Json(new { ok = true, steps = MacroRecorder.Stop() });
+#else
+    return Results.Json(new { ok = true, steps = Array.Empty<string>() });
+#endif
+});
+// the computer's Wi-Fi network now, for the hint under a Wi-Fi rule (settings page only)
+app.MapGet("/api/settings/wifi", async () =>
+{
+    var name = WifiNetwork.Current();
+    for (var i = 0; name is null && i < 8; i++) { await Task.Delay(400); name = WifiNetwork.Current(); } // the first reading runs in the background
+    return Results.Json(new { name });
+});
+// Settings › Pages › Share by QR: a page file packed into a code and its QR; Import code opens one (settings page only)
+app.MapPost("/api/settings/share-code", async (HttpRequest req) =>
+{
+    using var reader = new StreamReader(req.Body);
+    var (code, error) = LayoutShare.Pack(await reader.ReadToEndAsync());
+    return code is null ? Results.Json(new { error }, statusCode: 413) : Results.Json(new { code, svg = LayoutShare.Svg(code) });
+});
+app.MapPost("/api/settings/share-code/open", async (HttpRequest req) =>
+{
+    using var reader = new StreamReader(req.Body);
+    return LayoutShare.Unpack(await reader.ReadToEndAsync()) is { } file
+        ? Results.Text(file, "application/json") : Results.Json(new { error = "This is not a RevBox page code" }, statusCode: 400);
+});
+// the profiles saved in OpenRGB, for the RGB lights shortcut's list (null: OpenRGB's SDK server does not answer)
+app.MapGet("/api/settings/openrgb/profiles", async () => Results.Json(new { profiles = await Task.Run(OpenRgb.ListProfiles) }));
+app.MapPost("/api/computer-notifications/open", (string? key, IServiceProvider sp) =>
+{
+#if WINDOWS
+    return sp.GetRequiredService<WindowsNotifications>().Open(key) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true });
+#else
+    return Results.BadRequest(new { error = "Only on Windows" });
+#endif
+});
 app.MapPost("/api/windows/action", (long? id, string? action, string? page, string? widget, ConfigStore cfg) =>
     OpenWindows.Act(cfg.Get(), id ?? 0, action, page, widget) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 // To Do widget: the cached Microsoft To Do lists and their open tasks (a phone request never calls Microsoft to read).
@@ -1622,6 +1682,13 @@ app.MapGet("/api/clipboard", (HttpRequest req, ConfigStore cfg, ClipboardHistory
 {
     var shows = c.Recording && ClipboardHistory.Shows(cfg.Get(), req.Headers["X-RevBox-Device"].ToString());
     return Results.Json(new { recording = shows, windows = OperatingSystem.IsWindows(), items = shows ? c.Snapshot() : [] });
+});
+// a copied picture of the list, by id: only for a phone that sees the list itself
+app.MapGet("/api/clipboard/image/{id:int}", (int id, HttpRequest req, HttpResponse res, ConfigStore cfg, ClipboardHistory c) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return c.Recording && ClipboardHistory.Shows(cfg.Get(), req.Headers["X-RevBox-Device"].ToString()) && c.Picture(id) is { } png
+        ? Results.File(png, "image/png") : Results.NotFound();
 });
 // only a phone that shows a recording Clipboard history widget may clear it, as only such a phone sees the list
 app.MapPost("/api/clipboard/clear", (HttpRequest req, ConfigStore cfg, ClipboardHistory c) =>
@@ -2339,6 +2406,13 @@ app.MapGet("/api/procs", (ProcessMonitor procs, int? top, string? group) =>
 
 app.MapGet("/api/procs/icon", (string name, ProcessMonitor procs) =>
     procs.Icon(name) is { } png ? Results.File(png, "image/png") : Results.NotFound());
+
+// App in front widget: the focused app's CPU, memory and input / output (Windows)
+app.MapGet("/api/procs/front", (FrontAppStats front, HttpResponse res) =>
+{
+    res.Headers.CacheControl = "no-store";
+    return Results.Json(front.Current());
+});
 
 app.MapGet("/api/procs/detail", (string name, string? group, ProcessMonitor procs) => Results.Json(procs.Detail(name, group == "app")));
 

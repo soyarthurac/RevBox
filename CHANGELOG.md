@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.1 — 2026-12-19
+
+- **Shortcut grid**: the *Add shortcut* menu lists only the shortcuts that are not on the grid yet.
+- **Windows notifications open their app**: in the Notifications widget, the ↗ button on a notification from the computer opens the app that sent it.
+- **Open windows**: a minimized window now looks like the others, with a *Minimized* badge and a ❐ **Restore** button.
+- **Buttons with conditions**: macro steps can now check `if:incall` (a call is on: an app uses the microphone), `if:micapp:zoom`, `if:meeting` (a calendar event is on) and `if:presence:Busy` (your Teams status), with `else` / `endif` as before. Example: one key that mutes Teams when you are in a call and does something else otherwise.
+- **Teams status shortcut**: the new built-in command *Teams status* sets Available, Busy, Do not disturb, Be right back or Away, or `reset` to give it back to Teams (needs *Change my Teams status from the panel*). As an on / off key with `reset` as its off arguments it works with rules too.
+- **Meeting mode**: a new rule preset in Settings › Rules adds, in one click, a *Meeting mode* key (Teams → Do not disturb) and two rules that hold while a calendar event is on: the phone shows your Teams page and your status is Do not disturb; when the meeting ends both go back.
+- **RGB lights with OpenRGB**: the built-in command *RGB lights* loads a profile you saved in OpenRGB (its SDK server on this computer, port 6742); the editor lists your profiles (docs/OPENRGB.md).
+- **Recorded macros**: Settings › Shortcuts › a macro › **Record** records the keys you press and where you click on this computer, with the pauses, as steps (Windows; stops by itself after 2 minutes). Macros get `click:x,y` and `rightclick:x,y` steps.
+- **Clipboard history with pictures**: screenshots and copied images are kept too (the last 5, as PNG in memory only) and come back on the clipboard with a tap.
+- **App in front widget** (Computer): the app you are using right now, with its CPU, memory and reads / writes per second (disk and network together: Windows has no per-app network figure a normal program can read), and a one-minute CPU chart (Windows). RevBox now has 173 widgets.
+- **Places by Wi-Fi**: a new rule condition *the computer is on the Wi-Fi network* (by name, several with `|`, `!` for no Wi-Fi) and two presets, *At home* and *At the office*, that turn the phone to a page while the computer is on that network.
+- **Share a page by QR**: Settings › Pages › **QR** packs a page into a short code shown as a QR code and as text to copy; **Import code** opens one on another computer (with the same check of command and custom HTML widgets as a page file). Nothing is uploaded: the code is the page. A page too big for one QR is shared as a file, as before.
+- The *settings changed in the meantime* message when saving is now in the page's language.
+
 ## 1.0.0 — 2026-12-19
 
 **RevBox starts its version numbers again at 1.0.0.** This release brings everything RevBox has so far: all the work of
