@@ -8336,17 +8336,6 @@ function renderEditor() {
         h('button', { class: 'btn sm', onclick: () => moveKey(1), disabled: selKey === cfg.shortcuts.length - 1 }, t('s.js.later')),
         h('button', { class: 'btn sm', onclick: testKey }, icon('play', 'm'), t('s.test')),
         h('button', { class: 'btn sm danger', onclick: delKey }, t('s.r.del')))),
-    h('div', { class: 'field' }, h('label', {}, t('s.k.library')),
-      h('select', { onchange: (e) => {
-        const item = HOTKEY_LIBRARY[Number(e.target.value)];
-        e.target.value = '';
-        if (!item) return;
-        s.label = tl(item[1]); s.icon = item[3]; s.cmd = 'builtin:keys'; s.args = item[2]; delete s.steps;
-        renderDeck(); changed();
-      } }, h('option', { value: '' }, t('s.k.libraryPick')),
-        ...[...new Set(HOTKEY_LIBRARY.map((x) => x[0]))].map((group) => h('optgroup', { label: group },
-          ...HOTKEY_LIBRARY.map((x, i) => [x, i]).filter(([x]) => x[0] === group).map(([x, i]) => h('option', { value: String(i) }, `${x[3]} ${tl(x[1])} · ${x[2]}`))))),
-      h('span', { class: 'hint' }, t('s.k.libraryHint'))),
     h('div', { class: 'grid2' },
       h('div', {},
         text('label', t('s.k.label'), t('s.k.labelHint')),
@@ -8357,7 +8346,18 @@ function renderEditor() {
         iconStyleField(s, upd),
         h('div', { class: 'field' }, h('label', {}, t('s.z.colour')), h('div', { class: 'row' }, colorIn), sw)),
       h('div', {}, ...actionFields(s, upd, text, cmdIn, preset),
-        h('div', { class: 'field' }, h('label', {}, tc('Id')), s.id ? h('code', {}, s.id) : h('span', { class: 'hint' }, t('s.k.genOnSave'))))));
+        h('div', { class: 'field' }, h('label', {}, tc('Id')), s.id ? h('code', {}, s.id) : h('span', { class: 'hint' }, t('s.k.genOnSave'))))),
+    h('div', { class: 'field' }, h('label', {}, t('s.k.library')),
+      h('select', { onchange: (e) => {
+        const item = HOTKEY_LIBRARY[Number(e.target.value)];
+        e.target.value = '';
+        if (!item) return;
+        s.label = tl(item[1]); s.icon = item[3]; s.cmd = 'builtin:keys'; s.args = item[2]; delete s.steps;
+        renderDeck(); changed();
+      } }, h('option', { value: '' }, t('s.k.libraryPick')),
+        ...[...new Set(HOTKEY_LIBRARY.map((x) => x[0]))].map((group) => h('optgroup', { label: group },
+          ...HOTKEY_LIBRARY.map((x, i) => [x, i]).filter(([x]) => x[0] === group).map(([x, i]) => h('option', { value: String(i) }, `${x[3]} ${tl(x[1])} · ${x[2]}`))))),
+      h('span', { class: 'hint' }, t('s.k.libraryHint'))));
 }
 
 // How big the icon is on the phone's key: default, medium, large, or max (it fills the key). Applies to emoji and pictures.
@@ -8613,7 +8613,7 @@ function actionFields(s, upd, text, cmdIn, preset) {
     h('span', { class: 'hint' }, t('s.k.longPressHint'))));
   fields.push(h('div', { class: 'field' }, h('label', {}, t('s.k.doubleTap')),
     h('select', { onchange: (e) => { s.doubleTap = e.target.value || null; changed(); } },
-      h('option', { value: '' }, t('s.k.longPressNone')),
+      h('option', { value: '' }, t('s.gestures.none')),
       ...others.map((o) => h('option', { value: o.id, selected: o.id === s.doubleTap }, o.label || o.id))),
     h('span', { class: 'hint' }, t('s.k.doubleTapHint'))));
   return fields;
