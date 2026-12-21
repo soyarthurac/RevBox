@@ -151,6 +151,16 @@ public static class OpenWindows
     [DllImport("user32.dll")] private static extern bool IsZoomed(nint h);
     [DllImport("user32.dll")] private static extern nint GetWindow(nint h, uint cmd);
     [DllImport("user32.dll")] private static extern nint GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(nint h, out WinRect r);
+    [StructLayout(LayoutKind.Sequential)] private struct WinRect { public int Left, Top, Right, Bottom; }
+
+    /// <summary>The box of the window in front, for a screenshot of it alone.</summary>
+    internal static System.Drawing.Rectangle? FrontBounds()
+    {
+        var h = GetForegroundWindow();
+        if (h == 0 || !GetWindowRect(h, out var r) || r.Right <= r.Left || r.Bottom <= r.Top) return null;
+        return new System.Drawing.Rectangle(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top);
+    }
     [DllImport("user32.dll")] private static extern bool ShowWindow(nint h, int mode);
     [DllImport("user32.dll")] private static extern bool PostMessage(nint h, uint msg, nint w, nint l);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern nint GetWindowLongPtr(nint h, int index);

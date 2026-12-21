@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Στάλθηκαν στο τηλέφωνο: {0} αρχεία. Τα αποθηκεύει στις Λήψεις › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Πίνακας σε αυτόν τον υπολογιστή</value>
+  </data>
 </root>

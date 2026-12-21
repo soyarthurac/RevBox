@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Posláno do telefonu: {0} soubor(ů). Uloží je do Stažené soubory › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Panel na tomto počítači</value>
+  </data>
 </root>

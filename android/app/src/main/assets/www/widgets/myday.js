@@ -1,4 +1,4 @@
-import { API, LOCALE, PANEL_HEADERS, api, h, t, toast } from '../main.js';
+import { API, LOCALE, PANEL_HEADERS, api, h, t, toast, tpv } from '../main.js';
 import { W } from '../registry.js';
 import { every } from './helpers.js';
 import { presenceClass, presenceKey } from './teams.js';
@@ -159,6 +159,23 @@ W.myday = {
         join.type = 'button';
         join.onclick = () => act(`do=join&link=${encodeURIComponent(next.join)}`, t('w.calendar.joining'));
         card.append(h('div', 'md-jrow', join));
+      }
+      // "I'm running late": a short mail to the organizer, in this panel's language (only for someone else's meeting,
+      // with Mail.Send allowed in Settings); a long press picks 10 or 15 minutes instead of 5
+      if (next.lateTo && next.start - Date.now() < 2 * 3600_000) {
+        const late = h('button', 'md-late', '🏃 ', t('w.myday.late'));
+        late.type = 'button';
+        late.title = tpv('Tell {name}', { name: next.lateTo });
+        const send = (min) => {
+          if (!confirm(tpv('Send {name}: "I\'m running about {n} minutes late"?', { name: next.lateTo, n: min }))) return;
+          const text = tpv('I\'m running about {n} minutes late. Sorry!', { n: min });
+          act(`do=late&start=${next.start}&title=${encodeURIComponent(next.title)}&text=${encodeURIComponent(text)}`, tpv('Sent to {name}', { name: next.lateTo }));
+        };
+        late.onclick = () => send(5);
+        late.oncontextmenu = (ev) => { ev.preventDefault(); const n = Number(prompt(t('w.myday.lateMinutes'), '10')); if (n > 0 && n <= 120) send(Math.round(n)); };
+        let row = card.querySelector('.md-jrow');
+        if (!row) { row = h('div', 'md-jrow'); card.append(row); }
+        row.append(late);
       }
       for (const e of later.slice(0, count - 1)) {
         const line = h('div', 'md-later', h('span', 'md-ltime', timeText(e.start)), h('span', 'md-ltitle', e.title));

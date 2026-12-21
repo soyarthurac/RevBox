@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: soyarthurac.RevBox
+PackageVersion: 0.11.8
+PackageLocale: en-US
+Publisher: soyarthurac
+PublisherUrl: https://github.com/soyarthurac
+PackageName: RevBox
+PackageUrl: https://github.com/soyarthurac/RevBox
+License: MIT
+LicenseUrl: https://github.com/soyarthurac/RevBox/blob/main/LICENSE
+ReleaseNotesUrl: https://github.com/soyarthurac/RevBox/releases/tag/v0.11.8
+ShortDescription: Turn an old Android phone into a desk panel for your PC.
+Description: |-
+  RevBox has two parts: an Android app that runs full screen on an old phone, and this agent, which lives in the
+  tray and feeds it over USB or Wi-Fi: widgets for the PC, AI coding sessions and quotas, music, calendars,
+  Home Assistant, OBS, Docker, webhooks and more. After installing, start RevBox, plug the phone in and use
+  Settings › General › Install the phone app.
+Tags:
+- android
+- dashboard
+- desk-panel
+- stream-deck
+- widgets
+- claude-code
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

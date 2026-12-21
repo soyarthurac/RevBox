@@ -23,6 +23,7 @@ internal static class SettingsSecrets
         ("steam", "apiKey"),
         ("controls", "spotifyToken"), ("controls", "spotifyRefreshToken"), ("controls", "plexToken"),
         ("photos", "immichKey"),
+        ("ai", "apiKey"),
     ];
 
     /// <summary>A same-origin fetch by the settings page, as browsers mark it. The phone's proxy and scripts send no such headers.</summary>

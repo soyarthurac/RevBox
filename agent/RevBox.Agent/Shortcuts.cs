@@ -41,10 +41,18 @@ public static class Shortcuts
 
     /// <returns>An error message, or null on success.</returns>
     /// <param name="number">A number for a key that takes one (see <see cref="ShortcutValues"/>); only a checked value gets here.</param>
-    public static string? Run(AgentConfig cfg, string id, ILogger log, PushStore? push = null, AudioControl? audio = null, bool hold = false, CheckedValue? number = null)
+    public static string? Run(AgentConfig cfg, string id, ILogger log, PushStore? push = null, AudioControl? audio = null, bool hold = false, CheckedValue? number = null, bool twice = false)
     {
         var sc = cfg.Shortcuts.FirstOrDefault(s => s.Id == id);
         if (sc is null) return $"no such shortcut: {id}";
+        // a double tap runs the key's own DoubleTap target, one hop, like the long press below
+        if (twice)
+        {
+            if (sc.DoubleTap is null || cfg.Shortcuts.FirstOrDefault(s => s.Id == sc.DoubleTap) is not { } other) return $"shortcut {id} has no double tap";
+            if (number is not null || hold) return "a double tap takes no value";
+            sc = other;
+        }
+        Used?.Invoke(sc.Id);
         // a long press runs the key's own LongPress target (one hop: that key's own long press is not followed)
         if (hold)
         {
@@ -54,6 +62,9 @@ public static class Shortcuts
         }
         return RunCore(cfg, sc, log, push, audio, 0, number);
     }
+
+    /// <summary>Told the id of every key a phone (or a rule) runs: the "For you" widget learns from it.</summary>
+    internal static Action<string>? Used;
 
     private static string? RunCore(AgentConfig? cfg, Shortcut sc, ILogger log, PushStore? push, AudioControl? audio, int depth, CheckedValue? number = null)
     {
@@ -67,17 +78,35 @@ public static class Shortcuts
     }
 
     /// <summary>On / off state of the toggle keys, for the phone.</summary>
-    public static Dictionary<string, bool>? States(AgentConfig cfg, PushStore push, AudioControl audio)
+    /// <param name="audioNow">The volume as already read for this state, so the mute key does not read it a second time
+    /// (the phone's state reads it once, through <see cref="StateParts"/>, #2139); null: read it from <paramref name="audio"/>.</param>
+    public static Dictionary<string, bool>? States(AgentConfig cfg, PushStore push, AudioControl audio, Func<AudioSnapshot?>? audioNow = null)
     {
         Dictionary<string, bool>? map = null;
-        foreach (var sc in cfg.Shortcuts.Where(s => s.Toggle || s.Cmd is "builtin:mute" or "builtin:screens" or PhoneDevices.MicCmd))
-            if (State(sc, push, audio) is { } on) (map ??= [])[sc.Id] = on;
+        // one reading of each source for the whole frame: a key with a state key used to copy every pushed value
+        // (and a mute key to ask Core Audio) again for each key
+        IReadOnlyDictionary<string, PushItem>? items = null;
+        bool? muted = null;
+        var mutedRead = false;
+        foreach (var sc in cfg.Shortcuts)
+        {
+            if (!(sc.Toggle || sc.Cmd is "builtin:mute" or "builtin:screens" or PhoneDevices.MicCmd)) continue;
+            bool? on;
+            if (sc.StateKey is not null) on = PushIsOn(push, sc.StateKey, items ??= push.Snapshot());
+            else if (sc.Cmd == "builtin:mute")
+            {
+                if (!mutedRead) { muted = State(sc, push, audio, audioNow); mutedRead = true; }
+                on = muted;
+            }
+            else on = State(sc, push, audio, audioNow);
+            if (on is { } value) (map ??= [])[sc.Id] = value;
+        }
         return map;
     }
 
-    public static bool? State(Shortcut sc, PushStore? push, AudioControl? audio)
+    public static bool? State(Shortcut sc, PushStore? push, AudioControl? audio, Func<AudioSnapshot?>? audioNow = null)
     {
-        if (sc.Cmd == "builtin:mute" && sc.StateKey is null) return audio?.Snapshot()?.Muted;
+        if (sc.Cmd == "builtin:mute" && sc.StateKey is null) return (audioNow is not null ? audioNow() : audio?.Snapshot())?.Muted;
         // the phone mic key is lit while the mic is live and not muted
         if (sc.Cmd == PhoneDevices.MicCmd && sc.StateKey is null) return PhoneDevices.MicOn;
         // lit while the screens are on
@@ -107,10 +136,15 @@ public static class Shortcuts
     public static Dictionary<string, string>? CycleStates(AgentConfig cfg)
     {
         Dictionary<string, string>? map = null;
-        lock (CycleLock)
-            foreach (var sc in cfg.Shortcuts.Where(s => s.Cmd == "builtin:cycle"))
-                if (Cycles.TryGetValue(sc.Id, out var st) && st.List == ListOf(sc) && st.Shown is { } at && at < (sc.Cycle?.Count ?? 0)) (map ??= [])[sc.Id] = sc.Cycle![at];
-        return map;
+                lock (CycleLock)
+                    foreach (var sc in cfg.Shortcuts)
+                    {
+                        if (sc.Cmd != "builtin:cycle") continue;
+                        // the list is only joined for a key that has a state, and only once
+                        if (Cycles.TryGetValue(sc.Id, out var st) && st.Shown is { } at && at < (sc.Cycle?.Count ?? 0) && st.List == ListOf(sc))
+                            (map ??= [])[sc.Id] = sc.Cycle![at];
+                    }
+                return map;
     }
 
     /// <summary>
@@ -154,11 +188,13 @@ public static class Shortcuts
     /// value, such as a keyboard layout, can light one of several keys. Push keys cannot contain "=", so a plain key keeps
     /// its meaning.
     /// </summary>
-    internal static bool PushIsOn(PushStore? push, string key)
+    internal static bool PushIsOn(PushStore? push, string key, IReadOnlyDictionary<string, PushItem>? items = null)
     {
         string? want = null;
         if (key.IndexOf('=') is var eq and >= 0) { want = key[(eq + 1)..].Trim(); key = key[..eq]; }
-        if (push?.Snapshot().TryGetValue(key.Trim(), out var item) != true) return false;
+        // a caller that asks for several keys in one go (the phone's state frame) hands its own reading over
+        var values = items ?? push?.Snapshot();
+        if (values?.TryGetValue(key.Trim(), out var item) != true) return false;
         var d = item!.Data;
         if (want is not null)
         {
@@ -206,6 +242,7 @@ public static class Shortcuts
     internal static Action<string>? TestKeys, TestType;
 
     private static void PressKeys(string spec) { if (TestKeys is { } t) t(spec); else KeySender.SendKeys(spec); }
+    internal static void PressKeysNow(string spec) => PressKeys(spec);
     private static void TypeOut(string text) { if (TestType is { } t) t(text); else KeySender.TypeText(text); }
 
     private const string ClipboardTag = "{clipboard}";
@@ -356,6 +393,23 @@ public static class Shortcuts
                     // the Teams status (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline or reset), through Microsoft 365
                     if (TeamsStatus is not { } setStatus) throw new InvalidOperationException("the Teams status cannot be changed here");
                     if (setStatus((sc.Args ?? "").Trim()) is { } statusError) throw new InvalidOperationException(statusError);
+                    break;
+                case "builtin:ai":
+                    // the clipboard's text summarized, corrected, translated... by Claude with the user's own key, pasted in front
+                    PasteThroughClipboard(AiAssist.Transform(cfg?.Ai.ApiKey, sc.Args, Clipboard.GetText()));
+                    break;
+                case "builtin:monitor":
+                    // the monitor's own brightness, contrast, volume or input over DDC/CI
+                    if (MonitorControl.Run(sc.Args) is { } monitorError) throw new InvalidOperationException(monitorError);
+                    break;
+                case "builtin:screenshot":
+                    // a picture of the screen, saved in Pictures › RevBox and offered to the phone in the Files widget
+                    if (ScreenCapture.Take(sc.Args) is { } shotError) throw new InvalidOperationException(shotError);
+                    break;
+                case "builtin:to-phone":
+                    // "Continue on the phone": the web page in front (or the link in args) opens in the phone's browser
+                    var link = ContinueOnPhone.Link(sc.Args) ?? throw new InvalidOperationException("no web page in front: open it in a browser first, or give the key a link");
+                    push?.Emit("open-link", JsonSerializer.SerializeToElement(new { url = link }));
                     break;
                 case "builtin:openrgb":
                     // an OpenRGB profile by its name, loaded through OpenRGB's SDK server on this computer

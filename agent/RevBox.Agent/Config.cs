@@ -151,6 +151,14 @@ public sealed class AgentConfig
     public CameraConfig Cameras { get; set; } = new();
     /// <summary>Home Assistant address and long-lived access token (the token never goes to the phone).</summary>
     public HomeAssistantConfig HomeAssistant { get; set; } = new();
+    /// <summary>The AI key and the other AI helpers: the user's own Anthropic API key (write-only for the phone).</summary>
+    public AiConfig Ai { get; set; } = new();
+    /// <summary>Active breaks: water, stretch and eye reminders while the computer is in use.</summary>
+    public BreaksConfig Breaks { get; set; } = new();
+    /// <summary>Lock the computer when the phone goes away (its panel stops calling in).</summary>
+    public PhoneAwayConfig PhoneAway { get; set; } = new();
+    /// <summary>The panel on this computer: a small window near the mouse, opened with a hotkey or from the tray.</summary>
+    public DeskPanelConfig DeskPanel { get; set; } = new();
     /// <summary>OBS Studio's WebSocket server (obs-websocket 5).</summary>
     public ObsConfig Obs { get; set; } = new();
     /// <summary>Discord desktop app (local IPC): the developer application's client id and secret (the secret never goes to the phone).</summary>
@@ -218,7 +226,7 @@ public sealed class AgentConfig
     public PhoneMicConfig PhoneMic { get; set; } = new();
     /// <summary>The user's corrections of the shipped interface text (Settings › System › Translations), by language and
     /// key: dictionary keys as they are, catalog and panel entries as "tc:" or "tp:" and their English text. Text only
-    /// (<see cref="TranslationOverrides"/>); the settings page and its panel preview show them.</summary>
+    /// (<see cref="TranslationOverrides"/>); the settings page, the panel preview and the phones show them.</summary>
     public Dictionary<string, Dictionary<string, TranslationOverride>> Translations { get; set; } = new(StringComparer.Ordinal);
     /// <summary>How many corrections the last read of config.json left out because they broke the rules (not saved).</summary>
     [JsonIgnore]
@@ -277,6 +285,9 @@ public sealed class AgentConfig
         // never the extra Codex homes: their folders stay on this computer (the quota cards carry the labels)
         codexBar = CodexBar.ForPhone(),
         night = Night,
+        // the user's corrections of the interface text (Settings › System › Translations), the text alone: the panel checks
+        // each one again against the English it ships, and an app older than the corrections ignores them
+        translations = TranslationOverrides.ForPhone(Translations),
         display = Display.ForPhone(standbyForPhone && DeviceSerial is { Length: > 0 } serial && UsesUsbDevice(serial), PhoneFor(deviceId)),
         // this device's own home page (Settings › Phones), when it has one among the pages it shows
         homePage = HomePageFor(deviceId),
@@ -310,7 +321,7 @@ public sealed class AgentConfig
         shortcuts = Shortcuts.Select(s =>
         {
             var pic = shortcutIcon?.Invoke(s);
-            return new { s.Id, s.Label, s.Icon, s.Color, iconSize = s.IconSize, iconStyle = s.IconStyle, toggle = s.Toggle || RevBox.Agent.Shortcuts.HasOwnState(s.Cmd), hold = s.LongPress is not null,
+            return new { s.Id, s.Label, s.Icon, s.Color, iconSize = s.IconSize, iconStyle = s.IconStyle, toggle = s.Toggle || RevBox.Agent.Shortcuts.HasOwnState(s.Cmd), hold = s.LongPress is not null, dbl = s.DoubleTap is not null,
                 // the sub page the key opens, only while this phone has it: otherwise the key is an ordinary one
                 subPage = s.SubPage is not null && PagesFor(deviceId).Any(p => p.Id == s.SubPage && p.Enabled) ? s.SubPage : null, s.SubPageHold,
                 cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true,
@@ -623,6 +634,12 @@ public sealed class DisplayConfig
     /// <summary>How long that message stays, in seconds (3-30); 0 keeps it until it is tapped (#1164).</summary>
     [JsonConverter(typeof(FinishToastSecJsonConverter))]
     public int FinishToastSec { get; set; } = 3;
+    /// <summary>
+    /// How a session's finished, needs-input and failed messages show: banner (the toast) or card (a full-screen card
+    /// with the same timing, #2076).
+    /// </summary>
+    [JsonConverter(typeof(LenientStringJsonConverter))]
+    public string FinishStyle { get; set; } = "banner";
     /// <summary>Play a chime when a session finishes.</summary>
     public bool FinishSound { get; set; }
     /// <summary>Play a chime when a permission prompt appears on the phone, at the finish sound's volume.</summary>
@@ -634,6 +651,9 @@ public sealed class DisplayConfig
     /// <summary>Play a short click on every tap that gives haptic feedback, at a third of the chimes' volume.</summary>
     [JsonConverter(typeof(OptInBoolJsonConverter))]
     public bool TapSound { get; set; }
+    /// <summary>A small Minimize button in a corner of the panel (the All pages overview always has a Minimize entry). Off by default.</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))]
+    public bool MinimizeButton { get; set; }
     /// <summary>The tone each of the three sounds plays, one of <see cref="SoundTone.Names"/> (#1210). The defaults are what they played before there was a choice.</summary>
     [JsonConverter(typeof(LenientStringJsonConverter))]
     public string FinishTone { get; set; } = SoundTone.Rising;
@@ -702,7 +722,7 @@ public sealed class DisplayConfig
     public int WidgetFill { get; set; } = 100;
     /// <summary>Text size of the permission prompt card as a percentage, 100 to 200 (#1924): the card's text, padding
     /// and button height scale with it and nothing else on the panel does. Anything else (below 100, above 200, null,
-    /// a string) reads as 100.</summary>
+    /// a string) reads as 100. It is kept on the Settings slider's 10 % steps: 155 reads as 160.</summary>
     [JsonConverter(typeof(ApprovalTextSizeJsonConverter))]
     public int ApprovalTextSize { get; set; } = 100;
     /// <summary>Accent colour (background glow, page dots), e.g. "#2dd4bf".</summary>
@@ -738,10 +758,14 @@ public sealed class DisplayConfig
     /// <summary>Where the page bar goes: bottom (the top with <see cref="ControlsTop"/>, the edge of <see cref="ControlsSide"/>), left or right.</summary>
     public string PageBarSide { get; set; } = "bottom";
     /// <summary>How a programmatic page change (dots, overview, keys, rules, idle return) moves: "slide" (the
-    /// smooth scroll), "fade" or "zoom". Finger swipes always slide; reduced motion and e-ink always slide too.</summary>
+    /// smooth scroll), "fade" or "zoom", or one of the effects (cube, flip, depth...) that also turn the page under a finger's
+    /// swipe. Fade and zoom leave swipes sliding; reduced motion and e-ink always slide.</summary>
     // a hand-edited number or object reads as "slide" instead of stopping the whole file from loading
     [JsonConverter(typeof(LenientStringJsonConverter))]
     public string PageAnimation { get; set; } = "slide";
+    /// <summary>Every page animation the panel knows: slide, fade and zoom, then the effects that also follow a finger's
+    /// swipe (main.js PAGE_EFFECTS).</summary>
+    public static readonly string[] PageAnimationNames = ["slide", "fade", "zoom", "cube", "cubein", "flip", "depth", "zoomout", "zoomin", "stack", "parallax", "rotate", "carousel", "accordion", "tablet", "door", "blur"];
     /// <summary>How the pages lie and are swiped: "horizontal" (side by side, the default) or "vertical" (one above the other).</summary>
     public string PageDirection { get; set; } = "horizontal";
     /// <summary>How far a finger slides sideways before the page starts to turn (#1875): "normal" (the browser's own pan,
@@ -760,6 +784,12 @@ public sealed class DisplayConfig
     /// malformed value (null, a string) reads as off.</summary>
     [JsonConverter(typeof(OptInBoolJsonConverter))]
     public bool PageEdgesCutout { get; set; }
+    /// <summary>Phone gestures (Android app): the key pressed when the phone is turned face down, shaken, or flicked to
+    /// the left or right; "" = nothing.</summary>
+    public string GestureFaceDown { get; set; } = "";
+    public string GestureShake { get; set; } = "";
+    public string GestureFlickLeft { get; set; } = "";
+    public string GestureFlickRight { get; set; } = "";
     /// <summary>OLED burn-in protection: dim the panel after this many minutes without a touch; 0 = never.</summary>
     public int IdleDimMin { get; set; }
     /// <summary>Screen pinning: Home and Recents stay on the panel.</summary>
@@ -938,6 +968,11 @@ public sealed class ClaudeCredentialDir
     public const int MaxLabel = 20;
     public string Label { get; set; } = "";
     public string Dir { get; set; } = "";
+    /// <summary>Extra Claude folders only: no quota card for this folder, and no request for its quota. Its sessions are
+    /// still read. For a folder that holds no sign-in of its own, such as a copy of another machine's session files.</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))] // a hand-edited string or null keeps it off, without rejecting the file
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] // only written when on: saved { label, dir } rows keep their shape
+    public bool NoQuota { get; set; }
     /// <summary>The folder with a leading ~ turned into the home folder.</summary>
     public string FullPath() => Dir.StartsWith('~') ? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + Dir[1..] : Dir;
     /// <summary>One identity for the folder however it is spelled: the full path without a trailing separator, case
@@ -1234,6 +1269,11 @@ public sealed class OpenCodeConfig
     /// <summary>Show each OpenCode session's title on the phone. OpenCode draws the titles from the conversation,
     /// so they stay off the phone until you turn this on, like Claude's shareSessionTitles.</summary>
     public bool ShareSessionTitles { get; set; }
+    /// <summary>Let the phone open an OpenCode session's recent messages and steps, read from OpenCode's local
+    /// background service on this computer. They can contain your prompts and the assistant's replies, so this stays
+    /// off until you turn it on.</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))]
+    public bool ShareConversation { get; set; }
 }
 
 /// <summary>
@@ -1510,7 +1550,7 @@ public sealed class RuleConfig : RuleCondition
     [JsonIgnore]
     public string? LoadProblem { get; set; }
 
-    public static readonly string[] Triggers = ["session-waiting", "session-busy", "media-playing", "process-running", "app-in-front", "mic-in-use", "camera-in-use", "obs-live", "calendar-event", "calendar-soon",
+    public static readonly string[] Triggers = ["session-waiting", "session-busy", "session-ended", "media-playing", "process-running", "app-in-front", "mic-in-use", "camera-in-use", "obs-live", "calendar-event", "calendar-soon",
         "cpu-above", "cpu-temp-above", "phone-battery-temp-above", "phone-battery-below", "phone-battery-above", "idle", "time", "push", "quota-above", "quota-below", "quota-error", "quota-stale", "review-requested", "ci-failed", "battery-low", "ping-high", "website-down", "trello-due", "mail-unread", "always", "wifi", "discord-joined", "discord-left"];
     public static readonly string[] Actions = ["goto", "notify", "push", "shortcut", "night"];
 }
@@ -1864,6 +1904,37 @@ public sealed class QuotaAccountsConfig
     }
 }
 
+public sealed class AiConfig
+{
+    /// <summary>An Anthropic API key (console.anthropic.com); null = the AI features are off.</summary>
+    public string? ApiKey { get; set; }
+}
+
+public sealed class BreaksConfig
+{
+    public bool Enabled { get; set; }
+    /// <summary>Minutes of use between reminders; 0 turns that reminder off.</summary>
+    public int WaterMin { get; set; } = 60;
+    public int StretchMin { get; set; } = 50;
+    /// <summary>The 20-20-20 rule: every 20 minutes, look 20 feet (6 m) away for 20 seconds.</summary>
+    public int EyesMin { get; set; } = 20;
+}
+
+public sealed class PhoneAwayConfig
+{
+    public bool Lock { get; set; }
+    /// <summary>How long the phone may be silent before the computer locks.</summary>
+    public int AfterSec { get; set; } = 60;
+}
+
+public sealed class DeskPanelConfig
+{
+    /// <summary>Hotkey that opens or closes the panel window next to the mouse, e.g. "ctrl+alt+space"; "" = none.</summary>
+    public string Hotkey { get; set; } = "";
+    public int Width { get; set; } = 560;
+    public int Height { get; set; } = 360;
+}
+
 public sealed class HomeAssistantConfig
 {
     public string? Url { get; set; }
@@ -1934,6 +2005,9 @@ public sealed class Shortcut
     public string? OffArgs { get; set; }
     /// <summary>Id of another shortcut that a long press on this key runs instead (the phone only says "held"; the id is looked up here).</summary>
     public string? LongPress { get; set; }
+    /// <summary>The id of another shortcut that a double tap on this key runs (Stream Deck's "Key Logic": tap, double tap
+    /// and hold, each with its own action). A key with one waits a moment after a tap to tell the two apart.</summary>
+    public string? DoubleTap { get; set; }
     /// <summary>Id of the page this key opens on the phone: a tap runs the key and opens the page, a long press only opens
     /// the page (so it takes the place of <see cref="LongPress"/>). The phone switches by itself; no other phone does.</summary>
     public string? SubPage { get; set; }
@@ -2374,7 +2448,7 @@ public sealed partial class ConfigStore(string path)
         if (c.Display.Appearance is { } globalAppearance) globalAppearance.ArtTint = null; // the global level is display.artTint
         c.Display.CustomFontWeights = c.Display.CustomFontWeights?.Normalized();
         c.Display.WidgetFill = Math.Clamp(c.Display.WidgetFill, 0, 100);
-        if (c.Display.ApprovalTextSize is < 100 or > 200) c.Display.ApprovalTextSize = 100;
+        c.Display.ApprovalTextSize = c.Display.ApprovalTextSize is < 100 or > 200 ? 100 : ApprovalTextSizeJsonConverter.Step(c.Display.ApprovalTextSize);
         c.Display.Theme = c.Display.Theme is "amoled" or "midnight" or "warm" or "graphite" or "white" or "instrument" or "terminal" or "neumorphism" or "depth" or "umber" or "slate" or "paper" or "revbox" or "nord" or "forest" or "ocean" or "neon" or "rose" or "win11" or "macos" or "liquidglass" or "oneui" or "harmonyos" or "hyperos" or "system" ? c.Display.Theme : "default";
         c.Display.FontStyle = c.Display.FontStyle is "rounded" or "serif" or "mono" ? c.Display.FontStyle : "system";
         c.Display.Hour12 = Hour12JsonConverter.Normalize(c.Display.Hour12);
@@ -2383,7 +2457,24 @@ public sealed partial class ConfigStore(string path)
         c.Display.NetworkSpeedUnit = c.Display.NetworkSpeedUnit is "bits" ? "bits" : "bytes";
         c.Display.PageBar = c.Display.PageBar is "dots" or "auto" or "bar" or "hidden" ? c.Display.PageBar : "dots";
         c.Display.PageBarSide = c.Display.PageBarSide is "bottom" or "left" or "right" ? c.Display.PageBarSide : "bottom";
-        c.Display.PageAnimation = c.Display.PageAnimation is "fade" or "zoom" ? c.Display.PageAnimation : "slide";
+        c.Ai ??= new();
+        c.Ai.ApiKey = string.IsNullOrWhiteSpace(c.Ai.ApiKey) ? null : c.Ai.ApiKey.Trim();
+        c.Breaks ??= new();
+        c.Breaks.WaterMin = Math.Clamp(c.Breaks.WaterMin, 0, 480);
+        c.Breaks.StretchMin = Math.Clamp(c.Breaks.StretchMin, 0, 480);
+        c.Breaks.EyesMin = Math.Clamp(c.Breaks.EyesMin, 0, 480);
+        c.PhoneAway ??= new();
+        c.PhoneAway.AfterSec = Math.Clamp(c.PhoneAway.AfterSec, 20, 3600);
+        c.DeskPanel ??= new();
+        c.DeskPanel.Hotkey = DeskPanel.ParseHotkey(c.DeskPanel.Hotkey) is null ? "" : c.DeskPanel.Hotkey.Trim().ToLowerInvariant();
+        c.DeskPanel.Width = Math.Clamp(c.DeskPanel.Width, 280, 1600);
+        c.DeskPanel.Height = Math.Clamp(c.DeskPanel.Height, 200, 1200);
+        static string KeyRef(string? v) => (v ?? "").Trim() is { Length: > 0 and <= 80 } k ? k : "";
+        c.Display.GestureFaceDown = KeyRef(c.Display.GestureFaceDown);
+        c.Display.GestureShake = KeyRef(c.Display.GestureShake);
+        c.Display.GestureFlickLeft = KeyRef(c.Display.GestureFlickLeft);
+        c.Display.GestureFlickRight = KeyRef(c.Display.GestureFlickRight);
+        c.Display.PageAnimation = Array.IndexOf(DisplayConfig.PageAnimationNames, c.Display.PageAnimation) >= 0 ? c.Display.PageAnimation : "slide";
         c.Display.PageDirection = c.Display.PageDirection is "vertical" ? "vertical" : "horizontal";
         c.Display.PageSwipe = c.Display.PageSwipe is "off" or "short" or "long" ? c.Display.PageSwipe : "normal";
         c.Display.ControlsSide = c.Display.ControlsSide is "left" or "right" ? c.Display.ControlsSide : "none";
@@ -2406,6 +2497,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.HoldMaxMin = Math.Clamp(c.Display.HoldMaxMin, 0, 1440);
         c.Display.RotationSec = Math.Clamp(c.Display.RotationSec, 5, 3600);
         c.Display.FinishToastSec = FinishToastSecJsonConverter.Snap(c.Display.FinishToastSec);
+        c.Display.FinishStyle = c.Display.FinishStyle is "card" ? "card" : "banner";
         c.Display.FinishVibrationPattern = c.Display.FinishVibrationPattern is "single" or "long" ? c.Display.FinishVibrationPattern : "default";
         c.Display.FinishVibrationStrength = c.Display.FinishVibrationStrength is "soft" or "medium" or "strong" ? c.Display.FinishVibrationStrength : "default";
         c.Display.FinishSoundVolume = Math.Clamp(c.Display.FinishSoundVolume, 10, 100);
@@ -2430,10 +2522,13 @@ public sealed partial class ConfigStore(string path)
         var defaultClaude = ClaudeCredentialDir.KeyOf(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude"));
         c.Claude.ExtraCredentialDirs = (c.Claude.ExtraCredentialDirs ?? [])
             .OfType<ClaudeCredentialDir>()
-            .Select(d => new ClaudeCredentialDir { Label = d.Label?.Trim() ?? "", Dir = d.Dir?.Trim() ?? "" })
+            .Select(d => new ClaudeCredentialDir { Label = d.Label?.Trim() ?? "", Dir = d.Dir?.Trim() ?? "", NoQuota = d.NoQuota })
             .Select(d => (d, key: d.Label.Length is > 0 and <= ClaudeCredentialDir.MaxLabel && System.IO.Path.IsPathFullyQualified(d.FullPath()) ? d.TryKey() : null))
             .Where(x => x.key is not null && x.key != defaultClaude)
-            .DistinctBy(x => x.key).Select(x => x.d).DistinctBy(d => d.Label, StringComparer.OrdinalIgnoreCase).Take(10).ToArray();
+            // one row per folder: the first row's label and folder stay, and a No quota card ticked on any of them counts
+            .GroupBy(x => x.key)
+            .Select(g => new ClaudeCredentialDir { Label = g.First().d.Label, Dir = g.First().d.Dir, NoQuota = g.Any(x => x.d.NoQuota) })
+            .DistinctBy(d => d.Label, StringComparer.OrdinalIgnoreCase).Take(10).ToArray();
         // the other accounts of the quota providers: a known provider, a label and a key or path, each account once
         var quotaAccounts = (c.QuotaAccounts ?? [])
             .OfType<QuotaAccount>()
@@ -2594,6 +2689,8 @@ public sealed partial class ConfigStore(string path)
         {
             s.LongPress = s.LongPress?.Trim();
             if (string.IsNullOrEmpty(s.LongPress) || s.LongPress == s.Id || !c.Shortcuts.Any(o => o.Id == s.LongPress)) s.LongPress = null;
+            s.DoubleTap = s.DoubleTap?.Trim();
+            if (string.IsNullOrEmpty(s.DoubleTap) || s.DoubleTap == s.Id || !c.Shortcuts.Any(o => o.Id == s.DoubleTap)) s.DoubleTap = null;
         }
         // a cycle key: the keys it runs must exist (a deleted or renamed one drops out), and none of them is the cycle itself
         foreach (var s in c.Shortcuts)
@@ -2862,6 +2959,18 @@ public sealed partial class ConfigStore(string path)
             return null;
         }
         if (Walk(r, 0) is { } error) return error;
+        if (r.Uses("session-ended"))
+        {
+            if (r.ForSec > 0 || r.Then == "night")
+                return $"Rule '{name}': a turn's end acts at once and cannot use forSec or night";
+            static bool NegatedEnd(RuleCondition c) =>
+                (c.Not && c.Uses("session-ended")) || (c.IsGroup && c.Conditions?.Any(x => x is not null && NegatedEnd(x)) == true);
+            if (NegatedEnd(r)) return $"Rule '{name}': a turn's end cannot be negated";
+            // the edge lasts one pass: a held value or toggle would only flicker —
+            // a turn-end rule acts once, like "Run once", never "while active"
+            if (r.Then != "notify" && r.WhileActive)
+                return $"Rule '{name}': a turn's end acts once and cannot hold a value or a switch while active";
+        }
         if (!r.HasDiscordEvent()) return null;
         if (r.ForSec > 0 || r.Then == "night")
             return $"Rule '{name}': Discord events cannot use forSec or night";
@@ -3424,17 +3533,20 @@ internal sealed class ApprovalTextSizeJsonConverter : JsonConverter<int>
 {
     public override bool HandleNull => true;
 
+    /// <summary>The Settings slider's 10 % steps, a half step rounded up as the browser rounds a range input: 155 is 160.</summary>
+    internal static int Step(int size) => (size + 5) / 10 * 10;
+
     public override int Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out var size) && size is >= 100 and <= 200)
-            return size;
+            return Step(size);
         if (reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray)
             using (JsonDocument.ParseValue(ref reader)) { }
         return 100;
     }
 
     public override void Write(Utf8JsonWriter writer, int value, JsonSerializerOptions options) =>
-        writer.WriteNumberValue(value is >= 100 and <= 200 ? value : 100);
+        writer.WriteNumberValue(value is >= 100 and <= 200 ? Step(value) : 100);
 }
 
 internal sealed class PixelShiftDistanceJsonConverter : JsonConverter<int>

@@ -1,7 +1,11 @@
 namespace RevBox.Agent;
 
 /// <summary>An event of the day for the My day widget: the calendars' timed events that have not ended yet.</summary>
-public sealed record MyDayEvent(string Title, long Start, long End, string? Location, string Calendar, string Color, string? Join);
+public sealed record MyDayEvent(string Title, long Start, long End, string? Location, string Calendar, string Color, string? Join)
+{
+    /// <summary>The organizer's name when "I'm running late" can be sent to them (someone else's meeting, Mail.Send granted).</summary>
+    public string? LateTo { get; init; }
+}
 
 /// <summary>The mail part of GET /api/myday: whether Outlook is on and read, the unread count and the newest unread messages.</summary>
 public sealed record MyDayMailView(string State, int Unread, IReadOnlyList<MyDayMail> Items);
@@ -50,6 +54,7 @@ public static class MyDay
     {
         var now = DateTimeOffset.UtcNow;
         var events = Events(calendar.Snapshot().Events, now.ToUnixTimeMilliseconds(), EndOfTomorrow(now));
+        if (m365.CanSendLate()) events = events.Select(e => e with { LateTo = m365.OrganizerOf(e.Start, e.Title) }).ToList();
         var mail = !c.MsTodo.Outlook ? new MyDayMailView("off", 0, [])
             : m365.Mail is not { } box ? new MyDayMailView("loading", 0, [])
             : box.State != MailMonitor.Ok ? new MyDayMailView(box.ErrorKind == "auth" ? "signIn" : "error", 0, [])

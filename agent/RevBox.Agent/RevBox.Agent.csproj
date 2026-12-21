@@ -13,7 +13,7 @@
     <Product>RevBox</Product>
     <Company>RevBox</Company>
     <Description>RevBox desktop agent: feeds the RevBox Android desk panel over USB or Wi-Fi.</Description>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->
     <ServerGarbageCollection>false</ServerGarbageCollection>
@@ -50,6 +50,7 @@
 
   <ItemGroup>
     <!-- QR codes for pairing a phone over Wi-Fi (settings page) -->
+    <PackageReference Include="Anthropic" Version="13.23.0" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageReference Include="QRCoder" Version="1.9.0" />
     <!-- the MQTT client (Settings › General › MQTT); exact version, the broker package is test-only -->
@@ -98,47 +99,37 @@
     <IncludeNativeLibrariesForSelfExtract Condition="'$(PublishSingleFile)' == 'true'">true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
-  <Target Name="BuildMacPasteboard" Inputs="$(MacPasteboardSource)" Outputs="$(IntermediateOutputPath)libRevBoxPasteboard.dylib"
-          Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+  <Target Name="BuildMacPasteboard" Inputs="$(MacPasteboardSource)" Outputs="$(IntermediateOutputPath)libRevBoxPasteboard.dylib" Condition="$([MSBuild]::IsOSPlatform('OSX'))">
     <MakeDir Directories="$(IntermediateOutputPath)" />
     <Exec Command="/usr/bin/clang -dynamiclib -O2 -fobjc-exceptions -framework Foundation $(MacPasteboardArch) -o &quot;$(IntermediateOutputPath)libRevBoxPasteboard.dylib&quot; &quot;$(MacPasteboardSource)&quot;" />
   </Target>
 
-  <Target Name="BuildMacMedia" Inputs="$(MacMediaSource)" Outputs="$(IntermediateOutputPath)libRevBoxMedia.dylib"
-          Condition="'$(MacMediaEnabled)' == 'true'">
+  <Target Name="BuildMacMedia" Inputs="$(MacMediaSource)" Outputs="$(IntermediateOutputPath)libRevBoxMedia.dylib" Condition="'$(MacMediaEnabled)' == 'true'">
     <MakeDir Directories="$(IntermediateOutputPath)" />
     <Exec Command="/usr/bin/clang -dynamiclib -O2 -fobjc-arc -fobjc-exceptions -fblocks -framework Foundation $(MacPasteboardArch) -o &quot;$(IntermediateOutputPath)libRevBoxMedia.dylib&quot; &quot;$(MacMediaSource)&quot;" />
   </Target>
 
-  <Target Name="IncludeMacPasteboard" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildMacPasteboard"
-          Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+  <Target Name="IncludeMacPasteboard" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildMacPasteboard" Condition="$([MSBuild]::IsOSPlatform('OSX'))">
     <ItemGroup>
-      <None Include="$(IntermediateOutputPath)libRevBoxPasteboard.dylib" Link="libRevBoxPasteboard.dylib"
-            CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <None Include="$(IntermediateOutputPath)libRevBoxPasteboard.dylib" Link="libRevBoxPasteboard.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
   </Target>
 
-  <Target Name="IncludeMacMedia" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildMacMedia"
-          Condition="'$(MacMediaEnabled)' == 'true'">
+  <Target Name="IncludeMacMedia" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildMacMedia" Condition="'$(MacMediaEnabled)' == 'true'">
     <ItemGroup>
-      <None Include="$(IntermediateOutputPath)libRevBoxMedia.dylib" Link="libRevBoxMedia.dylib"
-            CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <None Include="$(IntermediateOutputPath)libRevBoxMedia.dylib" Link="libRevBoxMedia.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
   </Target>
 
-  <Target Name="ClassifyMacPasteboardForBundle" BeforeTargets="_ComputeFilesToBundle"
-          Condition="'$(PublishSingleFile)' == 'true' and $([MSBuild]::IsOSPlatform('OSX'))">
+  <Target Name="ClassifyMacPasteboardForBundle" BeforeTargets="_ComputeFilesToBundle" Condition="'$(PublishSingleFile)' == 'true' and $([MSBuild]::IsOSPlatform('OSX'))">
     <ItemGroup>
-      <ResolvedFileToPublish Update="@(ResolvedFileToPublish->WithMetadataValue('RelativePath', 'libRevBoxPasteboard.dylib'))"
-                             AssetType="native" />
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish-&gt;WithMetadataValue('RelativePath', 'libRevBoxPasteboard.dylib'))" AssetType="native" />
     </ItemGroup>
   </Target>
 
-  <Target Name="ClassifyMacMediaForBundle" BeforeTargets="_ComputeFilesToBundle"
-          Condition="'$(PublishSingleFile)' == 'true' and '$(MacMediaEnabled)' == 'true'">
+  <Target Name="ClassifyMacMediaForBundle" BeforeTargets="_ComputeFilesToBundle" Condition="'$(PublishSingleFile)' == 'true' and '$(MacMediaEnabled)' == 'true'">
     <ItemGroup>
-      <ResolvedFileToPublish Update="@(ResolvedFileToPublish->WithMetadataValue('RelativePath', 'libRevBoxMedia.dylib'))"
-                             AssetType="native" />
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish-&gt;WithMetadataValue('RelativePath', 'libRevBoxMedia.dylib'))" AssetType="native" />
     </ItemGroup>
   </Target>
 
@@ -147,11 +138,9 @@
        with it: tools/make-windows-installer.ps1 allows that one file and packaging\windows\RevBox.iss installs it.
        The item is modified by condition, not Update: SDK 11 applies Update to every ResolvedFileToPublish and drops
        THIRD-PARTY-NOTICES.txt (NETSDK1236). -->
-  <Target Name="ClassifySqliteForBundle" BeforeTargets="_ComputeFilesToBundle"
-          Condition="'$(PublishSingleFile)' == 'true' and $([MSBuild]::IsOSPlatform('OSX'))">
+  <Target Name="ClassifySqliteForBundle" BeforeTargets="_ComputeFilesToBundle" Condition="'$(PublishSingleFile)' == 'true' and $([MSBuild]::IsOSPlatform('OSX'))">
     <ItemGroup>
-      <ResolvedFileToPublish Condition="'%(ResolvedFileToPublish.Filename)' == 'e_sqlite3' or '%(ResolvedFileToPublish.Filename)' == 'libe_sqlite3'"
-                             AssetType="native" />
+      <ResolvedFileToPublish Condition="'%(ResolvedFileToPublish.Filename)' == 'e_sqlite3' or '%(ResolvedFileToPublish.Filename)' == 'libe_sqlite3'" AssetType="native" />
     </ItemGroup>
   </Target>
 </Project>

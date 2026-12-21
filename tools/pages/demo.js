@@ -116,11 +116,12 @@
       ],
       charge: { enabled: true, min: 50, max: 80, method: 'ha', entity: 'switch.phone_charger', onShortcut: null, offShortcut: null },
       phones: [], calendars: [],
-      homeAssistant: { url: null, token: null },
+      homeAssistant: { url: 'http://192.168.1.10:8123', token: 'demo' }, // battery care above switches its plug through it
       obs: { enabled: true, url: 'ws://127.0.0.1:4455', password: null },
       klipper: { enabled: true, printers: [{ name: 'Snapmaker U1', host: '192.168.1.50', port: 7125 }, { name: 'Voron', host: '192.168.1.51', port: 7125 }] },
       octoPrint: { enabled: true, printers: [{ name: 'Ender 3', host: '192.168.1.60', port: 80 }, { name: 'Prusa MK3S', host: '192.168.1.61', port: 80 }] },
-      trueNas: { enabled: true, servers: [{ name: 'NAS', host: '192.168.1.70', port: 443, username: 'revbox', apiKeySet: true, fingerprint: '3f9a0c71d2e84b5a96c3e1f07b2d48a5c6e9f1032b7d4a8e5c1f9b3d7a2e6c40' }] },
+      trueNas: { enabled: true, servers: [{ name: 'NAS', host: '192.168.1.70', port: 443, username: 'revbox', apiKeySet: true, fingerprint: '3f9a0c71d2e84b5a96c3e1f07b2d48a5c6e9f1032b7d4a8e5c1f9b3d7a2e6c40' },
+        { name: 'Unraid', type: 'unraid', host: '192.168.1.71', port: 443, apiKeySet: true, fingerprint: '9b1e47c03a5d28f6e4c7a91b0d3f58e2a6c4917b3e0d5f82c1a7e46b9d03f5a8' }] },
       gitea: { enabled: true, host: 'https://gitea.example.com' },
     };
     c = JSON.parse(JSON.stringify(c, (_, v) => v === null ? undefined : v)); // the agent leaves unset (null) settings out
@@ -197,6 +198,9 @@
         : w.options ?? null;
     return {
       // fontStyle: like AgentConfig's normalizer, an unknown value reads as "system"
+      // translations: like TranslationOverrides.ForPhone, the text of each correction alone (the panel checks it again)
+      translations: Object.fromEntries(Object.entries(c.translations || {}).map(([lang, map]) => [lang,
+        Object.fromEntries(Object.entries(map || {}).map(([key, o]) => [key, typeof o === 'string' ? o : o?.text]).filter(([, text]) => typeof text === 'string'))])),
       weather: c.weather, codexBar: c.codexBar, night: c.night, display: c.display && { ...c.display, fontStyle: ['rounded', 'serif', 'mono'].includes(c.display.fontStyle) ? c.display.fontStyle : 'system' },
       // homePage: the agent sends a device's own home page (Settings › Phones); the demo has no devices, so a config
       // that sets it stands in for one (see device-panel.spec.js)
@@ -353,7 +357,7 @@
         cpuCores: Array.from({ length: 16 }, (_, i) => ({ number: i + 1, clockMhz: wave(30, 3200, 5400, i, 40) })),
         ramUsedGb: wave(120, 21, 24), ramTotalGb: 64, swapUsedGb: wave(90, 1.2, 2.4), swapTotalGb: 8, netDownBps: Math.max(0, wave(23, 0.2e6, 9e6, 0, 1e6)), netUpBps: Math.max(0, wave(17, 40e3, 600e3, 1, 50e3)),
         uptimeSec: 3 * 86400 + 5 * 3600 + Math.floor((now() - START) / 1000), seq: Math.floor(now() / 1000),
-        battery: (window.__demoOs || 'windows') === 'windows' ? { percent: 72, status: 'battery', secondsRemaining: 8100 } : null,
+        battery: { percent: 72, status: 'battery', secondsRemaining: 8100 },
         disks: [{ name: 'C:', usedGb: 612, totalGb: 1000, isSystem: true }, { name: 'D:', usedGb: 1450, totalGb: 2000 }, { name: 'E:', usedGb: 310, totalGb: 4000 }],
         ...(() => {
           const gpus = [
@@ -917,6 +921,10 @@
 
   async function handle(method, path, q, body, headers) {
     if (path === '/api/controls/obs') return json(deckObsState());
+    // Settings › Calendars › Add a calendar of this Mac: two made-up calendars on the macOS demo
+    if (path === '/api/calendars/mac' && method === 'POST') return json((window.__demoOs || 'windows') === 'macos'
+      ? { state: 'allowed', why: null, calendars: [{ id: 'demo-work', title: 'Work', account: 'iCloud', color: '#60a5fa' }, { id: 'demo-family', title: 'Family', account: 'iCloud', color: '#f472b6' }] }
+      : { state: 'unavailable', why: 'only on macOS', calendars: [] });
     if (path.startsWith('/api/controls/obs/') && method === 'POST') {
       // ObsMonitor.DeckAct: only when a widget allows control, and only for inputs, sources and scenes OBS really has
       if (!allows(await config(), isObs)) return json({ ok: false, error: "Enable OBS control in the widget's desktop settings" });
@@ -1481,16 +1489,37 @@
         name: String(p.name || '').trim() || 'Printer', state: k.enabled === true ? 'connected' : 'off', errorKind: null,
         updated: k.enabled === true ? now() - 2000 : null, job: k.enabled === true ? jobs[i % 2] : null })) });
     }
-    // Settings › TrueNAS servers › Test: a server with a pinned certificate and a key that logs in
-    if (path === '/api/truenas/test' && method === 'POST') return json({ ok: true, errorKind: null, fingerprint: null, hostname: 'nas', version: '25.04.2.6' });
-    // TrueNAS servers: the agent's last read of each server (made up; never an address, a user, a key or a serial number).
-    // The live figures wander a little, as TrueNAS pushes them every few seconds
+    // Settings › NAS servers › Test: a server with a pinned certificate and a key that logs in
+    if (path === '/api/truenas/test' && method === 'POST') return json((parse(body) || {}).type === 'unraid'
+      ? { ok: true, errorKind: null, fingerprint: null, hostname: 'tower', version: '7.2.0' }
+      : { ok: true, errorKind: null, fingerprint: null, hostname: 'nas', version: '25.04.2.6' });
+    // NAS servers: the agent's last read of each server (made up; never an address, a user, a key or a serial number).
+    // A TrueNAS server's live figures wander a little, as TrueNAS pushes them every few seconds; an Unraid server has none
     if (path === '/api/truenas') {
       const k = (await config()).trueNas || { enabled: true, servers: [{ name: 'NAS' }] };
       const on = k.enabled === true, t = now(), wave = (n) => Math.sin(t / 7000 + n);
       const scan = (fn, state, end, percent) => ({ function: fn, state, end, percent, errors: 0 });
-      return json({ enabled: on, at: t, servers: (k.servers || []).slice(0, 4).map((s, i) => !on ? { name: String(s.name || '').trim() || 'TrueNAS', state: 'off', errorKind: null, updated: null, info: null, pools: null, boot: null, live: null } : {
-        name: String(s.name || '').trim() || 'TrueNAS', state: 'connected', errorKind: null, updated: t - 20000,
+      const GB = 1e9, TB = 1e12, day = 86400000;
+      const disk = (name, role, temp, size, more = {}) => ({ name, role, pool: role === 'pool' ? 'cache' : null, status: 'DISK_OK', healthy: true, temp, errors: 0,
+        size, spinning: true, rotational: role !== 'pool', ...more });
+      const app = (name, state, healthy, autoStart = true) => ({ name, state, healthy, autoStart });
+      // Unraid: an array of three data disks and a parity disk, one of them spun down, a two-SSD cache pool and a few containers
+      const unraid = (s) => !on ? { name: String(s.name || '').trim() || 'Unraid', type: 'unraid', state: 'off', errorKind: null, updated: null,
+        info: null, array: null, pools: null, disks: null, notices: null, alerts: null, docker: null } : {
+        name: String(s.name || '').trim() || 'Unraid', type: 'unraid', state: 'connected', errorKind: null, updated: t - 20000,
+        info: { hostname: 'tower', version: '7.2.0', uptimeSec: 278520, uptimeAt: t - 20000 },
+        array: { state: 'STARTED', used: 14.23 * TB, size: 23.99 * TB, disks: 3, parities: 1,
+          check: { status: 'COMPLETED', progress: null, errors: 0, started: t - 9 * day - 8 * 3600000, ended: t - 9 * day } },
+        pools: [{ name: 'cache', status: 'DISK_OK', healthy: true, used: 312.4 * GB, size: 980.1 * GB, disks: 2, errors: 0 }],
+        disks: [disk('parity', 'parity', 34, 8.0 * TB), disk('disk1', 'data', 36, 8.0 * TB), disk('disk2', 'data', 38, 8.0 * TB),
+          disk('disk3', 'data', null, 8.0 * TB, { spinning: false }), disk('cache', 'pool', 41, 1.0 * TB), disk('cache2', 'pool', 43, 1.0 * TB)],
+        notices: { info: 2, warning: 1, alert: 0 },
+        alerts: [{ level: 'WARNING', subject: 'Disk 2 temperature', text: 'Disk 2 reached 46 °C', at: t - 5 * 3600000 }],
+        docker: [app('backup', 'EXITED', null, false), app('database', 'RUNNING', true), app('downloads', 'RUNNING', null),
+          app('streaming', 'RUNNING', true), app('photos', 'RUNNING', false), app('web', 'RUNNING', null)],
+      };
+      return json({ enabled: on, at: t, servers: (k.servers || []).slice(0, 4).map((s, i) => s.type === 'unraid' ? unraid(s) : !on ? { name: String(s.name || '').trim() || 'TrueNAS', type: 'truenas', state: 'off', errorKind: null, updated: null, info: null, pools: null, boot: null, live: null } : {
+        name: String(s.name || '').trim() || 'TrueNAS', type: 'truenas', state: 'connected', errorKind: null, updated: t - 20000,
         info: { hostname: i ? 'backup' : 'nas', version: '25.04.2.6', uptimeSec: 1714065 - i * 86400, uptimeAt: t - 20000, model: 'AMD Ryzen 7 5700G with Radeon Graphics', cores: 16, load: [0.57, 0.7, 0.7] },
         pools: [
           { name: 'tank', status: 'ONLINE', healthy: true, warning: false, used: 11140636442624, size: 22985773105152, layout: 'RAIDZ1', vdevs: 1, disks: 4, errors: 0, scan: scan('SCRUB', 'FINISHED', t - 12 * 86400000, null) },
@@ -2115,6 +2144,7 @@
       // the Apps (this device) widget: made-up apps without icons (the widget shows their first letters); opening does nothing
       phoneApps: () => JSON.stringify(['Browser', 'Calculator', 'Calendar', 'Camera', 'Clock', 'Contacts', 'Files', 'Gallery', 'Maps',
         'Messages', 'Music', 'Notes', 'Phone', 'Recorder', 'Settings', 'Weather'].map((name) => ({ id: 'com.example.' + name.toLowerCase(), name }))),
+      appBadges: () => JSON.stringify({ 'com.example.messages': 3, 'com.example.phone': 1 }),
       launchApp: () => true,
       // the Phone queue widget: a made-up queue of the phone's music app; a tap moves the playing mark
       phoneQueue: () => JSON.stringify({ app: 'Symfonium', ...DEMO_QUEUE.items[DEMO_QUEUE.active], playing: true, queueTitle: 'Evening mix',

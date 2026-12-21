@@ -199,16 +199,62 @@ public sealed class Microsoft365(MsTodoService todo, ConfigStore config, ILogger
         var to = from.AddDays(DaysAhead + 1);
         var url = MsTodoService.GraphRoot + "v1.0/me/calendarView?startDateTime=" + Uri.EscapeDataString(from.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture))
             + "&endDateTime=" + Uri.EscapeDataString(to.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture))
-            + "&$select=subject,start,end,isAllDay,isCancelled,location,onlineMeeting&$orderby=start/dateTime&$top=100";
+            + "&$select=subject,start,end,isAllDay,isCancelled,location,onlineMeeting,organizer,isOrganizer&$orderby=start/dateTime&$top=100";
         var events = new List<CalendarEvent>();
+        var organizers = new Dictionary<string, (string Address, string Name)>(StringComparer.Ordinal);
         for (var page = 0; page < 5 && url is not null; page++)
         {
             var body = await todo.GraphGet(url, ct, "outlook.timezone=\"UTC\"");
             foreach (var item in (body?["value"] as JsonArray ?? []).OfType<JsonObject>())
-                if (Event(item) is { } e) events.Add(e);
+                if (Event(item) is { } e)
+                {
+                    events.Add(e);
+                    // who to tell "I'm running late": the organizer of a meeting someone else set up
+                    if (!(item["isOrganizer"] is JsonValue mine && mine.TryGetValue<bool>(out var own) && own)
+                        && Word(item["organizer"]?["emailAddress"]?["address"]) is { } address && address.Contains('@') && address.Length < 200)
+                        organizers[LateKey(e.Start, e.Title)] = (address, MsTodoService.Clean(Word(item["organizer"]?["emailAddress"]?["name"])) ?? address);
+                }
             url = Word(body?["@odata.nextLink"]) is { } next && next.StartsWith(MsTodoService.GraphRoot, StringComparison.Ordinal) ? next : null;
         }
         _events = events.OrderBy(e => e.Start).ToList();
+        _organizers = organizers;
+    }
+
+    private Dictionary<string, (string Address, string Name)> _organizers = new(StringComparer.Ordinal);
+    internal static string LateKey(long start, string title) => start.ToString(CultureInfo.InvariantCulture) + "|" + title;
+
+    /// <summary>Whether the My day widget may send "I'm running late": its switch is on and Microsoft granted Mail.Send.</summary>
+    public bool CanSendLate() { var c = config.Get().MsTodo; return c.Outlook && c.MailSend && todo.Allows(MsTodoService.MailSendScope); }
+
+    /// <summary>The organizer of the meeting that starts at <paramref name="start"/> with this title, if someone else set it up.</summary>
+    public string? OrganizerOf(long start, string? title) => title is not null && _organizers.TryGetValue(LateKey(start, title), out var o) ? o.Name : null;
+
+    /// <summary>
+    /// "I'm running late": a short mail, with the text the phone worded in its language, to the organizer of one of
+    /// today's meetings (only one the agent read from the calendar, and only someone else's). Null when sent, else why not.
+    /// </summary>
+    public async Task<string?> SendLate(long start, string? title, string? text, CancellationToken ct)
+    {
+        if (!CanSendLate()) return "Turn on \"Tell the organizer I'm running late\" in Settings › General › Microsoft To Do and sign in again";
+        if (title is null || !_organizers.TryGetValue(LateKey(start, title), out var to)) return "That meeting has no organizer to tell";
+        var body = MsTodoService.Clean(text) ?? "";
+        if (body.Length is 0 or > 500) return "The message is empty or too long";
+        try
+        {
+            await todo.GraphPost(MsTodoService.GraphRoot + "v1.0/me/sendMail", new JsonObject
+            {
+                ["message"] = new JsonObject
+                {
+                    ["subject"] = (body.Length > 60 ? body[..60] + "…" : body) + " · " + title,
+                    ["body"] = new JsonObject { ["contentType"] = "Text", ["content"] = body },
+                    ["toRecipients"] = new JsonArray(new JsonObject { ["emailAddress"] = new JsonObject { ["address"] = to.Address, ["name"] = to.Name } }),
+                },
+                ["saveToSentItems"] = true,
+            }, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (Exception ex) { log.LogInformation("microsoft365: late mail not sent: {Msg}", MsTodoService.UserError(ex)); return MsTodoService.UserError(ex); }
+        return null;
     }
 
     /// <summary>One calendarView item (times in UTC, as asked with Prefer: outlook.timezone) as a calendar event; null when cancelled or unreadable.</summary>

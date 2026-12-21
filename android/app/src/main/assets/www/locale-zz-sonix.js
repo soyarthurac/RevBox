@@ -24,7 +24,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
   "fr": {
     "strings": {
       "s.devBatteries.sonix": "Lire les batteries des claviers AULA et AJAZZ",
-      "s.devBatteries.sonixHint": "Affiche les claviers sans fil AULA et AJAZZ dans le widget « Batteries pour appareils » (désactivé par défaut). RevBox demande alors le niveau de batterie à leur récepteur 2,4 GHz. Rien n’est modifié sur le clavier, et il ne répond que lorsqu’il est en mode 2,4 GHz."
+      "s.devBatteries.sonixHint": "Affiche les claviers sans fil AULA et AJAZZ dans le widget « Batteries des appareils » (désactivé par défaut). RevBox demande alors le niveau de batterie à leur récepteur 2,4 GHz. Rien n’est modifié sur le clavier, et il ne répond que lorsqu’il est en mode 2,4 GHz."
     }
   },
   "es": {

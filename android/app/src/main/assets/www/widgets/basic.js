@@ -1,4 +1,4 @@
-import { $, API, D, LEVEL_COLOR, alarmWake, isWorkBuddyApproval, approvals, lightOf, phoneMediaArt, phoneMediaControl, phoneMediaPlayers, phoneMediaPlayerIcon, selectPhoneMediaPlayer, openPhoneMediaPlayer, setPhoneMediaPlayerOrder, phoneAudio, phoneMute, phoneVolume, resolveMedia, setMediaChoice, LOCALE, mediaHtml, METRICS, metricOf, PANEL_HEADERS, PREVIEW, Q_STYLE, S_ORDER, scrollBehavior, agentClock, ago, api, bridge, averageColor, buildLayout, buzz, cfg, chime, cfgVersion, chart, whiteChartDash, color, cssVar, currentProcessesSort, emit, fillIcon, fmtClock, clockPeriod, fmtDur, fmtHM, fmtMem, fmtReset, fmtTime, fmtValue, gotoProcesses, gpuMem, gpusOf, h, en, haptic, hasProcessesPage, hist, hour12, icon, keyButton, setKeyFace, labelled, levelOf, mediaPosMs, metricText, online, openSheet, paceInfo, pad, prRow, pushView, quotaProviders, quotaWanted, r1, swapGb, registerProcessesSorter, renderStatus, ringSvg, setArtColor, releaseArt, configMark, configReadSince, localWriteStored, setMediaState, setVolDragging, shortDur, shortGpu, cpuModel, cpuSensors, degText, gpuFan, gpuPower, store, t, tick, toast, volDragging, wxBlock, wxDeg, wxIcon, emo, rich, tp, tpv, quotaText, providersFor, pages, curPage, mainCount, gotoPageRef, tapPlayPause, endPlayHold, seekMedia, notePic } from '../main.js';
+import { $, API, D, LEVEL_COLOR, alarmWake, isWorkBuddyApproval, approvals, lightOf, phoneMediaArt, phoneMediaControl, phoneMediaPlayers, phoneMediaPlayerIcon, selectPhoneMediaPlayer, openPhoneMediaPlayer, setPhoneMediaPlayerOrder, phoneAudio, phoneMute, phoneVolume, resolveMedia, setMediaChoice, LOCALE, mediaHtml, METRICS, metricOf, PANEL_HEADERS, PREVIEW, Q_STYLE, S_ORDER, scrollBehavior, agentClock, ago, api, bridge, averageColor, buildLayout, buzz, cfg, chime, cfgVersion, chart, whiteChartDash, color, cssVar, currentProcessesSort, emit, fillIcon, fmtClock, clockPeriod, fmtDur, fmtHM, fmtMem, fmtReset, fmtTime, fmtValue, gotoProcesses, gpuMem, gpusOf, h, en, haptic, hasProcessesPage, hist, hour12, icon, keyButton, setKeyFace, labelled, levelOf, mediaPosMs, metricText, online, openSheet, paceInfo, pad, prRow, pushView, quotaProviders, quotaWanted, r1, swapGb, registerProcessesSorter, renderStatus, ringSvg, setArtColor, releaseArt, configMark, configReadSince, localWriteStored, setMediaState, setVolDragging, shortDur, shortGpu, cpuModel, cpuSensors, degText, gpuFan, gpuPower, store, t, tick, toast, toolTitle, volDragging, wxBlock, wxDeg, wxIcon, emo, rich, tp, tpv, quotaText, providersFor, pages, curPage, mainCount, gotoPageRef, tapPlayPause, endPlayHold, seekMedia, notePic } from '../main.js';
 import { W } from '../registry.js';
 import { weekStartDay } from './time.js';
 import { invalidateDeckState, deckState, listenToggleButton, isSilencingSpeakers } from './controls.js';
@@ -1073,7 +1073,7 @@ const COPILOT_ERRORS = new Set([
 
 // The card of one provider, shared by the quotas and CodexBar widgets in both layouts: the layout only changes how the
 // cards are placed, not what a card looks like.
-function quotaCard(p, { flex, sessionDetails }) {
+function quotaCard(p, { flex, sessionDetails, showRemaining = false }) {
   const limits = Array.isArray(p.limits) ? p.limits : [];
   const st = Q_STYLE[String(p.id || '').split('@')[0]] || { color: '#94a3b8', logo: '●' };
   const card = h('div', 'q-card' + (limits.length >= 4 ? ' q-card-compact' : ''));
@@ -1086,12 +1086,15 @@ function quotaCard(p, { flex, sessionDetails }) {
   rings.style.setProperty('--n', String(Math.max(1, limits.length)));
   for (const l of limits) {
     const pace = paceInfo(l);
+    const remPct = Math.max(0, Math.min(100, 100 - l.percent));
+    const shownPct = showRemaining ? remPct : l.percent;
+    const pacePos = pace?.elapsed != null ? (showRemaining ? 1 - pace.elapsed : pace.elapsed) : undefined;
     const dial = h('div', 'q-dial');
     if (l.percent >= 95 || l.severity === 'critical') dial.style.setProperty('--qc', 'var(--err)');
     else if (l.percent >= 80 || l.severity === 'warning') dial.style.setProperty('--qc', 'var(--warn)');
-    dial.innerHTML = ringSvg(l.percent, pace?.elapsed); // numbers only
-    dial.appendChild(h('div', 'q-pct', String(Math.round(l.percent)), h('small', null, '%')));
-    rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-meta', h('div', 'q-label', quotaText(l.label)), p.id === 'codex' ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt, p.id === 'copilot' && p.source === 'local') || quotaText(l.resetDescription) || ''),
+    dial.innerHTML = ringSvg(shownPct, pacePos); // numbers only
+    dial.appendChild(h('div', 'q-pct', String(Math.round(shownPct)), h('small', null, '%')));
+    rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-meta', h('div', 'q-label', quotaText(l.label)), p.id === 'codex' || showRemaining ? h('div', 'q-left', tpv('{n}% left', { n: Math.round(remPct) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt, p.id === 'copilot' && p.source === 'local') || quotaText(l.resetDescription) || ''),
       pace ? h('div', 'q-pace ' + pace.cls, pace.text) : null)));
   }
   if (!limits.length) rings.appendChild(h('div', 'q-reset', tp('No data')));
@@ -1152,6 +1155,7 @@ W.quotas = {
 
     // on unless the widget turns it off: older layouts have no such option
     const isSessionDetailsEnabled = () => o.sessionDetails !== false;
+    const isShowRemaining = () => o.showRemaining === true;
 
     const getItems = () => {
       const want = getProviders();
@@ -1230,7 +1234,7 @@ W.quotas = {
         // the list never rotates and never pages: every card is in it, in the providers' order
         for (const p of list) {
           if (p.isOverview) grid.appendChild(renderOverviewCard(p.overview, '0 0 auto'));
-          else grid.appendChild(quotaCard(p, { sessionDetails: isSessionDetailsEnabled() }));
+          else grid.appendChild(quotaCard(p, { sessionDetails: isSessionDetailsEnabled(), showRemaining: isShowRemaining() }));
         }
         return;
       }
@@ -1252,7 +1256,7 @@ W.quotas = {
           grid.appendChild(renderOverviewCard(p.overview, needsPaging && ps === 2 ? '1 1 0' : '1.5'));
           continue;
         }
-        grid.appendChild(quotaCard(p, { flex: needsPaging && ps === 2 ? '1 1 0' : String(Math.max(1, (p.limits || []).length) + 0.3), sessionDetails: isSessionDetailsEnabled() }));
+        grid.appendChild(quotaCard(p, { flex: needsPaging && ps === 2 ? '1 1 0' : String(Math.max(1, (p.limits || []).length) + 0.3), sessionDetails: isSessionDetailsEnabled(), showRemaining: isShowRemaining() }));
       }
 
       if (needsPaging) {
@@ -1529,7 +1533,6 @@ W.sessions = {
     const statusText = (s) => s.status === 'busy' ? t('sess.working') : s.status === 'waiting' ? t('sess.waiting') : s.status === 'shell' ? t('sess.shell') : s.status === 'completed' ? t('sess.completed') : s.status === 'failed' ? t('sess.failed') : s.status === 'stopped' ? t('sess.stopped') : s.status === 'unknown' ? tp('unknown') : s.outcome === 'completed' ? t('sess.completed') : s.outcome === 'failed' ? t('sess.failed') : s.outcome === 'aborted' ? t('sess.aborted') : t('sess.idle');
     // The tool each session comes from: one glyph in the list, a glyph and a name in the details panel.
     const toolIcon = (tool) => tool === 'copilot' ? '✦' : tool === 'claude' ? '✳' : tool === 'codex' ? '◎' : tool === 'cursor' ? '◆' : tool === 'opencode' ? '◈' : tool === 'antigravity' ? Q_STYLE.antigravity.logo : tool === 'grok' ? Q_STYLE.grok.logo : tool === 'workbuddy' ? '❖' : tool === 'pi' ? 'π' : tool === 'gentle-shell' ? '❯' : tool === 'vibe' ? '◇' : tool === 'zcode' ? '⬡' : tool === 'minimax-code' ? '✻' : tool === 'commandcode' ? '⌘' : tool === 'hermes' ? '☿' : tool === 'cline' ? '⌬' : tool === 'kiro' ? Q_STYLE.kiro.logo : '◎';
-    const toolTitle = (tool) => tool === 'copilot' ? 'GitHub Copilot' : tool === 'claude' ? 'Claude Code' : tool === 'codex' ? 'Codex' : tool === 'cursor' ? 'Cursor' : tool === 'opencode' ? 'OpenCode' : tool === 'antigravity' ? 'Antigravity' : tool === 'grok' ? 'Grok' : tool === 'workbuddy' ? 'WorkBuddy' : tool === 'pi' ? 'Pi' : tool === 'gentle-shell' ? 'Gentle Shell' : tool === 'vibe' ? 'Mistral Vibe' : tool === 'zcode' ? 'zcode' : tool === 'minimax-code' ? 'MiniMax Code' : tool === 'commandcode' ? 'Command Code' : tool === 'hermes' ? 'Hermes' : tool === 'cline' ? 'Cline' : tool === 'kiro' ? 'Kiro' : 'Codex';
     const ageText = (since) => Date.now() - since < 60_000 ? 'just now' : shortDur(Date.now() - since) + ' ago';
     // A session's title is the main label and the project folder goes under it: Claude Code sends it only while
     // Settings › Claude Code › "Show session titles on the phone" is on, OpenCode only while "Show OpenCode session
@@ -1549,8 +1552,14 @@ W.sessions = {
       const refreshLabels = () => { for (const [el, st] of labels) el.textContent = stepAge(st); };
       const toolName = (n) => n.startsWith('mcp__') ? n.slice(5).replace(/__/g, ' › ') : n;
       const clip = (text, n) => text.length > n ? text.slice(0, n) + '…' : text;
+      const assistantLabel = () => s.tool === 'kiro' ? 'Kiro' : s.tool === 'opencode' ? 'OpenCode' : 'Claude';
+      const offNote = () => s.tool === 'kiro'
+        ? tp('The conversation is off. Turn it on in Settings › General › Kiro sessions › Show the conversation on the phone.')
+        : s.tool === 'opencode'
+          ? tp('The conversation is off. Turn it on in Settings › General › OpenCode › Show the conversation on the phone.')
+          : tp('The conversation is off. Turn it on in Settings › Claude Code › Show the conversation on the phone.');
       const message = (m, full) => h('div', 'conv-msg ' + m.role,
-        h('span', 'conv-who', m.role === 'user' ? tp('You') : s.tool === 'kiro' ? 'Kiro' : 'Claude'),
+        h('span', 'conv-who', m.role === 'user' ? tp('You') : assistantLabel()),
         h('div', full ? 'conv-text' : 'conv-text clamp', full ? m.text : clip(m.text, 500)));
       const render = () => {
         const prevList = box.querySelector('.conv-list');
@@ -1559,9 +1568,11 @@ W.sessions = {
         const top = prevList && !atEnd ? prevList.scrollTop : null;
         labels = [];
         if (!data.enabled) {
-          box.replaceChildren(h('p', 'session-note', s.tool === 'kiro'
-            ? tp('The conversation is off. Turn it on in Settings › General › Kiro sessions › Show the conversation on the phone.')
-            : tp('The conversation is off. Turn it on in Settings › Claude Code › Show the conversation on the phone.')));
+          box.replaceChildren(h('p', 'session-note', offNote()));
+          return;
+        }
+        if (data.unavailable) {
+          box.replaceChildren(h('p', 'session-note', tp('Could not read the conversation.')));
           return;
         }
         const messages = data.messages || [], steps = data.steps || [];
@@ -1781,7 +1792,7 @@ W.sessions = {
         panel.append(list);
       }
       if (s.tool === 'kiro' && s.credits != null) panel.append(h('p', 'session-note', tp('Credits are for this session; the plan\'s usage is on the AI quotas widget.')));
-      if (s.tool === 'claude' || s.tool === 'kiro') stopConversation = conversationSection(panel, s);
+      if (s.tool === 'claude' || s.tool === 'kiro' || s.tool === 'opencode') stopConversation = conversationSection(panel, s);
       backdrop.append(panel);
       document.body.append(backdrop);
       close.focus();
@@ -2351,31 +2362,47 @@ function applyCycles(root) {
   });
 }
 
-// "Endless loop" on a sliding Shortcut grid: three copies of the keys side by side, the view kept on the middle one.
-// When a swipe settles on the first or the last copy, the row jumps by one copy's width to the same keys in the
-// middle one, so the first key always follows the last (and the other way round) and the jump is never seen.
-function endlessRow(grid, keys, n) {
+// "Endless loop" on a sliding Shortcut grid: copies of the keys side by side, the view kept on the middle one. There
+// are enough copies for several screen widths on either side, so even a hard fling glides on instead of hitting the
+// end of the row (that stop was the "cut" seen when coming round to the first key). Once the row has settled, it
+// jumps by whole copies back to the same keys in the middle copy. Snapping is paused for that jump, so the row does not
+// re-snap with an animation, and the keys under the finger stay exactly where they were: the jump is never seen.
+const loopCopies = (n, cols) => {
+  const side = Math.max(1, Math.min(12, Math.ceil((6 * cols) / Math.max(1, n))));
+  return Math.min(side, Math.max(1, Math.floor(240 / Math.max(1, n) / 2)));
+};
+function endlessRow(grid, keys, n, cols) {
   grid.classList.add('deck-loop');
-  grid.prepend(...keys());
-  grid.append(...keys());
+  const side = loopCopies(n, cols);
+  for (let c = 0; c < side; c++) { grid.prepend(...keys()); grid.append(...keys()); }
   const span = () => {
     const k = grid.children;
     return k[n] && k[0] ? k[n].offsetLeft - k[0].offsetLeft : 0;
   };
-  let timer = 0;
+  let timer = 0, fingers = 0;
+  const shiftBy = (dx) => {
+    if (!dx) return;
+    grid.style.scrollSnapType = 'none';
+    grid.scrollLeft += dx;
+    requestAnimationFrame(() => requestAnimationFrame(() => { grid.style.scrollSnapType = ''; }));
+  };
   const recentre = () => {
     const w = span();
-    if (!w) return;
-    const x = grid.scrollLeft;
-    if (x < w * 0.5) grid.scrollLeft = x + w;
-    else if (x >= w * 1.5) grid.scrollLeft = x - w;
+    if (!w || fingers > 0) return;
+    const m = Math.round(grid.scrollLeft / w) - side;   // whole copies away from the middle one
+    if (m) shiftBy(-m * w);
   };
-  grid.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(recentre, 120); }, { passive: true });
+  const later = () => { clearTimeout(timer); timer = setTimeout(recentre, 160); };
+  grid.addEventListener('scroll', later, { passive: true });
   if ('onscrollend' in grid) grid.addEventListener('scrollend', () => { clearTimeout(timer); recentre(); });
+  grid.addEventListener('touchstart', (e) => { fingers = e.touches.length; clearTimeout(timer); }, { passive: true });
+  const up = (e) => { fingers = e.touches ? e.touches.length : 0; later(); };
+  grid.addEventListener('touchend', up, { passive: true });
+  grid.addEventListener('touchcancel', up, { passive: true });
   // start on the middle copy once the row has its size (and again if the widget is resized)
-  const start = () => { const w = span(); if (w && grid.scrollLeft < w * 0.5) grid.scrollLeft = w; };
+  const start = () => { const w = span(); if (w) { grid.style.scrollSnapType = 'none'; grid.scrollLeft = side * w; requestAnimationFrame(() => { grid.style.scrollSnapType = ''; }); } };
   requestAnimationFrame(start);
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const w = span(); if (w) grid.scrollLeft = w + (grid.scrollLeft % w); }).observe(grid);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const w = span(); if (w) shiftBy(side * w + (((grid.scrollLeft % w) + w) % w) - grid.scrollLeft); }).observe(grid);
 }
 
 W.shortcuts = {
@@ -2395,7 +2422,7 @@ W.shortcuts = {
       // one row of keys "columns" wide that slides sideways (a dock): the rest wait to the right, a swipe brings them in
       grid.classList.add('deck-scroll');
       grid.style.setProperty('--deck-cols', String(cols));
-      if (o.loop === true) endlessRow(grid, keys, list.length);
+      if (o.loop === true) endlessRow(grid, keys, list.length, cols);
     } else {
       grid.style.gridTemplateColumns = `repeat(${Math.min(cols, list.length)}, 1fr)`;
       grid.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;
@@ -2717,6 +2744,16 @@ W.pomodoro = {
       if (st.count && !custom.bad) count.append(h('span', 'sr-only', ' ' + t('w.a.sessionsToday', { n: st.count })));
       play.replaceChildren(icon(st.endsAt ? 'pause' : 'play'));
       labelled(play, t(st.endsAt ? 'w.a.pause' : 'w.a.start'));
+      syncDnd(!!st.endsAt && kind === 'focus');
+    };
+    // "Teams: Do not disturb while focusing": tells the computer when a running focus step starts and stops
+    let dndOn = null;
+    const syncDnd = (on) => {
+      if (o.teamsDnd !== true || PREVIEW || on === dndOn) return;
+      const first = dndOn === null;
+      dndOn = on;
+      if (first && !on) return;
+      fetch(`${API}/api/focus?on=${on}`, { method: 'POST', headers: PANEL_HEADERS }).catch(() => {});
     };
     play.addEventListener('click', () => {
       haptic();
@@ -3356,7 +3393,34 @@ W.inbox = {
           } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
         });
       }
-      const e = h('div', 'ib-i', h('div', 'ib-h', h('b', null, ...(pic ? [pic] : []), n.title || n.text), h('span', null, ago(n.at)), open || ''), body);
+      // quick reply: the saved phrases (widget option); a phrase opens the app on the computer and types it there
+      const phrases = (Array.isArray(ctx.o.replies) ? ctx.o.replies : String(ctx.o.replies || '').split('\n')).map((x) => String(x).trim()).filter(Boolean).slice(0, 8);
+      const replyBtn = open && phrases.length ? h('button', 'ib-open', '💬') : null;
+      let chips = null;
+      if (replyBtn) {
+        replyBtn.type = 'button';
+        replyBtn.title = tp('Quick reply');
+        replyBtn.setAttribute('aria-label', tp('Quick reply'));
+        replyBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        chips = h('div', 'ib-replies', ...phrases.map((phrase) => {
+          const c = h('button', 'ib-chip', phrase);
+          c.type = 'button';
+          c.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+          c.addEventListener('click', async (ev) => {
+            ev.stopPropagation(); haptic();
+            try {
+              const q = `key=${encodeURIComponent(n.openKey)}&text=${encodeURIComponent(phrase)}${ctx.o.replyEnter === true ? '&enter=true' : ''}`;
+              const r = await fetch(`${API}/computer-notifications/reply?${q}`, { method: 'POST', cache: 'no-store', headers: PANEL_HEADERS });
+              const j = await r.json().catch(() => ({}));
+              if (r.ok) { toast(tp('Reply typed on the computer'), 'ok'); chips.hidden = true; } else toast(j.error || t('w.notify.openFailed'), 'err');
+            } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
+          });
+          return c;
+        }));
+        chips.hidden = true;
+        replyBtn.addEventListener('click', (ev) => { ev.stopPropagation(); haptic(); chips.hidden = !chips.hidden; });
+      }
+      const e = h('div', 'ib-i', h('div', 'ib-h', h('b', null, ...(pic ? [pic] : []), n.title || n.text), h('span', null, ago(n.at)), replyBtn || '', open || ''), body, chips || '');
       e.style.setProperty('--lc', shade(n));
       if (!body) e.classList.add('ib-only');
       if (PREVIEW) return e; // the settings preview is not interactive
@@ -3459,6 +3523,16 @@ W.inbox = {
     let shown = '';
     return {
       update(kind) {
+        // "Delete after": notifications older than the chosen time leave the list on their own (0 = keep them)
+        const keepMin = Math.max(0, Number(ctx.o?.autoClearMin) || 0);
+        if (keepMin && !PREVIEW && D.notes.length) {
+          const cutoff = Date.now() - keepMin * 60000;
+          if (D.notes.some((n) => (n.at || 0) < cutoff)) {
+            D.notes = D.notes.filter((n) => (n.at || 0) >= cutoff);
+            store.set('notes', D.notes.filter((x) => !x.transient));
+            emit('notes');
+          }
+        }
         const key = D.notes.length + ':' + (D.notes[0]?.at || 0) + ':' + Math.floor(Date.now() / 60000);
         if (key === shown && kind === 'tick') return;
         shown = key;

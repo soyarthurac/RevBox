@@ -332,6 +332,13 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
         return host
     }
 
+    /** The Computers widget's status dots: true when a paired computer answers with its own certificate at one of its known addresses. */
+    fun reachable(id: String): Boolean {
+        val pc = pcs.firstOrNull { it.id == id } ?: return false
+        val f = try { pinnedFactory(pc.id) } catch (_: Exception) { return false }
+        return addresses(pc).take(4).any { host -> answersAs(host, pc.port, f, null) }
+    }
+
     private fun probe(pc: Pc, links: List<LanLink>): String? {
         val own = links.mapNotNull { it.address.hostAddress }.toSet()
         val candidates = links.flatMap { link ->

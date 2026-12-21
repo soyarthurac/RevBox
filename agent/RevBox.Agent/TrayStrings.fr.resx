@@ -90,4 +90,7 @@
   <data name="fileOffered" xml:space="preserve">
     <value>Envoyé au téléphone : {0} fichier(s). Il les enregistre dans Téléchargements › RevBox.</value>
   </data>
+  <data name="deskPanel" xml:space="preserve">
+    <value>Panneau sur cet ordinateur</value>
+  </data>
 </root>

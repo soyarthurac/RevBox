@@ -218,6 +218,7 @@ AddMonitor<BambuMonitor>(builder.Services);
 builder.Services.AddSingleton<BambuCamera>();
 AddMonitor<OctoPrintMonitor>(builder.Services);
 AddMonitor<TrueNasMonitor>(builder.Services);
+AddMonitor<UnraidMonitor>(builder.Services);
 AddMonitor<WebsiteMonitor>(builder.Services);
 AddMonitor<TrelloMonitor>(builder.Services);
 AddMonitor<MsTodoService>(builder.Services);
@@ -226,6 +227,12 @@ AddMonitor<PcAlerts>(builder.Services);
 AddMonitor<GiteaMonitor>(builder.Services);
 AddMonitor<MailMonitor>(builder.Services);
 AddMonitor<ComputerTime>(builder.Services);
+AddMonitor<BreakReminders>(builder.Services);
+AddMonitor<PhoneAwayLock>(builder.Services);
+AddMonitor<ConfigBackups>(builder.Services);
+AddMonitor<SensorHistory>(builder.Services);
+builder.Services.AddSingleton<KeyUsage>();
+builder.Services.AddSingleton<TimeTracking>();
 builder.Services.AddSingleton<SteamLibrary>();
 // covers from the Steam store for the games found outside Steam: asked only while a widget's option is on (checked per request)
 builder.Services.AddSingleton(sp => new GameCovers(sp.GetRequiredService<ILogger<GameCovers>>(),
@@ -252,6 +259,7 @@ builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHosted
 builder.Services.AddHostedService(sp => sp.GetRequiredService<HostFailure>());
 
 var app = builder.Build();
+StateParts.Log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("RevBox.Agent.StateParts");
 
 // The first start of a version with trusted USB phones keeps the phones the agent already used, and, for a moment, those
 // on the cable now (see UsbTrust.Migrate); before any adb round can run
@@ -307,6 +315,69 @@ if (portProblem is "in-use" or "reserved")
     MacroFlow.Presence = () => m365Now.PresenceView().Presence?.Availability;
     Shortcuts.TeamsStatus = status => m365Now.SetPresence(status, CancellationToken.None, fromShortcut: true).GetAwaiter().GetResult();
 }
+
+{
+    // 1.0.2: the keys "For you" learns from, the screenshot key's offer to the phone
+    var keyUsage = app.Services.GetRequiredService<KeyUsage>();
+    Shortcuts.Used = id => { try { keyUsage.Used(id); } catch (Exception) { } };
+    var filesNow = app.Services.GetRequiredService<FileTransfer>();
+    ScreenCapture.OfferToPhone = path => filesNow.Offer([path]).Error;
+}
+
+// the Pomodoro's focus switch: Teams Do not disturb while a focus step runs, given back to Teams when it ends
+app.MapPost("/api/focus", async (bool? on, Microsoft365 m365, CancellationToken ct) =>
+{
+    var error = await m365.SetPresence(on == true ? "DoNotDisturb" : "reset", ct, fromShortcut: true);
+    return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
+});
+
+// the Sensor chart widget: one reading over the last minutes (up to a day)
+app.MapGet("/api/history", (string? sensor, int? minutes, SensorHistory history) =>
+    history.Range(sensor, minutes ?? 60) is { } range ? Results.Json(range) : Results.NotFound());
+
+// the Scanner widget: the pages the phone took, as one PDF in the Files folder (body: JSON { pages: [base64 JPEG] })
+app.MapPost("/api/scan", async (HttpRequest req, FileTransfer files, CancellationToken ct) =>
+{
+    if (req.HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit)
+        limit.MaxRequestBodySize = ScanToPdf.MaxBytes * 4 / 3 + 4096;
+    ScanBody? body;
+    try { body = await req.ReadFromJsonAsync<ScanBody>(ct); } catch (System.Text.Json.JsonException) { body = null; }
+    if (body?.Pages is not { Count: > 0 } pages) return Results.BadRequest(new { error = "No pages" });
+    List<byte[]> jpegs = [];
+    foreach (var p in pages)
+    {
+        try { jpegs.Add(Convert.FromBase64String(p)); } catch (FormatException) { return Results.BadRequest(new { error = "A page is not a picture" }); }
+    }
+    var (path, error) = ScanToPdf.Save(files.Folder(), jpegs, DateTime.Now);
+    return error is null ? Results.Json(new { saved = Path.GetFileName(path) }) : Results.BadRequest(new { error });
+});
+
+// "For you": the keys most likely wanted now (the hour and the app in front)
+app.MapGet("/api/foryou", (int? count, ConfigStore cfg, KeyUsage usage) =>
+    Results.Json(new { ids = usage.Suggest(cfg.Get().Shortcuts.Select(s => s.Id), Math.Clamp(count ?? 8, 1, 24)) }));
+
+// the project timer widget and its CSV for Excel
+app.MapGet("/api/timetrack", (TimeTracking tt) => Results.Json(tt.View()));
+app.MapPost("/api/timetrack/toggle", (string? project, TimeTracking tt) => Results.Json(tt.Toggle(project)));
+app.MapGet("/api/timetrack.csv", (TimeTracking tt) =>
+    Results.File(System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(tt.Csv())).ToArray(), "text/csv", $"RevBox-hours-{DateTime.Now:yyyy-MM-dd}.csv"));
+
+// voice commands: "meeting mode" said to the phone runs the key with that name
+// Meeting copilot widget: the transcript the phone wrote down → Claude's notes (the user's own key); a task → Microsoft To Do
+app.MapPost("/api/copilot/summary", async (CopilotBody body, ConfigStore cfg) =>
+{
+    try { return Results.Json(await Task.Run(() => AiAssist.Meeting(cfg.Get().Ai.ApiKey, body.Text))); }
+    catch (InvalidOperationException e) { return Results.Json(new { error = e.Message }, statusCode: 400); }
+    catch (Exception) { return Results.Json(new { error = "Claude could not be reached. Check the API key and the internet connection." }, statusCode: 502); }
+});
+app.MapPost("/api/copilot/todo", async (string? title, MsTodoService todo, CancellationToken ct) =>
+    await todo.Add(todo.DefaultListId(), title, ct) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true }));
+app.MapPost("/api/voice-command", (VoiceCommandBody body, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
+{
+    var config = cfg.Get();
+    if (VoiceCommands.Match(body.Text, config.Shortcuts) is not { } sc) return Results.NotFound(new { error = "No key has that name" });
+    return Shortcuts.Run(config, sc.Id, log, push, audio) is { } error ? Results.Json(new { error = HintOrGeneric(error) }, statusCode: 500) : Results.Json(new { ran = sc.Label });
+});
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
 Shortcuts.OnLocked = cfgNow =>
@@ -1014,30 +1085,39 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true, string? 
 {
     var upd = sp.GetRequiredService<UpdateService>();
     var push = sp.GetRequiredService<PushStore>();
+    // Take one snapshot per frame and keep each potentially blocking read guarded (#2139).
+    var cfgStore = sp.GetRequiredService<ConfigStore>();
+    var cfgNow = StateParts.Read("config", () => cfgStore.Get());
+    var deck = sp.GetRequiredService<ControlDeck>();
+    var mediaNow = StateParts.Read("media", () => deck.EffectiveMedia(sp.GetRequiredService<MediaMonitor>().Peek()));
+    var audioControl = sp.GetRequiredService<AudioControl>();
+    var audioNow = StateParts.Read("audio", () => audioControl.Snapshot());
     return new
     {
-        update = upd.Status(includeAndroid) is { } u && (u.AppUpdate || u.AgentUpdate) ? new { latest = u.Latest, app = u.AppUpdate, agent = u.AgentUpdate, wifiApk = includeAndroid && upd.WifiApk } : null,
+        // the parts that call into Windows, a sound server or another lock go through StateParts: one that never returns is
+        // left out of later frames instead of stopping every stream (#2139)
+        update = StateParts.Read("update", () => upd.Status(includeAndroid) is { } u && (u.AppUpdate || u.AgentUpdate) ? new { latest = u.Latest, app = u.AppUpdate, agent = u.AgentUpdate, wifiApk = includeAndroid && upd.WifiApk } : null),
         ts = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         host = Environment.MachineName,
         os = AppPaths.Os, // the Trackpad's gesture vibration is only for the computers that act on a gesture (macOS)
-        cfgVersion = sp.GetRequiredService<ConfigStore>().CachedVersion.ToString(), // from the stat cache: no stat per frame (#1620)
+        cfgVersion = cfgStore.CachedVersion.ToString(), // from the stat cache: no stat per frame (#1620)
         pushVersion = push.Version,
         evSeq = push.Seq,
         events = ev is { } since ? push.Since(since).Where(e => e.Reaches(device)).ToList() : [],
         pc = sp.GetRequiredService<SystemMonitor>().Read(), // a panel reads it: GPU data is wanted (#1474)
         // the last reading only: a widget that shows the media asks for fresh ones through GET /api/media (#523)
-        media = sp.GetRequiredService<ControlDeck>().EffectiveMedia(sp.GetRequiredService<MediaMonitor>().Peek()),
-        audio = sp.GetRequiredService<AudioControl>().Snapshot(),
-        // the playing app's own volume for Now Playing (null: no mixer session of its own, the row shows `audio`)
-        mediaAudio = sp.GetRequiredService<ControlDeck>().MediaAppAudio(sp.GetRequiredService<ControlDeck>().EffectiveMedia(sp.GetRequiredService<MediaMonitor>().Peek())),
+        media = mediaNow,
+        audio = audioNow,
+        // the playing app's own volume for Now Playing (null: no mixer session of its own, the row shows 'audio')
+        mediaAudio = StateParts.Read("mediaAudio", () => deck.MediaAppAudio(mediaNow)),
         ping = sp.GetRequiredService<PingMonitor>().Snapshot(),
         rules = sp.GetRequiredService<RuleEngine>().Active(),
         rulesPaused = sp.GetRequiredService<RuleEngine>().PausedUntil(),
         privacy = sp.GetRequiredService<PrivacyMonitor>().Snapshot(),
         obs = sp.GetRequiredService<ObsMonitor>().Snapshot() is { Connected: true } o ? new { o.Streaming, o.Recording, o.RecordPaused } : null,
-        toggles = Shortcuts.States(sp.GetRequiredService<ConfigStore>().Get(), push, sp.GetRequiredService<AudioControl>()),
-        cycles = Shortcuts.CycleStates(sp.GetRequiredService<ConfigStore>().Get()),
-        phoneMic = sp.GetRequiredService<PhoneMic>().PhoneState(phoneMicCaptured),
+        toggles = StateParts.Read("toggles", () => cfgNow is null ? null : Shortcuts.States(cfgNow, push, audioControl, () => audioNow)),
+        cycles = StateParts.Read("cycles", () => cfgNow is null ? null : Shortcuts.CycleStates(cfgNow)),
+        phoneMic = StateParts.Read("phoneMic", () => sp.GetRequiredService<PhoneMic>().PhoneState(phoneMicCaptured)),
         // Windows "follow the computer lock": while the session is locked, a panel with Standby on lets go of its screen hold
         sessionLocked = WindowsSessionState.Locked,
     };
@@ -1221,13 +1301,14 @@ app.MapGet("/api/octoprint", (OctoPrintMonitor octo, ConfigStore cfg) =>
 });
 app.MapPost("/api/octoprint/test", async (OctoPrintPrinter body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await OctoPrintMonitor.TestTypedAsync(body, cfg.Get().OctoPrint, ct)));
-// TrueNAS servers: each server's name, the connection's state and what it last read (the system, the pools, the live
-// figures), for the TrueNAS widget (never the address, the user, the key or the system serial). The test, which reads the
-// server's certificate to pin it and then logs in with the key, stays local.
-app.MapGet("/api/truenas", (TrueNasMonitor truenas, ConfigStore cfg) =>
+// NAS servers: each server's name and type, the connection's state and what it last read (a TrueNAS server's system,
+// pools and live figures; an Unraid server's array, pools, disks, notifications and containers), for the NAS widget (never
+// the address, the user, the key or a serial number). The test, which reads the server's certificate to pin it and then
+// sends the key, stays local.
+app.MapGet("/api/truenas", (TrueNasMonitor truenas, UnraidMonitor unraid, ConfigStore cfg) =>
 {
     var n = cfg.Get().TrueNas; // one read: the switch and the servers come from the same save
-    return Results.Json(new { enabled = n.Enabled, servers = truenas.Snapshot(n), at = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() });
+    return Results.Json(new { enabled = n.Enabled, servers = TrueNasMonitor.Snapshot(n, truenas, unraid), at = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() });
 });
 app.MapPost("/api/truenas/test", async (TrueNasServer body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await TrueNasMonitor.TestTypedAsync(body, cfg.Get().TrueNas, ct)));
@@ -1281,6 +1362,24 @@ app.MapPost("/api/settings/macro/stop", () =>
 #endif
 });
 // the computer's Wi-Fi network now, for the hint under a Wi-Fi rule (settings page only)
+// Settings › General › Backups: the daily copies of the settings, and going back to one
+app.MapGet("/api/settings/backups", (ConfigBackups backups) => Results.Json(new { days = backups.List() }));
+app.MapPost("/api/settings/backups/restore", (string? day, ConfigBackups backups) =>
+    backups.Restore(day) is { } error ? Results.Json(new { error }, statusCode: 400) : Results.Json(new { ok = true }));
+// Settings › General › AI › Create with AI: a page or a key drafted by Claude with the user's own key
+app.MapPost("/api/settings/ai/build", async (HttpRequest req, ConfigStore cfg, ILogger<Program> log, CancellationToken ct) =>
+{
+    AiBuildBody? body;
+    try { body = await req.ReadFromJsonAsync<AiBuildBody>(ct); } catch (System.Text.Json.JsonException) { body = null; }
+    var config = cfg.Get();
+    try
+    {
+        var json = await Task.Run(() => AiBuilder.Build(config.Ai.ApiKey, body?.Text, body?.Kind, config.Shortcuts.Select(s => s.Id)), ct);
+        return Results.Text(json, "application/json");
+    }
+    catch (InvalidOperationException ex) { return Results.Json(new { error = ex.Message }, statusCode: 400); }
+    catch (Exception ex) { log.LogInformation("ai: {Kind}", ex.GetType().Name); return Results.Json(new { error = "Claude could not be reached. Check the API key and the connection." }, statusCode: 502); }
+});
 app.MapGet("/api/settings/wifi", async () =>
 {
     var name = WifiNetwork.Current();
@@ -1307,6 +1406,22 @@ app.MapPost("/api/computer-notifications/open", (string? key, IServiceProvider s
 #if WINDOWS
     return sp.GetRequiredService<WindowsNotifications>().Open(key) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true });
 #else
+    return Results.BadRequest(new { error = "Only on Windows" });
+#endif
+});
+// Notifications widget: a quick reply opens the notification's app, waits for it to come up, then types the saved phrase
+app.MapPost("/api/computer-notifications/reply", async (string? key, string? text, bool? enter, IServiceProvider sp) =>
+{
+#if WINDOWS
+    var phrase = (text ?? "").Trim();
+    if (phrase.Length is 0 or > 500) return Results.BadRequest(new { error = "Write the reply first" });
+    if (sp.GetRequiredService<WindowsNotifications>().Open(key) is { } error) return Results.BadRequest(new { error });
+    await Task.Delay(1500);
+    KeySender.TypeText(phrase);
+    if (enter == true) Shortcuts.PressKeysNow("enter");
+    return Results.Ok(new { ok = true });
+#else
+    await Task.CompletedTask;
     return Results.BadRequest(new { error = "Only on Windows" });
 #endif
 });
@@ -1365,7 +1480,7 @@ app.MapGet("/api/myday", (ConfigStore cfg, Microsoft365 m365, CalendarMonitor ca
     res.Headers.CacheControl = "no-store";
     return Results.Json(MyDay.View(cfg.Get(), m365, cal));
 });
-app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, string? list, string? title, string? status,
+app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, string? list, string? title, string? status, long? start, string? text,
     ConfigStore cfg, Microsoft365 m365, CalendarMonitor cal, MsTodoService todo, CancellationToken ct) =>
 {
     var c = cfg.Get();
@@ -1375,6 +1490,7 @@ app.MapPost("/api/myday/action", async (string? @do, string? id, string? link, s
         "mail" => m365.OpenMessage(id),
         "task" => await todo.Add(list, title, ct),
         "status" => await m365.SetPresence(status, ct),
+        "late" => await m365.SendLate(start ?? 0, title, text, ct),
         _ => "Unknown action",
     };
     return error is null ? Results.Json(new { ok = true }) : Results.Json(new { error }, statusCode: 400);
@@ -1732,7 +1848,7 @@ app.MapPost("/api/phone/battery", (HttpRequest request, int level, bool plugged,
     PhoneRegistry.SetViewport(request.Headers["X-RevBox-Device"].ToString(), viewWidth, viewHeight);
     return Results.Ok();
 });
-app.MapGet("/api/charge", (ChargeGuard guard) => Results.Json(guard.Status()));
+app.MapGet("/api/charge", async (ChargeGuard guard, AdbReverse adb, CancellationToken ct) => Results.Json(guard.Status(await adb.AndroidLimitsChargeAsync(ct))));
 app.MapPost("/api/charge/test", async (string action, ChargeGuard guard, ConfigStore cfg) =>
 {
     if (action is not ("on" or "off")) return Results.BadRequest(new { error = "unknown action" });
@@ -1761,10 +1877,12 @@ app.MapGet("/api/state", (long? ev, HttpContext ctx) =>
 // changes. The Android shell keeps one connection open instead of polling; the panel falls back to polling without it.
 // Open streams wake on the same second, so build one state frame per platform group on each tick.
 // Everything State() reads is a singleton, so the root provider will do.
-var stateFrames = new StateFrameCache(() => State(app.Services, null), new JsonSerializerOptions(JsonSerializerDefaults.Web));
-var iosStateFrames = new StateFrameCache(() => State(app.Services, null, includeAndroid: false), new JsonSerializerOptions(JsonSerializerDefaults.Web));
+// one serializer options for every stream: a fresh one rebuilds its per-type metadata cache on the first send of every connection
+var streamJson = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+var stateFrames = new StateFrameCache(() => State(app.Services, null), streamJson);
+var iosStateFrames = new StateFrameCache(() => State(app.Services, null, includeAndroid: false), streamJson);
 // the same for the one phone whose mic is recorded: its frames tell it to hold its Bluetooth headset's call link
-var phoneMicStateFrames = new StateFrameCache(() => State(app.Services, null, phoneMicCaptured: true), new JsonSerializerOptions(JsonSerializerDefaults.Web));
+var phoneMicStateFrames = new StateFrameCache(() => State(app.Services, null, phoneMicCaptured: true), streamJson);
 app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor sessions, GitHubMonitor gh, SpectrumAnalyzer spectrum,
     IHostApplicationLifetime life, ILogger<Program> log) =>
 {
@@ -1787,7 +1905,7 @@ app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor
     log.LogInformation("live stream opened ({Who}, {Via})", isPhone ? "phone" : "other client", via);
     ctx.Response.ContentType = "text/event-stream";
     ctx.Response.Headers["X-Accel-Buffering"] = "no";
-    var opts = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+    var opts = streamJson; // shared: per-type metadata is built once for the process, not per connection
     async Task Send(string name, object data)
     {
         await ctx.Response.WriteAsync($"event: {name}\ndata: {JsonSerializer.Serialize(data, opts)}\n\n", ct);
@@ -2026,13 +2144,24 @@ app.MapGet("/api/work/history", (string? window, long? beforeMs, string? beforeI
 // The two helpers below live on Program so the history-merge tests can call
 // them exactly the way the endpoint does.
 
-// The recent messages and steps of one running Claude Code session, for the phone's session details. Off until the user
-// turns on Settings › Claude Code › "Show the conversation on the phone"; only a session the monitor currently sees.
-app.MapGet("/api/work/conversation", (string id, ConfigStore cfg, SessionMonitor sessions) =>
+// The recent messages and steps of one running session, for the phone's session details. Off until the matching
+// "Show the conversation on the phone" setting is on; only a session the monitor currently sees.
+app.MapGet("/api/work/conversation", async (HttpContext ctx, string id, ConfigStore cfg, SessionMonitor sessions, CancellationToken ct) =>
 {
     // a Kiro session: its own log and its own switch (Settings › Kiro › "Show the conversation on the phone")
     if (id.StartsWith("kiro:", StringComparison.Ordinal))
         return Results.Json(KiroTranscript.ForPhone(cfg.Get().Kiro.ShareConversation, sessions.Snapshot(), id, sessions.KiroSessionDir));
+    // an OpenCode session: read from OpenCode's local service on this computer (same loopback API as sessions/approvals)
+    if (id.StartsWith("opencode:", StringComparison.Ordinal))
+    {
+        var request = BrowserPanel.Request.From(ctx.Request);
+        var browserRequest = ctx.Connection.LocalPort == activeLanPort && !request.HasAuthorization && !string.IsNullOrEmpty(request.Cookie);
+        var result = await OpenCodeConversation.ForPhoneAsync(() => cfg.Get().OpenCode, sessions.OpenCodeSource, id, ct,
+            recipientStillAuthorized: browserRequest
+                ? () => gate.BrowserAllowed(ctx.Connection.LocalPort, ctx.Request.IsHttps, request)
+                : null);
+        return result is null ? Results.NotFound() : Results.Json(result);
+    }
     // a session inside WSL keeps its chat file in the distro's home; a distro that stopped is not read (that would start it)
     var home = sessions.ConversationHome(id, out var usable);
     var (rows, claudeDir) = sessions.ConversationSource(id);
@@ -2442,8 +2571,8 @@ app.MapPost("/api/procs/kill", (string? name, int? pid, ProcessMonitor procs, Co
 });
 
 // ?value=37: a number for a key that takes one (its settings give a range); see ShortcutValues
-app.MapPost("/api/run/{id}", (string id, bool? hold, string? value, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
-    RunShortcutForPhone(cfg.Get(), id, log, push, audio, hold == true, value));
+app.MapPost("/api/run/{id}", (string id, bool? hold, bool? twice, string? value, ConfigStore cfg, PushStore push, AudioControl audio, ILogger<Program> log) =>
+    RunShortcutForPhone(cfg.Get(), id, log, push, audio, hold == true, value, twice: twice == true));
 
 // Real icon for a shortcut: an image the user uploaded (settings page) takes priority; otherwise its program's own
 // icon, when its command is an actual file on disk. 404 when neither exists (shell addresses, protocol handlers,
@@ -2592,6 +2721,18 @@ static void AddMonitor<T>(IServiceCollection s) where T : class, IHostedService
     s.AddSingleton<T>();
     s.AddHostedService(sp => sp.GetRequiredService<T>());
 }
+
+/// <summary>Body of POST /api/scan: the pages as base64 JPEG.</summary>
+public sealed record ScanBody(List<string>? Pages);
+
+/// <summary>Body of POST /api/settings/ai/build.</summary>
+public sealed record AiBuildBody(string? Text, string? Kind);
+
+/// <summary>Body of POST /api/copilot/summary.</summary>
+public sealed record CopilotBody(string? Text);
+
+/// <summary>Body of POST /api/voice-command.</summary>
+public sealed record VoiceCommandBody(string? Text);
 
 /// <summary>Body of POST /api/pair/claim.</summary>
 internal sealed record PairClaim(string? Code);
@@ -2962,7 +3103,7 @@ public partial class Program
     /// one key in a second answer 429.
     /// </summary>
     internal static IResult RunShortcutForPhone(AgentConfig cfg, string id, ILogger log, PushStore push, AudioControl audio, bool hold = false,
-        string? value = null, ValueRateGate? gate = null)
+        string? value = null, ValueRateGate? gate = null, bool twice = false)
     {
         CheckedValue? number = null;
         if (value is not null && cfg.Shortcuts.FirstOrDefault(s => s.Id == id) is { } sc)
@@ -2972,7 +3113,7 @@ public partial class Program
             if (!(gate ?? ValueRateGate.Shared).TryTake(id))
                 return Results.Json(new { error = $"At most {ValueRateGate.PerSecond} values a second for one shortcut." }, statusCode: StatusCodes.Status429TooManyRequests);
         }
-        return Shortcuts.Run(cfg, id, log, push, audio, hold, number) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Ok();
+        return Shortcuts.Run(cfg, id, log, push, audio, hold, number, twice) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Ok();
     }
 
     /// <summary>
