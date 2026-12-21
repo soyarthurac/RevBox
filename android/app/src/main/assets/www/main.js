@@ -10,6 +10,7 @@ import { cardEditActive, cardEditCheck, cardEditRebuilt, exitCardEdit, startCard
 import './tones.js';
 import { batteryReminder } from './battery-reminder.js';
 import { newYearFireworks } from './fireworks.js';
+import { showFinishCard, closeTopFinishCard } from './finish-card.js';
 import { cached } from './widgets/helpers.js';
 import './widgets/basic.js';
 import './widgets/stack.js';
@@ -102,7 +103,7 @@ export const $ = (id) => document.getElementById(id);
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'buzzAtStrength', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setPcLook', 'setBrightness', 'setHomeScreen', 'setOrientation',
   'setPinned', 'setVolumeKeys', 'graphics', 'setGraphics', 'setStandby', 'setHostLocked', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'setBluetoothMic', 'trackpad', 'trackpadDrop', 'screenVideo', 'screenVideoPlace', 'screenVideoStop', 'clipboardText', 'setClipboardText', 'postClipboard', 'canWake', 'wakePc', 'openBridge', 'openPhoneMedia', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneMediaPlayers', 'phoneMediaPlayerIcon', 'selectPhoneMediaPlayer', 'openPhoneMediaPlayer', 'setPhoneMediaPlayerOrder', 'phoneQueue', 'phoneQueuePlay', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'setTorch',
-  'phoneApps', 'launchApp', 'updateApp', 'filesPick', 'filesDownload', 'filesOpen', 'filesSaved', 'postHaVoice', 'cancelHaVoice', 'speakHaVoice', 'stopHaVoice', 'systemTheme', 'pluginRecovery', 'openLink', 'scanPhoto', 'postJson', 'checkPcs'];
+  'phoneApps', 'appInfo', 'appBadges', 'launchApp', 'updateApp', 'filesPick', 'filesDownload', 'filesOpen', 'filesSaved', 'postHaVoice', 'cancelHaVoice', 'speakHaVoice', 'stopHaVoice', 'systemTheme', 'pluginRecovery', 'openLink', 'scanPhoto', 'postJson', 'checkPcs', 'canMinimize', 'minimizePanel'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__revboxKey || '', ...args)]));
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
@@ -163,7 +164,7 @@ export const FALLBACK_PAGES = [{
 export const DEFAULT_CFG = {
   weather: { city: 'Tallinn', lat: 59.437, lon: 24.745, unit: 'celsius', model: '' },
   night: { enabled: true, start: '00:30', end: '07:30', brightness: 0.02 },
-  display: { showSeconds: true, idleReturnSec: 90, vibrate: true, confirmHighRiskSecondTap: true, finishToast: true, finishToastSec: 3, finishSound: false, approvalSound: false, notifySound: false, tapSound: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', finishSoundVolume: 70, volumeKeys: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, controlsSide: 'none', pageBar: 'dots', pageBarSide: 'bottom' },
+  display: { showSeconds: true, idleReturnSec: 90, vibrate: true, confirmHighRiskSecondTap: true, finishToast: true, finishToastSec: 3, finishStyle: 'banner', finishSound: false, approvalSound: false, notifySound: false, tapSound: false, minimizeButton: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', finishSoundVolume: 70, volumeKeys: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, controlsSide: 'none', pageBar: 'dots', pageBarSide: 'bottom' },
   opencode: { alwaysCountdownSec: 10 },
   workBuddy: { alwaysCountdownSec: 10 },
   pages: FALLBACK_PAGES,
@@ -312,7 +313,7 @@ function buzzCompletion() {
 }
 // One AudioContext for the whole panel: Chrome limits how many can be open, so a new one per chime would run out.
 // It is suspended a second after the last tone, so a panel that runs all day doesn't keep an audio output open.
-let chimeCtx = null, chimeIdle = 0;
+let chimeCtx = null, chimeIdle = 0, chimeSleepAt = 0;
 // A resumed context reports "running" before its output plays: on a slow phone the output
 // needs 0.3 to 0.4 s more, which swallowed a whole chime scheduled right away.
 const CHIME_RESUME_LEAD = 0.4;
@@ -328,11 +329,15 @@ export const playSound = (schedule, { awakeSec = 1, onlyIfAwake = false } = {}) 
     if (!Ctx) return;
     if (!chimeCtx) chimeCtx = new Ctx();
     const ctx = chimeCtx;
+    // The output sleeps at the latest moment any sound asked for, so a chime right after a tap doesn't cut short the
+    // awake window the tap opened (TAP_AWAKE_SEC).
     const sleepAfter = (sec) => {
+      const now = performance.now();
+      chimeSleepAt = Math.max(chimeSleepAt, now + sec * 1000);
       clearTimeout(chimeIdle);
       chimeIdle = setTimeout(() => {
         try { if (ctx.state === 'running' && ctx.suspend) { const r = ctx.suspend(); if (r && r.catch) r.catch(() => {}); } } catch (_) {}
-      }, sec * 1000);
+      }, chimeSleepAt - now);
     };
     const play = (lead) => {
       try {
@@ -358,10 +363,7 @@ export const playSound = (schedule, { awakeSec = 1, onlyIfAwake = false } = {}) 
       // the night screen may have come on while it waited: it stays quiet then too
       if (!nightOn && performance.now() - asked < 3000) { play(CHIME_RESUME_LEAD); return; }
       // dropped: let the output sleep again, as it would have after the sound
-      clearTimeout(chimeIdle);
-      chimeIdle = setTimeout(() => {
-        try { if (ctx.state === 'running' && ctx.suspend) { const r = ctx.suspend(); if (r && r.catch) r.catch(() => {}); } } catch (_) {}
-      }, 1000);
+      sleepAfter(1);
     };
     const r = ctx.resume();
     if (r && r.then) r.then(resumed, () => {}); else resumed();
@@ -566,6 +568,7 @@ const ICONS = {
   'mail': 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z|m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7',
   'mailbox': 'M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z|M15 9L18 9L18 11|M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2|M6 10L7 10',
   'message-square': 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  'minus': 'M5 12h14',
   'moon': 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
   'mouse': 'M12 2h0a7 7 0 0 1 7 7v6a7 7 0 0 1 -7 7h-0a7 7 0 0 1 -7 -7v-6a7 7 0 0 1 7 -7z|M12 6v4',
   'music': 'M9 18V5l12-2v13|M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0|M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
@@ -701,6 +704,8 @@ export function clockPeriod(date) {
     return fallback;
   }
 }
+/** A session tool's name as the Sessions widget and the finished card show it. */
+export const toolTitle = (tool) => tool === 'copilot' ? 'GitHub Copilot' : tool === 'claude' ? 'Claude Code' : tool === 'codex' ? 'Codex' : tool === 'cursor' ? 'Cursor' : tool === 'opencode' ? 'OpenCode' : tool === 'antigravity' ? 'Antigravity' : tool === 'grok' ? 'Grok' : tool === 'workbuddy' ? 'WorkBuddy' : tool === 'pi' ? 'Pi' : tool === 'gentle-shell' ? 'Gentle Shell' : tool === 'vibe' ? 'Mistral Vibe' : tool === 'zcode' ? 'zcode' : tool === 'minimax-code' ? 'MiniMax Code' : tool === 'commandcode' ? 'Command Code' : tool === 'hermes' ? 'Hermes' : tool === 'cline' ? 'Cline' : tool === 'kiro' ? 'Kiro' : 'Codex';
 export const fmtClock = (H, M, period = H < 12 ? 'AM' : 'PM') => (hour12() ? `${H % 12 || 12}:${pad(M)} ${period}` : `${pad(H)}:${pad(M)}`);
 const fmtNightClock = (d) => fmtClock(d.getHours(), d.getMinutes(), clockPeriod(d));
 // the night clock is sized by the screen's height, and also by its width for the characters it shows (style.css), so a
@@ -823,6 +828,25 @@ function finishToastSeconds() {
   const s = Number(cfg.display?.finishToastSec);
   if (s === 0) return Infinity;
   return Number.isFinite(s) ? Math.min(30, Math.max(3, s)) : 3;
+}
+
+// Settings › Display › Finished message (#2076): the banner (the toast) or a full-screen card. The card takes the
+// finished, needs-input and failed messages of a session, each with the time its toast has (the finished one follows
+// "How long the finished message stays", the others keep the toast's own 2.6 s); every other toast stays a toast.
+// an enlarged camera (the computer's desktop, its keyboard maybe in use) keeps the banner under it, as before
+const finishCard = () => cfg.display?.finishStyle === 'card' && !document.querySelector('.cam-big');
+function sessionCard(s, kind, state, detail, say, seconds = 2.6) {
+  const now = new Date();
+  showFinishCard({
+    kind,
+    pic: icon({ ok: 'check', wait: 'warn', err: 'err' }[kind]),
+    meta: [s.tool ? toolTitle(s.tool) : '', fmtClock(now.getHours(), now.getMinutes())].filter(Boolean).join(' · '),
+    name: s.name || '',
+    state,
+    detail,
+    say,
+    seconds,
+  });
 }
 
 /**
@@ -2314,12 +2338,18 @@ export function notifyTransitions(sessions, changes = null) {
     }
     if (workLoaded && (codexFinished || (s.tool !== 'codex' && becameIdle))) {
       buzzCompletion();
-      if (cfg.display?.finishToast !== false) toast(t('panel.sessionFinished', { name: s.name }), 'ok', '', finishToastSeconds());
+      if (cfg.display?.finishToast !== false) {
+        const done = t('panel.sessionFinished', { name: s.name });
+        if (finishCard()) sessionCard(s, 'ok', t('panel.card.finished'), '', done, finishToastSeconds());
+        else toast(done, 'ok', '', finishToastSeconds());
+      }
       finished++;
     } else if (workLoaded && before && before !== s.status) {
       if (s.status === 'waiting') {
         buzz('0,90,90,90,90,160');
-        toast(s.waitingFor || t('panel.needsInput'), 'err', s.name);
+        const what = s.waitingFor || t('panel.needsInput');
+        if (finishCard()) sessionCard(s, 'wait', t('panel.card.needsInput'), s.waitingFor || '', s.name + ': ' + what);
+        else toast(what, 'err', s.name);
       }
       // WorkBuddy has no idle: its busy turn ends as completed, stopped or failed. A failed turn
       // reads as a failure (the error buzz and toast, shown like a waiting prompt even with the
@@ -2327,7 +2357,8 @@ export function notifyTransitions(sessions, changes = null) {
       // shows it, and a lost feed is not a finished turn.
       else if (s.tool === 'workbuddy' && before === 'busy' && s.status === 'failed') {
         buzz('0,90,90,90,90,160');
-        toast(t('sess.failed'), 'err', s.name);
+        if (finishCard()) sessionCard(s, 'err', t('sess.failed'), '', s.name + ': ' + t('sess.failed'));
+        else toast(t('sess.failed'), 'err', s.name);
       } else if (s.tool === 'workbuddy' && before === 'busy' && (s.status === 'completed' || s.status === 'stopped')) {
         buzzCompletion();
         // the turn's own record of what it touched: "changed 3 files · +127 −40" says whether it is worth a look,
@@ -2344,7 +2375,9 @@ export function notifyTransitions(sessions, changes = null) {
           // the names the agent sent ride along unwrapped in the greeting: the tap is offered only when there is
           // something to open, and the file list is a second reading of the same record, not a second toast
           const files = (c?.names || []).filter((f) => f && f.name);
-          toast(line, 'ok', '', finishToastSeconds(), files.length ? () => toastChanges(line, files, c.files) : null);
+          // the card shows the change line under the state; the list of files stays with the banner's tap
+          if (finishCard()) sessionCard(s, 'ok', t('panel.card.finished'), detail, line, finishToastSeconds());
+          else toast(line, 'ok', '', finishToastSeconds(), files.length ? () => toastChanges(line, files, c.files) : null);
         }
         finished++;
       }
@@ -2752,12 +2785,12 @@ export function renderApproval() {
   $('apAllow').hidden = $('apDeny').hidden = asking;
   // "Got it" is for questions answered at the PC (Claude's, or OpenCode forms with nothing to tap); a card that
   // carries its own answers answers them right here, so the extra button would only crowd the row.
-  // A reply card (a finished Claude Code turn) keeps its text field and offers Done next to it, which ends the turn
-  // at once instead of at the end of the countdown.
+  // A reply card with choices sends the answer on tap, so dismissing it skips the question.
+  // A finished Claude Code turn has no choices and keeps Done to end the turn early.
   const reply = asking && !!a.reply;
   $('apSkip').hidden = !asking || (!reply && (options.length > 0 || !!a.custom));
   // the key too, so a language change while the card is up keeps the right label
-  $('apSkip').dataset.i18n = reply ? 'panel.done' : 'panel.gotIt';
+  $('apSkip').dataset.i18n = !reply ? 'panel.gotIt' : options.length > 0 ? 's.guide.skip' : 'panel.done';
   $('apSkip').textContent = t($('apSkip').dataset.i18n);
   // "Always allow" comes with OpenCode prompts (OpenCode saves the pattern for the project); the other agents have no
   // such answer and keep their two buttons. Three buttons are tighter: the countdown steps aside while the third shows.
@@ -2842,9 +2875,9 @@ function fitApproval() {
       return r && (r.top < c.top - 1 || r.bottom > c.bottom + 1 || r.left < left - 1 || r.right > right + 1);
     });
   };
-  // the command keeps two whole lines inside its padding
+  // the command keeps two whole lines inside its padding, or all of it when it is shorter: a one-line question shows whole
   const detailCut = () => {
-    if (detail.hidden) return false;
+    if (detail.hidden || detail.scrollHeight <= detail.clientHeight + 1) return false;
     const cs = getComputedStyle(detail);
     const line = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.45;
     return detail.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 1 < line * 2;
@@ -3174,6 +3207,51 @@ export function orderPages(list) {
 let openedOnHome = true;
 let lastHour12 = null;
 
+// A cross-origin web player cannot be paused by the panel. Remember Custom HTML frames that entered fullscreen,
+// even after the player or Back closes it, and discard their browsing context when leaving that page. Ordinary web
+// widgets (including signed-in dashboards that never entered fullscreen) keep their existing page-to-page state.
+const fullscreenWebFrames = new Set();
+const parkedFullscreenFrames = new Map();
+function rememberFullscreenWebFrame() {
+  const frame = document.fullscreenElement;
+  if (frame?.matches('iframe.html-frame') && frame.closest('.w-html.url-html')) fullscreenWebFrames.add(frame);
+}
+// Rotation and system-bar changes resize the panel underneath the video. Rebuilding it while fullscreen
+// would destroy the iframe that owns the fullscreen surface.
+let fullscreenLayoutPending = false;
+function layoutResizedPanel() {
+  fullscreenLayoutPending = false;
+  buildLayout();
+  goPage(curPage, true);
+  fitPageBar();
+}
+document.addEventListener('fullscreenchange', () => {
+  rememberFullscreenWebFrame();
+  if (!document.fullscreenElement && fullscreenLayoutPending) requestAnimationFrame(() => {
+    if (!document.fullscreenElement && fullscreenLayoutPending) layoutResizedPanel();
+  });
+});
+
+function leaveFullscreenPage(from, to) {
+  rememberFullscreenWebFrame();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  for (const frame of fullscreenWebFrames) {
+    if (!frame.isConnected) { fullscreenWebFrames.delete(frame); continue; }
+    if (!from?.contains(frame)) continue;
+    // Removing the iframe, rather than hiding it, stops its audio/video with no player-specific messaging API.
+    const place = document.createComment('fullscreen web frame');
+    frame.replaceWith(place);
+    parkedFullscreenFrames.set(place, frame);
+    fullscreenWebFrames.delete(frame);
+  }
+  for (const [place, frame] of parkedFullscreenFrames) {
+    if (!place.isConnected) { parkedFullscreenFrames.delete(place); continue; }
+    if (!to?.contains(place)) continue;
+    place.replaceWith(frame); // reload only this player when the user returns to its page
+    parkedFullscreenFrames.delete(place);
+  }
+}
+
 export const isPortrait = () => window.innerHeight > window.innerWidth * 1.05;
 
 // Settings › Display › More rows on a tablet. Off by default, so an arranged tablet keeps its 12 × 6 pages.
@@ -3217,6 +3295,8 @@ export function buildLayout() {
   mainCount = ordered.main;
   for (const m of mounted) { try { m.inst.destroy?.(); } catch (_) {} }
   mounted = [];
+  fullscreenWebFrames.clear();
+  parkedFullscreenFrames.clear();
   closeSheet();
   pager.replaceChildren();
   ringShift = 0; // the new pages start in their own order
@@ -4276,6 +4356,8 @@ export function onScroll() {
   const p = subOpen >= 0 ? subOpen : Math.min(mainCount - 1, pageAt(Math.round(pagerPos() / pageWidth())));
   if (p === curPage) return;
   const prev = curPage;
+  // Pages stay mounted beside one another. Close fullscreen and release its video only when another page lands.
+  if (prev >= 0) leaveFullscreenPage(pager.children[prev], pager.children[p]);
   curPage = p;
   // a smooth goPage() over several pages passes the ones between: they are still its move, until it lands or runs out
   const going = !!goingTo && Date.now() < goingTo.until;
@@ -4307,6 +4389,30 @@ export function markScrollingLists(root = pager) {
 const scanListsSoon = () => { if (!listScan) listScan = setTimeout(() => markScrollingLists(), 250); };
 if (typeof MutationObserver === 'function') new MutationObserver(scanListsSoon).observe(pager, { childList: true, subtree: true });
 window.addEventListener('resize', scanListsSoon);
+/**
+ * The Minimize entry of the All pages overview and the optional corner button (Settings › Display). Both exist only
+ * inside the Android app, and only while sending the panel to the background does something: a pinned panel (Home and
+ * Recents are held) or one that is the phone's home app has nothing to go back to, so the app says no through
+ * canMinimize and neither is shown. The corner button also needs the Display switch; the entry does not.
+ */
+function renderMinimizeEntries() {
+  // the corner button sits at the top with the controls: the class must be there when the button first shows, not a tick later
+  document.body.classList.toggle('controls-top', cfg.display?.controlsTop === true && !controlsSide());
+  let can = false;
+  try { can = !PREVIEW && typeof bridge?.minimizePanel === 'function' && cfg.display?.pin !== true && bridge.canMinimize?.() !== false; } catch (_) {}
+  const om = $('ovMin');
+  if (om) {
+    om.hidden = !can;
+    om.replaceChildren(icon('minus', 'm'), t('panel.minimize'));
+  }
+  const pill = $('minBtn');
+  if (pill) {
+    pill.hidden = !(can && cfg.display?.minimizeButton === true);
+    pill.setAttribute('aria-label', t('panel.minimize'));
+    pill.title = t('panel.minimize');
+    if (!pill.firstChild) pill.append(icon('minus', 'm'));
+  }
+}
 
 export function openOverview() {
   haptic();
@@ -4346,6 +4452,7 @@ export function openOverview() {
   const oc = $('ovConn');
   oc.hidden = PREVIEW || !bridge?.connectionSettings;
   oc.replaceChildren(icon('wifi', 'm'), t('status.wiFi'));
+  renderMinimizeEntries();
   renderOverviewPcs();
   $('ovGrid').style.setProperty('--n', Math.min(4, Math.ceil(Math.sqrt(mainCount * 1.6))));
   ov.hidden = false;
@@ -4454,6 +4561,9 @@ $('nAodExit').addEventListener('click', (e) => { e.stopPropagation(); setAod(fal
 document.body.classList.toggle('aod', aodOn);
 $('ovBridge').addEventListener('click', (e) => { e.stopPropagation(); haptic(); closeOverview(); bridge?.openBridge?.(); });
 if ($('ovPhoneMedia')) $('ovPhoneMedia').addEventListener('click', (e) => { e.stopPropagation(); haptic(); closeOverview(); bridge?.openPhoneMedia?.(); });
+$('ovMin')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); closeOverview(); bridge?.minimizePanel?.(); });
+$('minBtn')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); bridge?.minimizePanel?.(); });
+
 $('ovGfx')?.addEventListener('click', (e) => { e.stopPropagation(); haptic(); const m = $('ovGfxMenu'); m.hidden = !m.hidden; renderGraphicsBtn(true); });
 $('ovConn').addEventListener('click', (e) => { e.stopPropagation(); haptic(); closeOverview(); bridge?.connectionSettings?.(); });
 
@@ -4463,6 +4573,7 @@ let dotsHoldTimer = 0, dotsHoldStart = null, heldDots = false;
 export const pageBarMode = () => (['auto', 'bar', 'hidden'].includes(cfg.display?.pageBar) ? cfg.display.pageBar : 'dots');
 /** The edge the dots and the Allow / Deny buttons are stacked on: left, right, or '' (bottom or top). */
 const controlsSide = () => (['left', 'right'].includes(cfg.display?.controlsSide) ? cfg.display.controlsSide : '');
+renderMinimizeEntries(); // the first render reads controlsSide, so it comes after that declaration
 /** Left or right when chosen; otherwise the bar goes where the controls are, so it stays within reach. */
 const pageBarSide = () => (['left', 'right'].includes(cfg.display?.pageBarSide) ? cfg.display.pageBarSide : controlsSide() || 'bottom');
 let pageBarKey = '', pageBarTimer = 0, pageBarOpen = false;
@@ -4909,6 +5020,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const noteEdit = document.querySelector('.note-edit');
     if (noteEdit) { e.preventDefault(); (noteEdit.close || noteEdit.remove).call(noteEdit); return; } // its own close: the editor's listeners go too
+    // the finished card covers what is below it, also when it does not have the focus (a permission prompt, the night
+    // screen and the note editor are over it). The CPU and session details listen on the document too, added later:
+    // this Escape is not theirs.
+    if (closeTopFinishCard()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (closeSessionDetails()) { e.preventDefault(); return; }
     if (closeCameraView()) { e.preventDefault(); return; }
     if (sheet) { e.preventDefault(); closeSheet(); return; }
@@ -4956,6 +5071,7 @@ document.addEventListener('wheel', (e) => {
 }, { passive: true });
 window.onAndroidBack = () => {
   if (!$('approval').hidden) return; // answer it (or let it time out); Back must not dismiss a permission prompt
+  if (closeTopFinishCard()) return; // the finished card first, unless the night screen or the note editor is over it
   if (cardEditActive()) { exitCardEdit(); return; }
   if (aodOn && nightOn) { aodKey(true); return; }
   const noteEdit = document.querySelector('.note-edit');
@@ -4968,7 +5084,15 @@ window.onAndroidBack = () => {
   else if (curPage !== homeIndex()) goPage(homeIndex(), true);
   else openOverview();
 };
-window.addEventListener('resize', () => { buildLayout(); goPage(curPage, true); fitPageBar(); });
+window.addEventListener('resize', () => {
+  // the browser runs the resize steps before the fullscreen steps, so this can come before fullscreenchange
+  rememberFullscreenWebFrame();
+  if (document.fullscreenElement?.matches('iframe.html-frame') && fullscreenWebFrames.has(document.fullscreenElement)) {
+    fullscreenLayoutPending = true;
+    return;
+  }
+  layoutResizedPanel();
+});
 
 let lastMoveTouch = 0;
 function noteMove() {
@@ -5635,6 +5759,16 @@ function applyTheme() {
   return name;
 }
 
+// The language on screen got its pack only after the layout was built (index.html loads the packs the boot did not
+// guess lazily, #1652): the widgets rendered their texts in English once, so build them again in the right language.
+window.addEventListener('pb-locale-merged', () => {
+  if (!layoutKey) return; // not built yet: the first build already reads the merged texts
+  if (I18n?.deriveStrings) I18n.deriveStrings();
+  layoutKey = '';
+  buildLayout();
+  renderApproval();
+});
+
 export function applyDisplay() {
   const d = cfg.display || {};
   // the user's corrections of the interface text (Settings › System › Translations); i18n.js checks each one again
@@ -5716,6 +5850,8 @@ export async function loadConfig() {
         nightBeforeBuild();
         buildLayout();
         applyDisplay();
+        renderMinimizeEntries();
+        setTimeout(renderMinimizeEntries, 600); // unpinning stops the lock task on the UI thread, a moment after setPinned returns
         // the night screen follows the new settings now, not at the next tick: a schedule turned off (or the
         // default one, shown before the first config arrives) must not take the next touch
         reconcileUnreachableNight();
@@ -5998,6 +6134,7 @@ document.addEventListener('visibilitychange', () => {
 // what the paused panel skipped is fetched at once, not at the next interval
 function wokeUp() {
   refreshPhonePlayersOnWake();
+  renderMinimizeEntries(); // the default home app or the pinning may have changed while the panel was away
   if (!online) return;
   loadConfig(); loadPush(); loadApprovals();
   watchMedia(true);
@@ -6065,7 +6202,10 @@ function applyEInk(enabled) {
 }
 
 function beat() {
-  if (![...document.querySelectorAll(PULSING)].some(pulseShown)) return;
+  // a for..of leaves the NodeList as it is; spreading it built an array every 250 ms
+  let shown = false;
+  for (const el of document.querySelectorAll(PULSING)) if (pulseShown(el)) { shown = true; break; }
+  if (!shown) return;
   beatN++;
   const cl = document.documentElement.classList;
   for (const n of [2, 3, 4]) cl.toggle('beat-' + n, Math.floor(beatN / n) % 2 === 1);

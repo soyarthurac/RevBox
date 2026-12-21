@@ -226,7 +226,7 @@ public sealed class AgentConfig
     public PhoneMicConfig PhoneMic { get; set; } = new();
     /// <summary>The user's corrections of the shipped interface text (Settings › System › Translations), by language and
     /// key: dictionary keys as they are, catalog and panel entries as "tc:" or "tp:" and their English text. Text only
-    /// (<see cref="TranslationOverrides"/>); the settings page and its panel preview show them.</summary>
+    /// (<see cref="TranslationOverrides"/>); the settings page, the panel preview and the phones show them.</summary>
     public Dictionary<string, Dictionary<string, TranslationOverride>> Translations { get; set; } = new(StringComparer.Ordinal);
     /// <summary>How many corrections the last read of config.json left out because they broke the rules (not saved).</summary>
     [JsonIgnore]
@@ -285,6 +285,9 @@ public sealed class AgentConfig
         // never the extra Codex homes: their folders stay on this computer (the quota cards carry the labels)
         codexBar = CodexBar.ForPhone(),
         night = Night,
+        // the user's corrections of the interface text (Settings › System › Translations), the text alone: the panel checks
+        // each one again against the English it ships, and an app older than the corrections ignores them
+        translations = TranslationOverrides.ForPhone(Translations),
         display = Display.ForPhone(standbyForPhone && DeviceSerial is { Length: > 0 } serial && UsesUsbDevice(serial), PhoneFor(deviceId)),
         // this device's own home page (Settings › Phones), when it has one among the pages it shows
         homePage = HomePageFor(deviceId),
@@ -631,6 +634,12 @@ public sealed class DisplayConfig
     /// <summary>How long that message stays, in seconds (3-30); 0 keeps it until it is tapped (#1164).</summary>
     [JsonConverter(typeof(FinishToastSecJsonConverter))]
     public int FinishToastSec { get; set; } = 3;
+    /// <summary>
+    /// How a session's finished, needs-input and failed messages show: banner (the toast) or card (a full-screen card
+    /// with the same timing, #2076).
+    /// </summary>
+    [JsonConverter(typeof(LenientStringJsonConverter))]
+    public string FinishStyle { get; set; } = "banner";
     /// <summary>Play a chime when a session finishes.</summary>
     public bool FinishSound { get; set; }
     /// <summary>Play a chime when a permission prompt appears on the phone, at the finish sound's volume.</summary>
@@ -642,6 +651,9 @@ public sealed class DisplayConfig
     /// <summary>Play a short click on every tap that gives haptic feedback, at a third of the chimes' volume.</summary>
     [JsonConverter(typeof(OptInBoolJsonConverter))]
     public bool TapSound { get; set; }
+    /// <summary>A small Minimize button in a corner of the panel (the All pages overview always has a Minimize entry). Off by default.</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))]
+    public bool MinimizeButton { get; set; }
     /// <summary>The tone each of the three sounds plays, one of <see cref="SoundTone.Names"/> (#1210). The defaults are what they played before there was a choice.</summary>
     [JsonConverter(typeof(LenientStringJsonConverter))]
     public string FinishTone { get; set; } = SoundTone.Rising;
@@ -710,7 +722,7 @@ public sealed class DisplayConfig
     public int WidgetFill { get; set; } = 100;
     /// <summary>Text size of the permission prompt card as a percentage, 100 to 200 (#1924): the card's text, padding
     /// and button height scale with it and nothing else on the panel does. Anything else (below 100, above 200, null,
-    /// a string) reads as 100.</summary>
+    /// a string) reads as 100. It is kept on the Settings slider's 10 % steps: 155 reads as 160.</summary>
     [JsonConverter(typeof(ApprovalTextSizeJsonConverter))]
     public int ApprovalTextSize { get; set; } = 100;
     /// <summary>Accent colour (background glow, page dots), e.g. "#2dd4bf".</summary>
@@ -956,6 +968,11 @@ public sealed class ClaudeCredentialDir
     public const int MaxLabel = 20;
     public string Label { get; set; } = "";
     public string Dir { get; set; } = "";
+    /// <summary>Extra Claude folders only: no quota card for this folder, and no request for its quota. Its sessions are
+    /// still read. For a folder that holds no sign-in of its own, such as a copy of another machine's session files.</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))] // a hand-edited string or null keeps it off, without rejecting the file
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] // only written when on: saved { label, dir } rows keep their shape
+    public bool NoQuota { get; set; }
     /// <summary>The folder with a leading ~ turned into the home folder.</summary>
     public string FullPath() => Dir.StartsWith('~') ? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + Dir[1..] : Dir;
     /// <summary>One identity for the folder however it is spelled: the full path without a trailing separator, case
@@ -1252,6 +1269,11 @@ public sealed class OpenCodeConfig
     /// <summary>Show each OpenCode session's title on the phone. OpenCode draws the titles from the conversation,
     /// so they stay off the phone until you turn this on, like Claude's shareSessionTitles.</summary>
     public bool ShareSessionTitles { get; set; }
+    /// <summary>Let the phone open an OpenCode session's recent messages and steps, read from OpenCode's local
+    /// background service on this computer. They can contain your prompts and the assistant's replies, so this stays
+    /// off until you turn it on.</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))]
+    public bool ShareConversation { get; set; }
 }
 
 /// <summary>
@@ -1528,7 +1550,7 @@ public sealed class RuleConfig : RuleCondition
     [JsonIgnore]
     public string? LoadProblem { get; set; }
 
-    public static readonly string[] Triggers = ["session-waiting", "session-busy", "media-playing", "process-running", "app-in-front", "mic-in-use", "camera-in-use", "obs-live", "calendar-event", "calendar-soon",
+    public static readonly string[] Triggers = ["session-waiting", "session-busy", "session-ended", "media-playing", "process-running", "app-in-front", "mic-in-use", "camera-in-use", "obs-live", "calendar-event", "calendar-soon",
         "cpu-above", "cpu-temp-above", "phone-battery-temp-above", "phone-battery-below", "phone-battery-above", "idle", "time", "push", "quota-above", "quota-below", "quota-error", "quota-stale", "review-requested", "ci-failed", "battery-low", "ping-high", "website-down", "trello-due", "mail-unread", "always", "wifi", "discord-joined", "discord-left"];
     public static readonly string[] Actions = ["goto", "notify", "push", "shortcut", "night"];
 }
@@ -2426,7 +2448,7 @@ public sealed partial class ConfigStore(string path)
         if (c.Display.Appearance is { } globalAppearance) globalAppearance.ArtTint = null; // the global level is display.artTint
         c.Display.CustomFontWeights = c.Display.CustomFontWeights?.Normalized();
         c.Display.WidgetFill = Math.Clamp(c.Display.WidgetFill, 0, 100);
-        if (c.Display.ApprovalTextSize is < 100 or > 200) c.Display.ApprovalTextSize = 100;
+        c.Display.ApprovalTextSize = c.Display.ApprovalTextSize is < 100 or > 200 ? 100 : ApprovalTextSizeJsonConverter.Step(c.Display.ApprovalTextSize);
         c.Display.Theme = c.Display.Theme is "amoled" or "midnight" or "warm" or "graphite" or "white" or "instrument" or "terminal" or "neumorphism" or "depth" or "umber" or "slate" or "paper" or "revbox" or "nord" or "forest" or "ocean" or "neon" or "rose" or "win11" or "macos" or "liquidglass" or "oneui" or "harmonyos" or "hyperos" or "system" ? c.Display.Theme : "default";
         c.Display.FontStyle = c.Display.FontStyle is "rounded" or "serif" or "mono" ? c.Display.FontStyle : "system";
         c.Display.Hour12 = Hour12JsonConverter.Normalize(c.Display.Hour12);
@@ -2475,6 +2497,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.HoldMaxMin = Math.Clamp(c.Display.HoldMaxMin, 0, 1440);
         c.Display.RotationSec = Math.Clamp(c.Display.RotationSec, 5, 3600);
         c.Display.FinishToastSec = FinishToastSecJsonConverter.Snap(c.Display.FinishToastSec);
+        c.Display.FinishStyle = c.Display.FinishStyle is "card" ? "card" : "banner";
         c.Display.FinishVibrationPattern = c.Display.FinishVibrationPattern is "single" or "long" ? c.Display.FinishVibrationPattern : "default";
         c.Display.FinishVibrationStrength = c.Display.FinishVibrationStrength is "soft" or "medium" or "strong" ? c.Display.FinishVibrationStrength : "default";
         c.Display.FinishSoundVolume = Math.Clamp(c.Display.FinishSoundVolume, 10, 100);
@@ -2499,10 +2522,13 @@ public sealed partial class ConfigStore(string path)
         var defaultClaude = ClaudeCredentialDir.KeyOf(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude"));
         c.Claude.ExtraCredentialDirs = (c.Claude.ExtraCredentialDirs ?? [])
             .OfType<ClaudeCredentialDir>()
-            .Select(d => new ClaudeCredentialDir { Label = d.Label?.Trim() ?? "", Dir = d.Dir?.Trim() ?? "" })
+            .Select(d => new ClaudeCredentialDir { Label = d.Label?.Trim() ?? "", Dir = d.Dir?.Trim() ?? "", NoQuota = d.NoQuota })
             .Select(d => (d, key: d.Label.Length is > 0 and <= ClaudeCredentialDir.MaxLabel && System.IO.Path.IsPathFullyQualified(d.FullPath()) ? d.TryKey() : null))
             .Where(x => x.key is not null && x.key != defaultClaude)
-            .DistinctBy(x => x.key).Select(x => x.d).DistinctBy(d => d.Label, StringComparer.OrdinalIgnoreCase).Take(10).ToArray();
+            // one row per folder: the first row's label and folder stay, and a No quota card ticked on any of them counts
+            .GroupBy(x => x.key)
+            .Select(g => new ClaudeCredentialDir { Label = g.First().d.Label, Dir = g.First().d.Dir, NoQuota = g.Any(x => x.d.NoQuota) })
+            .DistinctBy(d => d.Label, StringComparer.OrdinalIgnoreCase).Take(10).ToArray();
         // the other accounts of the quota providers: a known provider, a label and a key or path, each account once
         var quotaAccounts = (c.QuotaAccounts ?? [])
             .OfType<QuotaAccount>()
@@ -2933,6 +2959,18 @@ public sealed partial class ConfigStore(string path)
             return null;
         }
         if (Walk(r, 0) is { } error) return error;
+        if (r.Uses("session-ended"))
+        {
+            if (r.ForSec > 0 || r.Then == "night")
+                return $"Rule '{name}': a turn's end acts at once and cannot use forSec or night";
+            static bool NegatedEnd(RuleCondition c) =>
+                (c.Not && c.Uses("session-ended")) || (c.IsGroup && c.Conditions?.Any(x => x is not null && NegatedEnd(x)) == true);
+            if (NegatedEnd(r)) return $"Rule '{name}': a turn's end cannot be negated";
+            // the edge lasts one pass: a held value or toggle would only flicker —
+            // a turn-end rule acts once, like "Run once", never "while active"
+            if (r.Then != "notify" && r.WhileActive)
+                return $"Rule '{name}': a turn's end acts once and cannot hold a value or a switch while active";
+        }
         if (!r.HasDiscordEvent()) return null;
         if (r.ForSec > 0 || r.Then == "night")
             return $"Rule '{name}': Discord events cannot use forSec or night";
@@ -3495,17 +3533,20 @@ internal sealed class ApprovalTextSizeJsonConverter : JsonConverter<int>
 {
     public override bool HandleNull => true;
 
+    /// <summary>The Settings slider's 10 % steps, a half step rounded up as the browser rounds a range input: 155 is 160.</summary>
+    internal static int Step(int size) => (size + 5) / 10 * 10;
+
     public override int Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out var size) && size is >= 100 and <= 200)
-            return size;
+            return Step(size);
         if (reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray)
             using (JsonDocument.ParseValue(ref reader)) { }
         return 100;
     }
 
     public override void Write(Utf8JsonWriter writer, int value, JsonSerializerOptions options) =>
-        writer.WriteNumberValue(value is >= 100 and <= 200 ? value : 100);
+        writer.WriteNumberValue(value is >= 100 and <= 200 ? Step(value) : 100);
 }
 
 internal sealed class PixelShiftDistanceJsonConverter : JsonConverter<int>

@@ -75,7 +75,7 @@ window.RevBoxLocaleData = Object.assign(pbNightMerge(window.RevBoxLocaleData || 
       "s.phones.off": "Désactivé"
     },
     "panel": {
-      "GPU memory card": "Carte mémoire GPU",
+      "GPU memory card": "Carte graphique pour la mémoire GPU",
       "Double-click for CPU hardware details": "Double-cliquez pour les détails matériels du CPU",
       "Close CPU details": "Fermer les détails du CPU",
       "CPU load": "Charge CPU",

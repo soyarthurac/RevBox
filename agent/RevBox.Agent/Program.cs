@@ -218,6 +218,7 @@ AddMonitor<BambuMonitor>(builder.Services);
 builder.Services.AddSingleton<BambuCamera>();
 AddMonitor<OctoPrintMonitor>(builder.Services);
 AddMonitor<TrueNasMonitor>(builder.Services);
+AddMonitor<UnraidMonitor>(builder.Services);
 AddMonitor<WebsiteMonitor>(builder.Services);
 AddMonitor<TrelloMonitor>(builder.Services);
 AddMonitor<MsTodoService>(builder.Services);
@@ -258,6 +259,7 @@ builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHosted
 builder.Services.AddHostedService(sp => sp.GetRequiredService<HostFailure>());
 
 var app = builder.Build();
+StateParts.Log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("RevBox.Agent.StateParts");
 
 // The first start of a version with trusted USB phones keeps the phones the agent already used, and, for a moment, those
 // on the cable now (see UsbTrust.Migrate); before any adb round can run
@@ -1083,30 +1085,39 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true, string? 
 {
     var upd = sp.GetRequiredService<UpdateService>();
     var push = sp.GetRequiredService<PushStore>();
+    // Take one snapshot per frame and keep each potentially blocking read guarded (#2139).
+    var cfgStore = sp.GetRequiredService<ConfigStore>();
+    var cfgNow = StateParts.Read("config", () => cfgStore.Get());
+    var deck = sp.GetRequiredService<ControlDeck>();
+    var mediaNow = StateParts.Read("media", () => deck.EffectiveMedia(sp.GetRequiredService<MediaMonitor>().Peek()));
+    var audioControl = sp.GetRequiredService<AudioControl>();
+    var audioNow = StateParts.Read("audio", () => audioControl.Snapshot());
     return new
     {
-        update = upd.Status(includeAndroid) is { } u && (u.AppUpdate || u.AgentUpdate) ? new { latest = u.Latest, app = u.AppUpdate, agent = u.AgentUpdate, wifiApk = includeAndroid && upd.WifiApk } : null,
+        // the parts that call into Windows, a sound server or another lock go through StateParts: one that never returns is
+        // left out of later frames instead of stopping every stream (#2139)
+        update = StateParts.Read("update", () => upd.Status(includeAndroid) is { } u && (u.AppUpdate || u.AgentUpdate) ? new { latest = u.Latest, app = u.AppUpdate, agent = u.AgentUpdate, wifiApk = includeAndroid && upd.WifiApk } : null),
         ts = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         host = Environment.MachineName,
         os = AppPaths.Os, // the Trackpad's gesture vibration is only for the computers that act on a gesture (macOS)
-        cfgVersion = sp.GetRequiredService<ConfigStore>().CachedVersion.ToString(), // from the stat cache: no stat per frame (#1620)
+        cfgVersion = cfgStore.CachedVersion.ToString(), // from the stat cache: no stat per frame (#1620)
         pushVersion = push.Version,
         evSeq = push.Seq,
         events = ev is { } since ? push.Since(since).Where(e => e.Reaches(device)).ToList() : [],
         pc = sp.GetRequiredService<SystemMonitor>().Read(), // a panel reads it: GPU data is wanted (#1474)
         // the last reading only: a widget that shows the media asks for fresh ones through GET /api/media (#523)
-        media = sp.GetRequiredService<ControlDeck>().EffectiveMedia(sp.GetRequiredService<MediaMonitor>().Peek()),
-        audio = sp.GetRequiredService<AudioControl>().Snapshot(),
-        // the playing app's own volume for Now Playing (null: no mixer session of its own, the row shows `audio`)
-        mediaAudio = sp.GetRequiredService<ControlDeck>().MediaAppAudio(sp.GetRequiredService<ControlDeck>().EffectiveMedia(sp.GetRequiredService<MediaMonitor>().Peek())),
+        media = mediaNow,
+        audio = audioNow,
+        // the playing app's own volume for Now Playing (null: no mixer session of its own, the row shows 'audio')
+        mediaAudio = StateParts.Read("mediaAudio", () => deck.MediaAppAudio(mediaNow)),
         ping = sp.GetRequiredService<PingMonitor>().Snapshot(),
         rules = sp.GetRequiredService<RuleEngine>().Active(),
         rulesPaused = sp.GetRequiredService<RuleEngine>().PausedUntil(),
         privacy = sp.GetRequiredService<PrivacyMonitor>().Snapshot(),
         obs = sp.GetRequiredService<ObsMonitor>().Snapshot() is { Connected: true } o ? new { o.Streaming, o.Recording, o.RecordPaused } : null,
-        toggles = Shortcuts.States(sp.GetRequiredService<ConfigStore>().Get(), push, sp.GetRequiredService<AudioControl>()),
-        cycles = Shortcuts.CycleStates(sp.GetRequiredService<ConfigStore>().Get()),
-        phoneMic = sp.GetRequiredService<PhoneMic>().PhoneState(phoneMicCaptured),
+        toggles = StateParts.Read("toggles", () => cfgNow is null ? null : Shortcuts.States(cfgNow, push, audioControl, () => audioNow)),
+        cycles = StateParts.Read("cycles", () => cfgNow is null ? null : Shortcuts.CycleStates(cfgNow)),
+        phoneMic = StateParts.Read("phoneMic", () => sp.GetRequiredService<PhoneMic>().PhoneState(phoneMicCaptured)),
         // Windows "follow the computer lock": while the session is locked, a panel with Standby on lets go of its screen hold
         sessionLocked = WindowsSessionState.Locked,
     };
@@ -1290,13 +1301,14 @@ app.MapGet("/api/octoprint", (OctoPrintMonitor octo, ConfigStore cfg) =>
 });
 app.MapPost("/api/octoprint/test", async (OctoPrintPrinter body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await OctoPrintMonitor.TestTypedAsync(body, cfg.Get().OctoPrint, ct)));
-// TrueNAS servers: each server's name, the connection's state and what it last read (the system, the pools, the live
-// figures), for the TrueNAS widget (never the address, the user, the key or the system serial). The test, which reads the
-// server's certificate to pin it and then logs in with the key, stays local.
-app.MapGet("/api/truenas", (TrueNasMonitor truenas, ConfigStore cfg) =>
+// NAS servers: each server's name and type, the connection's state and what it last read (a TrueNAS server's system,
+// pools and live figures; an Unraid server's array, pools, disks, notifications and containers), for the NAS widget (never
+// the address, the user, the key or a serial number). The test, which reads the server's certificate to pin it and then
+// sends the key, stays local.
+app.MapGet("/api/truenas", (TrueNasMonitor truenas, UnraidMonitor unraid, ConfigStore cfg) =>
 {
     var n = cfg.Get().TrueNas; // one read: the switch and the servers come from the same save
-    return Results.Json(new { enabled = n.Enabled, servers = truenas.Snapshot(n), at = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() });
+    return Results.Json(new { enabled = n.Enabled, servers = TrueNasMonitor.Snapshot(n, truenas, unraid), at = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() });
 });
 app.MapPost("/api/truenas/test", async (TrueNasServer body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await TrueNasMonitor.TestTypedAsync(body, cfg.Get().TrueNas, ct)));
@@ -1836,7 +1848,7 @@ app.MapPost("/api/phone/battery", (HttpRequest request, int level, bool plugged,
     PhoneRegistry.SetViewport(request.Headers["X-RevBox-Device"].ToString(), viewWidth, viewHeight);
     return Results.Ok();
 });
-app.MapGet("/api/charge", (ChargeGuard guard) => Results.Json(guard.Status()));
+app.MapGet("/api/charge", async (ChargeGuard guard, AdbReverse adb, CancellationToken ct) => Results.Json(guard.Status(await adb.AndroidLimitsChargeAsync(ct))));
 app.MapPost("/api/charge/test", async (string action, ChargeGuard guard, ConfigStore cfg) =>
 {
     if (action is not ("on" or "off")) return Results.BadRequest(new { error = "unknown action" });
@@ -1865,10 +1877,12 @@ app.MapGet("/api/state", (long? ev, HttpContext ctx) =>
 // changes. The Android shell keeps one connection open instead of polling; the panel falls back to polling without it.
 // Open streams wake on the same second, so build one state frame per platform group on each tick.
 // Everything State() reads is a singleton, so the root provider will do.
-var stateFrames = new StateFrameCache(() => State(app.Services, null), new JsonSerializerOptions(JsonSerializerDefaults.Web));
-var iosStateFrames = new StateFrameCache(() => State(app.Services, null, includeAndroid: false), new JsonSerializerOptions(JsonSerializerDefaults.Web));
+// one serializer options for every stream: a fresh one rebuilds its per-type metadata cache on the first send of every connection
+var streamJson = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+var stateFrames = new StateFrameCache(() => State(app.Services, null), streamJson);
+var iosStateFrames = new StateFrameCache(() => State(app.Services, null, includeAndroid: false), streamJson);
 // the same for the one phone whose mic is recorded: its frames tell it to hold its Bluetooth headset's call link
-var phoneMicStateFrames = new StateFrameCache(() => State(app.Services, null, phoneMicCaptured: true), new JsonSerializerOptions(JsonSerializerDefaults.Web));
+var phoneMicStateFrames = new StateFrameCache(() => State(app.Services, null, phoneMicCaptured: true), streamJson);
 app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor sessions, GitHubMonitor gh, SpectrumAnalyzer spectrum,
     IHostApplicationLifetime life, ILogger<Program> log) =>
 {
@@ -1891,7 +1905,7 @@ app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor
     log.LogInformation("live stream opened ({Who}, {Via})", isPhone ? "phone" : "other client", via);
     ctx.Response.ContentType = "text/event-stream";
     ctx.Response.Headers["X-Accel-Buffering"] = "no";
-    var opts = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+    var opts = streamJson; // shared: per-type metadata is built once for the process, not per connection
     async Task Send(string name, object data)
     {
         await ctx.Response.WriteAsync($"event: {name}\ndata: {JsonSerializer.Serialize(data, opts)}\n\n", ct);
@@ -2130,13 +2144,24 @@ app.MapGet("/api/work/history", (string? window, long? beforeMs, string? beforeI
 // The two helpers below live on Program so the history-merge tests can call
 // them exactly the way the endpoint does.
 
-// The recent messages and steps of one running Claude Code session, for the phone's session details. Off until the user
-// turns on Settings › Claude Code › "Show the conversation on the phone"; only a session the monitor currently sees.
-app.MapGet("/api/work/conversation", (string id, ConfigStore cfg, SessionMonitor sessions) =>
+// The recent messages and steps of one running session, for the phone's session details. Off until the matching
+// "Show the conversation on the phone" setting is on; only a session the monitor currently sees.
+app.MapGet("/api/work/conversation", async (HttpContext ctx, string id, ConfigStore cfg, SessionMonitor sessions, CancellationToken ct) =>
 {
     // a Kiro session: its own log and its own switch (Settings › Kiro › "Show the conversation on the phone")
     if (id.StartsWith("kiro:", StringComparison.Ordinal))
         return Results.Json(KiroTranscript.ForPhone(cfg.Get().Kiro.ShareConversation, sessions.Snapshot(), id, sessions.KiroSessionDir));
+    // an OpenCode session: read from OpenCode's local service on this computer (same loopback API as sessions/approvals)
+    if (id.StartsWith("opencode:", StringComparison.Ordinal))
+    {
+        var request = BrowserPanel.Request.From(ctx.Request);
+        var browserRequest = ctx.Connection.LocalPort == activeLanPort && !request.HasAuthorization && !string.IsNullOrEmpty(request.Cookie);
+        var result = await OpenCodeConversation.ForPhoneAsync(() => cfg.Get().OpenCode, sessions.OpenCodeSource, id, ct,
+            recipientStillAuthorized: browserRequest
+                ? () => gate.BrowserAllowed(ctx.Connection.LocalPort, ctx.Request.IsHttps, request)
+                : null);
+        return result is null ? Results.NotFound() : Results.Json(result);
+    }
     // a session inside WSL keeps its chat file in the distro's home; a distro that stopped is not read (that would start it)
     var home = sessions.ConversationHome(id, out var usable);
     var (rows, claudeDir) = sessions.ConversationSource(id);

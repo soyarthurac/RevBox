@@ -20,4 +20,4 @@ release `vNEW` after the last one synced, `vOLD`:
 6. Update the README counts, add a line to the next RevBox CHANGELOG section, run `python3 tools/check-release.py`,
    the agent tests and the UI tests, then release as usual.
 
-Last synced: PhoneBox 0.11.8.
+Last synced: PhoneBox 0.12.0.

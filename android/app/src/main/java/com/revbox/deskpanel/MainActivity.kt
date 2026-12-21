@@ -75,6 +75,13 @@ class MainActivity : Activity(), SensorEventListener {
     private lateinit var web: WebView
     /** False when Android could not start its WebView (#385): the activity then only shows why. */
     private val hasWeb get() = ::web.isInitialized
+    private data class FullscreenView(
+        val overlay: FrameLayout,
+        val callback: WebChromeClient.CustomViewCallback,
+        val hadFullscreenFlag: Boolean,
+        val panelAccessibility: Int,
+    )
+    private var fullscreenView: FullscreenView? = null
     private val panelLanguageTag = Regex("auto|[a-z]{2}(-[A-Za-z]{2,4})?")
     // owner (GitHub's user and organization names) / repository
     private val gitHubRepo = Regex("[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}")
@@ -550,6 +557,7 @@ class MainActivity : Activity(), SensorEventListener {
         setContentView(web)
         updateStandbyMode()
 
+        clearStalePanelCache()
         if (panelPreferences.getBoolean(STORAGE_MOVED, false)) loadPanel() else moveStorage()
         hideSystemUi()
         if (savedInstanceState == null) standbyNoteAgentWake(intent)   // not again after a configuration change
@@ -571,7 +579,10 @@ class MainActivity : Activity(), SensorEventListener {
             javaScriptEnabled = true
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false
-            cacheMode = WebSettings.LOAD_NO_CACHE
+            // LOAD_DEFAULT: the WebView may keep the panel's files in its cache, which is what lets V8 reuse its
+            // compiled code cache instead of recompiling ~8 MB of script at every launch (#1652). A stale file can
+            // never answer for a new APK: clearStalePanelCache() drops the cache whenever the app version changes.
+            cacheMode = WebSettings.LOAD_DEFAULT
             textZoom = 100
             // the panel is http, so a plain http page in a frame is not mixed content; this only matters for an
             // https page that loads http parts
@@ -585,6 +596,14 @@ class MainActivity : Activity(), SensorEventListener {
                 if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR)
                     Log.e("RevBoxWeb", "${message.sourceId()}:${message.lineNumber()} ${message.message()}")
                 return true
+            }
+
+            override fun onShowCustomView(view: View, callback: WebChromeClient.CustomViewCallback) {
+                showFullscreenView(panel, view, callback)
+            }
+
+            override fun onHideCustomView() {
+                if (hasWeb && panel === web) dismissFullscreenView(requestExit = false)
             }
         }
         panel.webViewClient = object : WebViewClient() {
@@ -611,7 +630,10 @@ class MainActivity : Activity(), SensorEventListener {
             // Old WebView without document-start scripts: hand the bridge key to the main frame only (evaluateJavascript
             // never runs in iframes), and only when it shows the panel. Bridge calls before it arrives get nothing.
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-                if (view === web && screenPath != null) stopScreenVideo() // a reloaded panel no longer shows that picture
+                if (view === web) {
+                    dismissFullscreenView()
+                    if (screenPath != null) stopScreenVideo() // a reloaded panel no longer shows that picture
+                }
                 giveKey(view, url)
             }
             override fun onPageFinished(view: WebView, url: String?) {
@@ -725,6 +747,7 @@ class MainActivity : Activity(), SensorEventListener {
      *  The page restores its own night screen from storage; immersive mode and the standby screen hold are re-applied. */
     private fun recoverPanelWebView(gone: WebView) {
         if (destroyed || isFinishing || isDestroyed || gone !== web) return // a late callback from an old view
+        dismissFullscreenView(requestExit = false, restoreFocus = false)
         stopScreenVideo()
         screenSurface = null // goes with the old content view
         (gone.parent as? ViewGroup)?.removeView(gone)
@@ -1042,6 +1065,47 @@ class MainActivity : Activity(), SensorEventListener {
         }
     }
 
+    /** The WebView checks the user gesture and hands us the surface it uses for fullscreen content. Keep the panel
+     * attached and laid out behind it so page changes can still be handled, and respect the phone's chosen orientation. */
+    private fun showFullscreenView(panel: WebView, view: View, callback: WebChromeClient.CustomViewCallback) {
+        val parent = panel.parent as? FrameLayout
+        if (destroyed || !resumed || isFinishing || !hasWeb || panel !== web || fullscreenView != null ||
+            parent == null || view.parent != null) {
+            callback.onCustomViewHidden()
+            return
+        }
+        val overlay = FrameLayout(this).apply {
+            setBackgroundColor(0xFF000000.toInt())
+            isClickable = true // touches outside the custom view must not reach the panel underneath
+            isFocusableInTouchMode = true
+            addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        val flag = WindowManager.LayoutParams.FLAG_FULLSCREEN
+        fullscreenView = FullscreenView(overlay, callback, window.attributes.flags and flag != 0, panel.importantForAccessibility)
+        panel.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        parent.addView(overlay, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        window.addFlags(flag)
+        hideSystemUi()
+        if (!view.requestFocus()) overlay.requestFocus()
+    }
+
+    /** Back and lifecycle exits ask WebView to leave fullscreen; its own onHideCustomView only removes the overlay.
+     * Clear our state first since the callback can call onHideCustomView again. */
+    private fun dismissFullscreenView(requestExit: Boolean = true, restoreFocus: Boolean = true): Boolean {
+        val full = fullscreenView ?: return false
+        fullscreenView = null
+        (full.overlay.parent as? ViewGroup)?.removeView(full.overlay)
+        full.overlay.removeAllViews()
+        if (!full.hadFullscreenFlag) window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        if (hasWeb) {
+            web.importantForAccessibility = full.panelAccessibility
+            if (restoreFocus) web.requestFocus()
+        }
+        hideSystemUi()
+        if (requestExit) full.callback.onCustomViewHidden()
+        return true
+    }
+
     /**
      * The panel is made for touch, so a press of the main mouse button is handed to the page as a finger: a click taps,
      * a drag swipes between pages, a long press holds. A mouse shared from the computer (Input Leaf, Deskflow) sends its
@@ -1121,6 +1185,7 @@ class MainActivity : Activity(), SensorEventListener {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        if (dismissFullscreenView()) return
         // Kiosk behaviour: Back does not leave the app, it returns to the first page.
         if (!hasWeb) return super.onBackPressed() // nothing to return to without the panel
         web.evaluateJavascript("window.onAndroidBack && window.onAndroidBack()", null)
@@ -1151,7 +1216,7 @@ class MainActivity : Activity(), SensorEventListener {
         try {
             if (Build.VERSION.SDK_INT >= 30) {
                 val am = getSystemService(ActivityManager::class.java)
-                am?.getHistoricalProcessExitReasons(packageName, 0, 1)?.firstOrNull()?.let {
+                am?.getHistoricalProcessExitReasons(packageName, 0, 0)?.firstOrNull { it.processName == packageName }?.let {
                     Log.i("RevBox", "previous run ended: reason ${it.reason}, ${it.description ?: "no description"}")
                 }
             }
@@ -1198,6 +1263,9 @@ class MainActivity : Activity(), SensorEventListener {
         // always, whatever the switch says: turning it off on the Phone bridge screen (this activity paused, so no onChange) published
         // "null" to nobody, and the panel would keep showing the song. The page ignores a null after a null, so it costs no redraw.
         pushPhoneMedia(if (BridgePrefs.phoneMediaEnabled(applicationContext)) PhoneMediaMonitor.current() else "null")
+        // the badges of the Apps widget: every change while the panel is on screen, and what changed (or was switched) while it was not
+        AppBadges.onChange = { runOnUiThread { tellAppBadges() } }
+        tellAppBadges()
         hideSystemUi()
         sensors?.getDefaultSensor(Sensor.TYPE_LIGHT)?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
         sensors?.getDefaultSensor(Sensor.TYPE_PROXIMITY)?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
@@ -1207,6 +1275,10 @@ class MainActivity : Activity(), SensorEventListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == Dictation.PERMISSION_REQUEST)
             dictation.onPermission(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
+    }
+
+    private fun tellAppBadges() {
+        if (!destroyed && hasWeb) web.evaluateJavascript("window.dispatchEvent(new Event('phonebadges'))", null)
     }
 
     private fun pushPhoneMedia(json: String) {
@@ -1221,10 +1293,12 @@ class MainActivity : Activity(), SensorEventListener {
             resumed = false
             torch.set(false)
         }
+        dismissFullscreenView()
         cancelHaVoiceRequests()
         link.searchesAutomatically = false
         PhoneMediaMonitor.onChange = null
         wifiLock.release()
+        AppBadges.onChange = null
         dictation.cancel(0) // the microphone is never left open behind another app or a dark screen
         if (haVoiceTtsLazy.isInitialized()) haVoiceTts.stop()
         sensors?.unregisterListener(this)
@@ -1241,9 +1315,11 @@ class MainActivity : Activity(), SensorEventListener {
     override fun onDestroy() {
         destroyed = true
         resumed = false
+        dismissFullscreenView(restoreFocus = false)
         cancelHaVoiceRequests()
         haVoiceExecutor.shutdownNow()
         PhoneMediaMonitor.onChange = null
+        AppBadges.onChange = null
         standbyDestroyed = true
         standbyHandler.removeCallbacks(standbyTick)
         standbyPowerReceiver?.let { runCatching { unregisterReceiver(it) } }
@@ -1486,6 +1562,17 @@ class MainActivity : Activity(), SensorEventListener {
     // MOVED_KEYS in the new origin and are never written again, so a change made since is kept.
     private var storageMove = 0 // 1: reading the old origin, 2: writing to the new one, 0: done
     private var movedStorage = "null"
+
+    /** Clears the WebView cache after an app update: the panel's files ship with the APK, and a cached old script
+     *  must never answer for the new one. Keeping the cache otherwise (LOAD_DEFAULT above) lets V8 reuse its compiled
+     *  code cache, so a launch after the first skips recompiling the panel's ~8 MB of script (#1652). */
+    private fun clearStalePanelCache() {
+        val code = BuildConfig.VERSION_CODE.toLong()
+        val last = panelPreferences.getLong("panel-cache-version", 0L)
+        if (last == code) return
+        panelPreferences.edit().putLong("panel-cache-version", code).apply()
+        if (last != 0L) web.clearCache(true) // nothing to keep on the very first launch
+    }
 
     private fun moveStorage() {
         storageMove = 1
@@ -2114,6 +2201,31 @@ class MainActivity : Activity(), SensorEventListener {
         }
 
         /**
+         * Whether sending the panel to the background would do anything: not while screen pinning holds it, and not when
+         * RevBox is the phone's home app (the system would bring it straight back). The panel hides its Minimize
+         * entries then, instead of showing a button that does nothing.
+         */
+        @JavascriptInterface
+        fun canMinimize(key: String): Boolean {
+            if (!ok(key)) return false
+            val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+            val pinned = if (am == null) false
+                else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) am.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE
+                else @Suppress("DEPRECATION") am.isInLockTaskMode
+            if (pinned) return false
+            val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            val defaultHome = packageManager.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+            return defaultHome != packageName
+        }
+
+        /** Sends the panel to the background (the phone's Home screen or the last app shows); Recents brings it back. */
+        @JavascriptInterface
+        fun minimizePanel(key: String) {
+            if (!ok(key)) return
+            runOnUiThread { moveTaskToBack(true) }
+        }
+
+        /**
          * The phone's light/dark setting as "light" or "dark". The panel's "Follow system" theme asks here because the
          * WebView's prefers-color-scheme follows this activity's theme, which is always dark.
          */
@@ -2243,6 +2355,19 @@ class MainActivity : Activity(), SensorEventListener {
          */
         @JavascriptInterface
         fun phoneApps(key: String): String = if (ok(key)) livePhoneApps()?.list() ?: "[]" else "[]"
+
+        /** Android's App info for a launcher app, by its package name only; [PhoneApps.openInfo] checks it the same way. */
+        @JavascriptInterface
+        fun appInfo(key: String, pkg: String): Boolean = ok(key) && livePhoneApps()?.openInfo(pkg) == true
+
+        /**
+         * The notification count of each app as {package: count}, or "null" while the badge switch is off or the listener is not
+         * connected (no notification access yet), so the widget can say what is missing (see [AppBadges]); a
+         * "phonebadges" event tells the page to ask again. The counts never leave the phone.
+         */
+        @JavascriptInterface
+        fun appBadges(key: String): String =
+            if (ok(key) && BridgePrefs.badgesEnabled(applicationContext) && PhoneNotificationListener.connected) JSONObject(AppBadges.current()).toString() else "null"
 
         /** Start a launcher app by its package name only; [PhoneApps.launch] checks it against a fresh launcher query. */
         @JavascriptInterface
