@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (1.0.3)
+
+- **Smooth page effects**: a page can no longer stay tilted half way through its turn. Some phones stop a swipe or its snap a little short of the page; the panel now finishes the turn by itself once the page stops moving, and clears every effect left on a page. A turning page gets its own graphics layer while it moves, so cube, tablet, door and the others run more smoothly.
+- **Graphics performance** (Settings › Page switching): *Automatic*, *Light (older phones)* or *Full*. Light drops frosted glass, blurs (also on the lyrics lines and the Blur page effect) and big card shadows, so pages and animations stay fluid on older or slower phones; every widget and page effect stays. Automatic turns Light on by itself for Android 8 or older, 3 GB of memory or less, 4 cores or fewer, or a WebView older than Chromium 90.
+
 ## 1.0.2 — 2026-12-21
 
 Brings in **PhoneBox 0.12.0** (Ersin KOÇ's upstream release of 21 December 2026); its own notes are in the 0.12.0 section below.
